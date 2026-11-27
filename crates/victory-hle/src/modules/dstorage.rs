@@ -2496,6 +2496,64 @@ mod tests {
     }
 
     #[test]
+    fn compressed_physical_request_crosses_a_backing_section_boundary() {
+        use crate::modules::xmem;
+        let mut pages = xmem::with_section_policy_for_test(2, 0, || {
+            let (mut pages, mut given) = (vec![0usize; 34], 34);
+            assert_eq!(
+                xmem::XMemAllocatePhysicalPages(0, &mut given, pages.as_mut_ptr()),
+                1
+            );
+            pages
+        });
+        let offset = 32 * PAGE - 50;
+        let plain = pattern(PAGE + 100);
+        let packed = compress_zlib(&plain);
+        // Direct decoding into one window is unavailable across sections;
+        // the real queue must decode and write both runs instead.
+        assert!(xmem::page_window(&pages, offset, plain.len()).is_none());
+        let (queue, array) = (new_queue(1), status_array(1));
+        let mut r = request(
+            ZLIB | PAGE_DESTINATION | MEMORY_SOURCE,
+            pages[31..].as_mut_ptr().cast(),
+            plain.len(),
+            packed.as_ptr().cast(),
+            0,
+            packed.len(),
+        );
+        // The API offset is within the first supplied page, not within
+        // the original allocation; the page list starts at page 31.
+        r.page_offset = (PAGE - 50) as u64;
+        enqueue(queue, &r);
+        enqueue_status(queue, array, 0);
+        void(queue, 0x30);
+        assert_eq!(wait(array, 0), S_OK);
+        let mapped = xmem::XMemVirtualAlloc(
+            std::ptr::null_mut(),
+            pages.len() * PAGE,
+            0x2000 | 0x2040_0000,
+            0,
+            0x04,
+        );
+        assert!(!mapped.is_null());
+        assert_eq!(
+            xmem::XMemMapPhysicalPages(mapped, pages.len(), pages.as_ptr()),
+            mapped
+        );
+        // SAFETY: every page was just mapped read-write by the test.
+        let seen = unsafe { std::slice::from_raw_parts(mapped.cast::<u8>(), pages.len() * PAGE) };
+        assert!(seen[..offset].iter().all(|&b| b == 0));
+        assert_eq!(&seen[offset..offset + plain.len()], &plain);
+        assert!(seen[offset + plain.len()..].iter().all(|&b| b == 0));
+        assert_eq!(
+            xmem::XMemMapPhysicalPages(mapped, pages.len(), std::ptr::null()),
+            mapped
+        );
+        assert_eq!(xmem::XMemFreePhysicalPages(pages.len(), pages.as_ptr()), 1);
+        void(queue, 0x40);
+    }
+
+    #[test]
     fn zlib_inflate_handles_short_exact_empty_and_bad_streams() {
         let plain = pattern(65_537);
         let packed = compress_zlib(&plain);

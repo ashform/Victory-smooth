@@ -284,7 +284,7 @@ struct Views {
     /// Of those, how many are shown more than once.
     pages_twice: usize,
     /// Sections by handle: bytes, and whether made committed.
-    sections: Vec<(usize, u64, bool)>,
+    sections: BTreeMap<usize, (u64, bool)>,
     /// Our own view of a whole section, by its handle (0: the host gave
     /// none), made when first asked for ([`beside`]) and kept.
     whole: Vec<(usize, usize)>,
@@ -296,7 +296,7 @@ static VIEWS: std::sync::RwLock<Views> = std::sync::RwLock::new(Views {
     views: BTreeMap::new(),
     pages: BTreeMap::new(),
     pages_twice: 0,
-    sections: Vec::new(),
+    sections: BTreeMap::new(),
     whole: Vec::new(),
 });
 
@@ -312,11 +312,10 @@ fn views_mut() -> std::sync::RwLockWriteGuard<'static, Views> {
 /// if with `SEC_COMMIT` (only such a section can be opened as a heap).
 pub fn title_memory_section(section: usize, bytes: u64, committed: bool) {
     let mut v = views_mut();
-    v.sections.retain(|s| s.0 != section);
     // A handle's number given out again: the view was of the section that
     // had it before (it stays mapped: someone may be writing through it).
     v.whole.retain(|w| w.0 != section);
-    v.sections.push((section, bytes, committed));
+    v.sections.insert(section, (bytes, committed));
 }
 
 /// The runtime lets go of a section, and of its handle: no view the title
@@ -324,6 +323,7 @@ pub fn title_memory_section(section: usize, bytes: u64, committed: bool) {
 pub fn title_memory_section_gone(section: usize) {
     let whole = {
         let mut v = views_mut();
+        v.sections.remove(&section);
         let at = v.whole.iter().position(|w| w.0 == section);
         at.map(|i| v.whole.swap_remove(i).1)
     };
@@ -595,7 +595,7 @@ pub(crate) fn beside(at: usize, len: usize) -> Option<usize> {
     let base = match v.whole.iter().find(|w| w.0 == section) {
         Some(w) => w.1,
         None => {
-            let &(_, bytes, _) = v.sections.iter().find(|s| s.0 == section)?;
+            let &(bytes, _) = v.sections.get(&section)?;
             // SAFETY: the whole of a section the runtime made; a view the
             // title sees is of it, so its handle is open.
             let base = unsafe { mem::MapViewOfFile(section as _, mem::FILE_MAP_WRITE, 0, 0, bytes as usize) }.Value as usize;
@@ -1189,9 +1189,13 @@ fn census_of(spans: &[(u64, u64, bool)]) -> Vec<String> {
         bytes >> 20,
         big >> 20
     ));
-    for &(_, bytes, committed) in &v.sections {
+    let mut sections = BTreeMap::new();
+    for &section in v.sections.values() {
+        *sections.entry(section).or_insert(0usize) += 1;
+    }
+    for ((bytes, committed), count) in sections {
         lines.push(format!(
-            "census, a section of {} MB, {}",
+            "census, {count} sections of {} MB each, {}",
             bytes >> 20,
             if committed { "committed: it can be opened as one heap" } else { "reserved: refused as a heap until it is made with SEC_COMMIT" }
         ));
@@ -1500,6 +1504,31 @@ pub(crate) mod tests {
             assert!(gone, "the heap keeps the pages");
             assert!(matches!(place_part(&device, start, len), Err(None)));
             mem::VirtualFree(base.cast(), 0, mem::MEM_RELEASE);
+        }
+    }
+
+    #[test]
+    fn section_registry_replaces_reused_handles_and_forgets_closed_sections() {
+        // SAFETY: a section of this test's own; only its registry metadata
+        // is used, and the handle is closed once after it is forgotten.
+        unsafe {
+            let section = mem::CreateFileMappingW(
+                windows_sys::Win32::Foundation::INVALID_HANDLE_VALUE,
+                std::ptr::null(),
+                mem::PAGE_READWRITE | mem::SEC_RESERVE,
+                0,
+                K64 as u32,
+                std::ptr::null(),
+            );
+            assert!(!section.is_null());
+            let key = section as usize;
+            title_memory_section(key, K64 as u64, false);
+            assert_eq!(views().sections.get(&key), Some(&(K64 as u64, false)));
+            title_memory_section(key, 2 * K64 as u64, true);
+            assert_eq!(views().sections.get(&key), Some(&(2 * K64 as u64, true)));
+            title_memory_section_gone(key);
+            assert!(!views().sections.contains_key(&key));
+            windows_sys::Win32::Foundation::CloseHandle(section);
         }
     }
 
