@@ -349,13 +349,13 @@ pub unsafe fn apply_asked(base: usize, size: usize) {
             std::env::var_os("VICTORY_PLANES").as_deref(),
         ) && {
             // SAFETY: the caller's mapped image, before title execution.
-            let done = unsafe { ui_plane::apply(base, size) };
+            let done = unsafe { ui_plane::apply(base, size, (w, h)) };
             if done == Patched::Done {
-                tracing::info!(scene = "1920x1080", interface = "3840x2160", "resolution: separate interface plane patched");
+                tracing::info!(scene = %format_args!("{w}x{h}"), interface = "3840x2160", "resolution: separate interface plane patched");
             } else {
                 tracing::warn!(?done, "resolution: separate interface plane not patched; keeping the ordinary output override");
             }
-            println!("resolution: 1920x1080 scene, 3840x2160 interface: {done:?}");
+            println!("resolution: {w}x{h} scene, 3840x2160 interface: {done:?}");
             done == Patched::Done
         };
         if !separate_ui {
