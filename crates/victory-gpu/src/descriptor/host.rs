@@ -2809,7 +2809,17 @@ impl HostHeap {
     /// ([`ListViews`]). What is known of the record in this recording;
     /// `None` (the slot is not made): not a view kept so.
     pub(crate) fn make_listed(&self, recording: u64, words: [u32; 3], index: u32) -> Option<Listed> {
+        self.make_listed_copy(recording, words, index, None)
+    }
+
+    fn make_listed_copy(&self, recording: u64, words: [u32; 3], index: u32, copies: Option<&mut ListedCopies>) -> Option<Listed> {
         if self.sampler {
+            return None;
+        }
+        // A deferred copy still reads this thread's cached descriptors.
+        // A nested, different recording uses the ordinary view fallback
+        // instead of clearing/reusing slots that the outer batch needs.
+        if !copy_recording_allowed(recording) {
             return None;
         }
         LIST_VIEWS.with(|views| {
@@ -2841,9 +2851,17 @@ impl HostHeap {
                 views.made.insert(words, ListView { view, at, twin, kept, listed });
             }
             let made = &views.made[&words];
-            self.copy_from(index, views.slot(made.at));
-            if made.twin && twins {
-                self.copy_from(self.raw + index, views.slot(made.at + 1));
+            let main = views.slot(made.at);
+            let twin = (made.twin && twins).then(|| views.slot(made.at + 1));
+            if let Some(copies) = copies {
+                copies.push(self, ListedCopy { index, main, twin });
+            } else {
+                self.copy_from(index, main);
+                if let Some(twin) = twin {
+                    self.copy_from(self.raw + index, twin);
+                }
+            }
+            if twin.is_some() {
                 self.twins[index as usize].store(true, std::sync::atomic::Ordering::Relaxed);
             } else {
                 self.clear_twin(index);
@@ -6331,7 +6349,201 @@ impl ListViews {
     }
 }
 
+/// Batch cached CPU descriptors, following VIctory-RDNA 4e3a4d2 (GPL-3.0).
+/// Resource references still use this base's per-slot locks and retirement.
+#[derive(Default)]
+pub(crate) struct ListedCopies {
+    copies: Vec<ListedCopy>,
+    ranges: CopyRanges,
+}
+
+struct ListedCopy {
+    index: u32,
+    main: D3D12_CPU_DESCRIPTOR_HANDLE,
+    twin: Option<D3D12_CPU_DESCRIPTOR_HANDLE>,
+}
+
+#[derive(Default)]
+struct CopyRanges {
+    dest: Vec<D3D12_CPU_DESCRIPTOR_HANDLE>,
+    sizes: Vec<u32>,
+    sources: Vec<D3D12_CPU_DESCRIPTOR_HANDLE>,
+    next: Option<u32>,
+}
+
+impl CopyRanges {
+    fn add(&mut self, index: u32, dest: D3D12_CPU_DESCRIPTOR_HANDLE, source: D3D12_CPU_DESCRIPTOR_HANDLE) {
+        if self.next == Some(index) {
+            *self.sizes.last_mut().unwrap() += 1;
+        } else {
+            self.dest.push(dest);
+            self.sizes.push(1);
+        }
+        self.sources.push(source);
+        self.next = index.checked_add(1);
+    }
+
+    fn clear(&mut self) {
+        self.dest.clear();
+        self.sizes.clear();
+        self.sources.clear();
+        self.next = None;
+    }
+}
+
+/// Pins the TLS cache to a recording until all its pending CPU copies end.
+/// Nested recordings fall back; they cannot reuse the outer cache's slots.
+// The source heap and scope belong to this thread; a pending batch must
+// never be sent to another thread whose cache/protection scope differs.
+struct CopyRecording(bool, std::marker::PhantomData<std::rc::Rc<()>>);
+
+impl CopyRecording {
+    fn enter(recording: u64, enabled: bool) -> Self {
+        let enabled = enabled && LIST_COPY_RECORDING.get().is_none();
+        if enabled {
+            LIST_COPY_RECORDING.set(Some(recording));
+        }
+        Self(enabled, std::marker::PhantomData)
+    }
+}
+
+impl Drop for CopyRecording {
+    fn drop(&mut self) {
+        if self.0 {
+            LIST_COPY_RECORDING.set(None);
+        }
+    }
+}
+
+fn copy_recording_allowed(recording: u64) -> bool {
+    LIST_COPY_RECORDING.get().is_none_or(|active| active == recording)
+}
+
+#[cfg(test)]
+mod batch_tests;
+
+impl ListedCopies {
+    // Bound retained scratch even for very large tables. Each entry has at
+    // most a main and raw descriptor; vectors retain at most this chunk.
+    const CHUNK: usize = 256;
+
+    pub(crate) fn begin<'a>(&'a mut self, heap: &'a HostHeap, recording: u64, enabled: bool) -> ListedBatch<'a> {
+        debug_assert!(self.copies.is_empty());
+        ListedBatch { scratch: self, heap, recording, scope: CopyRecording::enter(recording, enabled) }
+    }
+
+    fn push(&mut self, heap: &HostHeap, copy: ListedCopy) {
+        // A repeated/out-of-order destination is a publication boundary:
+        // its earlier raw twin must be copied before a later clear/write.
+        if self.copies.len() == Self::CHUNK || self.copies.last().is_some_and(|last| last.index >= copy.index) {
+            self.finish(heap);
+        }
+        self.copies.push(copy);
+    }
+
+    fn finish(&mut self, heap: &HostHeap) {
+        if self.copies.is_empty() {
+            return;
+        }
+        debug_assert!(self.ranges.sources.is_empty());
+        for raw in [false, true] {
+            for copy in &self.copies {
+                let (index, source) = if raw {
+                    let Some(twin) = copy.twin else { continue };
+                    (heap.raw + copy.index, twin)
+                } else {
+                    (copy.index, copy.main)
+                };
+                #[cfg(feature = "diagnostics")]
+                if let Some(written) = heap.written.get(index as usize) {
+                    written.store(crate::host::coarse_ms() as u32, std::sync::atomic::Ordering::Relaxed);
+                }
+                self.ranges.add(index, heap.cpu(index), source);
+            }
+        }
+        if let Some(host) = host() {
+            let kind = D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV;
+            // SAFETY: source descriptors are in this thread's CPU-only
+            // cache, pinned to this recording by CopyRecording. The caller
+            // owns every destination dynamic slot. Each source range has
+            // one descriptor; destination ranges cover exactly that many,
+            // including raw twins while preserving holes for CBVs/nulls.
+            unsafe {
+                if self.ranges.sources.len() == 1 {
+                    host.device.CopyDescriptorsSimple(1, self.ranges.dest[0], self.ranges.sources[0], kind);
+                } else {
+                    host.device.CopyDescriptors(
+                        self.ranges.dest.len() as u32,
+                        self.ranges.dest.as_ptr(),
+                        Some(self.ranges.sizes.as_ptr()),
+                        self.ranges.sources.len() as u32,
+                        self.ranges.sources.as_ptr(),
+                        None,
+                        kind,
+                    );
+                }
+            }
+            #[cfg(feature = "diagnostics")]
+            {
+                use crate::copystat::{C, add};
+                add(C::DescriptorBatchCalls, 1);
+                add(C::DescriptorBatchCopies, self.ranges.sources.len() as u64);
+                add(C::DescriptorBatchRanges, self.ranges.dest.len() as u64);
+            }
+        }
+        self.copies.clear();
+        self.ranges.clear();
+    }
+}
+
+/// Ends before table binding or another recording can reuse the TLS heap.
+pub(crate) struct ListedBatch<'a> {
+    scratch: &'a mut ListedCopies,
+    heap: &'a HostHeap,
+    recording: u64,
+    scope: CopyRecording,
+}
+
+impl ListedBatch<'_> {
+    pub(crate) fn make_listed(&mut self, words: [u32; 3], index: u32) -> Option<Listed> {
+        if self.scope.0 {
+            if index < self.heap.count || index >= self.heap.count + self.heap.dynamic {
+                return None;
+            }
+            self.heap.make_listed_copy(self.recording, words, index, Some(self.scratch))
+        } else {
+            self.heap.make_listed(self.recording, words, index)
+        }
+    }
+}
+
+impl Drop for ListedBatch<'_> {
+    fn drop(&mut self) {
+        if self.scope.0 {
+            if std::thread::panicking() {
+                // An abandoned recording must not publish a partial table.
+                self.scratch.copies.clear();
+                self.scratch.ranges.clear();
+            } else {
+                self.scratch.finish(self.heap);
+            }
+        }
+        // The scope drops after this body, keeping source slots pinned
+        // through the last CopyDescriptors call, including during unwind.
+    }
+}
+
+pub(crate) fn descriptor_batch() -> bool {
+    #[cfg(feature = "diagnostics")]
+    if let Some(on) = crate::ab::pick("VICTORY_DESCRIPTOR_BATCH") {
+        return on;
+    }
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| std::env::var_os("VICTORY_DESCRIPTOR_BATCH").is_some_and(|v| v == "1"))
+}
+
 thread_local! {
+    static LIST_COPY_RECORDING: std::cell::Cell<Option<u64>> = const { std::cell::Cell::new(None) };
     static LIST_VIEWS: std::cell::RefCell<Option<ListViews>> = const { std::cell::RefCell::new(None) };
     static LIST_STAGING: std::cell::Cell<Option<(usize, usize, usize)>> = const { std::cell::Cell::new(None) };
 }

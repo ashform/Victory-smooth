@@ -1944,6 +1944,9 @@ mod tests {
             )
         };
         assert!(!memory.is_null());
+        // Match the runtime's allocation lifecycle: another test can have
+        // left this reused virtual address known as unmapped in the journal.
+        crate::watch::title_memory_remapped(memory as usize, crate::watch::PAGE);
         let desc = HeapDesc {
             kind: SAMPLERS,
             count: 64,
@@ -1956,6 +1959,7 @@ mod tests {
         };
         let mut h: This = std::ptr::null();
         assert_eq!(create(desc, placement, &mut h), S_OK);
+        assert!(heap(h).written.is_some(), "the placed heap must be tracked");
         if let Some(host) = heap(h).host() {
             let mut elsewhere = [0u64; 2];
             let source = elsewhere.as_mut_ptr() as u64;
@@ -1974,6 +1978,7 @@ mod tests {
             assert!(host.made(5));
         }
         slot::<extern "system" fn(This) -> u32>(h, 0x10)(h);
+        crate::watch::title_memory_freed(memory as usize, crate::watch::PAGE);
         // SAFETY: this allocation belongs to the test.
         unsafe { VirtualFree(memory, 0, MEM_RELEASE) };
     }

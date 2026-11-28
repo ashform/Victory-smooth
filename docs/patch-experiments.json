@@ -47,7 +47,9 @@
       "what_did_not_work_or_remains": "Stationary comparison measured 11.95 FPS off and 12.06 FPS on, with overlapping phase timings and slightly fewer draws on. No meaningful FPS gain or RAM reduction established.",
       "pc_adaptation": "Preserve exact-request deduplication, Arc identity, byte coverage, checked arithmetic, and every ordering boundary. Existing 6-core parallel preparation stays intact.",
       "next_improvement": "Do not infer a faster frame from fewer recorded steps. Profile submission refresh execution and write-watch costs separately.",
-      "evidence": "E:/GTA6-VIctory-Data/experiments/refresh-coalesce/street-summary.json"
+      "evidence": "E:/GTA6-VIctory-Data/experiments/refresh-coalesce/street-summary.json",
+      "included_in_experimental_bundle": "codex/experiment-combined-20261128",
+      "bundle_status": "Combined comparison completed; no meaningful FPS gain, no new reported graphics problems; lower working set remains an unconfirmed residency lead. Not promoted to main."
     },
     {
       "id": "allocator-and-idle-pool-trim",
@@ -60,7 +62,9 @@
       "what_did_not_work_or_remains": "House private commitment was 29.062 GiB off versus 29.022 GiB on, too small relative to differing workloads to establish useful overall memory savings. No confirmed FPS gain; recovery views were not matched.",
       "pc_adaptation": "Use standard D3D12 completed reset/retirement rules and this renderer's lazy preludes. NVIDIA per-allocator memory figures are not assumed to apply to the AMD driver.",
       "next_improvement": "Measure the retained AMD prelude cost before adding shared prelude pooling; do not repeat the same trimming test as if it were a new feature.",
-      "evidence": "E:/GTA6-VIctory-Data/experiments/allocator-drive/20261128-144846"
+      "evidence": "E:/GTA6-VIctory-Data/experiments/allocator-drive/20261128-144846",
+      "included_in_experimental_bundle": "codex/experiment-combined-20261128",
+      "bundle_status": "Combined comparison completed; no meaningful FPS gain, no new reported graphics problems; lower working set remains an unconfirmed residency lead. Not promoted to main."
     },
     {
       "id": "descriptor-view-lookup",
@@ -73,7 +77,9 @@
       "what_did_not_work_or_remains": "The game comparison did not establish a meaningful FPS gain. Synthetic lookup throughput is not a frame-time measurement.",
       "pc_adaptation": "Split append-only placed-shape lookup from resource-view lifetime operations while retaining descriptor generations and padding normalization.",
       "next_improvement": "Only prioritize further lookup work if the active workload shows material lookup contention.",
-      "evidence": "E:/GTA6-VIctory-Data/experiments/view-lookup"
+      "evidence": "E:/GTA6-VIctory-Data/experiments/view-lookup",
+      "included_in_experimental_bundle": "codex/experiment-combined-20261128",
+      "bundle_status": "Combined comparison completed; no meaningful FPS gain, no new reported graphics problems; lower working set remains an unconfirmed residency lead. Not promoted to main."
     },
     {
       "id": "upload-diff-avx2",
@@ -86,7 +92,9 @@
       "what_did_not_work_or_remains": "The current preset showed very little work in the targeted comparison path. No confirmed gameplay FPS improvement.",
       "pc_adaptation": "Use runtime AVX2 selection with the existing scalar fallback and preserve whole-word span boundaries and exact uploaded bytes.",
       "next_improvement": "Do not enable a more expensive memory policy solely to exercise this optimization; first confirm the path is material.",
-      "evidence": "E:/GTA6-VIctory-Data/experiments/upload-diff"
+      "evidence": "E:/GTA6-VIctory-Data/experiments/upload-diff",
+      "included_in_experimental_bundle": "codex/experiment-combined-20261128",
+      "bundle_status": "Combined comparison completed; no meaningful FPS gain, no new reported graphics problems; lower working set remains an unconfirmed residency lead. Not promoted to main."
     },
     {
       "id": "1440p-separate-interface",
@@ -123,7 +131,7 @@
       "what_did_not_work_or_remains": "Finer mirror geometry did not solve sustained low FPS. Unused-prefix reduction was partly offset by a higher count of retained overlapping mirror allocations. No meaningful FPS gain is established. The 2 MiB variant saved only 0.108 GiB of private commit and had fewer draws, limiting its tiny FPS difference.",
       "pc_adaptation": "Use a moderate 1 MiB grid rather than 64 KiB on the 6-core CPU, retain the existing 256 KiB tail steps and root-view end bounds, and keep the 2 MiB physical-section cap. Both presets use the exact confirmed 1440p binary and warm shader cache.",
       "acceptance": "Matched same-view memory and frame-time readings after loading settles, graphics checks, zero new raw-view nulls or device errors, then a repeated driving/interior route before adopting by default.",
-      "next_improvement": "Investigate overlapping mirror ownership and root-view bounds while preserving each recorded list\u2019s coherent copy and GPU retirement. Further shared prelude pooling needs AMD allocation-cost evidence. FPS work should target measured refresh/tracking/snapshot costs. Keep compact optional until a matched longer route is validated.",
+      "next_improvement": "Investigate overlapping mirror ownership and root-view bounds while preserving each recorded list’s coherent copy and GPU retirement. Further shared prelude pooling needs AMD allocation-cost evidence. FPS work should target measured refresh/tracking/snapshot costs. Keep compact optional until a matched longer route is validated.",
       "evidence": "E:/GTA6-VIctory-Data/experiments/buffer-windows",
       "offline_checks": "8 existing window tests passed; confirmed executable hash and 3 starting save copies verified; only window grid and tails settings differ.",
       "control_measurements": {
@@ -297,7 +305,78 @@
       "evidence": "E:/GTA6-VIctory-Data/experiments/refresh-summary",
       "report": "docs/refresh-summary-experiment.md",
       "our_revision": "0c90ade7d6c113a1e52c75ddcd7b0f76b3540772",
-      "result": "E:\\GTA6-VIctory-Data\\experiments\\refresh-summary\\result.json"
+      "result": "E:\\GTA6-VIctory-Data\\experiments\\refresh-summary\\result.json",
+      "included_in_experimental_bundle": "codex/experiment-combined-20261128",
+      "bundle_status": "Combined comparison completed; no meaningful FPS gain, no new reported graphics problems; lower working set remains an unconfirmed residency lead. Not promoted to main."
+    },
+    {
+      "id": "combined-renderer-experiment-20261128",
+      "upstream": "Existing individually reviewed experiments; their original URLs and exact source/implementation revisions are retained in this ledger and the integration report.",
+      "our_branch": "codex/experiment-combined-20261128",
+      "our_revision_at_integration": "1ba98be75b305ce18ab4772c9c35b732e6a37874",
+      "stable_main_revision": "08648095c24354a42943afe045f338ab97322647",
+      "status": "optional_unmerged_no_confirmed_fps_gain_residency_signal_unproven",
+      "what_worked": "All final offline/native checks and loader checks passed. Six bounded captures (street, route/house and outside recovery per executable) had zero logged errors, shader-error matches or counter-error samples; user reported no new graphical problems. Coalescing/setup paths were exercised. Combined cumulative cleanup released 125 idle lists and 122 MiB scratch since startup. Confirmed build relaunched with latest test saves carried over and originals backed up.",
+      "what_did_not_work_or_remains": "Street 11.858 control versus 11.772 combined FPS (-0.73%) with 2.18% fewer draws; house 11.181 versus 11.129; outside recovery 11.750 each. No meaningful FPS gain or confirmed regression. Combined recovery working set was 18.131 versus 24.057 GiB, but private commitment was nearly equal at 28.891 versus 28.957 GiB. Residency and paging/background/run-order differences prevent attributing this to allocator savings. No reversed-order repeat. First intermittent sampler test failure and fixture correction remain documented; root cause unproven.",
+      "pc_adaptation": "Preserved native 1440p Series X, fixed HUD/tree views, 2 MiB physical sections, 4 MiB windows/tails off, light DRED and normal Ryzen 7600 scheduling. Compared different executables because two changes are always active. Both used isolated initial save copies and the same warm D: cache clone while E: was nearly full. Original E: cache and original saves are preserved.",
+      "next_improvement": "Keep bundle optional. If memory is the priority, isolate the working-set lead with matched/reversed-order runs. For FPS, investigate a larger measured descriptor-copy or untracked-buffer snapshot cost rather than another tiny lookup change. Import candidate fork code only after exact-path/lifetime review and tests.",
+      "evidence": "E:/GTA6-VIctory-Data/experiments/combined-20261128",
+      "report": "docs/combined-experiment-20261128.md",
+      "our_revision": "1a22de64b0f08eb130a8cb5b30c439f0b0328674",
+      "combined_executable_sha256": "B3D21C859833E56BDC1AD2D75FC7DF0276357C5CE68FE088F661C39AAE714260",
+      "build_manifest": "E:\\GTA6-VIctory-Data\\experiments\\combined-20261128\\build.json",
+      "plan": "E:\\GTA6-VIctory-Data\\experiments\\combined-20261128\\plan.json",
+      "result": "E:\\GTA6-VIctory-Data\\experiments\\combined-20261128\\result.json",
+      "restoration": "E:\\GTA6-VIctory-Data\\experiments\\combined-20261128\\restoration.json"
+    },
+    {
+      "id": "public-fork-survey-20261128",
+      "upstream": "https://github.com/Marvisak/VIctory",
+      "source_scope": "2,227 unique public metadata candidates; 18 README/commit shortlists; 8 focused commit diffs plus targeted files. Exact revisions and hashes retained in evidence. Not a manual audit of all forks.",
+      "our_branch": "codex/experiment-combined-20261128",
+      "our_revision_at_review": "1ba98be75b305ce18ab4772c9c35b732e6a37874",
+      "status": "reference_only_no_new_fork_code_imported",
+      "what_worked": "Identified narrow RDNA descriptor-copy/reference batching, Biskwit large write-watched XMem allocations and fault-fast path, Flamingo lazy readback, VIctory-Lite mip/pool corrections, Hydra GPU profiling, and Vice-Tay DSP convolution as distinct candidates.",
+      "what_did_not_work_or_remains": "Claims use different hardware, resolutions, presets, scenes or frame generation. NVIDIA recent resolution/default changes are not a new allocator. Biskwit restored a dependency wait after stale copies increased; Foxhound reverted mimalloc after a measured slowdown. No new candidate has been benchmarked here. Prior cool_fox base remained worse here and XEN dev is unchanged.",
+      "pc_adaptation": "Prioritize a small measured CPU/copy improvement on the 7600 while preserving AMD descriptor twins and fence ownership. Avoid higher in-flight caps, 64 GB assumptions, aggressive VRAM thresholds and lower-quality render settings. Verify untracked allocation activity before choosing XMem work; stage alias/fault/readback changes separately.",
+      "next_improvement": "Finish the combined experiment, then measure and isolate descriptor batching or large-unwatched-allocation work. Review exact patch dependencies, lifetimes, failure paths and attribution before importing. Keep audio fixes independent.",
+      "safety_scope": "73 downloaded source files received pattern triage; selected code paths and matches reviewed manually. Foreign code/helpers/binaries not executed. No full dependency/build-script/binary audit or malware-free assertion.",
+      "evidence": "E:/GTA6-VIctory-Data/reviews/fork-survey-20261128",
+      "report": "docs/fork-survey-20261128.md"
+    },
+    {
+      "id": "cached-refresh-setup",
+      "upstream": "https://github.com/trustno1-coder/VIctory-NVIDIA/pull/614",
+      "upstream_revision": "caf1a4ce5b212075307874b568cc766e8bca357d",
+      "reference_scope": "Repeated-asking observation only; retains our existing journal locks and generations.",
+      "our_branch": "codex/perf-refresh-setup",
+      "our_revision": "29377f724696619252e9e52039e89a8b0e8cd800",
+      "status": "optional_unmerged_off_no_confirmed_fps_gain",
+      "included_in_experimental_bundle": "codex/experiment-combined-20261128",
+      "bundle_status": "Combined comparison completed; no meaningful FPS gain, no new reported graphics problems; lower working set remains an unconfirmed residency lead. Not promoted to main.",
+      "what_worked": "462 renderer tests and concurrency checks passed. Synthetic repeated setup for 6000 ranges fell from 52,426 to 29 ns per cached batch. Runtime counters showed about 4420 avoided range entries/frame in reported intervals, without new user-reported graphical problems.",
+      "what_did_not_work_or_remains": "Street factors measured neither/setup/journal/both at 13.407/13.203/13.718/13.441 FPS with unequal draws and limited phases; no clear setup FPS gain. Do not add these differences to other experiments or silently enable the separate journal factor.",
+      "pc_adaptation": "Read Journal.kept under its existing lock; drop the guard before preparation and preserve the late check and exact writes fallback. Keep existing PORT_JOURNAL off/default and six-core scheduling.",
+      "next_improvement": "Evaluate only as part of the requested combined experiment; target larger refresh/snapshot costs next if cumulative benefit remains unproven.",
+      "evidence": "E:/GTA6-VIctory-Data/experiments/refresh-setup",
+      "report": "docs/refresh-setup-comparison.md"
+    },
+    {
+      "id": "cached-descriptor-copy-batch",
+      "upstream": "https://github.com/XaviFortes/VIctory-RDNA/commit/4e3a4d2a2c8b47c1c7355d7847def528a506af28",
+      "upstream_revision": "4e3a4d2a2c8b47c1c7355d7847def528a506af28",
+      "reference_scope": "CPU descriptor copy batching only; existing per-slot resource retention/retirement retained. Excludes upstream grouped locks, SRV memo, in-flight cap and deferred release.",
+      "our_branch": "codex/perf-descriptor-batch",
+      "our_base_revision": "08648095c24354a42943afe045f338ab97322647",
+      "status": "implementation_prepared_checks_pending",
+      "what_worked": "First focused tests passed. Actual shader-output comparison passed on RX 7800 XT (raw twins enabled) and WARP; accepted unaligned tree-view test passed on AMD. Alternating native CPU benchmark medians showed about 2.65x for 8 cached entries and 3.06-3.25x for 32-300 entries. These are synthetic CPU results, not gameplay gains.",
+      "what_did_not_work_or_remains": "One-entry native CPU timing was 198.7 ns immediate versus 203.0 ns batched (about 2% slower); production therefore retains immediate copies for tables under 8 entries. Final checks after adding the non-Send source scope and GPU chunk-boundary case are pending. Gameplay benefit remains unmeasured; timing does not cover parallel contention or real source distributions.",
+      "pc_adaptation": "Keep native 1440p Series X, accepted raw-twin/HUD repair, 2 MiB physical sections, 4 MiB windows/tails off and normal six-core recording on RX 7800 XT 16 GB / Ryzen 7600 / 32 GB. Limit each batch to 256 cached entries; retain existing locks and retirement. Use one-run opt-in A/B after validation; original saves and executable preserved. E: evidence/tools, D: build/TEMP and isolated saves as needed because E: is nearly full. Use the measured conservative eight-entry minimum; source-cache scope is non-Send so pending descriptors cannot move between threads.",
+      "next_improvement": "Validate actual descriptor bytes via GPU shader output on AMD/WARP; measure alternating native CPU timings and choose a minimum table size only if justified. Then compare complete stationary A/B phases and visuals. Do not promote on synthetic gains alone.",
+      "safety_scope": "Reviewed pinned upstream selected path and our exact diff; no new dependencies, build scripts, network/process helpers or external binary executed. Native tests use generated synthetic HLSL and the existing Windows shader compiler.",
+      "evidence": "E:/GTA6-VIctory-Data/experiments/descriptor-batch",
+      "report": "docs/descriptor-batch-experiment.md",
+      "benchmark": "E:/GTA6-VIctory-Data/experiments/descriptor-batch/benchmark.json"
     }
   ]
 }
