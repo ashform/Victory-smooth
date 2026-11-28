@@ -26,6 +26,69 @@ function Git-Text([string[]]$arguments) {
 $main = Git-Text @('rev-parse','main')
 $current = Git-Text @('branch','--show-current')
 $time = [TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([DateTimeOffset]::UtcNow,'India Standard Time').ToString('yyyy-MM-dd HH:mm:ss') + ' IST'
+$catalogFile = Join-Path $RepoPath 'docs/bottleneck-samples.json'
+if (-not (Test-Path -LiteralPath $catalogFile)) { $catalogFile = Join-Path $PSScriptRoot 'bottleneck-samples.json' }
+$bottleneckGuide = $null
+if (Test-Path -LiteralPath $catalogFile) {
+    $catalog = Get-Content -LiteralPath $catalogFile -Raw | ConvertFrom-Json
+    if ($catalog.schema_version -ne 1) { throw 'Unsupported bottleneck catalog schema.' }
+    $catalogCopy = Join-Path $launchers 'bottleneck-samples.json'
+    # A source rollback must not replace newer evidence preserved outside Git.
+    if ((Test-Path -LiteralPath $catalogCopy) -and [IO.Path]::GetFullPath($catalogFile) -ne [IO.Path]::GetFullPath($catalogCopy)) {
+        $preservedCatalog = Get-Content -LiteralPath $catalogCopy -Raw | ConvertFrom-Json
+        if ($preservedCatalog.schema_version -eq 1 -and [DateTimeOffset]$preservedCatalog.updated_ist -gt [DateTimeOffset]$catalog.updated_ist) {
+            $catalog = $preservedCatalog
+            $catalogFile = $catalogCopy
+        }
+    }
+    if ([IO.Path]::GetFullPath($catalogFile) -ne [IO.Path]::GetFullPath($catalogCopy)) { Copy-Item -LiteralPath $catalogFile -Destination $catalogCopy }
+    $bottleneckGuide = Join-Path $desktop 'VIctory Bottleneck Samples.txt'
+    $recordLines = @(
+        'VICTORY - BOTTLENECK SAMPLES AND FORK REVIEW REFERENCE'
+        "Evidence updated: $($catalog.updated_ist)"
+        "Summary generated: $time; main: $main"
+        'PC: Ryzen 5 7600 / RX 7800 XT 16 GiB / 32 GiB RAM'
+        $catalog.purpose
+        $catalog.normal_profile
+        'ms = milliseconds; GiB = memory size. Worker totals overlap and are not frame time.'
+        ''; 'INTERPRETATION'
+        foreach ($item in $catalog.interpretation) { '* ' + $item }
+        ''; 'TARGETS TO MATCH WHEN REVIEWING FORKS / PRS'
+        foreach ($target in $catalog.targets) {
+            "[$($target.id)] $($target.priority): $($target.status)"
+            '  Relevant code: ' + $target.fork_match
+            '  Samples: ' + ($target.samples -join ', ')
+        }
+        ''; 'NORMAL BASELINES (latest diagnostic is not automatically a baseline)'
+        foreach ($item in $catalog.normal_baseline_by_scene.PSObject.Properties) { "* $($item.Name): $($item.Value)" }
+        ''; 'RUN CONTEXTS'
+        foreach ($run in $catalog.runs) {
+            "[$($run.id)] $($run.branch) / $($run.runtime_commit); $($run.console), $($run.output), DRED=$($run.dred), GPU_TIMING=$($run.gpu_timing)"
+            '  ' + $run.context
+            '  Exact executable/settings: ' + $run.launch
+        }
+        ''; 'SAMPLES BY SCENE'
+        foreach ($sample in $catalog.samples) {
+            "[$($sample.id)] $($sample.scene) / $($sample.quality); run=$($sample.run)"
+            '  Window: ' + $sample.window
+            '  Measures: ' + (($sample.metrics.PSObject.Properties | ForEach-Object { "$($_.Name)=$($_.Value)" }) -join '; ')
+            if ($sample.PSObject.Properties.Name -contains 'observation') { '  Observation: ' + $sample.observation }
+            if ($sample.PSObject.Properties.Name -contains 'visual') { '  Graphics: ' + $sample.visual }
+            '  Limit: ' + $sample.limit
+            '  Evidence: ' + $sample.source
+        }
+        ''; 'DECISIONS TO REUSE'
+        foreach ($decision in $catalog.decisions) { "* $($decision.patch_id): $($decision.verdict)" }
+        ''; 'COVERAGE GAPS'
+        foreach ($item in $catalog.coverage_gaps) { '* ' + $item }
+        ''; 'WORKFLOW AND COST PREFERENCE'
+        $catalog.review_rule; $catalog.maintenance; $catalog.cost_policy
+        "Canonical data: $catalogFile"
+        "Preserved copy outside Git: $catalogCopy"
+        'Refresh VIctory Guide.cmd regenerates both desktop records. This does not record or change the game.'
+    )
+    $recordLines | Set-Content -LiteralPath $bottleneckGuide -Encoding UTF8
+}
 $lines = [Collections.Generic.List[string]]::new()
 function Line([string]$value = '') { $lines.Add($value) }
 function Heading([string]$value) { Line ''; Line $value; Line ('-' * $value.Length) }
@@ -134,6 +197,13 @@ Line 'Each new launcher run stores the chosen EXE hash and backup location in a 
 Line 'To restore older progress, close the game first, preserve the current save folder, and copy the chosen backup data folder back. Confirmed-executable rollback does not require restoring an older save.'
 Heading 'BIGGEST UNRESOLVED ISSUES'
 foreach ($item in $state.issues) { Line ('* ' + $item) }
+if ($bottleneckGuide) {
+    Heading 'BOTTLENECK SAMPLES AND REVIEW SHORTCUT'
+    Line "Scene-specific evidence and prior decisions: $bottleneckGuide"
+    Line "Canonical data: $catalogFile"
+    Line 'Consult relevant sample/target IDs before fork/PR review. Keep normal runs separate from intrusive diagnostics.'
+    Line 'Reuse evidence and the smallest meaningful check; do not repeat long no-gain tests without a changed hypothesis.'
+}
 Heading 'PROMISING NEXT IMPROVEMENTS'
 foreach ($item in $state.promising) { Line ('* ' + $item) }
 Heading 'BRANCH RESULTS AND PINNED RECOVERY COMMITS'
@@ -164,4 +234,4 @@ foreach ($command in $commands) {
     $text += if ($command.Pause) { "pause`r`n" } else { "if errorlevel 1 pause`r`n" }
     [IO.File]::WriteAllText($path,$text,[Text.Encoding]::ASCII)
 }
-[ordered]@{guide=$guide;updated_at=$time;main_commit=$main;checkout_branch=$current;launcher_folder=$launchers;desktop_commands=@($commands | ForEach-Object Name)} | ConvertTo-Json -Depth 4
+[ordered]@{guide=$guide;bottleneck_summary=$bottleneckGuide;updated_at=$time;main_commit=$main;checkout_branch=$current;launcher_folder=$launchers;desktop_commands=@($commands | ForEach-Object Name)} | ConvertTo-Json -Depth 4

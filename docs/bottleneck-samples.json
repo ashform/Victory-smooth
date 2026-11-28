@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "updated_ist": "2026-11-28T23:44:04.153755+05:30",
+  "machine": {
+    "cpu": "Ryzen 5 7600 (6C/12T)",
+    "gpu": "RX 7800 XT 16 GiB",
+    "ram_gib": 32
+  },
+  "purpose": "Compact evidence to choose fork/PR changes and avoid repeating inconclusive work. Measured cost is not proof of an exclusive FPS bottleneck.",
+  "normal_profile": "Series X, 2560x1440, render scale 1, corrected 3840x2160 HUD, 2 MiB sections/4 MiB windows, light DRED. Main enables descriptor batching.",
+  "interpretation": [
+    "Compare matching scenes, quality, exact executable and flags; scene labels do not lock weather/population.",
+    "FPS from mean interval ms differs from rounded title-FPS averages; neither is a frame-time percentile.",
+    "CPU preparation, all-thread work, GPU waits, snapshots and readback overlap; never add them as promised savings.",
+    "Shared GPU usage is not proof of VRAM spill; working-set reductions are not allocation savings; system paging includes mapped files.",
+    "No exclusive normal-play bottleneck or 15-FPS solution is confirmed. Preserve original samples and record contradictory results."
+  ],
+  "latest_by_scene": {
+    "stationary-street": "STREET-DESCRIPTOR-AB",
+    "house": "HOUSE-CTRL-1440",
+    "driving": "DRIVE-TOUR-1440",
+    "shop": "GUNSHOP-TOUR-1440",
+    "outside-recovery": "OUTSIDE-CTRL-1440",
+    "balcony": "BALCONY-GPU-DIAG"
+  },
+  "normal_baseline_by_scene": {
+    "stationary-street": "STREET-CTRL-1440",
+    "house": "HOUSE-CTRL-1440",
+    "outside-recovery": "OUTSIDE-CTRL-1440"
+  },
+  "coverage_gaps": [
+    "Current Main lacks a dedicated normal-scheduling balcony baseline and a long driving/interior capture with descriptor batching. Request only if needed for a relevant change.",
+    "The longer shop/driving recording predates the HUD fix and contains location transitions; use for symptom/pressure context, not build ranking.",
+    "Historical phone-call voice failure has no targeted audio capture."
+  ],
+  "targets": [
+    {
+      "id": "cpu-prepare-record",
+      "priority": "high",
+      "status": "normal cost measured; exclusive critical path unproven",
+      "samples": [
+        "STREET-CTRL-1440",
+        "STREET-DESCRIPTOR-AB"
+      ],
+      "fork_match": "Submission preparation, refresh planning, command recording, descriptor copies/locks. Avoid more tiny lookup changes without a larger measured mechanism."
+    },
+    {
+      "id": "readback-snapshot",
+      "priority": "high",
+      "status": "normal copy-back about 16 ms; avoidability/critical-path savings unproven",
+      "samples": [
+        "STREET-CTRL-1440",
+        "BALCONY-GPU-DIAG"
+      ],
+      "fork_match": "host landing, Shadow merges/snapshots, lazy CPU materialization, copy queues. Cover every alias/internal reader/fault/remap and queue lifetime; preserve eager fallback."
+    },
+    {
+      "id": "memory-retention-streaming",
+      "priority": "medium",
+      "status": "large private commitment; section fix accepted, generic FPS benefit unproven",
+      "samples": [
+        "HOUSE-CTRL-1440",
+        "OUTSIDE-CTRL-1440",
+        "DRIVE-TOUR-1440",
+        "DRIVE-SECTION-USER"
+      ],
+      "fork_match": "Allocation lifetimes, completed-list/pool reuse, unnecessary mirrors, remapping. Check allocation vs residency and fit 32 GiB RAM / 16 GiB AMD VRAM."
+    },
+    {
+      "id": "graphics-views",
+      "priority": "symptom-dependent",
+      "status": "tree/HUD improvements accepted; older interior/cutscene artifacts intermittent",
+      "samples": [
+        "JEWELLERY-TOUR-1440",
+        "GUNSHOP-TOUR-1440"
+      ],
+      "fork_match": "Raw-view alignment, listed heap views, mip spans/layout, texture refresh. Match a reproducible artifact before porting; correct shops do not prove all scenes fixed."
+    },
+    {
+      "id": "rt-builder-missing",
+      "priority": "graphics-feature-not-fps-fix",
+      "status": "disabled builder stage confirmed in diagnostic",
+      "samples": [
+        "BALCONY-GPU-DIAG"
+      ],
+      "fork_match": "RT acceleration-structure builder/address mapping. Enabling missing work can add GPU cost; skipped stages do not imply pipeline compilation stalls."
+    },
+    {
+      "id": "diagnostic-overhead",
+      "priority": "keep-off-for-normal-play",
+      "status": "full markers and serial timing are expensive; normal preset already avoids them",
+      "samples": [
+        "BALCONY-GPU-DIAG"
+      ],
+      "fork_match": "Asynchronous aggregate timing or diagnostic gating; cannot claim an FPS fix from disabling a deliberately intrusive profiler."
+    },
+    {
+      "id": "phone-voice",
+      "priority": "audio-symptom-dependent",
+      "status": "historical user report, not profiled",
+      "samples": [],
+      "fork_match": "Phone speaker routing / DSP convolution. Reproduce and inspect the affected audio path; no FPS conclusion."
+    }
+  ],
+  "runs": [
+    {
+      "id": "confirmed-1440",
+      "branch": "main",
+      "runtime_commit": "34874805ba4e28d3af54d53ee6158d6f8b4e13df",
+      "exe_sha256": "E1BFA15AF99392FFA5315FADD543117019CBC4E5FBDACEA3EC81145683695B20",
+      "console": "series-x",
+      "output": "2560x1440",
+      "dred": "light",
+      "gpu_timing": null,
+      "context": "Broad-tested fallback, tree/HUD fix, 2 MiB sections and 4 MiB windows; light diagnostics. Main additionally enables descriptor batching.",
+      "launch": "E:\\GTA6-VIctory-Data\\experiments\\combined-20261128\\diagnostics\\20261128-212846\\launch.json",
+      "settings_sha256": "ef902843aec85eec12f74917180a7c00c30e352b222e652cd9a884ceda855029"
+    },
+    {
+      "id": "tour-1440-pre-hud-fix",
+      "branch": "codex/graphics-listed-views",
+      "runtime_commit": "d831cd851f94e54415c2294fb2e73a3b04a3e7b8",
+      "exe_sha256": "36A3CF354753868AF408DA721BCE48E9CE954AE3A7C03F87FBBA30C522383C6C",
+      "console": "series-x",
+      "output": "2560x1440",
+      "dred": "light",
+      "gpu_timing": null,
+      "context": "Earlier tree-fix executable, native 1440p before corrected HUD sizing; do not treat as the current Main build.",
+      "launch": "E:\\GTA6-VIctory-Data\\experiments\\resolution-1440p\\diagnostics\\20261128-164244\\launch.json",
+      "settings_sha256": "ef902843aec85eec12f74917180a7c00c30e352b222e652cd9a884ceda855029"
+    },
+    {
+      "id": "descriptor-ab-1440",
+      "branch": "codex/perf-descriptor-batch",
+      "runtime_commit": "9ff015f77dbe2be07443794e23a4cf6fbd9c3330",
+      "exe_sha256": "9CCEED71D11C89064069658E3916B6DEEBCE40C94840D0B6B3EE70F40CCA8029",
+      "console": "series-x",
+      "output": "2560x1440",
+      "dred": "light",
+      "gpu_timing": null,
+      "context": "Same executable alternates descriptor batching every 25 seconds; six complete phases. CPU efficiency result, no confirmed FPS gain.",
+      "launch": "E:\\GTA6-VIctory-Data\\experiments\\descriptor-batch\\diagnostics\\20261128-222745\\launch.json",
+      "settings_sha256": "73015069dec9f44fc14b78f560ade0384e4d84d6dfc5446912c9ec1497a57982"
+    },
+    {
+      "id": "gpu-diagnostic-1440",
+      "branch": "main",
+      "runtime_commit": "9ff015f77dbe2be07443794e23a4cf6fbd9c3330",
+      "exe_sha256": "9CCEED71D11C89064069658E3916B6DEEBCE40C94840D0B6B3EE70F40CCA8029",
+      "console": "series-x",
+      "output": "2560x1440",
+      "dred": "1",
+      "gpu_timing": "1",
+      "context": "Intrusive GPU timing serializes lists, disables normal late/relay scheduling, and enables full command markers. Never rank normal performance using this run.",
+      "launch": "D:\\GTA6-VIctory-Data\\experiments\\gpu-timing-20261128\\diagnostics\\20261128-233103\\launch.json",
+      "settings_sha256": "9466078567ed5f3b13dd69b122f7060966aa6ca7104518e0391ff0a7692ca5e6"
+    }
+  ],
+  "samples": [
+    {
+      "id": "STREET-CTRL-1440",
+      "run": "confirmed-1440",
+      "scene": "stationary-street",
+      "quality": "normal-short-comparison",
+      "window": "120 seconds; first 30 seconds excluded",
+      "metrics": {
+        "frame_ms": 84.328,
+        "draws": 9726.556,
+        "prepare_ms": 45.311,
+        "relay_copyback_ms": 16.378,
+        "dropped_pipeline": 152.556,
+        "pipelines_being_made": 0.0,
+        "private_gib": 27.464,
+        "working_gib": 21.505,
+        "gpu_dedicated_gib": 11.891,
+        "fps_from_mean_interval_ms": 11.858,
+        "recording_all_threads_recording_ms": 227.267,
+        "recording_snapshot_ms": 9.156,
+        "recording_pipeline_wait_ms": 0.0,
+        "submit_preparation_snapshot_ms": 8.718,
+        "submit_preparation_refresh_ms": 13.977
+      },
+      "visual": "User reported correct graphics.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\combined-20261128\\result.json",
+      "selector": "variants.control.captures.stationary.metrics",
+      "capture": "E:\\GTA6-VIctory-Data\\experiments\\combined-20261128\\diagnostics\\20261128-212846",
+      "limit": "One fixed-view run; population, weather, run order and time of day were not locked. Timings overlap.",
+      "source_sha256": "a3bb325e6c2064004a32e26c43a6ddacb35e32c95b15f1c8ec522941664ec46c"
+    },
+    {
+      "id": "HOUSE-CTRL-1440",
+      "run": "confirmed-1440",
+      "scene": "house",
+      "quality": "normal-short-comparison",
+      "window": "First 90 seconds inside",
+      "metrics": {
+        "private_gib": 28.886,
+        "working_gib": 24.025,
+        "gpu_dedicated_gib": 12.524,
+        "draws": 8942.471,
+        "fps_from_mean_interval_ms": 11.181,
+        "frame_ms": 89.441
+      },
+      "visual": "User reported correct/no new graphics problems.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\combined-20261128\\result.json",
+      "selector": "phase_comparison.house_90s.control",
+      "capture": "E:\\GTA6-VIctory-Data\\experiments\\combined-20261128\\diagnostics\\20261128-213128",
+      "limit": "House includes entry/settling. Recovery follows driving/interior use. Compare within this test, not against unrelated scenes.",
+      "source_sha256": "a3bb325e6c2064004a32e26c43a6ddacb35e32c95b15f1c8ec522941664ec46c"
+    },
+    {
+      "id": "OUTSIDE-CTRL-1440",
+      "run": "confirmed-1440",
+      "scene": "outside-recovery",
+      "quality": "normal-short-comparison",
+      "window": "One-minute return to original street",
+      "metrics": {
+        "fps_from_mean_interval_ms": 11.75,
+        "frame_ms": 85.108
+      },
+      "visual": "User reported correct/no new graphics problems.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\combined-20261128\\result.json",
+      "selector": "phase_comparison.recovery.control",
+      "capture": "E:\\GTA6-VIctory-Data\\experiments\\combined-20261128\\diagnostics\\20261128-213939",
+      "limit": "House includes entry/settling. Recovery follows driving/interior use. Compare within this test, not against unrelated scenes.",
+      "source_sha256": "a3bb325e6c2064004a32e26c43a6ddacb35e32c95b15f1c8ec522941664ec46c"
+    },
+    {
+      "id": "DRIVE-TOUR-1440",
+      "run": "tour-1440-pre-hud-fix",
+      "scene": "driving",
+      "quality": "route-observation-not-benchmark",
+      "window": "2026-11-28T16:42:44.134397+05:30 to 2026-11-28T16:46:41.041968+05:30",
+      "metrics": {
+        "rounded_title_fps_mean": 12.083,
+        "rounded_title_fps_min": 7,
+        "rounded_title_fps_max": 16,
+        "frame_ms": 87.658,
+        "available_ram_mib": 1482.604
+      },
+      "process_samples": 48,
+      "visual": "Moving route; visual state varies.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\resolution-1440p\\diagnostics\\20261128-164244\\summary.json",
+      "selector": "last_reported_location_segments[0]",
+      "capture": "E:\\GTA6-VIctory-Data\\experiments\\resolution-1440p\\diagnostics\\20261128-164244",
+      "limit": "Last reported location is not proof of location/visibility throughout; travel, menu or exit can contaminate a segment. Rounded title FPS averages are not exact frame counts. No build comparison.",
+      "source_sha256": "b6dedd9a0d76a0feda86aaa8c5c810a40caf277d2aa4930024fe896468e1a024"
+    },
+    {
+      "id": "JEWELLERY-TOUR-1440",
+      "run": "tour-1440-pre-hud-fix",
+      "scene": "shop",
+      "quality": "route-observation-not-benchmark",
+      "window": "2026-11-28T16:46:41.041968+05:30 to 2026-11-28T16:47:18.430208+05:30",
+      "metrics": {
+        "rounded_title_fps_mean": 15.857,
+        "rounded_title_fps_min": 13,
+        "rounded_title_fps_max": 17,
+        "frame_ms": 66.25,
+        "available_ram_mib": 1116.714
+      },
+      "process_samples": 7,
+      "visual": "User reported jewellery and gun shops looked correct in this run; previous interior artifacts did not reproduce.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\resolution-1440p\\diagnostics\\20261128-164244\\summary.json",
+      "selector": "last_reported_location_segments[1]",
+      "capture": "E:\\GTA6-VIctory-Data\\experiments\\resolution-1440p\\diagnostics\\20261128-164244",
+      "limit": "Last reported location is not proof of location/visibility throughout; travel, menu or exit can contaminate a segment. Rounded title FPS averages are not exact frame counts. No build comparison.",
+      "source_sha256": "b6dedd9a0d76a0feda86aaa8c5c810a40caf277d2aa4930024fe896468e1a024"
+    },
+    {
+      "id": "GUNSHOP-TOUR-1440",
+      "run": "tour-1440-pre-hud-fix",
+      "scene": "shop",
+      "quality": "route-observation-not-benchmark",
+      "window": "2026-11-28T16:50:39.682440+05:30 to 2026-11-28T16:52:44.196852+05:30",
+      "metrics": {
+        "rounded_title_fps_mean": 14.8,
+        "rounded_title_fps_min": 11,
+        "rounded_title_fps_max": 18,
+        "frame_ms": 69.612,
+        "available_ram_mib": 2469.6
+      },
+      "process_samples": 25,
+      "visual": "User reported jewellery and gun shops looked correct in this run; previous interior artifacts did not reproduce.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\resolution-1440p\\diagnostics\\20261128-164244\\summary.json",
+      "selector": "last_reported_location_segments[3]",
+      "capture": "E:\\GTA6-VIctory-Data\\experiments\\resolution-1440p\\diagnostics\\20261128-164244",
+      "limit": "Last reported location is not proof of location/visibility throughout; travel, menu or exit can contaminate a segment. Rounded title FPS averages are not exact frame counts. No build comparison.",
+      "source_sha256": "b6dedd9a0d76a0feda86aaa8c5c810a40caf277d2aa4930024fe896468e1a024"
+    },
+    {
+      "id": "DRIVE-SECTION-USER",
+      "run": null,
+      "scene": "driving",
+      "quality": "historical-user-report",
+      "window": "After 2 MiB physical-section patch, before current 1440p build",
+      "metrics": {},
+      "observation": "User reported steady 10-12+ FPS while driving, with fewer streaming stalls.",
+      "source": "D:/GTA6-xbox/docs/7800xt-baseline.md",
+      "runtime_commit": "69543cd16e92b23feb9f854b684a90c0c3f2dee9",
+      "output": "1920x1080",
+      "limit": "Qualitative improvement, no controlled FPS gain measurement. Physical section size is distinct from mirror-window size.",
+      "source_sha256": "9617683c098a28e4ee25b16df2226d456eaf2ca5fc763fca2f032a0c874c211e"
+    },
+    {
+      "id": "STREET-DESCRIPTOR-AB",
+      "run": "descriptor-ab-1440",
+      "scene": "stationary-street",
+      "quality": "normal-with-single-feature-ab",
+      "window": "Six complete 25-second phases, 1614 frames",
+      "metrics": {
+        "off_frame_ms": 89.664,
+        "on_frame_ms": 88.963,
+        "off_fps": 11.153,
+        "on_fps": 11.241,
+        "fps_change_percent": 0.788
+      },
+      "observation": "Descriptor CPU benchmark improved; about 0.8% FPS change was inconclusive. Merged by user request as CPU efficiency work.",
+      "visual": {
+        "at": "2026-11-28T22:27:45.5424929+05:30",
+        "source": "user",
+        "answer": "im at the street",
+        "context": "Reply to repeatable street-view request; character/camera stability and visibility requested for 180 seconds",
+        "pid": 2124,
+        "street_location_confirmed": true,
+        "stationarity_requested": true,
+        "visibility_requested": true,
+        "graphics_report": "Not explicitly stated in this reply"
+      },
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\descriptor-batch\\comparison.json",
+      "capture": "E:\\GTA6-VIctory-Data\\experiments\\descriptor-batch\\diagnostics\\20261128-222745",
+      "limit": "Small change, one stationary view. CPU/API-call savings are not a demonstrated FPS gain; no long route test of batching.",
+      "source_sha256": "dce09f6fb29e5784370a7e97a721cb505c88393e0f196d0b49ca40172886230c"
+    },
+    {
+      "id": "BALCONY-GPU-DIAG",
+      "run": "gpu-diagnostic-1440",
+      "scene": "balcony",
+      "quality": "intrusive-diagnostic-not-normal-fps",
+      "window": "60.047 seconds; 12 process samples and 10 timing intervals",
+      "metrics": {
+        "frame_ms": 242.9,
+        "all_threads_recording_ms": 717.86,
+        "all_threads_note_ms": 484.97,
+        "noted_title_gpu_ms": 63.91,
+        "prelude_list_wall_ms": 11.99,
+        "copyback_ms": 44.32,
+        "private_gib": 27.166,
+        "working_gib": 21.705,
+        "gpu_dedicated_gib": 11.31,
+        "gpu_shared_gib": 7.585,
+        "system_commit_gib": 50.281,
+        "system_commit_limit_gib": 78.515
+      },
+      "visual": "User reported no new graphical problems; zero detected shader errors.",
+      "observation": "About 319 RT-builder stages/frame skipped because that path is off; no pipeline compilation wait. High note cost explains diagnostic overhead.",
+      "source": "D:\\GTA6-VIctory-Data\\experiments\\gpu-timing-20261128\\diagnostics\\20261128-233103\\result.json",
+      "capture": "D:\\GTA6-VIctory-Data\\experiments\\gpu-timing-20261128\\diagnostics\\20261128-233103",
+      "limit": "All-thread totals overlap. List wall includes queue/fence overhead; command timestamps capped at 4096/list. About 44 ms diagnostic copy-back is not normal copy-back cost or recoverable FPS.",
+      "source_sha256": "3a1d040143094cfae58a164a31ac771b5e5d0e0d430a6a676116db21402bb222"
+    }
+  ],
+  "decisions": [
+    {
+      "patch_id": "physical-section-cap",
+      "verdict": "Accepted for fewer remapping/streaming stalls; driving FPS observation is qualitative.",
+      "samples": [
+        "DRIVE-SECTION-USER"
+      ]
+    },
+    {
+      "patch_id": "listed-raw-view-repair",
+      "verdict": "Accepted visual improvement; keep current tree/HUD baseline.",
+      "samples": [
+        "JEWELLERY-TOUR-1440",
+        "GUNSHOP-TOUR-1440"
+      ]
+    },
+    {
+      "patch_id": "cached-descriptor-copy-batch",
+      "verdict": "Merged for CPU efficiency at user request, no confirmed gameplay FPS gain.",
+      "samples": [
+        "STREET-DESCRIPTOR-AB"
+      ]
+    },
+    {
+      "patch_id": "combined-renderer-experiment-20261128",
+      "verdict": "Unmerged: street 11.858 vs 11.772, house 11.181 vs 11.129, recovery 11.750 vs 11.750 FPS. Lower recovery working set 24.057 -> 18.131 GiB but private commitment stayed about 28.9 GiB.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\combined-20261128\\result.json"
+    },
+    {
+      "patch_id": "buffer-window-sizing",
+      "verdict": "1/2 MiB mirror-window tests saved some memory but no confirmed FPS gain; retain normal 4 MiB windows. Do not confuse these with accepted 2 MiB physical sections.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\buffer-windows\\result.json"
+    },
+    {
+      "patch_id": "series-s-1080p-preset-20261128",
+      "verdict": "User aborted for bad visuals before a stationary sample; no FPS verdict.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\series-s-1080p-20261128\\result.json"
+    },
+    {
+      "patch_id": "gpu-timing-readback-investigation-20261128",
+      "verdict": "Capture complete, normal Main restored; lazy readback remains reference-only.",
+      "samples": [
+        "BALCONY-GPU-DIAG"
+      ]
+    }
+  ],
+  "review_rule": "For each fork/PR: pin its revision, name a target ID and relevant sample IDs, state the exact mechanism and AMD/32 GiB adaptation, inspect the diff/dependencies, then choose the smallest useful check. A remote FPS/memory claim alone is not evidence for this PC.",
+  "maintenance": "Read target/latest indexes first, then only relevant samples and ledger entries. Append compact new observations after meaningful captures, reviews, fixes or regressions; retain source/hash/settings/scene/window/method/limits. Never overwrite old contradictory evidence. Refresh the desktop summary using Update-Project-Guide.ps1.",
+  "cost_policy": "Reuse existing measurements and do not repeat known no-gain experiments without a changed hypothesis. Keep necessary build/changed-path checks, save backups and rollback. Default to one short relevant scene; longer routes/repeats only for streaming/lifetime issues, meaningful uncertainty, or a justified FPS claim. No new gameplay test for this documentation change."
+}

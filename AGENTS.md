@@ -36,3 +36,28 @@ source rollback cannot remove them. Keep original saves/executables and verified
 backup behavior. Main's local launcher enables the merged descriptor batching;
 Confirmed selects the broader-tested fallback. New build snapshots, compiler
 output, save backups and TEMP use D: while E: is nearly full; tools stay on E:.
+
+# Bottleneck evidence and efficient work
+
+Before reviewing a fork, branch or PR, consult the target/index fields in
+`docs/bottleneck-samples.json`, then only relevant sample IDs and experiment
+ledger entries. Do not reread whole logs or rediscover prior results by default.
+Connect proposed code to a target, exact upstream revision, mechanism, AMD/32 GiB
+adaptation and remaining uncertainty; remote FPS claims are not proof.
+
+After meaningful captures, reviews, fixes or regressions, append concise evidence
+and update affected targets/decisions/indexes. Preserve old contradictory samples
+and source paths. Record build/settings, scene (driving, still, house, shop,
+balcony or recovery), window, metric method, visual report and limitations.
+Distinguish intrusive diagnostics, normal gameplay, user reports and synthetic
+tests. Never add overlapping timings as FPS savings or equate working-set drops
+with lower allocations. Refresh through `Update-Project-Guide.ps1`, which also
+preserves a catalog copy outside Git. Reconcile a newer preserved catalog before
+editing an older checkout; rollback must not replace newer evidence.
+
+The user prioritizes token/time efficiency. Reuse evidence, read targeted diffs
+and run the smallest meaningful changed-path checks. Do not repeat known no-gain
+experiments without a changed hypothesis. Keep necessary build/correctness checks,
+save backups and rollback. Default to one short relevant scene; reserve long
+routes/repeated A/B for streaming/lifetime risks, material uncertainty or a
+justified FPS claim. Documentation-only changes need no gameplay rerun.

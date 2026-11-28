@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-28T18:06:17.867999+00:00",
+  "updated": "2026-11-28T23:44:04.153755+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -132,5 +132,11 @@
     "comparison_limit": "Diagnostic: 242.9 ms/frame, 485 ms all-thread command notes within 718 ms recording; serial waits perturb scheduling. About 64 ms noted title GPU commands, 12 ms prelude wall time. These are not normal critical-path costs or an FPS improvement. No lazy-readback code imported.",
     "evidence": "E:\\GTA6-VIctory-Data\\experiments\\gpu-timing-20261128",
     "report": "docs/gpu-timing-investigation.md"
+  },
+  "bottleneck_record": {
+    "source": "docs/bottleneck-samples.json",
+    "desktop_guide_name": "VIctory Bottleneck Samples.txt",
+    "normal_performance_only": "Use normal_baseline_by_scene; latest_by_scene can point to intrusive diagnostics.",
+    "maintenance": "Read relevant target/sample IDs before fork/PR review; append new evidence and refresh the guide."
   }
 }

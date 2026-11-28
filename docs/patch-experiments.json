@@ -426,5 +426,6 @@
       "restoration": "E:\\GTA6-VIctory-Data\\experiments\\gpu-timing-20261128\\restoration.json",
       "capture": "D:\\GTA6-VIctory-Data\\experiments\\gpu-timing-20261128\\diagnostics\\20261128-233103"
     }
-  ]
+  ],
+  "bottleneck_record": "docs/bottleneck-samples.json"
 }
