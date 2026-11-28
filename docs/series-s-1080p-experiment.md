@@ -37,7 +37,22 @@ draw counts, CPU, RAM, VRAM and errors, with a visual report covering characters
 textures and HUD size. Shader warm-up or loading frames must be distinguished
 from the sample. A single changing-scene run does not prove a general FPS gain.
 
-Status: launched; awaiting the user's street-ready report. Main/Confirmed
-desktop launchers still use their recorded Series X / 1440p profile. No new
-default has been selected. Results and any save carry-over/restoration will be
-recorded here and in the desktop guide.
+## Outcome: aborted for visual quality
+
+The user requested aborting this preset because it looked bad. No requested
+90-second stationary capture was started or completed, so no FPS gain/loss is
+established. Transient window-title readings during travel/loading are not a
+benchmark. This rejects the Series S / 1080p preset, not the shared executable's
+Series X configuration. The specific visual mechanism was not diagnosed.
+
+The test process was already closed. At 23:10 IST the unchanged confirmed
+Series X / 1440p E1BFA15A executable was relaunched with PID 19384. The original
+canonical saves/settings were kept; no Series S test-save settings were carried
+over. A verified pre-launch save backup is at
+`D:/GTA6-VIctory-Backups/saves/20261128-231024-687-Confirmed/data`. The isolated
+Series S seed/test copies remain available, and `restoration.json` records the
+exact executable, hash, profile and backup.
+
+Main/Confirmed desktop launchers retain the recorded Series X / 1440p profile.
+The desktop guide and experiment ledger record this preset as rejected for
+visual quality, with no FPS result. No further Series S testing is scheduled.

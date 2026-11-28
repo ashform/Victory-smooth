@@ -115,16 +115,21 @@
       "branch": "codex/cool-fox-test",
       "commit": "42b95b990f2dd05c34cf174f35b81df07a714cd7",
       "status": "Loading crash, then roughly 5 FPS in local play; rolled back. Not our preferred base."
+    },
+    {
+      "branch": "Preset on main: Series S / 1080p",
+      "commit": "9ff015f77dbe2be07443794e23a4cf6fbd9c3330",
+      "status": "Rejected by user for poor visuals before stationary FPS capture. Series X / 1440p restored. This is a preset result, not a separate source branch or a performance measurement."
     }
   ],
   "evidence": "E:/GTA6-VIctory-Data/experiments",
   "reviews": "E:/GTA6-VIctory-Data/reviews/fork-survey-20261128",
-  "last_save_backup": "E:/GTA6-VIctory-Data/experiments/resolution-1440p/data-before-descriptor-batch-20261128-223143-052",
+  "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261128-231024-687-Confirmed\\data",
   "recent_experiment": {
     "name": "Series S / 1080p practical preset test",
-    "status": "Launched with isolated saves; awaiting street FPS/visual sample. Default X/1440p profile and original saves preserved.",
+    "status": "ABORTED / rejected by user for poor visual quality. Confirmed Series X / 1440p was relaunched; original canonical saves/settings retained. No stationary FPS sample completed.",
     "settings": "Same merged executable; Series S console mode, 1920x1080 output, current descriptor/tree/HUD fixes. Internal scale can differ with the title upscaler.",
-    "comparison_limit": "Both console mode and output change; a comparison with earlier X/1440p runs cannot attribute an effect to console mode alone.",
+    "comparison_limit": "No FPS conclusion. This was a combined console-mode/resolution preset; rejecting its visuals does not reject the merged executable in Series X mode.",
     "evidence": "E:\\GTA6-VIctory-Data\\experiments\\series-s-1080p-20261128",
     "report": "docs/series-s-1080p-experiment.md"
   }
