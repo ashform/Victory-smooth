@@ -17,7 +17,8 @@ threads from that fork are excluded from this experiment.
 ## Behavior and safeguards
 
 `VICTORY_DESCRIPTOR_BATCH=1` queues the cached CPU-only descriptors of each
-new dynamic table. Consecutive destination slots become ranges in one
+new dynamic table with at least eight entries. Smaller tables retain immediate
+copies. Consecutive destination slots become ranges in one
 CopyDescriptors call; nonconsecutive cached sources remain single-descriptor
 source ranges. CBV/null/fallback holes are preserved. Main and available raw
 twins are copied before table binding. The single-descriptor case uses the
@@ -73,5 +74,43 @@ cache remain preserved. Tools/review/evidence stay on E:; compiler output and
 temporary files use D: because E: has under 200 MiB free. Save copies can also
 use D: to retain enough E: headroom. No tools are installed on C:.
 
-Status: implementation and tests prepared; offline/native checks, CPU timing
-and gameplay comparison are pending. No FPS benefit or memory saving claimed.
+## Offline result and prepared run
+
+Implementation revision: `9ff015f77dbe2be07443794e23a4cf6fbd9c3330`.
+Final checks passed 464 renderer tests with the feature off and 464 on (38
+ignored, one pre-existing timeline/PDB test filtered), both Clippy configurations
+with warnings denied, and the 284-file asset policy. The native shader-output
+comparison passed on the RX 7800 XT and WARP; it reads both ends of a 301-slot
+mixed table across the 256-entry batching boundary. The AMD unaligned raw-twin
+test passed too. No failed first-attempt checks occurred in this port.
+
+Native CPU timing on the final revision, medians of three alternating-order
+pairs of 1,000 tables per case:
+
+| Cached entries | Immediate ns/table | Batched ns/table | CPU speed ratio |
+| ---: | ---: | ---: | ---: |
+| 1 | 177.7 | 186.4 | 0.95x |
+| 8 | 1,500.3 | 549.5 | 2.73x |
+| 32 | 6,207.3 | 1,954.4 | 3.18x |
+| 128 | 24,873.4 | 7,633.8 | 3.26x |
+| 300 | 58,278.5 | 17,723.3 | 3.29x |
+
+The one-entry result is worse, so production excludes tables below eight
+entries. The original untuned benchmark and final rerun are both retained.
+These are CPU-only cache-hit/API timings with common alternating source views
+on one thread. Actual table reuse, source distribution, driver contention and
+GPU work differ in the game; these ratios do not predict a frame-rate gain.
+
+The diagnostic game executable built successfully, SHA-256
+`9CCEED71D11C89064069658E3916B6DEEBCE40C94840D0B6B3EE70F40CCA8029`.
+The five-module loader check passed with zero missing imports. The A/B run was
+launched at 22:22 IST with PID 2124 from verified isolated save copies on D:,
+using the existing warm cache and runtime TEMP there. This keeps the executable,
+tools and logs on E: with space left for evidence. Original canonical saves,
+confirmed executable and profile remain intact.
+
+Status: validated and launched for the requested stationary comparison;
+awaiting the user's street-ready marker. No FPS benefit or memory saving
+claimed. Capture/comparison and any later restoration are recorded in the
+experiment directory, with runtime source identity pinned independently of
+documentation-only commits.

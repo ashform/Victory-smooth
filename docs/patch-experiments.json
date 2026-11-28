@@ -368,15 +368,18 @@
       "reference_scope": "CPU descriptor copy batching only; existing per-slot resource retention/retirement retained. Excludes upstream grouped locks, SRV memo, in-flight cap and deferred release.",
       "our_branch": "codex/perf-descriptor-batch",
       "our_base_revision": "08648095c24354a42943afe045f338ab97322647",
-      "status": "implementation_prepared_checks_pending",
-      "what_worked": "First focused tests passed. Actual shader-output comparison passed on RX 7800 XT (raw twins enabled) and WARP; accepted unaligned tree-view test passed on AMD. Alternating native CPU benchmark medians showed about 2.65x for 8 cached entries and 3.06-3.25x for 32-300 entries. These are synthetic CPU results, not gameplay gains.",
-      "what_did_not_work_or_remains": "One-entry native CPU timing was 198.7 ns immediate versus 203.0 ns batched (about 2% slower); production therefore retains immediate copies for tables under 8 entries. Final checks after adding the non-Send source scope and GPU chunk-boundary case are pending. Gameplay benefit remains unmeasured; timing does not cover parallel contention or real source distributions.",
+      "status": "validated_ab_run_launched_pending_gameplay_comparison",
+      "what_worked": "464 renderer tests passed with feature off and on; native GPU shader-output comparison passed on RX 7800 XT and WARP through a 301-slot mixed table crossing the chunk boundary. AMD unaligned raw-twin check, both Clippy configurations and asset policy passed. Final synthetic CPU benchmark ratios were 2.73x/3.18x/3.26x/3.29x for 8/32/128/300 cached entries. Build and five-module loader check passed; isolated-save A/B run launched.",
+      "what_did_not_work_or_remains": "One-entry final native CPU timing was 177.7 ns immediate versus 186.4 ns batched (about 5% slower), so production leaves tables below eight entries immediate. No gameplay FPS or memory benefit measured yet; synthetic timing does not cover real table reuse/distributions or parallel driver contention. A/B modes share scratch residency and dormant scaffolding.",
       "pc_adaptation": "Keep native 1440p Series X, accepted raw-twin/HUD repair, 2 MiB physical sections, 4 MiB windows/tails off and normal six-core recording on RX 7800 XT 16 GB / Ryzen 7600 / 32 GB. Limit each batch to 256 cached entries; retain existing locks and retirement. Use one-run opt-in A/B after validation; original saves and executable preserved. E: evidence/tools, D: build/TEMP and isolated saves as needed because E: is nearly full. Use the measured conservative eight-entry minimum; source-cache scope is non-Send so pending descriptors cannot move between threads.",
-      "next_improvement": "Validate actual descriptor bytes via GPU shader output on AMD/WARP; measure alternating native CPU timings and choose a minimum table size only if justified. Then compare complete stationary A/B phases and visuals. Do not promote on synthetic gains alone.",
+      "next_improvement": "Capture a user-confirmed stationary visible street for about three minutes; analyze complete 25-second off/on phases and draw counts, activity, errors and graphics before claiming any gain. Keep the feature optional and confirmed baseline preserved.",
       "safety_scope": "Reviewed pinned upstream selected path and our exact diff; no new dependencies, build scripts, network/process helpers or external binary executed. Native tests use generated synthetic HLSL and the existing Windows shader compiler.",
       "evidence": "E:/GTA6-VIctory-Data/experiments/descriptor-batch",
       "report": "docs/descriptor-batch-experiment.md",
-      "benchmark": "E:/GTA6-VIctory-Data/experiments/descriptor-batch/benchmark.json"
+      "benchmark": "E:/GTA6-VIctory-Data/experiments/descriptor-batch/benchmark.json",
+      "our_revision": "9ff015f77dbe2be07443794e23a4cf6fbd9c3330",
+      "executable_sha256": "9CCEED71D11C89064069658E3916B6DEEBCE40C94840D0B6B3EE70F40CCA8029",
+      "build_manifest": "E:\\GTA6-VIctory-Data\\experiments\\descriptor-batch\\build.json"
     }
   ]
 }
