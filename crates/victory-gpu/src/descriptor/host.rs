@@ -2831,7 +2831,7 @@ impl HostHeap {
                     return None;
                 }
                 let twin = twinned(&view);
-                let kept = make_twinned(&view, views.slot(at), Some(views.slot(at + 1)))?;
+                let kept = views.making(|| make_twinned(&view, views.slot(at), Some(views.slot(at + 1))))?;
                 let listed = Listed {
                     kind: crate::draw::view_kind(&view),
                     texture: is_texture_view(&view),
@@ -3967,7 +3967,7 @@ fn buffer_srv(
                     .CreateShaderResourceView(&shadow.buffer, Some(&desc), twin);
                 shadow.buffer.GetGPUVirtualAddress() + first * 4
             };
-            if by > 0 && !(staged(false, 1).is_some_and(|s| s.ptr == twin.ptr) && move_raw(twin, start, count.saturating_mul(4), by)) {
+            if by > 0 && !(raw_twin_is_private(twin) && move_raw(twin, start, count.saturating_mul(4), by)) {
                 TWINS[2].fetch_add(1, std::sync::atomic::Ordering::Relaxed);
                 null_buffer_view(twin);
             }
@@ -4091,7 +4091,7 @@ fn buffer_uav(
                     .CreateUnorderedAccessView(&shadow.buffer, None::<&ID3D12Resource>, Some(&desc), twin);
                 shadow.buffer.GetGPUVirtualAddress() + first * 4
             };
-            if by > 0 && !(staged(false, 1).is_some_and(|s| s.ptr == twin.ptr) && move_raw(twin, start, count.saturating_mul(4), by)) {
+            if by > 0 && !(raw_twin_is_private(twin) && move_raw(twin, start, count.saturating_mul(4), by)) {
                 TWINS[2].fetch_add(1, std::sync::atomic::Ordering::Relaxed);
                 null_buffer_view(twin);
             }
@@ -5425,6 +5425,117 @@ mod tests {
         assert_eq!(twin_window(u32s, 1, 10, 0, false, 4), None);
     }
 
+    /// A private slot must be at a descriptor boundary; construction scopes
+    /// cannot authorize neighbouring slots, other threads or later calls.
+    #[test]
+    fn listed_raw_twin_scope_is_bounded_and_thread_local() {
+        let at = |ptr| D3D12_CPU_DESCRIPTOR_HANDLE { ptr };
+        assert!(!listed_staging_slot(at(1024)));
+        with_list_staging((1024, 32, 4), || {
+            assert!(listed_staging_slot(at(1024)));
+            assert!(listed_staging_slot(at(1120)));
+            for ptr in [0, 1023, 1025, 1152, usize::MAX] {
+                assert!(!listed_staging_slot(at(ptr)));
+            }
+            assert!(!std::thread::spawn(|| listed_staging_slot(D3D12_CPU_DESCRIPTOR_HANDLE { ptr: 1024 })).join().unwrap());
+            with_list_staging((2048, 16, 2), || {
+                assert!(listed_staging_slot(at(2064)));
+                assert!(!listed_staging_slot(at(1024)));
+            });
+            assert!(listed_staging_slot(at(1024)));
+        });
+        assert!(!listed_staging_slot(at(1024)));
+        for slots in [(0, 32, 4), (1024, 0, 4), (1024, 32, 0)] {
+            with_list_staging(slots, || assert!(!listed_staging_slot(at(1024))));
+        }
+        // No end-address multiplication or addition may overflow.
+        with_list_staging((usize::MAX - 63, 16, 4), || {
+            assert!(listed_staging_slot(at(usize::MAX - 15)));
+            assert!(!listed_staging_slot(at(usize::MAX)));
+        });
+    }
+
+    #[test]
+    fn listed_raw_twin_scope_ends_on_unwind() {
+        let result = std::panic::catch_unwind(|| with_list_staging((1024, 32, 4), || panic!("test unwind")));
+        assert!(result.is_err());
+        assert!(!listed_staging_slot(D3D12_CPU_DESCRIPTOR_HANDLE { ptr: 1024 }));
+    }
+
+    /// Exercise real SRV and UAV descriptors through `make_listed`, including
+    /// its cache hit. Run separately with the switch on/off and on AMD/WARP.
+    #[cfg(feature = "diagnostics")]
+    #[test]
+    #[ignore = "requires an explicitly selected D3D12 adapter"]
+    fn listed_unaligned_raw_twins_keep_the_requested_bytes() {
+        use std::sync::atomic::Ordering::Relaxed;
+        use windows::Win32::Graphics::Dxgi::{CreateDXGIFactory1, IDXGIAdapter1, IDXGIFactory4};
+        let host = host().expect("a D3D12 device is required");
+        // SAFETY: plain device/adapter queries.
+        let adapter = unsafe {
+            let factory: IDXGIFactory4 = CreateDXGIFactory1().unwrap();
+            let adapter: IDXGIAdapter1 = factory.EnumAdapterByLuid(host.device.GetAdapterLuid()).unwrap();
+            adapter.GetDesc1().unwrap()
+        };
+        let amd = adapter.VendorId == 0x1002;
+        let enabled = listed_raw_twins();
+        eprintln!("listed raw twins: adapter vendor={:#06x} device={:#06x}, enabled={enabled}", adapter.VendorId, adapter.DeviceId);
+        let heap = HostHeap::new(false, 4).expect("a host view heap");
+        if amd {
+            assert_ne!(heap.raw, 0, "the AMD test requires shader-visible raw twins");
+        }
+        let memory = vec![0u64; 1 << 13];
+        let start = (memory.as_ptr() as u64).next_multiple_of(4096);
+        let key = start as usize;
+        crate::shadow::register(key, start, 4096);
+        struct Registration(usize, u64);
+        impl Drop for Registration {
+            fn drop(&mut self) {
+                crate::shadow::unregister(self.0, self.1);
+            }
+        }
+        let _registration = Registration(key, start);
+        let resource = [1, 0, 0, 0, 4096, 0, 1, 1 | 1 << 16, 0, 1, 0, 1, 0, 0];
+        for (index, unordered) in [false, true].into_iter().enumerate() {
+            let mut desc = [0u32; 16];
+            // Typed R32_UINT, eight elements beginning four bytes into the
+            // copy. The typed view is valid; its raw twin needs a +4 shift.
+            desc[..10].copy_from_slice(&if unordered {
+                [42, 1, 1, 0, 8, 0, 0, 0, 0, 0]
+            } else {
+                [42, 1, 5768, 0, 1, 0, 8, 0, 0, 0]
+            });
+            (desc[10], desc[11]) = (start as u32, (start >> 32) as u32);
+            let [i, generation] = super::super::words_for(View::Placed(unordered, resource, desc));
+            let words = [VIEW_TAG, i, generation];
+            let before = TWINS[2].load(Relaxed);
+            heap.make_listed(u64::MAX - 1, words, index as u32).expect("a cached list view");
+            let (at, bytes, expected) = LIST_VIEWS.with(|views| {
+                let views = views.borrow();
+                let views = views.as_ref().unwrap();
+                let made = &views.made[&words];
+                let at = views.slot(made.at + 1);
+                let mut bytes = [0u8; 16];
+                assert!(crate::host::read_into(at.ptr as *const u8, &mut bytes));
+                // SAFETY: the kept buffer backs this view.
+                let expected = unsafe { made.kept.as_ref().unwrap().GetGPUVirtualAddress() } + 4;
+                (at, bytes, expected)
+            });
+            assert!(!listed_staging_slot(at), "construction authorization ended");
+            let repaired = enabled && amd;
+            assert_eq!(TWINS[2].load(Relaxed) - before, u64::from(!repaired));
+            if amd {
+                assert_eq!(u64::from_le_bytes(bytes[..8].try_into().unwrap()), if repaired { expected } else { 0 });
+                assert_eq!(u32::from_le_bytes(bytes[8..12].try_into().unwrap()), if repaired { 32 } else { 0 });
+            }
+            let made = TWINS[0].load(Relaxed);
+            heap.make_listed(u64::MAX - 1, words, index as u32 + 2).unwrap();
+            assert_eq!(TWINS[0].load(Relaxed), made, "the second use copies the cached twin");
+        }
+        // SAFETY: a plain query after creating and copying both view kinds.
+        assert!(unsafe { host.device.GetDeviceRemovedReason() }.is_ok());
+    }
+
     /// What a slot is made as is made beside the heap and copied in whole: the
     /// slot's descriptor is the one the view has, and each thread makes its
     /// own.
@@ -6207,10 +6318,58 @@ impl ListViews {
         debug_assert!(i < Self::SLOTS && !windows::core::Interface::as_raw(&self.heap).is_null());
         D3D12_CPU_DESCRIPTOR_HANDLE { ptr: self.start + i as usize * self.step }
     }
+
+    /// The heap is CPU-only, owned by this thread and kept alive throughout
+    /// `make`. The scope avoids re-borrowing `LIST_VIEWS` while it is mutably
+    /// borrowed, and cannot outlive the heap or authorize later writes.
+    fn making<R>(&self, make: impl FnOnce() -> R) -> R {
+        if listed_raw_twins() {
+            with_list_staging((self.start, self.step, Self::SLOTS as usize), make)
+        } else {
+            make()
+        }
+    }
 }
 
 thread_local! {
     static LIST_VIEWS: std::cell::RefCell<Option<ListViews>> = const { std::cell::RefCell::new(None) };
+    static LIST_STAGING: std::cell::Cell<Option<(usize, usize, usize)>> = const { std::cell::Cell::new(None) };
+}
+
+/// Opt-in repair of unaligned raw twins made in a list's private CPU heap
+/// (`VICTORY_LIST_RAW_TWINS=1`). Adapted from RAZDA4A-XEN 75333d7; shared
+/// staging, descriptor-layout validation and unsupported-device fallbacks
+/// retain their existing rules.
+fn listed_raw_twins() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| std::env::var_os("VICTORY_LIST_RAW_TWINS").is_some_and(|v| v == "1"))
+}
+
+fn with_list_staging<R>(slots: (usize, usize, usize), make: impl FnOnce() -> R) -> R {
+    struct Restore<'a>(&'a std::cell::Cell<Option<(usize, usize, usize)>>, Option<(usize, usize, usize)>);
+    impl Drop for Restore<'_> {
+        fn drop(&mut self) {
+            self.0.set(self.1);
+        }
+    }
+    LIST_STAGING.with(|scope| {
+        let _restore = Restore(scope, scope.replace(Some(slots)));
+        make()
+    })
+}
+
+fn listed_staging_slot(at: D3D12_CPU_DESCRIPTOR_HANDLE) -> bool {
+    LIST_STAGING.with(|scope| {
+        scope.get().is_some_and(|(start, step, count)| {
+            start != 0
+                && step != 0
+                && at.ptr.checked_sub(start).is_some_and(|offset| offset.is_multiple_of(step) && offset / step < count)
+        })
+    })
+}
+
+fn raw_twin_is_private(at: D3D12_CPU_DESCRIPTOR_HANDLE) -> bool {
+    staged(false, 1).is_some_and(|shared| shared.ptr == at.ptr) || listed_staging_slot(at)
 }
 
 /// The view the record `words` names, as this thread made it for `recording`.
