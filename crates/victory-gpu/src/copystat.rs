@@ -134,8 +134,12 @@ pub(crate) enum C {
     WaitsForGroups,
     WaitsForBuffers,
     IndirectBounded,
+    /// Cached descriptor copies and actual batched host API calls/ranges.
+    DescriptorBatchCalls,
+    DescriptorBatchCopies,
+    DescriptorBatchRanges,
 }
-const COUNTERS: usize = 80;
+const COUNTERS: usize = C::DescriptorBatchRanges as usize + 1;
 /// One of some sets of counters, each in lines of the processor's memory of
 /// its own: a set for all threads had them wait for each other's lines at
 /// every list call (what counts here is summed up for the log alone).
@@ -1331,6 +1335,14 @@ pub(crate) fn log(frames: f64) {
         c[C::GpuWritesLeftOut as usize],
         mb(c[C::GpuWritesLeftOutBytes as usize]),
     );
+    if c[C::DescriptorBatchCalls as usize] > 0.0 {
+        tracing::info!(
+            "cached descriptor copies per frame: {:.1} descriptors in {:.1} host API calls, {:.1} destination ranges (VICTORY_DESCRIPTOR_BATCH)",
+            c[C::DescriptorBatchCopies as usize],
+            c[C::DescriptorBatchCalls as usize],
+            c[C::DescriptorBatchRanges as usize],
+        );
+    }
     let [together, written, mapped] =
         [0, 1, 2].map(|n| crate::watch::ALIASES[n].load(std::sync::atomic::Ordering::Relaxed));
     tracing::info!(

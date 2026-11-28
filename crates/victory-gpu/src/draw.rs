@@ -427,6 +427,8 @@ pub(crate) struct State {
     /// Tables made afresh in this list: (table, slot count, contents) → first
     /// dynamic slot.
     fresh_tables: std::collections::HashMap<(u64, u32, u64), FreshTable, std::hash::BuildHasherDefault<crate::host::AddressHash>>,
+    /// Bounded scratch for opt-in cached descriptor copy batching.
+    listed_copies: crate::descriptor::host::ListedCopies,
     /// The dynamic slots the list holds: title heap, first, count; given
     /// back when the list has run, is reset or released.
     dynamic: Vec<(usize, u32, u32)>,
@@ -3596,6 +3598,9 @@ impl State {
                 self.recording = NEXT.fetch_add(1, Ordering::Relaxed);
             }
             let recording = self.recording;
+            // Native timing on the 7600/7800 XT helps at 8+ entries;
+            // retain immediate copies for tiny tables.
+            let mut copies = self.listed_copies.begin(host, recording, n >= 8 && crate::descriptor::host::descriptor_batch());
             // The whole range: a shader may index past the entries its
             // used-resource list names (descriptor arrays).
             for k in 0..n {
@@ -3604,7 +3609,7 @@ impl State {
                 // and nothing more if nothing changed in the list since.
                 if list_views
                     && let Some(words) = crate::descriptor::record_at(table + u64::from(k) * 32)
-                    && let Some(mut listed) = host.make_listed(recording, words, index)
+                    && let Some(mut listed) = copies.make_listed(words, index)
                 {
                     let kind = group
                         .entry(k)
@@ -3697,6 +3702,7 @@ impl State {
                     }
                 }
             }
+            drop(copies);
             made.push((slot, first * 32));
         }
         made
