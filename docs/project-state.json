@@ -119,5 +119,13 @@
   ],
   "evidence": "E:/GTA6-VIctory-Data/experiments",
   "reviews": "E:/GTA6-VIctory-Data/reviews/fork-survey-20261128",
-  "last_save_backup": "E:/GTA6-VIctory-Data/experiments/resolution-1440p/data-before-descriptor-batch-20261128-223143-052"
+  "last_save_backup": "E:/GTA6-VIctory-Data/experiments/resolution-1440p/data-before-descriptor-batch-20261128-223143-052",
+  "recent_experiment": {
+    "name": "Series S / 1080p practical preset test",
+    "status": "Launched with isolated saves; awaiting street FPS/visual sample. Default X/1440p profile and original saves preserved.",
+    "settings": "Same merged executable; Series S console mode, 1920x1080 output, current descriptor/tree/HUD fixes. Internal scale can differ with the title upscaler.",
+    "comparison_limit": "Both console mode and output change; a comparison with earlier X/1440p runs cannot attribute an effect to console mode alone.",
+    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\series-s-1080p-20261128",
+    "report": "docs/series-s-1080p-experiment.md"
+  }
 }

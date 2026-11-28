@@ -36,6 +36,15 @@ Line "Source: $($state.repo_path)"
 Line "Private repository: $($state.private_repo)"
 Line "Current main commit: $main"
 Line "Checkout inspected for this update: $RepoPath ($current)"
+if ($state.PSObject.Properties.Name -contains 'recent_experiment') {
+    Heading 'LATEST EXPERIMENT'
+    Line $state.recent_experiment.name
+    Line $state.recent_experiment.status
+    Line $state.recent_experiment.settings
+    Line $state.recent_experiment.comparison_limit
+    Line ("Evidence: " + $state.recent_experiment.evidence)
+    Line 'Main/Confirmed desktop launchers retain the recorded default settings unless explicitly changed below.'
+}
 Heading 'QUICK START - NO REBUILD NEEDED'
 Line '1. Save and close any running game normally.'
 Line '2. Double-click Play VIctory Main.cmd on the desktop for merged main.'

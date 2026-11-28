@@ -388,6 +388,22 @@
       "launch_policy": "The runtime switch stays opt-in in code. The preserved local Main/LatestBuild launchers enable it continuously; Confirmed uses the unchanged E1BFA15A executable. Existing running game is untouched.",
       "rollback_branch": "codex/backup-main-before-descriptor-merge-20261128",
       "rollback_revision": "08648095c24354a42943afe045f338ab97322647"
+    },
+    {
+      "id": "series-s-1080p-preset-20261128",
+      "upstream": "https://learn.microsoft.com/en-us/gaming/gdk/docs/reference/system/xsystem/functions/xsystemgetdevicetype",
+      "reference_scope": "Existing local console-mode selector and output-size patch; preset only, no new external code. Inherited findings also record an earlier inconclusive/unhelpful Series S attempt on another setup.",
+      "our_branch": "main",
+      "our_runtime_revision": "9ff015f77dbe2be07443794e23a4cf6fbd9c3330",
+      "our_base_revision": "e2d1cf3149599457e8c8632902ba551806a3cc07",
+      "status": "launched_pending_stationary_sample",
+      "what_worked": "Verified identical canonical/seed/initial working-save inventories (27 files). Changed only working-save resolution settings. Existing merged executable passed five-module import check in Series S mode with zero missing imports and launched.",
+      "what_did_not_work_or_remains": "No gameplay FPS/visual outcome yet. This changes console mode and output from X/1440p to S/1080p together; historical X references are not a matched control and cannot isolate a console-mode gain. Selected title upscaler can affect internal render size.",
+      "pc_adaptation": "RX 7800 XT / Ryzen 7600 / 32 GB: keep current descriptor/tree/HUD and section/window policies. Use default Series S upscaler selection without risky FFX scale overrides. Isolated saves/cache/TEMP on D: while E: is nearly full; original profile and canonical saves intact.",
+      "next_improvement": "Capture one 90-second user-confirmed repeatable street sample after loading, recording FPS, draws, memory and graphics. Let results guide preset choice without asserting a mode-only improvement or changing defaults silently.",
+      "executable_sha256": "9CCEED71D11C89064069658E3916B6DEEBCE40C94840D0B6B3EE70F40CCA8029",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\series-s-1080p-20261128",
+      "report": "docs/series-s-1080p-experiment.md"
     }
   ]
 }
