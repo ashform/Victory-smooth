@@ -3,8 +3,9 @@
 Stable base: `72acd508`. Candidate branch: `codex/graphics-listed-views`.
 Only the command-list raw-view repair is implemented here, opt-in with
 `VICTORY_LIST_RAW_TWINS=1`. Main, its binary and original saves are preserved.
-Game visuals and FPS still require a comparison; repository reports alone
-do not establish the best renderer on the RX 7800 XT / Ryzen 5 7600.
+The user reports better trees in the first test. The old gun-shop artifacts
+remain, and no FPS gain is established. Repository reports alone do not
+establish the best renderer on the RX 7800 XT / Ryzen 5 7600.
 
 ## Source snapshots
 
@@ -76,10 +77,45 @@ pipeline-cache input changes; the existing warm cache remains usable.
 - Microsoft's WARP (`0x1414:0x008c`) passed the unsupported-layout fallback
   check. Bounds, thread isolation, nested scopes and unwind checks passed.
 - Workspace Clippy passed with warnings denied, default and diagnostics.
-- The diagnostics build succeeded. Asset policy and import mapping are
-  recorded with the packaged candidate; game visual/performance checks remain.
+- The diagnostics build and asset policy passed (277 checked files). Import
+  mapping bound all five title modules with zero missing imports.
 - Full-file rustfmt already reports differences on unchanged main; the port
   follows the surrounding compact style and does not reformat unrelated code.
+
+## Initial game check
+
+The candidate at source commit `d831cd85` ran with the same stable Series X
+native-1080p settings, with only the repair enabled and copied save data.
+It reused the warm shader cache. Its SHA-256 is
+`36A3CF354753868AF408DA721BCE48E9CE954AE3A7C03F87FBBA30C522383C6C`.
+
+The user reported "At the trees; looks better", then the same older shader
+glitches inside the gun shop. Each following sample lasted about one minute,
+with stationarity and visibility requested. These are sampled title counters:
+
+| View | Mean title FPS | Mean title frame time | Mean draws/frame | Forced-null raw twins/frame |
+| --- | ---: | ---: | ---: | ---: |
+| Trees | 11.08 | 89.15 ms | 10,851 | 0 |
+| Gun shop | 16.17 | 62.53 ms | 3,853 | 0 |
+
+The log excerpts averaged 1,165 unaligned raw twins/frame at the trees and
+420 in the gun shop, with none forced null. Neither excerpt matched a fatal
+or device-loss error. A normal window screenshot taken after the shop's
+timing sample showed large dark polygon shapes and bright, noisy reflective
+surfaces. No GPU command-stream frame capture or replay was performed.
+
+This confirms the repair is exercised on the AMD device and accompanies a
+user-reported tree improvement. It does not solve the remaining interior
+artifacts. There is no matched switch-off sample, so neither an FPS gain nor
+a regression is established. The shop and tree FPS must not be compared as
+an improvement: their scenes and draw workloads differ.
+
+The candidate remains on the experimental branch, with the switch off by
+default in code and on in the isolated test preset. Main and the preserved
+stable executable are unchanged. Test saves, launch manifests, user reports
+and measurements remain under `E:/GTA6-VIctory-Data/experiments/listed-views`.
+
+## Imported code scope
 
 The imported runtime portion adds no dependency, network operation,
 downloader, process invocation, bundled binary, allocator policy or shader
