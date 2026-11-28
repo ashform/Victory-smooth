@@ -153,9 +153,10 @@ median/p90 values are retained separately and are not pooled frame percentiles.
 
 Evidence: `comparison.json`, `prepare-work.json`, `result.json`, ready/close
 user reports and the raw capture under
-`E:/GTA6-VIctory-Data/experiments/descriptor-batch`. Keep the branch optional,
-off by default and separate from main. Native correctness and CPU API savings
-are useful results; gameplay FPS benefit remains unconfirmed.
+`E:/GTA6-VIctory-Data/experiments/descriptor-batch`. At the end of testing the
+branch was kept optional, off by default and separate from main. Native
+correctness and CPU API savings are useful results; gameplay FPS benefit remains
+unconfirmed. The later main promotion is recorded below.
 
 ## Restoration
 
@@ -168,3 +169,25 @@ The D: seed and isolated test saves, both executables and original E: cache
 remain preserved. `restoration.json` retains the original/carried inventories
 and profile/launch backups. Cache/TEMP remain on D: while E: is nearly full;
 graphics settings and the confirmed executable are unchanged.
+
+## Main promotion and desktop guide
+
+The user subsequently requested merging the tested patch without extending
+driving/interior testing. Main merge
+`e659d7aec69be1dd05f4aeee558de7475b8060de` has exactly the tested runtime code.
+The prior main `08648095c24354a42943afe045f338ab97322647` is preserved as
+`codex/backup-main-before-descriptor-merge-20261128`.
+
+The code retains its opt-in switch. The new local Main launcher enables
+batching continuously, with no A/B cycling. Confirmed selects the unchanged
+E1BFA15A executable. Merging records the CPU-efficiency work, not a confirmed FPS
+gain or broader play validation. The running game is not restarted by this
+promotion.
+
+`docs/project-state.json`, `scripts/Update-Project-Guide.ps1` and AGENTS.md keep
+the user's desktop guide, exact rollback points and simple run/build commands
+current. Launcher helpers are also preserved outside the checkout on E: so
+rolling source back cannot remove access to the confirmed executable. New
+launches verify a save backup on D: before execution. New manual builds retain
+their own binary/hash/commit manifest and pass an import-only check before
+becoming LatestBuild; no game assets are copied into the source tree.

@@ -1,0 +1,158 @@
+param([string]$RepoPath = (Split-Path -Parent $PSScriptRoot))
+$ErrorActionPreference = 'Stop'
+$stateFile = Join-Path $RepoPath 'docs/project-state.json'
+if (-not (Test-Path -LiteralPath $stateFile)) { $stateFile = Join-Path $PSScriptRoot 'project-state.json' }
+if (-not (Test-Path -LiteralPath $stateFile)) { throw 'Project state is missing. Restore main or use the preserved launcher folder.' }
+$state = Get-Content -LiteralPath $stateFile -Raw | ConvertFrom-Json
+$desktop = [Environment]::GetFolderPath('Desktop')
+if (-not (Test-Path -LiteralPath $desktop -PathType Container)) { throw 'The Windows desktop folder was not found.' }
+$guide = Join-Path $desktop $state.desktop_guide_name
+$launchers = $state.launcher_folder
+New-Item -ItemType Directory -Force -Path $launchers | Out-Null
+# Preserve runnable helpers outside the checkout, so source rollback cannot
+# remove the confirmed launcher or the build/guide instructions.
+foreach ($name in @('Play-Local.ps1','Build-Local.ps1','Update-Project-Guide.ps1')) {
+    $from = Join-Path $PSScriptRoot $name
+    $to = Join-Path $launchers $name
+    if ([IO.Path]::GetFullPath($from) -ne [IO.Path]::GetFullPath($to)) { Copy-Item -LiteralPath $from -Destination $to }
+}
+$stateCopy = Join-Path $launchers 'project-state.json'
+if ([IO.Path]::GetFullPath($stateFile) -ne [IO.Path]::GetFullPath($stateCopy)) { Copy-Item -LiteralPath $stateFile -Destination $stateCopy }
+function Git-Text([string[]]$arguments) {
+    $output = @(& git -C $RepoPath @arguments 2>$null)
+    if ($LASTEXITCODE -eq 0) { return ($output -join "`n").Trim() }
+    return '(not available in this checkout)'
+}
+$main = Git-Text @('rev-parse','main')
+$current = Git-Text @('branch','--show-current')
+$time = [TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([DateTimeOffset]::UtcNow,'India Standard Time').ToString('yyyy-MM-dd HH:mm:ss') + ' IST'
+$lines = [Collections.Generic.List[string]]::new()
+function Line([string]$value = '') { $lines.Add($value) }
+function Heading([string]$value) { Line ''; Line $value; Line ('-' * $value.Length) }
+Line 'VICTORY - PROJECT GUIDE AND ROLLBACK RECORD'
+Line "Updated: $time"
+Line "PC: $($state.machine)"
+Line "Source: $($state.repo_path)"
+Line "Private repository: $($state.private_repo)"
+Line "Current main commit: $main"
+Line "Checkout inspected for this update: $RepoPath ($current)"
+Heading 'QUICK START - NO REBUILD NEEDED'
+Line '1. Save and close any running game normally.'
+Line '2. Double-click Play VIctory Main.cmd on the desktop for merged main.'
+Line '3. If something looks worse, close it and use Play VIctory Confirmed.cmd.'
+Line '4. The launcher backs up your saves on D: before starting either build.'
+Line 'Your already-open game is left alone when this guide is refreshed.'
+Line ''
+Line 'PowerShell alternative for merged main:'
+Line "powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$launchers\Play-Local.ps1`" -Build Main"
+Line 'PowerShell alternative for the confirmed fallback:'
+Line "powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$launchers\Play-Local.ps1`" -Build Confirmed"
+Heading 'WHAT IS MERGED AND WHAT RUNS'
+Line $state.merge.patch
+Line $state.merge.status
+Line $state.merge.code_default
+Line "Merge commit: $($state.merge.commit)"
+Line 'The Main launcher enables batching continuously. There is no off/on test cycling.'
+Line 'The separate confirmed executable remains the broadest-tested fallback.'
+Line "Main executable: $($state.builds.main.executable)"
+Line "Main executable source: $($state.builds.main.source_revision)"
+Line "Main executable SHA-256: $($state.builds.main.executable_sha256)"
+Line "Coverage: $($state.builds.main.coverage)"
+Line ''
+Line "Settings: $($state.current_settings)"
+Line 'The executable was compiled before the merge; its runtime code exactly matches the merged runtime. Documentation-only commits do not require another build.'
+Heading 'BEST-TESTED FALLBACK AND FAST ROLLBACK'
+Line "Fallback branch: $($state.best_tested.branch)"
+Line "Fallback runtime commit: $($state.best_tested.runtime_commit)"
+Line "Source rollback branch: $($state.merge.rollback_branch)"
+Line "Source rollback commit: $($state.merge.rollback_commit)"
+Line "Confirmed executable: $($state.builds.confirmed.executable)"
+Line "Confirmed SHA-256: $($state.builds.confirmed.executable_sha256)"
+Line $state.best_tested.fps
+Line $state.best_tested.reason
+Line 'FPS numbers from different scenes/runs do not rank builds fairly. Use within-test comparisons for small differences.'
+Line 'Fast rollback: close the game and use the Confirmed desktop launcher. No Git changes or reinstall are needed.'
+Line 'Switching a Git branch alone does not change an already-built EXE.'
+Line ''
+Line 'Optional SOURCE recovery, preserving main (PowerShell):'
+Line "Set-Location `"$($state.repo_path)`""
+Line "git switch -c codex/recovery-confirmed-$(Get-Date -Format 'yyyyMMdd-HHmmss') $($state.merge.rollback_commit)"
+Line 'Choose a new recovery branch name if that name already exists. Keep your uncommitted edits before switching; never use reset --hard for this workflow.'
+Line 'Then build that checkout using the preserved E: helper below, and play LatestBuild.'
+Heading 'BUILD A BRANCH YOURSELF'
+Line 'Close the game first. A build needs RAM, but it does not copy the 208 GB game folder.'
+Line 'Main: double-click Build VIctory Current Branch.cmd. It builds the branch currently checked out in D:\GTA6-xbox.'
+Line 'After a successful build, double-click Play VIctory Latest Build.cmd.'
+Line 'The compiler prints the source branch, exact commit, new EXE path and any error.'
+Line 'It keeps older executables and verifies imports before publishing the latest build.'
+Line ''
+Line 'PowerShell build command:'
+Line "powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$launchers\Build-Local.ps1`" -SourcePath `"$($state.repo_path)`""
+Line 'Run the result:'
+Line "powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$launchers\Play-Local.ps1`" -Build LatestBuild"
+Line 'To build an existing experiment in another worktree, pass that worktree folder to -SourcePath. Use git worktree list to see which branch owns each folder.'
+Line 'Example for the preserved descriptor experiment:'
+Line "powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$launchers\Build-Local.ps1`" -SourcePath `"E:\GTA6-VIctory-Data\worktrees\texture-streaming`""
+Line 'Tracked code edits must be committed or stashed first so every build has an exact recovery commit.'
+Line 'Build uses the existing Rust/MSVC tools on E:, optimized diag settings, two build jobs and cached dependencies. No administrator window or new install is required.'
+Line 'New EXEs and manifests: D:\GTA6-VIctory-Builds\<branch>-<commit>-<time>\'
+Line 'Compiler cache: D:\GTA6-xbox\target\refresh-summary-build'
+Line 'Build TEMP: D:\GTA6-VIctory-Temp\manual-build'
+Line 'A successful compile/import check is not proof of good graphics or FPS in every scene.'
+if (Test-Path -LiteralPath $state.latest_manual_build) {
+    $latest = Get-Content -LiteralPath $state.latest_manual_build -Raw | ConvertFrom-Json
+    Line ''
+    Line "Latest manual build: $($latest.branch) at $($latest.source_revision)"
+    Line "Latest manual EXE: $($latest.executable)"
+    Line "Import check passed: $($latest.loader_check_passed); gameplay tested: $($latest.gameplay_tested)"
+} else { Line 'No manual build has been published by this new helper yet. Main/Confirmed are already available.' }
+Heading 'WHAT VICTORY.EXE DOES'
+Line 'VIctory is the compatibility program. It loads your Xbox game executable and translates the supported system/graphics calls for Windows and your GPU.'
+Line 'It uses the game files already on D:. The repository and VIctory EXE do not contain the full game or its assets.'
+Line 'Use the desktop launcher instead of double-clicking victory.exe: the launcher supplies the game path, saved graphics settings, cache and save folder.'
+Line 'A loading/black screen can appear while the game loads resources. The window title shows recent FPS and draw counts; menu/loading FPS is not gameplay performance.'
+Line 'A loader/import CHECK loads and verifies the modules without starting gameplay. An executing launch starts the game.'
+Line 'Normal launch uses your existing canonical saves. Confirmed fallback changes the compatibility executable, not your game progress.'
+Heading 'FILES, SAVES AND LOGS'
+Line "Runtime profile: $($state.runtime_profile)"
+Line "Current saves: $($state.canonical_saves)"
+Line "New launcher save backups: $($state.save_backups)"
+Line "Last experiment's original-save backup: $($state.last_save_backup)"
+Line "New launch logs: $($state.local_runtime)"
+Line "Experiment logs/results: $($state.evidence)"
+Line "Fork/source reviews: $($state.reviews)"
+Line 'Each new launcher run stores the chosen EXE hash and backup location in a JSON launch record. Keep that record when reporting a crash.'
+Line 'To restore older progress, close the game first, preserve the current save folder, and copy the chosen backup data folder back. Confirmed-executable rollback does not require restoring an older save.'
+Heading 'BIGGEST UNRESOLVED ISSUES'
+foreach ($item in $state.issues) { Line ('* ' + $item) }
+Heading 'PROMISING NEXT IMPROVEMENTS'
+foreach ($item in $state.promising) { Line ('* ' + $item) }
+Heading 'BRANCH RESULTS AND PINNED RECOVERY COMMITS'
+foreach ($item in $state.branches) {
+    Line ''
+    Line $item.branch
+    Line ('  Recorded commit: ' + $item.commit)
+    Line ('  ' + $item.status)
+}
+Heading 'KEEP THIS GUIDE CURRENT'
+Line 'Repository source of truth: docs\project-state.json plus docs\patch-experiments.json. The desktop TXT is generated from those records and current Git references.'
+Line 'Our branch/build/merge/rollback work must update the records and refresh this guide; AGENTS.md records that instruction. Build-Local refreshes it after a successful build.'
+Line 'After manual Git changes, double-click Refresh VIctory Guide.cmd, or run:'
+Line "powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$launchers\Update-Project-Guide.ps1`" -RepoPath `"$($state.repo_path)`""
+Line 'This is a dated project record, not a background recorder. Refresh it to show later manual changes.'
+$lines | Set-Content -LiteralPath $guide -Encoding UTF8
+$commands = @(
+    @{Name='Play VIctory Main.cmd'; Script='Play-Local.ps1'; Args='-Build Main'; Pause=$false},
+    @{Name='Play VIctory Confirmed.cmd'; Script='Play-Local.ps1'; Args='-Build Confirmed'; Pause=$false},
+    @{Name='Play VIctory Latest Build.cmd'; Script='Play-Local.ps1'; Args='-Build LatestBuild'; Pause=$false},
+    @{Name='Build VIctory Current Branch.cmd'; Script='Build-Local.ps1'; Args=('-SourcePath "' + $state.repo_path + '"'); Pause=$true},
+    @{Name='Refresh VIctory Guide.cmd'; Script='Update-Project-Guide.ps1'; Args=('-RepoPath "' + $state.repo_path + '"'); Pause=$false}
+)
+foreach ($command in $commands) {
+    $path = Join-Path $desktop $command.Name
+    $script = Join-Path $launchers $command.Script
+    $text = "@echo off`r`npowershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$script`" $($command.Args)`r`n"
+    $text += if ($command.Pause) { "pause`r`n" } else { "if errorlevel 1 pause`r`n" }
+    [IO.File]::WriteAllText($path,$text,[Text.Encoding]::ASCII)
+}
+[ordered]@{guide=$guide;updated_at=$time;main_commit=$main;checkout_branch=$current;launcher_folder=$launchers;desktop_commands=@($commands | ForEach-Object Name)} | ConvertTo-Json -Depth 4

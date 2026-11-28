@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "updated": "2026-11-28",
+  "repo_path": "D:/GTA6-xbox",
+  "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
+  "desktop_guide_name": "VIctory Project Guide.txt",
+  "launcher_folder": "E:/GTA6-VIctory-Data/launchers",
+  "runtime_profile": "E:/GTA6-VIctory-Data/experiments/resolution-1440p/profile.json",
+  "canonical_saves": "E:/GTA6-VIctory-Data/experiments/resolution-1440p/data",
+  "local_runtime": "D:/GTA6-VIctory-Local/logs",
+  "runtime_temp": "D:/GTA6-VIctory-Temp/local-play",
+  "save_backups": "D:/GTA6-VIctory-Backups/saves",
+  "latest_manual_build": "D:/GTA6-VIctory-Builds/latest-build.json",
+  "machine": "Ryzen 5 7600, Radeon RX 7800 XT 16 GB, 32 GB RAM",
+  "current_settings": "Series X; native 2560 x 1440; render scale 1.0; separate 3840 x 2160 HUD; 2 MiB physical sections; original 4 MiB buffer windows; light DRED; no comparison cycling or forced frame generation.",
+  "merge": {
+    "commit": "e659d7aec69be1dd05f4aeee558de7475b8060de",
+    "patch": "Cached descriptor-copy batching, with small-table fallback and existing resource retirement.",
+    "status": "Merged after completed native and stationary checks at user request; no extra driving/interior test was performed.",
+    "code_default": "Opt-in switch retained; the Main and LatestBuild launchers enable it. Confirmed uses the previous executable without it.",
+    "rollback_branch": "codex/backup-main-before-descriptor-merge-20261128",
+    "rollback_commit": "08648095c24354a42943afe045f338ab97322647"
+  },
+  "builds": {
+    "main": {
+      "executable": "E:/GTA6-VIctory-Data/build/descriptor-batch/diag/victory.exe",
+      "executable_sha256": "9CCEED71D11C89064069658E3916B6DEEBCE40C94840D0B6B3EE70F40CCA8029",
+      "source_revision": "9ff015f77dbe2be07443794e23a4cf6fbd9c3330",
+      "runtime_tree": "33d85449c1a40b0212fb03e8c1a93ac1d02ef905",
+      "apps_tree": "78909b229d4e12a72be07d32d1978e91335a06fd",
+      "coverage": "464 renderer tests in each mode, AMD/WARP real GPU reads, unaligned raw twins, Clippy, imports, and one three-minute stationary street A/B. No new graphics problems reported; no long driving/interior test of this patch."
+    },
+    "confirmed": {
+      "executable": "E:/GTA6-VIctory-Data/build/ui-1440p/diag/victory.exe",
+      "executable_sha256": "E1BFA15AF99392FFA5315FADD543117019CBC4E5FBDACEA3EC81145683695B20",
+      "source_revision": "34874805ba4e28d3af54d53ee6158d6f8b4e13df",
+      "coverage": "Broadest recent local play evidence: driving, Jason house, jewellery/gun shops, multiple stationary comparisons and recovery samples. User reports 10-12+ FPS driving after section fix. Exact scene/load changes FPS."
+    }
+  },
+  "best_tested": {
+    "branch": "codex/graphics-1440p-ui",
+    "runtime_commit": "34874805ba4e28d3af54d53ee6158d6f8b4e13df",
+    "source_rollback": "08648095c24354a42943afe045f338ab97322647",
+    "fps": "Typically around 9-12 FPS outdoors in these tests, with dips depending on scene; most recent paired control: street 11.86, house 11.18, outside recovery 11.75 FPS. These are observations, not a guarantee.",
+    "reason": "Prefer this preserved executable when reliability/known visuals matter. It has more local driving/interior evidence than the newly merged descriptor patch. No other tested fork gave a confirmed better overall result on this PC."
+  },
+  "issues": [
+    "Low FPS remains the biggest problem. CPU recording/preparation, buffer snapshots/readback and GPU work overlap; no exclusive bottleneck is proven by 100% GPU utilization.",
+    "Older intermittent cutscene/interior shader artifacts and some foliage flicker may remain. Tree raw-view repair improved appearance; 1440p HUD sizing/overlap is fixed. Correct-looking current shops do not establish every scene is fixed.",
+    "Some draws still drop without host pipelines, even after shader caches warm. These counters are separate from a crash and may help reproduce remaining visual issues.",
+    "Memory pressure remains: private commitment was around 28-29 GiB after driving/interiors. Lower resident RAM in one combined test did not prove lower allocations. Pagefile/VRAM changes are not an established FPS fix.",
+    "Missing phone-call speaker voice was reported earlier; a targeted DSP/audio fix remains unverified.",
+    "E: is nearly full. Tools and preserved executables remain there; compiler output, new manual build snapshots, save backups, cache and TEMP use D:. No new tools are installed on C:."
+  ],
+  "promising": [
+    "Measure actual GPU pass times and CPU/GPU dependencies to target a larger frame-time cost. Submission-wait counters are not full GPU timings.",
+    "Biskwit/VIctory-reloaded: large watched XMem allocations and single-view fault handling. First confirm significant untracked-copy/guard cost in the target scene; preserve alias and retirement correctness.",
+    "JMAN730/project-flamingo: demand-driven readback could reduce unnecessary GPU-to-CPU copies. This is a larger, unported change with fault/alias/queue-order dependencies.",
+    "XEN/Skornuta: completed-list reuse, shared prelude pooling and texture-pool packing remain references; their memory claims use different machines/settings.",
+    "VIctory-Lite mip-span/reserved-pool corrections and Vice-Tay DSP convolution are specific visual/audio leads. Reproduce a matching symptom before importing.",
+    "RDNA descriptor batching is now merged as CPU efficiency work. Further grouped locks/SRV caching are separate changes; do not attribute the synthetic 2.7-3.3x copy ratio to game FPS."
+  ],
+  "branches": [
+    {
+      "branch": "main",
+      "commit": "e659d7aec69be1dd05f4aeee558de7475b8060de",
+      "status": "Current source base: tree/HUD fixes plus merged descriptor batching. Main launcher enables batching; current already-open game can remain on Confirmed until normal exit."
+    },
+    {
+      "branch": "codex/backup-main-before-descriptor-merge-20261128",
+      "commit": "08648095c24354a42943afe045f338ab97322647",
+      "status": "Preferred source rollback before descriptor batching; graphics code matches the confirmed 34874805 runtime."
+    },
+    {
+      "branch": "codex/graphics-1440p-ui",
+      "commit": "34874805ba4e28d3af54d53ee6158d6f8b4e13df",
+      "status": "Broadly played confirmed graphics baseline. Best fallback evidence; typical street 9-12 FPS, exact scene dependent."
+    },
+    {
+      "branch": "codex/perf-descriptor-batch",
+      "commit": "31b3b926d9d7b8db3428c075b85d8c40e771e67f",
+      "status": "Merged. Within one matched A/B: 11.15 off / 11.24 on, under 1% and no confirmed FPS gain; about 5.4% less all-thread recording work. Single street test; no new graphical problems."
+    },
+    {
+      "branch": "codex/experiment-combined-20261128",
+      "commit": "9e79241029c7dadf96bf5b15b979fae8e13d23c3",
+      "status": "Six-patch bundle remains separate. Street 11.86 control / 11.77 combined; house 11.18 / 11.13; recovery 11.75 each. No meaningful FPS gain. Smaller working set is an unconfirmed residency lead."
+    },
+    {
+      "branch": "codex/perf-remap-sections",
+      "commit": "69543cd16e92b23feb9f854b684a90c0c3f2dee9",
+      "status": "Successful 2 MiB section cap; user reported steadier 10-12+ FPS driving. Already in main; this older branch lacks later HUD/tree improvements."
+    },
+    {
+      "branch": "codex/perf-allocator-trim",
+      "commit": "768a665b9fb366eda91224739c3fc85e37e5a7c6",
+      "status": "Driving/house cleanup observed; no established FPS or substantial commitment saving. Not enabled in current main launcher."
+    },
+    {
+      "branch": "codex/perf-refresh-summary",
+      "commit": "1b01a97b8d97037df43d3ef20252e6f029a459d9",
+      "status": "11.89 off / 11.81 on; smaller CPU check totals but no FPS gain. Separate optional experiment."
+    },
+    {
+      "branch": "codex/perf-buffer-windows",
+      "commit": "411e17867dbc589c20cb6ea79eefc2121722c08c",
+      "status": "Smaller-window presets saved some memory in a stationary sample but had no confirmed FPS gain; original 4 MiB windows retained."
+    },
+    {
+      "branch": "codex/perf-alias-waits",
+      "commit": "6f3f34e3fe7cc92007ea86333b8b2c32a7a516f7",
+      "status": "Regressed to about 2 FPS in prior tests. Avoid for normal play."
+    },
+    {
+      "branch": "codex/cool-fox-test",
+      "commit": "42b95b990f2dd05c34cf174f35b81df07a714cd7",
+      "status": "Loading crash, then roughly 5 FPS in local play; rolled back. Not our preferred base."
+    }
+  ],
+  "evidence": "E:/GTA6-VIctory-Data/experiments",
+  "reviews": "E:/GTA6-VIctory-Data/reviews/fork-survey-20261128",
+  "last_save_backup": "E:/GTA6-VIctory-Data/experiments/resolution-1440p/data-before-descriptor-batch-20261128-223143-052"
+}
