@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T00:37:07.982932+05:30",
+  "updated": "2026-11-29T01:11:33.496978+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -53,9 +53,8 @@
     "E: has about 29 GiB free after old compiler-cache cleanup. Keep using the warmed D: build cache and existing E: tools; older E: target helpers regenerate deleted intermediates."
   ],
   "promising": [
-    "Next scoped performance candidate: verify bounded ReBAR/GPU_UPLOAD support and actual use before testing. Empty guard notifications were inactive in the sampled drive and remain off/unmerged; no FPS gain.",
+    "Investigate retained local VRAM/resource pooling: bounded ReBAR support works on this GPU, but its 80% admission gate closed at the matched street. Review lifetimes/packing and reasoned headroom before another upload FPS test; no current gain established.",
     "first-graphics-correctness: Preserve ResourceMinLODClamp when moving tiled views. Our code still subtracts it; no prior artifact traced to this. Port tiles.rs only: our queue already returns split-table slots. Check nonzero-clamp 2D/array views, keep quality/settings unchanged; no FPS claim.",
-    "second-performance: Optional mapped GPU-upload attempt may avoid GPU bus reads. Our helpers exist but the attempt is absent; actual support/benefit unverified. Opt-in, at most 32 MiB per upload, under 80% reported VRAM budget, ordinary-upload fallback. About 11.9 GiB dedicated use may often force fallback; never force allocations. Verify actual usage before benchmarking.",
     "medium-follow-up: Reuses SRV/readability preparation across read-only transitions; relevant to high-draw recording, larger correctness surface than empty-lock skips. Review invalidation for descriptor generation, CPU writes, remap/eviction, list reset, depth state and GPU writes; keep raw twins and completed-fence resource retirement.",
     "large-longer-term: Largest readback hypothesis, unchanged reference. Normal about 16 ms copy-back is a lead; avoidability and critical-path saving unproven. Not drop-in: cover every alias, CPU/internal reader, fault, kernel write, remap/free and queue lifetime. Bounded scratch on 32 GiB RAM / 16 GiB VRAM, eager fallback. Never treat diagnostic 44 ms as predicted savings."
   ],
@@ -129,18 +128,28 @@
       "branch": "codex/backup-before-empty-guard-20261129",
       "commit": "cd9e78711fd39a1cbb124cb50e1cf56617576725",
       "status": "Preserved main source before empty-guard experiment; runtime matches current Main executable."
+    },
+    {
+      "branch": "codex/perf-rebar-scratch-20261129",
+      "commit": "68fb48e5fca45fb6ceece68b2d617e3d60744043",
+      "status": "Optional/unmerged/off. Native GPU data tests passed; paired street GPU path inactive under 80% budget, no confirmed FPS gain. Main restored."
+    },
+    {
+      "branch": "codex/backup-before-rebar-scratch-20261129",
+      "commit": "98d63d085c03f78af772899365d72d15c4e91046",
+      "status": "Main source/records before bounded scratch experiment."
     }
   ],
   "evidence": "E:/GTA6-VIctory-Data/experiments",
   "reviews": "E:/GTA6-VIctory-Data/reviews/fork-survey-20261128",
-  "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261129-002308-987-Main\\data",
+  "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261129-010917-152-Main\\data",
   "recent_experiment": {
-    "name": "Empty guard notification fast paths",
-    "status": "Short drive complete; no new graphics problems/errors, but no logged empty-guard activity or FPS benefit. Optional branch retained; normal Main restored with latest saves.",
-    "settings": "Main / Series X 1440p, light DRED, descriptor batching; GUARD_EMPTY and GPU_TIMING absent. Experimental build/source remain separate.",
-    "comparison_limit": "One moving route, 101.317 ms mean frame; no matched control. Correctness passed, performance gain unproven. Avoid another long test until path is active.",
-    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\empty-guard-20261129",
-    "report": "docs/empty-guard-lock-experiment.md"
+    "name": "Bounded ReBAR command-list scratch uploads",
+    "status": "ReBAR pair complete: native support/readback passed, but the 80% VRAM gate forced ordinary scratch at the matched street. No confirmed FPS gain; patch off/unmerged. Main restored with latest saves.",
+    "settings": "Normal Main / Series X 1440p, light DRED and descriptor batching; ReBAR scratch absent. Experimental source/build and both save copies preserved.",
+    "comparison_limit": "Off 11.034 vs On 11.294 FPS; GPU scratch 0 MiB in both captured windows, draws -0.60%. This delta is not attributed to the patch.",
+    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\rebar-upload-20261129",
+    "report": "docs/rebar-scratch-experiment.md"
   },
   "bottleneck_record": {
     "source": "docs/bottleneck-samples.json",

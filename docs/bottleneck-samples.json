@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-29T00:24:38.946051+05:30",
+  "updated_ist": "2026-11-29T01:11:33.496978+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -16,7 +16,7 @@
     "No exclusive normal-play bottleneck or 15-FPS solution is confirmed. Preserve original samples and record contradictory results."
   ],
   "latest_by_scene": {
-    "stationary-street": "STREET-DESCRIPTOR-AB",
+    "stationary-street": "STREET-REBAR-ON-20261129",
     "house": "HOUSE-CTRL-1440",
     "driving": "DRIVE-EMPTY-GUARD-ON-20261129",
     "shop": "GUNSHOP-TOUR-1440",
@@ -58,14 +58,16 @@
     {
       "id": "memory-retention-streaming",
       "priority": "medium",
-      "status": "large private commitment; section fix accepted, generic FPS benefit unproven",
+      "status": "Large private/VRAM commitment; confirmed 80% admission blocker for bounded ReBAR in sampled street, not an exclusive FPS bottleneck.",
       "samples": [
         "HOUSE-CTRL-1440",
         "OUTSIDE-CTRL-1440",
         "DRIVE-TOUR-1440",
-        "DRIVE-SECTION-USER"
+        "DRIVE-SECTION-USER",
+        "STREET-REBAR-OFF-20261129",
+        "STREET-REBAR-ON-20261129"
       ],
-      "fork_match": "Allocation lifetimes, completed-list/pool reuse, unnecessary mirrors, remapping. Check allocation vs residency and fit 32 GiB RAM / 16 GiB AMD VRAM."
+      "fork_match": "Allocation lifetimes, completed-list/pool reuse, unnecessary mirrors, remapping. Check allocation vs residency and fit 32 GiB RAM / 16 GiB AMD VRAM. Prefer evidence of lower retained local VRAM/resource lifetime overhead; bounded upload was refused at about 12,106/14,505 MB local budget usage."
     },
     {
       "id": "graphics-views",
@@ -168,6 +170,32 @@
       "context": "Opt-in empty-guard patch enabled; one moving-route activity check, no matching control.",
       "launch": "D:\\GTA6-VIctory-Data\\experiments\\empty-guard-20261129\\diagnostics\\20261129-001933\\launch.json",
       "settings_sha256": "f84bba1587731ac2cbb5537ddc0e63d733a8fb2a0d8834001d12e66dd7d58430"
+    },
+    {
+      "id": "rebar-scratch-off-1440-20261129",
+      "branch": "codex/perf-rebar-scratch-20261129",
+      "runtime_commit": "68fb48e5fca45fb6ceece68b2d617e3d60744043",
+      "exe_sha256": "54F52C9EBEE3AA7B242DD8D009ECEA6F9543570A6542A4BF4FF6567053A5905D",
+      "console": "series-x",
+      "output": "2560x1440",
+      "dred": "light",
+      "gpu_timing": null,
+      "context": "Same-build scratch-only ReBAR off; normal scheduling, one Off-then-On pair.",
+      "launch": "D:\\GTA6-VIctory-Data\\experiments\\rebar-upload-20261129\\Off\\diagnostics\\20261129-010111\\launch.json",
+      "settings_sha256": "93a091af7af64731188d957447ac954cad1fb1066dcea681a05cbda109437f7e"
+    },
+    {
+      "id": "rebar-scratch-on-1440-20261129",
+      "branch": "codex/perf-rebar-scratch-20261129",
+      "runtime_commit": "68fb48e5fca45fb6ceece68b2d617e3d60744043",
+      "exe_sha256": "54F52C9EBEE3AA7B242DD8D009ECEA6F9543570A6542A4BF4FF6567053A5905D",
+      "console": "series-x",
+      "output": "2560x1440",
+      "dred": "light",
+      "gpu_timing": null,
+      "context": "Same-build scratch-only ReBAR on; normal scheduling, one Off-then-On pair.",
+      "launch": "D:\\GTA6-VIctory-Data\\experiments\\rebar-upload-20261129\\On\\diagnostics\\20261129-010520\\launch.json",
+      "settings_sha256": "8db325ae9a2bbdf406a63aba0363935b2de26e1068f10cf29e695e4e64e0b812"
     }
   ],
   "samples": [
@@ -398,6 +426,78 @@
       "source_sha256": "b25836731ffaa72c041d85f116d3db7e183f3d90eb58f8cde9e53cbd6d9ca5d0",
       "capture": "D:\\GTA6-VIctory-Data\\experiments\\empty-guard-20261129\\diagnostics\\20261129-001933",
       "limit": "One moving route; no matching same-build control. No logged path activity does not prove it never occurs during loading/streaming; log counters omit entirely idle intervals."
+    },
+    {
+      "id": "STREET-REBAR-OFF-20261129",
+      "run": "rebar-scratch-off-1440-20261129",
+      "scene": "stationary-street",
+      "quality": "normal-single-pair-feature-comparison",
+      "window": "60 seconds, first 10 seconds excluded from frame metrics; 10 selected renderer intervals",
+      "metrics": {
+        "frame_ms": 90.63,
+        "draws": 9847.2,
+        "prepare_ms": 50.36,
+        "copy_prepare_ms": 20.8,
+        "submission_gpu_wait_ms": 30.35,
+        "relay_copyback_ms": 17.16,
+        "dropped_pipeline": 148.4,
+        "pipelines_being_made": 0.0,
+        "fps_from_mean_interval_ms": 11.03387
+      },
+      "scratch_activity": {
+        "requests": 0.0,
+        "gpu_creations": 0.0,
+        "gpu_created_mib": 0.0,
+        "size_fallback": 0.0,
+        "budget_fallback": 0.0,
+        "quota_fallback": 0.0,
+        "unsupported_fallback": 0.0,
+        "failed_fallback": 0.0,
+        "cpu_scratch_mib": 14.07366,
+        "gpu_scratch_mib": 0.0,
+        "cumulative_reserved_mib": 0.0
+      },
+      "visual": "User reported correct graphics; no new enabled-run problems",
+      "source": "D:\\GTA6-VIctory-Data\\experiments\\rebar-upload-20261129\\Off\\diagnostics\\20261129-010111\\rebar-phase.json",
+      "source_sha256": "23db44fc7d90295e611665b7020e12e44075c799cbd97915da85ff5e96975990",
+      "capture": "D:\\GTA6-VIctory-Data\\experiments\\rebar-upload-20261129\\Off\\diagnostics\\20261129-010111",
+      "limit": "No reverse order; changing population/time/lighting/streaming. GPU scratch 0 MiB in both bounded windows; cannot attribute small FPS delta to this feature."
+    },
+    {
+      "id": "STREET-REBAR-ON-20261129",
+      "run": "rebar-scratch-on-1440-20261129",
+      "scene": "stationary-street",
+      "quality": "normal-single-pair-feature-comparison",
+      "window": "60 seconds, first 10 seconds excluded from frame metrics; 10 selected renderer intervals",
+      "metrics": {
+        "frame_ms": 88.54,
+        "draws": 9788.1,
+        "prepare_ms": 48.6,
+        "copy_prepare_ms": 20.05,
+        "submission_gpu_wait_ms": 29.78,
+        "relay_copyback_ms": 16.71,
+        "dropped_pipeline": 169.2,
+        "pipelines_being_made": 0.0,
+        "fps_from_mean_interval_ms": 11.29433
+      },
+      "scratch_activity": {
+        "requests": 3.07321,
+        "gpu_creations": 0.0,
+        "gpu_created_mib": 0.0,
+        "size_fallback": 0.0,
+        "budget_fallback": 3.07321,
+        "quota_fallback": 0.0,
+        "unsupported_fallback": 0.0,
+        "failed_fallback": 0.0,
+        "cpu_scratch_mib": 13.91582,
+        "gpu_scratch_mib": 0.0,
+        "cumulative_reserved_mib": 182.25
+      },
+      "visual": "User reported correct graphics; no new enabled-run problems",
+      "source": "D:\\GTA6-VIctory-Data\\experiments\\rebar-upload-20261129\\On\\diagnostics\\20261129-010520\\rebar-phase.json",
+      "source_sha256": "9d3bce9aa4a7d1bfada20261faa0a84946785fbd03a1267c52d5d73b5ad461fb",
+      "capture": "D:\\GTA6-VIctory-Data\\experiments\\rebar-upload-20261129\\On\\diagnostics\\20261129-010520",
+      "limit": "No reverse order; changing population/time/lighting/streaming. GPU scratch 0 MiB in both bounded windows; cannot attribute small FPS delta to this feature."
     }
   ],
   "decisions": [
@@ -451,6 +551,15 @@
       "samples": [
         "DRIVE-EMPTY-GUARD-ON-20261129"
       ]
+    },
+    {
+      "patch_id": "bounded-rebar-scratch-20261129",
+      "verdict": "Keep off/unmerged: hardware/native tests passed, but GPU scratch was unused at the matched street because the 80% budget gate refused new allocations. Small FPS delta is not attributed to ReBAR.",
+      "samples": [
+        "STREET-REBAR-OFF-20261129",
+        "STREET-REBAR-ON-20261129"
+      ],
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\rebar-upload-20261129\\result.json"
     }
   ],
   "review_rule": "For each fork/PR: pin its revision, name a target ID and relevant sample IDs, state the exact mechanism and AMD/32 GiB adaptation, inspect the diff/dependencies, then choose the smallest useful check. A remote FPS/memory claim alone is not evidence for this PC.",
@@ -492,17 +601,23 @@
     },
     {
       "id": "klbf-rebar-upload",
-      "priority": "next-performance-review",
+      "priority": "deferred-budget-limited",
       "upstream": "https://github.com/PastiiJay/klbf-lab/commit/cbce8b4099d4f284c387c26e16d4a88109bf1da6",
       "revision": "cbce8b4099d4f284c387c26e16d4a88109bf1da6",
       "target": "memory-retention-streaming",
       "samples": [
         "STREET-CTRL-1440",
-        "HOUSE-CTRL-1440"
+        "HOUSE-CTRL-1440",
+        "STREET-REBAR-OFF-20261129",
+        "STREET-REBAR-ON-20261129"
       ],
-      "status": "reference_only_not_imported",
-      "verdict": "Optional mapped GPU-upload attempt may avoid GPU bus reads. Our helpers exist but the attempt is absent; actual support/benefit unverified.",
-      "pc_adaptation": "Opt-in, at most 32 MiB per upload, under 80% reported VRAM budget, ordinary-upload fallback. About 11.9 GiB dedicated use may often force fallback; never force allocations. Verify actual usage before benchmarking."
+      "status": "experimental_off_unmerged_no_fps_gain",
+      "verdict": "7800 XT GPU_UPLOAD/native readback supported. Safe scratch-only adaptation worked earlier, but 80% budget guard forced CPU scratch throughout the matched street. 11.034->11.294 FPS is not attributed to ReBAR; no gain established.",
+      "pc_adaptation": "Opt-in, at most 32 MiB per upload, under 80% reported VRAM budget, ordinary-upload fallback. About 11.9 GiB dedicated use may often force fallback; never force allocations. Verify actual usage before benchmarking.",
+      "implementation_branch": "codex/perf-rebar-scratch-20261129",
+      "implementation_report": "docs/rebar-scratch-experiment.md",
+      "scope": "Scratch only; generic bulk/texture uploads unchanged; extra cumulative 256 MiB quota.",
+      "implementation_revision": "68fb48e5fca45fb6ceece68b2d617e3d60744043"
     },
     {
       "id": "xen-srv-ready-cache",
@@ -544,5 +659,16 @@
       "report": "docs/fork-followup-20261128.md",
       "runtime_imported": false
     }
-  ]
+  ],
+  "device_capabilities": {
+    "gpu_upload": {
+      "supported": true,
+      "adapter": "AMD Radeon RX 7800 XT",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\rebar-upload-20261129\\capability.json",
+      "limit": "Local allocation/map check, not gameplay performance.",
+      "native_gpu_readback_passed": true,
+      "process_memory_copy_to_gpu_mapping_passed": true,
+      "performance_gain_confirmed": false
+    }
+  }
 }

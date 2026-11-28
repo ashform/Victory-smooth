@@ -468,6 +468,26 @@
       "result": "E:\\GTA6-VIctory-Data\\experiments\\empty-guard-20261129\\result.json",
       "restoration": "E:\\GTA6-VIctory-Data\\experiments\\empty-guard-20261129\\restoration.json",
       "capture": "D:\\GTA6-VIctory-Data\\experiments\\empty-guard-20261129\\diagnostics\\20261129-001933"
+    },
+    {
+      "id": "bounded-rebar-scratch-20261129",
+      "upstream": "https://github.com/PastiiJay/klbf-lab/commit/cbce8b4099d4f284c387c26e16d4a88109bf1da6",
+      "upstream_revision": "cbce8b4099d4f284c387c26e16d4a88109bf1da6",
+      "our_branch": "codex/perf-rebar-scratch-20261129",
+      "our_base_revision": "98d63d085c03f78af772899365d72d15c4e91046",
+      "status": "optional_unmerged_off_budget_limited_no_fps_gain",
+      "what_worked": "Actual 7800 XT support and GPU allocation/map/process-copy probe passed; two bounds/quota tests and one native GPU readback/pool/oversize fallback passed; Clippy/build/imports passed. GPU scratch active during earlier loading/play, budget guard and fallback worked. Both captures had zero error/shader/counter failures; user reported no new enabled-run graphics. Main restored with 27 latest saves verified and originals retained.",
+      "what_did_not_work_or_remains": "Matched street had GPU scratch 0 MiB in both variants; enabled new requests fell back on 80% budget (about 12,106/14,505 MB). Quota charge 182.25 MiB below 256 MiB did not explain refusals. Off 90.63 ms/11.034 FPS vs On 88.54 ms/11.294 FPS, draws -0.60%; no ReBAR FPS gain or memory-saving claim. Formatter briefly installed duplicate C: Rust toolchain; newly created duplicate was uninstalled and absence verified, checks/build use E: with auto-install disabled.",
+      "pc_adaptation": "7600/7800XT16/32: <=32 MiB, 80% local budget, extra cumulative 256 MiB quota; preserve GEN_READ state, residency waits, bulk sends, texture staging and original settings.",
+      "next_improvement": "Keep off. Review retained local VRAM/pool lifetime and reasoned admission headroom before another upload experiment. Do not remove the guard or repeat unchanged low-activity FPS comparisons.",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\rebar-upload-20261129",
+      "report": "docs/rebar-scratch-experiment.md",
+      "our_revision": "68fb48e5fca45fb6ceece68b2d617e3d60744043",
+      "executable_sha256": "54F52C9EBEE3AA7B242DD8D009ECEA6F9543570A6542A4BF4FF6567053A5905D",
+      "build": "E:\\GTA6-VIctory-Data\\experiments\\rebar-upload-20261129\\build.json",
+      "result": "E:\\GTA6-VIctory-Data\\experiments\\rebar-upload-20261129\\result.json",
+      "comparison": "E:\\GTA6-VIctory-Data\\experiments\\rebar-upload-20261129\\comparison.json",
+      "restoration": "E:\\GTA6-VIctory-Data\\experiments\\rebar-upload-20261129\\restoration.json"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"
