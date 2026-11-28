@@ -406,6 +406,25 @@
       "report": "docs/series-s-1080p-experiment.md",
       "result": "E:\\GTA6-VIctory-Data\\experiments\\series-s-1080p-20261128\\result.json",
       "restoration": "E:\\GTA6-VIctory-Data\\experiments\\series-s-1080p-20261128\\restoration.json"
+    },
+    {
+      "id": "gpu-timing-readback-investigation-20261128",
+      "upstream": "https://github.com/JMAN730/project-flamingo/commit/1a7aa791600143da61af6bd7f5be8219982f9d31",
+      "upstream_revision": "1a7aa791600143da61af6bd7f5be8219982f9d31",
+      "reference_scope": "Potential future demand-driven readback reference only. Current work enables existing local GPU timing; no new foreign runtime code.",
+      "our_branch": "main",
+      "our_runtime_revision": "9ff015f77dbe2be07443794e23a4cf6fbd9c3330",
+      "status": "diagnostic_complete_normal_main_restored_readback_reference_only",
+      "what_worked": "User accepted slow diagnostic and reported balcony location. Saved 60.047 seconds with 12 process/counter samples and 10 timing intervals; no new graphics, shader/fatal errors or counter failures. Normal shutdown logged; Main X/1440p relaunched with timing off/light DRED, descriptor batching on and verified canonical save backup. Original runtime/source/saves retained.",
+      "what_did_not_work_or_remains": "Intrusive diagnostic ran about 4 FPS: 242.9 ms frame, 717.9 ms all-thread recording including 485.0 ms command notes, plus serial list waits. These thread totals overlap. About 63.9 ms noted title GPU work, 12.0 ms prelude wall and 44.3 ms copy-back are disturbed diagnostic leads, not normal critical-path savings. Roughly 319 skipped RT-builder stages are not pipeline warm-up. Normal FPS recovery has no matched capture; no readback port or FPS gain.",
+      "pc_adaptation": "Keep 7600/7800 XT/32 GB graphics and memory policies, preserve normal executables/profile/saves, and use a short diagnostic only. Large logs, capture, saves, cache and TEMP on D: while E: is nearly full; tools/profile/evidence references on E:.",
+      "next_improvement": "Review a bounded lazy-readback adaptation: every alias, fault/internal reader, kernel write/remap/unregister, direct/copy-queue ordering, resource lifetime and failure path must be covered. Our relay remains in host.rs rather than the reference host_relay.rs. Preserve eager fallback and bounded scratch use on 32 GB RAM/16 GB VRAM. Prefer asynchronous aggregate queries if normal GPU timing is needed; do not repeat full-marker timing to judge FPS.",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\gpu-timing-20261128",
+      "large_runtime_evidence": "D:\\GTA6-VIctory-Data\\experiments\\gpu-timing-20261128",
+      "report": "docs/gpu-timing-investigation.md",
+      "result": "E:\\GTA6-VIctory-Data\\experiments\\gpu-timing-20261128\\result.json",
+      "restoration": "E:\\GTA6-VIctory-Data\\experiments\\gpu-timing-20261128\\restoration.json",
+      "capture": "D:\\GTA6-VIctory-Data\\experiments\\gpu-timing-20261128\\diagnostics\\20261128-233103"
     }
   ]
 }
