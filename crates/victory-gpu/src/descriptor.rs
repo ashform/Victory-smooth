@@ -1564,6 +1564,64 @@ pub(crate) extern "system" fn create_uav(
     record(handle, view);
 }
 
+/// Copy the named fields of ResourceDesc without its two padding words.
+/// Padding is not part of a view's identity, and can change on every call:
+/// interning it eventually fills SHAPES and grows ownerless table entries.
+/// Adapted from trustno1-coder/VIctory-NVIDIA 4eead678 (originally
+/// JMAN730/project-flamingo b1e0cd1d, GPL-3.0-or-later).
+fn placed_resource_words(desc: *const [u32; 14]) -> Option<[u32; 14]> {
+    if desc.is_null() {
+        return None;
+    }
+    let src = desc.cast::<u32>();
+    let mut fields = [0; 14];
+    // SAFETY: the caller supplies a possibly unaligned 56-byte ResourceDesc.
+    // Dimension is word 0; Alignment through Flags occupy words 2..13.
+    unsafe {
+        fields[0] = src.read_unaligned();
+        fields[2..13].copy_from_slice(&src.add(2).cast::<[u32; 11]>().read_unaligned());
+    }
+    Some(fields)
+}
+
+/// Discard only the padding and unused union tail of known view dimensions.
+/// Keep the placed address and console fields (words 10..16), and preserve
+/// unknown dimensions in full. No buffer offsets or resource sizes change.
+/// Adapted from trustno1-coder/VIctory-NVIDIA 144aca0 and 64d4931, retaining
+/// only the padding fix; buffer-address folding is not part of this port.
+fn placed_view_words(desc: *const [u32; 16], unordered: bool) -> Option<[u32; 16]> {
+    let mut d = words(desc)?;
+    let (start, used) = if unordered {
+        // Normalize the UAV layouts understood here; other dimensions
+        // retain every word, including multisampled UAV variants.
+        let used = match d[1] {
+            1 => 7, // Buffer: FirstElement through Flags.
+            2 => 1, // Texture1D.
+            3 => 3, // Texture1DArray.
+            4 => 2, // Texture2D.
+            5 => 4, // Texture2DArray.
+            8 => 3, // Texture3D.
+            _ => return Some(d),
+        };
+        (2, used)
+    } else {
+        let used = match d[1] {
+            1 => 5,         // Buffer: FirstElement through Flags, without tail padding.
+            2 | 8 | 9 => 3, // Texture1D, Texture3D, TextureCube.
+            3 | 10 => 5,    // Texture1DArray, TextureCubeArray.
+            4 => 4,         // Texture2D.
+            5 => 6,         // Texture2DArray.
+            6 => 1,         // Texture2DMS: retain UnusedField_NothingToDefine.
+            7 | 11 => 2,    // Texture2DMSArray, ray-tracing acceleration structure.
+            _ => return Some(d),
+        };
+        d[3] = 0; // Padding before the 8-byte-aligned SRV union.
+        (4, used)
+    };
+    d[start + used..10].fill(0);
+    Some(d)
+}
+
 /// Device methods 0x230 and 0x238: shader resource and unordered access
 /// views of memory the title placed itself, `(resource desc, view desc,
 /// handle)`.
@@ -1573,7 +1631,10 @@ pub(crate) extern "system" fn create_placed_srv(
     desc: *const [u32; 16],
     handle: u64,
 ) {
-    if let (Some(resource), Some(desc)) = (words(resource), words(desc)) {
+    if let (Some(resource), Some(desc)) = (
+        placed_resource_words(resource),
+        placed_view_words(desc, false),
+    ) {
         record(handle, View::Placed(false, resource, desc));
     }
 }
@@ -1584,7 +1645,10 @@ pub(crate) extern "system" fn create_placed_uav(
     desc: *const [u32; 16],
     handle: u64,
 ) {
-    if let (Some(resource), Some(desc)) = (words(resource), words(desc)) {
+    if let (Some(resource), Some(desc)) = (
+        placed_resource_words(resource),
+        placed_view_words(desc, true),
+    ) {
         record(handle, View::Placed(true, resource, desc));
     }
 }
@@ -1970,6 +2034,190 @@ mod tests {
         assert_ne!(constant_words(0x1000, 1 << 14), constant_words(0x1000, 64));
     }
 
+    #[test]
+    fn placed_views_ignore_resource_padding() {
+        let null = std::ptr::null();
+        let mut slot = [0u32; 8];
+        let handle = slot.as_mut_ptr() as u64;
+        let resource = [3, 0, 0, 0, 8, 0, 8, 0x10001, 28, 1, 0, 0, 0, 0];
+        let srv = [28, 4, 0x1688, 0, 0, 1, 0, 0, 0, 0, 0x1000, 6, 0, 0, 0, 0];
+        let uav = [28, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0x1000, 6, 0, 0, 0, 0];
+        for (unordered, create, desc) in [
+            (
+                false,
+                create_placed_srv as extern "system" fn(_, _, _, _),
+                srv,
+            ),
+            (true, create_placed_uav, uav),
+        ] {
+            create(null, &resource, &desc, handle);
+            let first = slot;
+            for n in 1..=1024u32 {
+                let mut noisy = resource;
+                noisy[1] = n;
+                noisy[13] = !n;
+                create(null, &noisy, &desc, handle);
+                assert_eq!(slot, first, "resource padding must not add a view");
+            }
+            assert_eq!(view(handle), Some(View::Placed(unordered, resource, desc)));
+            for field in [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] {
+                let mut other = resource;
+                other[field] ^= 1;
+                create(null, &other, &desc, handle);
+                assert_ne!(slot, first, "resource field {field} must distinguish views");
+            }
+        }
+    }
+
+    #[test]
+    fn placed_views_ignore_unused_description_words() {
+        let null = std::ptr::null();
+        let mut slot = [0u32; 8];
+        let handle = slot.as_mut_ptr() as u64;
+        let resource = [1, 0, 0, 0, 0x4000, 0, 1, 0x10001, 0, 1, 0, 1, 0, 0];
+        let srv = [0, 1, 0x1688, 0, 16, 0, 64, 16, 0, 0, 0x1000, 6, 7, 8, 9, 10];
+        let uav = [0, 1, 16, 0, 64, 16, 0, 0, 0, 0, 0x1000, 6, 7, 8, 9, 10];
+        for (unordered, create, desc, unused, used) in [
+            (
+                false,
+                create_placed_srv as extern "system" fn(_, _, _, _),
+                srv,
+                &[3usize, 9][..],
+                &[0usize, 1, 2, 4, 5, 6, 7, 8][..],
+            ),
+            (
+                true,
+                create_placed_uav,
+                uav,
+                &[9][..],
+                &[0, 1, 2, 3, 4, 5, 6, 7, 8][..],
+            ),
+        ] {
+            create(null, &resource, &desc, handle);
+            let first = slot;
+            for n in 1..=1024u32 {
+                let mut noisy = desc;
+                for &field in unused {
+                    noisy[field] = n;
+                }
+                create(null, &resource, &noisy, handle);
+                assert_eq!(slot, first, "unused view words must not add a view");
+            }
+            assert_eq!(view(handle), Some(View::Placed(unordered, resource, desc)));
+            for field in used.iter().copied().chain(10..16) {
+                let mut other = desc;
+                other[field] ^= 1;
+                create(null, &resource, &other, handle);
+                assert_ne!(slot, first, "view field {field} must distinguish views");
+            }
+        }
+    }
+
+    #[test]
+    fn placed_texture_views_keep_mips_planes_and_console_fields() {
+        let null = std::ptr::null();
+        let mut slot = [0u32; 8];
+        let handle = slot.as_mut_ptr() as u64;
+        let resource = [3, 0, 0, 0, 256, 0, 128, 0x80001, 28, 1, 0, 0, 0, 0];
+        // Texture2D SRV: MostDetailedMip, MipLevels, PlaneSlice and
+        // ResourceMinLODClamp are words 4..8; words 8 and 9 are unused.
+        let srv = [
+            28,
+            4,
+            0x1688,
+            0,
+            2,
+            4,
+            1,
+            1.5f32.to_bits(),
+            0,
+            0,
+            0x2000,
+            6,
+            1,
+            2,
+            3,
+            4,
+        ];
+        // Texture2D UAV: MipSlice and PlaneSlice occupy words 2 and 3.
+        let uav = [28, 4, 2, 1, 0, 0, 0, 0, 0, 0, 0x2000, 6, 1, 2, 3, 4];
+        for (unordered, create, desc, unused, used) in [
+            (
+                false,
+                create_placed_srv as extern "system" fn(_, _, _, _),
+                srv,
+                &[3usize, 8, 9][..],
+                &[4usize, 5, 6, 7][..],
+            ),
+            (
+                true,
+                create_placed_uav,
+                uav,
+                &[4, 5, 6, 7, 8, 9][..],
+                &[2, 3][..],
+            ),
+        ] {
+            create(null, &resource, &desc, handle);
+            let first = slot;
+            let mut noisy = desc;
+            for &field in unused {
+                noisy[field] = 0xdead_beef;
+            }
+            create(null, &resource, &noisy, handle);
+            assert_eq!(slot, first);
+            assert_eq!(view(handle), Some(View::Placed(unordered, resource, desc)));
+            for field in used.iter().copied().chain(10..16) {
+                let mut other = desc;
+                other[field] ^= 1;
+                create(null, &resource, &other, handle);
+                assert_ne!(
+                    slot, first,
+                    "mip, plane, LOD, address and console fields remain distinct"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn placed_views_keep_unknown_dimensions_and_unaligned_descriptions() {
+        let null = std::ptr::null();
+        let mut slot = [0u32; 8];
+        let handle = slot.as_mut_ptr() as u64;
+        let resource = [3u32, 0, 0, 0, 8, 0, 8, 0x10001, 28, 1, 0, 0, 0, 0];
+        for (unordered, create, dimensions) in [
+            (
+                false,
+                create_placed_srv as extern "system" fn(_, _, _, _),
+                &[0u32, 12, u32::MAX][..],
+            ),
+            (true, create_placed_uav, &[0u32, 6, 7, 9, u32::MAX][..]),
+        ] {
+            for &dimension in dimensions {
+                let mut desc = std::array::from_fn::<_, 16, _>(|n| 0x7100_0000 + n as u32);
+                desc[1] = dimension;
+                (desc[10], desc[11]) = (0x2000, 6);
+                let mut resource_bytes = [0u8; 57];
+                let mut desc_bytes = [0u8; 65];
+                for (n, word) in resource.iter().enumerate() {
+                    resource_bytes[1 + n * 4..5 + n * 4].copy_from_slice(&word.to_ne_bytes());
+                }
+                for (n, word) in desc.iter().enumerate() {
+                    desc_bytes[1 + n * 4..5 + n * 4].copy_from_slice(&word.to_ne_bytes());
+                }
+                create(
+                    null,
+                    resource_bytes[1..].as_ptr().cast(),
+                    desc_bytes[1..].as_ptr().cast(),
+                    handle,
+                );
+                assert_eq!(view(handle), Some(View::Placed(unordered, resource, desc)));
+            }
+            let before = slot;
+            create(null, null.cast(), std::ptr::null(), handle);
+            assert_eq!(slot, before, "null descriptions leave the slot alone");
+        }
+    }
+
     /// The leak of run 65: a title that writes constant buffer views and
     /// views of placed memory at ever new addresses adds nothing to the
     /// table; one shape stands for all the placed views alike.
@@ -1982,7 +2230,8 @@ mod tests {
         let slots = [0u64; 4];
         let at = slots.as_ptr() as u64;
         // A resource description and a view no other test uses.
-        let resource: [u32; 14] = std::array::from_fn(|k| 0x5ee0_0000 + k as u32);
+        let mut resource: [u32; 14] = std::array::from_fn(|k| 0x5ee0_0000 + k as u32);
+        (resource[1], resource[13]) = (0, 0); // ResourceDesc padding.
         let mut desc: [u32; 16] = std::array::from_fn(|k| 0x7a70_0000 + k as u32);
         let mine = |v: &View| match v {
             View::Constant(address, _) => (0x6_0000_0000..0x6_1000_0000).contains(address),
