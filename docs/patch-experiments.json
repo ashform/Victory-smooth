@@ -425,6 +425,27 @@
       "result": "E:\\GTA6-VIctory-Data\\experiments\\gpu-timing-20261128\\result.json",
       "restoration": "E:\\GTA6-VIctory-Data\\experiments\\gpu-timing-20261128\\restoration.json",
       "capture": "D:\\GTA6-VIctory-Data\\experiments\\gpu-timing-20261128\\diagnostics\\20261128-233103"
+    },
+    {
+      "id": "fork-followup-bottleneck-review-20261128",
+      "status": "reference_only_no_code_imported",
+      "upstream": [
+        "https://github.com/crossducking/RAZDA4A-XEN/commit/77d7fd4421fae07e4ccf49885f3f0f23be536667",
+        "https://github.com/crossducking/RAZDA4A-XEN/commit/25476f329182c7c8e9d23379f1b83032c7634f92",
+        "https://github.com/PastiiJay/klbf-lab/commit/cbce8b4099d4f284c387c26e16d4a88109bf1da6",
+        "https://github.com/crossducking/RAZDA4A-XEN/commit/491bbc7384a370a122bd26b2caa5456c3392fe10",
+        "https://github.com/JMAN730/project-flamingo/commit/1a7aa791600143da61af6bd7f5be8219982f9d31"
+      ],
+      "our_branch": "main",
+      "our_base_revision": "de632f90",
+      "our_runtime_revision": "9ff015f77dbe2be07443794e23a4cf6fbd9c3330",
+      "what_worked": "Refreshed repositories/branches/PR queues and matched five candidates to saved target/sample IDs. Compared relevant local paths and non-mutating applicability; excluded duplicate queue cleanup and inactive/irrelevant mechanisms.",
+      "what_did_not_work_or_remains": "No source build, local runtime patch, gameplay test or FPS improvement. Different-architecture shader fixes are not direct cherry-picks. Focused source scan is not a malware-free audit.",
+      "pc_adaptation": "Keep Ryzen7600/7800XT16/32 baseline, 2 MiB sections/raw twins, safe queue waits, bounded VRAM fallback and existing quality; no larger in-flight cap or external executables.",
+      "next_improvement": "Isolate XEN empty-range guard-lock skips, inspect races, run changed-path alias/mapping checks, then one short relevant normal sample; no full stack import.",
+      "evidence": "E:\\GTA6-VIctory-Data\\reviews\\fork-followup-20261128",
+      "report": "docs/fork-followup-20261128.md",
+      "result": "E:\\GTA6-VIctory-Data\\reviews\\fork-followup-20261128\\review.json"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-28T23:44:04.153755+05:30",
+  "updated_ist": "2026-11-29T00:02:42.259657+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -185,7 +185,13 @@
       "selector": "variants.control.captures.stationary.metrics",
       "capture": "E:\\GTA6-VIctory-Data\\experiments\\combined-20261128\\diagnostics\\20261128-212846",
       "limit": "One fixed-view run; population, weather, run order and time of day were not locked. Timings overlap.",
-      "source_sha256": "a3bb325e6c2064004a32e26c43a6ddacb35e32c95b15f1c8ec522941664ec46c"
+      "source_sha256": "a3bb325e6c2064004a32e26c43a6ddacb35e32c95b15f1c8ec522941664ec46c",
+      "full_capture_context": {
+        "guard_lock_wait_all_threads_ms": 49.028,
+        "window": "Whole 120 s capture, distinct from the selected 30..120 s comparison window",
+        "source": "E:\\GTA6-VIctory-Data\\experiments\\combined-20261128\\diagnostics\\20261128-212846\\summary.json",
+        "limit": "All-thread wait overlaps workers and is not serial frame time."
+      }
     },
     {
       "id": "HOUSE-CTRL-1440",
@@ -408,5 +414,89 @@
   ],
   "review_rule": "For each fork/PR: pin its revision, name a target ID and relevant sample IDs, state the exact mechanism and AMD/32 GiB adaptation, inspect the diff/dependencies, then choose the smallest useful check. A remote FPS/memory claim alone is not evidence for this PC.",
   "maintenance": "Read target/latest indexes first, then only relevant samples and ledger entries. Append compact new observations after meaningful captures, reviews, fixes or regressions; retain source/hash/settings/scene/window/method/limits. Never overwrite old contradictory evidence. Refresh the desktop summary using Update-Project-Guide.ps1.",
-  "cost_policy": "Reuse existing measurements and do not repeat known no-gain experiments without a changed hypothesis. Keep necessary build/changed-path checks, save backups and rollback. Default to one short relevant scene; longer routes/repeats only for streaming/lifetime issues, meaningful uncertainty, or a justified FPS claim. No new gameplay test for this documentation change."
+  "cost_policy": "Reuse existing measurements and do not repeat known no-gain experiments without a changed hypothesis. Keep necessary build/changed-path checks, save backups and rollback. Default to one short relevant scene; longer routes/repeats only for streaming/lifetime issues, meaningful uncertainty, or a justified FPS claim. No new gameplay test for this documentation change.",
+  "review_candidates": [
+    {
+      "id": "xen-empty-guard-lock",
+      "priority": "first-performance",
+      "upstream": "https://github.com/crossducking/RAZDA4A-XEN/commit/77d7fd4421fae07e4ccf49885f3f0f23be536667",
+      "revision": "77d7fd4421fae07e4ccf49885f3f0f23be536667",
+      "target": "cpu-prepare-record",
+      "samples": [
+        "STREET-CTRL-1440",
+        "DRIVE-TOUR-1440"
+      ],
+      "status": "reference_only_not_imported",
+      "verdict": "Avoid exclusive GUARDS locks when allocation/write notifications touch no relevant blocks. Our older code remains; benefit unmeasured.",
+      "pc_adaptation": "Keep SeqCst publication, alias/remap ordering, actual guarded writes and descriptor notifications. Test changed paths and actual skipped-call usage. About 49 ms all-thread guard wait is not serial frame-time saving."
+    },
+    {
+      "id": "xen-mip-clamp",
+      "priority": "first-graphics-correctness",
+      "upstream": "https://github.com/crossducking/RAZDA4A-XEN/commit/25476f329182c7c8e9d23379f1b83032c7634f92",
+      "revision": "25476f329182c7c8e9d23379f1b83032c7634f92",
+      "target": "graphics-views",
+      "samples": [
+        "GUNSHOP-TOUR-1440",
+        "JEWELLERY-TOUR-1440"
+      ],
+      "status": "reference_only_not_imported",
+      "verdict": "Preserve ResourceMinLODClamp when moving tiled views. Our code still subtracts it; no prior artifact traced to this.",
+      "pc_adaptation": "Port tiles.rs only: our queue already returns split-table slots. Check nonzero-clamp 2D/array views, keep quality/settings unchanged; no FPS claim."
+    },
+    {
+      "id": "klbf-rebar-upload",
+      "priority": "second-performance",
+      "upstream": "https://github.com/PastiiJay/klbf-lab/commit/cbce8b4099d4f284c387c26e16d4a88109bf1da6",
+      "revision": "cbce8b4099d4f284c387c26e16d4a88109bf1da6",
+      "target": "memory-retention-streaming",
+      "samples": [
+        "STREET-CTRL-1440",
+        "HOUSE-CTRL-1440"
+      ],
+      "status": "reference_only_not_imported",
+      "verdict": "Optional mapped GPU-upload attempt may avoid GPU bus reads. Our helpers exist but the attempt is absent; actual support/benefit unverified.",
+      "pc_adaptation": "Opt-in, at most 32 MiB per upload, under 80% reported VRAM budget, ordinary-upload fallback. About 11.9 GiB dedicated use may often force fallback; never force allocations. Verify actual usage before benchmarking."
+    },
+    {
+      "id": "xen-srv-ready-cache",
+      "priority": "medium-follow-up",
+      "upstream": "https://github.com/crossducking/RAZDA4A-XEN/commit/491bbc7384a370a122bd26b2caa5456c3392fe10",
+      "revision": "491bbc7384a370a122bd26b2caa5456c3392fe10",
+      "target": "cpu-prepare-record",
+      "samples": [
+        "STREET-CTRL-1440",
+        "STREET-DESCRIPTOR-AB"
+      ],
+      "status": "reference_only_not_imported",
+      "verdict": "Reuses SRV/readability preparation across read-only transitions; relevant to high-draw recording, larger correctness surface than empty-lock skips.",
+      "pc_adaptation": "Review invalidation for descriptor generation, CPU writes, remap/eviction, list reset, depth state and GPU writes; keep raw twins and completed-fence resource retirement."
+    },
+    {
+      "id": "flamingo-lazy-back",
+      "priority": "large-longer-term",
+      "upstream": "https://github.com/JMAN730/project-flamingo/commit/1a7aa791600143da61af6bd7f5be8219982f9d31",
+      "revision": "1a7aa791600143da61af6bd7f5be8219982f9d31",
+      "target": "readback-snapshot",
+      "samples": [
+        "STREET-CTRL-1440",
+        "BALCONY-GPU-DIAG"
+      ],
+      "status": "reference_only_not_imported",
+      "verdict": "Largest readback hypothesis, unchanged reference. Normal about 16 ms copy-back is a lead; avoidability and critical-path saving unproven.",
+      "pc_adaptation": "Not drop-in: cover every alias, CPU/internal reader, fault, kernel write, remap/free and queue lifetime. Bounded scratch on 32 GiB RAM / 16 GiB VRAM, eager fallback. Never treat diagnostic 44 ms as predicted savings."
+    }
+  ],
+  "latest_fork_review": {
+    "report": "docs/fork-followup-20261128.md",
+    "evidence": "E:\\GTA6-VIctory-Data\\reviews\\fork-followup-20261128\\review.json",
+    "updated_ist": "2026-11-29T00:02:42.259657+05:30"
+  },
+  "review_history": [
+    {
+      "updated_ist": "2026-11-29T00:02:42.259657+05:30",
+      "report": "docs/fork-followup-20261128.md",
+      "runtime_imported": false
+    }
+  ]
 }

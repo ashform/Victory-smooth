@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-28T23:44:04.153755+05:30",
+  "updated": "2026-11-29T00:02:42.259657+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -47,18 +47,17 @@
   "issues": [
     "Low FPS remains the biggest problem. CPU recording/preparation, buffer snapshots/readback and GPU work overlap; no exclusive bottleneck is proven by 100% GPU utilization.",
     "Older intermittent cutscene/interior shader artifacts and some foliage flicker may remain. Tree raw-view repair improved appearance; 1440p HUD sizing/overlap is fixed. Correct-looking current shops do not establish every scene is fixed.",
-    "Some draws still drop without host pipelines, even after shader caches warm. These counters are separate from a crash and may help reproduce remaining visual issues.",
+    "Dropped-work counters include disabled RT structure-builder stages (about 319/frame in the intrusive balcony run) with zero pipeline compilation wait. Distinguish feature gaps from cache warm-up; no earlier artifact was attributed to a specific skipped stage.",
     "Memory pressure remains: private commitment was around 28-29 GiB after driving/interiors. Lower resident RAM in one combined test did not prove lower allocations. Pagefile/VRAM changes are not an established FPS fix.",
     "Missing phone-call speaker voice was reported earlier; a targeted DSP/audio fix remains unverified.",
     "E: is nearly full. Tools and preserved executables remain there; compiler output, new manual build snapshots, save backups, cache and TEMP use D:. No new tools are installed on C:."
   ],
   "promising": [
-    "Measure actual GPU pass times and CPU/GPU dependencies to target a larger frame-time cost. Submission-wait counters are not full GPU timings.",
-    "Biskwit/VIctory-reloaded: large watched XMem allocations and single-view fault handling. First confirm significant untracked-copy/guard cost in the target scene; preserve alias and retirement correctness.",
-    "JMAN730/project-flamingo: demand-driven readback could reduce unnecessary GPU-to-CPU copies. This is a larger, unported change with fault/alias/queue-order dependencies.",
-    "XEN/Skornuta: completed-list reuse, shared prelude pooling and texture-pool packing remain references; their memory claims use different machines/settings.",
-    "VIctory-Lite mip-span/reserved-pool corrections and Vice-Tay DSP convolution are specific visual/audio leads. Reproduce a matching symptom before importing.",
-    "RDNA descriptor batching is now merged as CPU efficiency work. Further grouped locks/SRV caching are separate changes; do not attribute the synthetic 2.7-3.3x copy ratio to game FPS."
+    "first-performance: Avoid exclusive GUARDS locks when allocation/write notifications touch no relevant blocks. Our older code remains; benefit unmeasured. Keep SeqCst publication, alias/remap ordering, actual guarded writes and descriptor notifications. Test changed paths and actual skipped-call usage. About 49 ms all-thread guard wait is not serial frame-time saving.",
+    "first-graphics-correctness: Preserve ResourceMinLODClamp when moving tiled views. Our code still subtracts it; no prior artifact traced to this. Port tiles.rs only: our queue already returns split-table slots. Check nonzero-clamp 2D/array views, keep quality/settings unchanged; no FPS claim.",
+    "second-performance: Optional mapped GPU-upload attempt may avoid GPU bus reads. Our helpers exist but the attempt is absent; actual support/benefit unverified. Opt-in, at most 32 MiB per upload, under 80% reported VRAM budget, ordinary-upload fallback. About 11.9 GiB dedicated use may often force fallback; never force allocations. Verify actual usage before benchmarking.",
+    "medium-follow-up: Reuses SRV/readability preparation across read-only transitions; relevant to high-draw recording, larger correctness surface than empty-lock skips. Review invalidation for descriptor generation, CPU writes, remap/eviction, list reset, depth state and GPU writes; keep raw twins and completed-fence resource retirement.",
+    "large-longer-term: Largest readback hypothesis, unchanged reference. Normal about 16 ms copy-back is a lead; avoidability and critical-path saving unproven. Not drop-in: cover every alias, CPU/internal reader, fault, kernel write, remap/free and queue lifetime. Bounded scratch on 32 GiB RAM / 16 GiB VRAM, eager fallback. Never treat diagnostic 44 ms as predicted savings."
   ],
   "branches": [
     {
@@ -137,6 +136,12 @@
     "source": "docs/bottleneck-samples.json",
     "desktop_guide_name": "VIctory Bottleneck Samples.txt",
     "normal_performance_only": "Use normal_baseline_by_scene; latest_by_scene can point to intrusive diagnostics.",
-    "maintenance": "Read relevant target/sample IDs before fork/PR review; append new evidence and refresh the guide."
+    "maintenance": "Read relevant target/sample IDs before fork/PR review; append new evidence and refresh the guide.",
+    "latest_review": "docs/fork-followup-20261128.md"
+  },
+  "latest_fork_review": {
+    "report": "docs/fork-followup-20261128.md",
+    "evidence": "E:\\GTA6-VIctory-Data\\reviews\\fork-followup-20261128\\review.json",
+    "updated_ist": "2026-11-29T00:02:42.259657+05:30"
   }
 }

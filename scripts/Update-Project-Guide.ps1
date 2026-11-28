@@ -59,6 +59,13 @@ if (Test-Path -LiteralPath $catalogFile) {
             '  Relevant code: ' + $target.fork_match
             '  Samples: ' + ($target.samples -join ', ')
         }
+        if ($catalog.PSObject.Properties.Name -contains 'review_candidates') {
+            ''; 'LATEST FORK CANDIDATES (reference only until implemented and checked)'
+            foreach ($candidate in $catalog.review_candidates) {
+                "[$($candidate.id)] $($candidate.priority): $($candidate.verdict)"
+                '  Source: ' + $candidate.upstream
+            }
+        }
         ''; 'NORMAL BASELINES (latest diagnostic is not automatically a baseline)'
         foreach ($item in $catalog.normal_baseline_by_scene.PSObject.Properties) { "* $($item.Name): $($item.Value)" }
         ''; 'RUN CONTEXTS'
