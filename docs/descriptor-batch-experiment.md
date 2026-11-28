@@ -109,8 +109,62 @@ using the existing warm cache and runtime TEMP there. This keeps the executable,
 tools and logs on E: with space left for evidence. Original canonical saves,
 confirmed executable and profile remain intact.
 
-Status: validated and launched for the requested stationary comparison;
-awaiting the user's street-ready marker. No FPS benefit or memory saving
-claimed. Capture/comparison and any later restoration are recorded in the
-experiment directory, with runtime source identity pinned independently of
-documentation-only commits.
+## Stationary gameplay result
+
+The user confirmed being on the street and was asked to hold the camera and
+character still with the game visible. The 180-second capture began at 22:27
+IST. Six complete 25-second phases wholly inside the marked capture were used,
+with each phase's first second excluded by the existing runtime logger.
+
+| Mode | Complete phases | Measured frames | Frame-weighted mean | FPS from mean | Mean draws |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Immediate copies | 3 | 804 | 89.664 ms | 11.153 | 9,260.16 |
+| Batched copies | 3 | 810 | 88.963 ms | 11.241 | 9,242.81 |
+
+The difference is +0.088 FPS (+0.79%) with 0.19% fewer draws in the on phases.
+Phase means overlap: 89.0-90.0 ms off and 88.4-89.7 ms on. This establishes
+neither a meaningful FPS gain nor a regression. A stationary street sample does
+not cover driving, interiors, cutscenes or long-run stability. The user reported
+no new graphical problems at the end. The bounded capture contained zero error
+matches, zero shader-error matches and zero counter-error samples; existing
+dropped-pipeline counters remain and this is not proof of complete rendering.
+
+Activity confirms the optimized path was used. Eleven diagnostic intervals
+wholly away from phase boundaries averaged 159,207 affected cached descriptors
+in 7,773 host API calls per frame, about 20.5 descriptors per call. Other kinds
+of descriptor creation/copying are not counted by this new line. Fewer API calls
+do not directly predict a lower frame time.
+
+Separate diagnostic windows away from phase boundaries reported 229.55 ms off
+versus 217.12 ms on summed across recording threads (10/11 windows). Submit
+preparation intervals were about 48.72/48.31 ms; snapshot and relay-copy-back
+work remained. These are interval means with overlap/all-thread accounting,
+not exclusive time saved from the frame's critical path. The primary comparison
+above uses frame-weighted phase summaries, not these diagnostic-window means.
+Batching reduces one class of CPU work; this sample does not identify the
+exclusive remaining bottleneck. GPU pass timings and stage dependencies are
+more useful next measurements before choosing another larger change.
+
+Both A/B modes retain the bounded scratch and helper scaffolding. No RAM/VRAM
+saving was measured, and this same-binary comparison does not measure dormant
+code overhead against the original executable. Traffic, world time, animation
+and work crossing phase boundaries can affect a small difference. Per-phase
+median/p90 values are retained separately and are not pooled frame percentiles.
+
+Evidence: `comparison.json`, `prepare-work.json`, `result.json`, ready/close
+user reports and the raw capture under
+`E:/GTA6-VIctory-Data/experiments/descriptor-batch`. Keep the branch optional,
+off by default and separate from main. Native correctness and CPU API savings
+are useful results; gameplay FPS benefit remains unconfirmed.
+
+## Restoration
+
+The user closed the test normally and requested restoration. The confirmed
+E1BFA15A native-1440p tree/HUD executable was relaunched at 22:31 IST with PID
+23160, without comparison flags. Latest test saves (27 files) were verified and
+carried over; canonical originals were retained at
+`E:/GTA6-VIctory-Data/experiments/resolution-1440p/data-before-descriptor-batch-20261128-223143-052`.
+The D: seed and isolated test saves, both executables and original E: cache
+remain preserved. `restoration.json` retains the original/carried inventories
+and profile/launch backups. Cache/TEMP remain on D: while E: is nearly full;
+graphics settings and the confirmed executable are unchanged.
