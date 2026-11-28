@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T00:24:38.946051+05:30",
+  "updated": "2026-11-29T00:37:07.982932+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -50,7 +50,7 @@
     "Dropped-work counters include disabled RT structure-builder stages (about 319/frame in the intrusive balcony run) with zero pipeline compilation wait. Distinguish feature gaps from cache warm-up; no earlier artifact was attributed to a specific skipped stage.",
     "Memory pressure remains: private commitment was around 28-29 GiB after driving/interiors. Lower resident RAM in one combined test did not prove lower allocations. Pagefile/VRAM changes are not an established FPS fix.",
     "Missing phone-call speaker voice was reported earlier; a targeted DSP/audio fix remains unverified.",
-    "E: is nearly full. Tools and preserved executables remain there; compiler output, new manual build snapshots, save backups, cache and TEMP use D:. No new tools are installed on C:."
+    "E: has about 29 GiB free after old compiler-cache cleanup. Keep using the warmed D: build cache and existing E: tools; older E: target helpers regenerate deleted intermediates."
   ],
   "promising": [
     "Next scoped performance candidate: verify bounded ReBAR/GPU_UPLOAD support and actual use before testing. Empty guard notifications were inactive in the sampled drive and remain off/unmerged; no FPS gain.",
@@ -153,5 +153,15 @@
     "report": "docs/fork-followup-20261128.md",
     "evidence": "E:\\GTA6-VIctory-Data\\reviews\\fork-followup-20261128\\review.json",
     "updated_ist": "2026-11-29T00:02:42.259657+05:30"
+  },
+  "storage_maintenance": {
+    "date": "2026-11-29",
+    "summary": "E: cleanup reclaimed 28.91 GiB; 28.98 GiB free at verification. Removed old compiler intermediates only; games/saves, published EXEs/DLLs, tools and shader caches preserved. Main/Confirmed imports passed.",
+    "report": "docs/e-drive-cleanup-20261129.md",
+    "evidence": "D:/GTA6-VIctory-Data/maintenance/e-drive-cleanup-20261129",
+    "reclaimed_bytes": 31046897664,
+    "free_e_bytes_at_verification": 31122112512,
+    "protected_files_verified": 243,
+    "active_compiler_cache_preserved": "D:/GTA6-xbox/target/refresh-summary-build"
   }
 }

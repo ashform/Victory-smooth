@@ -34,8 +34,10 @@ fixes, save/log locations and simple build/run instructions. User-facing local
 launch/build helpers are preserved under `E:/GTA6-VIctory-Data/launchers` so a
 source rollback cannot remove them. Keep original saves/executables and verified
 backup behavior. Main's local launcher enables the merged descriptor batching;
-Confirmed selects the broader-tested fallback. New build snapshots, compiler
-output, save backups and TEMP use D: while E: is nearly full; tools stay on E:.
+Confirmed selects the broader-tested fallback. Build snapshots, compiler output,
+save backups and TEMP currently use D:. Reuse that warmed compiler cache rather
+than relocate it just because E: has space again; tools stay on E:. The dated
+storage cleanup record in `docs/project-state.json` tracks current headroom.
 
 # Bottleneck evidence and efficient work
 

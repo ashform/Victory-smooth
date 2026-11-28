@@ -193,6 +193,12 @@ Line 'A loading/black screen can appear while the game loads resources. The wind
 Line 'A loader/import CHECK loads and verifies the modules without starting gameplay. An executing launch starts the game.'
 Line 'Normal launch uses your existing canonical saves. Confirmed fallback changes the compatibility executable, not your game progress.'
 Heading 'FILES, SAVES AND LOGS'
+if ($state.PSObject.Properties.Name -contains 'storage_maintenance') {
+    Line $state.storage_maintenance.summary
+    Line ('Cleanup report: ' + (Join-Path $RepoPath $state.storage_maintenance.report))
+    Line 'Old E: compiler intermediates can be regenerated. Published runtime executables and the warmed D: compiler cache remain available.'
+    Line ''
+}
 Line "Runtime profile: $($state.runtime_profile)"
 Line "Current saves: $($state.canonical_saves)"
 Line "New launcher save backups: $($state.save_backups)"
