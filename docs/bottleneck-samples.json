@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-29T01:11:33.496978+05:30",
+  "updated_ist": "2026-11-29T01:25:11.592884+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -86,7 +86,8 @@
       "samples": [
         "BALCONY-GPU-DIAG"
       ],
-      "fork_match": "RT acceleration-structure builder/address mapping. Enabling missing work can add GPU cost; skipped stages do not imply pipeline compilation stalls."
+      "fork_match": "Native DXR host-AS + shader RayQuery lifting lead at maren-halv/VIctory-Fast 2472db10; compute fallback reference DexNom 4ad86927. Both research only. Disabled work is a graphics feature gap, not demonstrated FPS saving or cause of every artifact.",
+      "latest_review": "docs/rt-research-20261129.md"
     },
     {
       "id": "diagnostic-overhead",
@@ -560,6 +561,14 @@
         "STREET-REBAR-ON-20261129"
       ],
       "source": "E:\\GTA6-VIctory-Data\\experiments\\rebar-upload-20261129\\result.json"
+    },
+    {
+      "patch_id": "rt-native-dxr-research-20261129",
+      "verdict": "Research only tonight. Preserve Main and saves. Prefer isolated native-DXR investigation over whole-base replacement; review cache PR #2, capability and resource-lifetime closure before implementation. No local FPS/visual gain claimed.",
+      "samples": [
+        "BALCONY-GPU-DIAG"
+      ],
+      "source": "E:\\GTA6-VIctory-Data\\reviews\\ray-tracing-20261129\\review.json"
     }
   ],
   "review_rule": "For each fork/PR: pin its revision, name a target ID and relevant sample IDs, state the exact mechanism and AMD/32 GiB adaptation, inspect the diff/dependencies, then choose the smallest useful check. A remote FPS/memory claim alone is not evidence for this PC.",
@@ -646,18 +655,53 @@
       "status": "reference_only_not_imported",
       "verdict": "Largest readback hypothesis, unchanged reference. Normal about 16 ms copy-back is a lead; avoidability and critical-path saving unproven.",
       "pc_adaptation": "Not drop-in: cover every alias, CPU/internal reader, fault, kernel write, remap/free and queue lifetime. Bounded scratch on 32 GiB RAM / 16 GiB VRAM, eager fallback. Never treat diagnostic 44 ms as predicted savings."
+    },
+    {
+      "id": "rt-native-dxr-20261129",
+      "upstream": "https://github.com/maren-halv/VIctory-Fast/commit/2472db10a6e18c736b69ece5e2135f210aaf6abc",
+      "revision": "2472db10a6e18c736b69ece5e2135f210aaf6abc",
+      "target": "rt-builder-missing",
+      "samples": [
+        "BALCONY-GPU-DIAG"
+      ],
+      "status": "reference_only_large_port_no_local_test",
+      "verdict": "Best native-DXR source lead: HLE builder, static/dynamic host structures and DXIL RayQuery lifting are coupled; different RDNA4/FSR author benchmarks do not predict our FPS. Not a small cherry-pick.",
+      "pc_adaptation": "7600/7800XT16/32: actual DXR/SM capability probe, retain Main HUD/tree fixes, bounded VRAM/scratch, fence retirement, isolated saves/cache; do not inherit unrelated RDNA4/FSR/8-way settings. Review cache PR #2 and exact dependency closure before porting.",
+      "priority": "optional_graphics_feature_large_port",
+      "report": "docs/rt-research-20261129.md"
+    },
+    {
+      "id": "rt-raytime-reference-20261129",
+      "upstream": "https://github.com/DexNom/VIctory/commit/4ad869278a348826516e9c3255ff3fd5a947c7c7",
+      "revision": "4ad869278a348826516e9c3255ff3fd5a947c7c7",
+      "target": "rt-builder-missing",
+      "samples": [
+        "BALCONY-GPU-DIAG"
+      ],
+      "status": "reference_only_not_base_replacement",
+      "verdict": "Compute builder/traversal and write-tracking reference. Author RT benchmark 969 ms/1.03 FPS on 7900 XTX; 64 GB README test rig. No predicted gain or complete visual correctness on our PC.",
+      "pc_adaptation": "Review individual RT-write/addressing fixes if using compute fallback; static-only tracing omits dynamic-object effects. Preserve normal preset and local memory limits.",
+      "priority": "secondary_compute_rt_reference",
+      "report": "docs/rt-research-20261129.md"
     }
   ],
   "latest_fork_review": {
-    "report": "docs/fork-followup-20261128.md",
-    "evidence": "E:\\GTA6-VIctory-Data\\reviews\\fork-followup-20261128\\review.json",
-    "updated_ist": "2026-11-29T00:02:42.259657+05:30"
+    "report": "docs/rt-research-20261129.md",
+    "evidence": "E:\\GTA6-VIctory-Data\\reviews\\ray-tracing-20261129\\review.json",
+    "updated_ist": "2026-11-29T01:25:11.592884+05:30"
   },
   "review_history": [
     {
       "updated_ist": "2026-11-29T00:02:42.259657+05:30",
       "report": "docs/fork-followup-20261128.md",
       "runtime_imported": false
+    },
+    {
+      "report": "docs/rt-research-20261129.md",
+      "evidence": "E:\\GTA6-VIctory-Data\\reviews\\ray-tracing-20261129\\review.json",
+      "updated_ist": "2026-11-29T01:25:11.592884+05:30",
+      "runtime_imported": false,
+      "new_gameplay_samples": false
     }
   ],
   "device_capabilities": {

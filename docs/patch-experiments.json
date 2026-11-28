@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-28",
+  "updated": "2026-11-29T01:25:11.592884+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -488,6 +488,40 @@
       "result": "E:\\GTA6-VIctory-Data\\experiments\\rebar-upload-20261129\\result.json",
       "comparison": "E:\\GTA6-VIctory-Data\\experiments\\rebar-upload-20261129\\comparison.json",
       "restoration": "E:\\GTA6-VIctory-Data\\experiments\\rebar-upload-20261129\\restoration.json"
+    },
+    {
+      "id": "rt-native-dxr-20261129",
+      "upstream": "https://github.com/maren-halv/VIctory-Fast/commit/2472db10a6e18c736b69ece5e2135f210aaf6abc",
+      "upstream_revision": "2472db10a6e18c736b69ece5e2135f210aaf6abc",
+      "our_branch": "main (research only; experimental branch not created)",
+      "our_base_revision": "d1e80b88bc2de6cc5022f70db3127798437301c4",
+      "status": "reference_only_large_port_no_local_test",
+      "what_worked": "Best native-DXR source lead: HLE builder, static/dynamic host structures and DXIL RayQuery lifting are coupled; different RDNA4/FSR author benchmarks do not predict our FPS. Not a small cherry-pick.",
+      "what_did_not_work_or_remains": "No local RT gameplay/build/visual/FPS result. Foreign source inspection is partial; native DXR needs coupled HLE/shader/descriptor/submission integration and cache correctness. Main unchanged.",
+      "pc_adaptation": "7600/7800XT16/32: actual DXR/SM capability probe, retain Main HUD/tree fixes, bounded VRAM/scratch, fence retirement, isolated saves/cache; do not inherit unrelated RDNA4/FSR/8-way settings. Review cache PR #2 and exact dependency closure before porting.",
+      "next_improvement": "Morning: review dependency boundary and capability support; keep Main, create isolated opt-in branch only after review, then smallest meaningful lighting/correctness sample.",
+      "evidence": "E:\\GTA6-VIctory-Data\\reviews\\ray-tracing-20261129\\review.json",
+      "report": "docs/rt-research-20261129.md",
+      "related_pr": {
+        "url": "https://github.com/maren-halv/VIctory-Fast/pull/2",
+        "head": "3e4f59bd4903fce610097f46296c1bd7b8429060",
+        "state": "open_at_review",
+        "finding": "Effective native RT TWO_PASS lowering option missing from current cache-key switch list. PR adds key and disk-cache regression; no local tests run."
+      }
+    },
+    {
+      "id": "rt-raytime-reference-20261129",
+      "upstream": "https://github.com/DexNom/VIctory/commit/4ad869278a348826516e9c3255ff3fd5a947c7c7",
+      "upstream_revision": "4ad869278a348826516e9c3255ff3fd5a947c7c7",
+      "our_branch": "main (research only; experimental branch not created)",
+      "our_base_revision": "d1e80b88bc2de6cc5022f70db3127798437301c4",
+      "status": "reference_only_not_base_replacement",
+      "what_worked": "Compute builder/traversal and write-tracking reference. Author RT benchmark 969 ms/1.03 FPS on 7900 XTX; 64 GB README test rig. No predicted gain or complete visual correctness on our PC.",
+      "what_did_not_work_or_remains": "No local RT gameplay/build/visual/FPS result. Foreign source inspection is partial; native DXR needs coupled HLE/shader/descriptor/submission integration and cache correctness. Main unchanged.",
+      "pc_adaptation": "Review individual RT-write/addressing fixes if using compute fallback; static-only tracing omits dynamic-object effects. Preserve normal preset and local memory limits.",
+      "next_improvement": "Morning: review dependency boundary and capability support; keep Main, create isolated opt-in branch only after review, then smallest meaningful lighting/correctness sample.",
+      "evidence": "E:\\GTA6-VIctory-Data\\reviews\\ray-tracing-20261129\\review.json",
+      "report": "docs/rt-research-20261129.md"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"

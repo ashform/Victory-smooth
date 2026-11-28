@@ -1,5 +1,11 @@
 # Ray tracing in this fork: what the title does and what has been built
 
+Current local research, 29 November 2026: Main still leaves the builder off.
+[The native-DXR candidate review](rt-research-20261129.md) describes another
+fork's newer approach, exact source pins and limitations. The dated observations
+below describe the inherited compute implementation; they are not new tests on
+our PC or a verdict on that other implementation.
+
 Status, 2026-11-25, midday: **with `VICTORY_BVH_BUILDER=1` rooms get their
 indirect light** (runs light-10, light-11, n19), for some 40 ms more of the
 card's time a frame (the dorm: 75 of 90 ms busy against 34 of 64). Off by

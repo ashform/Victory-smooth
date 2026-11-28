@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T01:11:33.496978+05:30",
+  "updated": "2026-11-29T01:25:11.592884+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -56,7 +56,8 @@
     "Investigate retained local VRAM/resource pooling: bounded ReBAR support works on this GPU, but its 80% admission gate closed at the matched street. Review lifetimes/packing and reasoned headroom before another upload FPS test; no current gain established.",
     "first-graphics-correctness: Preserve ResourceMinLODClamp when moving tiled views. Our code still subtracts it; no prior artifact traced to this. Port tiles.rs only: our queue already returns split-table slots. Check nonzero-clamp 2D/array views, keep quality/settings unchanged; no FPS claim.",
     "medium-follow-up: Reuses SRV/readability preparation across read-only transitions; relevant to high-draw recording, larger correctness surface than empty-lock skips. Review invalidation for descriptor generation, CPU writes, remap/eviction, list reset, depth state and GPU writes; keep raw twins and completed-fence resource retirement.",
-    "large-longer-term: Largest readback hypothesis, unchanged reference. Normal about 16 ms copy-back is a lead; avoidability and critical-path saving unproven. Not drop-in: cover every alias, CPU/internal reader, fault, kernel write, remap/free and queue lifetime. Bounded scratch on 32 GiB RAM / 16 GiB VRAM, eager fallback. Never treat diagnostic 44 ms as predicted savings."
+    "large-longer-term: Largest readback hypothesis, unchanged reference. Normal about 16 ms copy-back is a lead; avoidability and critical-path saving unproven. Not drop-in: cover every alias, CPU/internal reader, fault, kernel write, remap/free and queue lifetime. Bounded scratch on 32 GiB RAM / 16 GiB VRAM, eager fallback. Never treat diagnostic 44 ms as predicted savings.",
+    "Optional ray-tracing research: maren-halv/VIctory-Fast 2472db10 has native DXR host structures + RayQuery lifting; coupled large port, review open cache PR #2 first. Keep Main, probe actual adapter support, isolated cache/saves and bounded 16 GiB VRAM. Foreign 9070 XT/FSR FPS is not ours. See docs/rt-research-20261129.md; no runtime changed."
   ],
   "branches": [
     {
@@ -159,9 +160,9 @@
     "latest_review": "docs/fork-followup-20261128.md"
   },
   "latest_fork_review": {
-    "report": "docs/fork-followup-20261128.md",
-    "evidence": "E:\\GTA6-VIctory-Data\\reviews\\fork-followup-20261128\\review.json",
-    "updated_ist": "2026-11-29T00:02:42.259657+05:30"
+    "report": "docs/rt-research-20261129.md",
+    "evidence": "E:\\GTA6-VIctory-Data\\reviews\\ray-tracing-20261129\\review.json",
+    "updated_ist": "2026-11-29T01:25:11.592884+05:30"
   },
   "storage_maintenance": {
     "date": "2026-11-29",
