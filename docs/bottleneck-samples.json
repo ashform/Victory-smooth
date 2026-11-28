@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-29T00:02:42.259657+05:30",
+  "updated_ist": "2026-11-29T00:24:38.946051+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -18,7 +18,7 @@
   "latest_by_scene": {
     "stationary-street": "STREET-DESCRIPTOR-AB",
     "house": "HOUSE-CTRL-1440",
-    "driving": "DRIVE-TOUR-1440",
+    "driving": "DRIVE-EMPTY-GUARD-ON-20261129",
     "shop": "GUNSHOP-TOUR-1440",
     "outside-recovery": "OUTSIDE-CTRL-1440",
     "balcony": "BALCONY-GPU-DIAG"
@@ -40,7 +40,8 @@
       "status": "normal cost measured; exclusive critical path unproven",
       "samples": [
         "STREET-CTRL-1440",
-        "STREET-DESCRIPTOR-AB"
+        "STREET-DESCRIPTOR-AB",
+        "DRIVE-EMPTY-GUARD-ON-20261129"
       ],
       "fork_match": "Submission preparation, refresh planning, command recording, descriptor copies/locks. Avoid more tiny lookup changes without a larger measured mechanism."
     },
@@ -154,6 +155,19 @@
       "context": "Intrusive GPU timing serializes lists, disables normal late/relay scheduling, and enables full command markers. Never rank normal performance using this run.",
       "launch": "D:\\GTA6-VIctory-Data\\experiments\\gpu-timing-20261128\\diagnostics\\20261128-233103\\launch.json",
       "settings_sha256": "9466078567ed5f3b13dd69b122f7060966aa6ca7104518e0391ff0a7692ca5e6"
+    },
+    {
+      "id": "empty-guard-drive-1440-20261129",
+      "branch": "codex/perf-empty-guard-lock-20261129",
+      "runtime_commit": "e2fa42b0f333a484fb841afc9fc63d75a565ce6f",
+      "exe_sha256": "B081437B7AA691693BDAB7C1C4FFAEF90A6CA22BC6B5B109B8442FC6822E55FF",
+      "console": "series-x",
+      "output": "2560x1440",
+      "dred": "light",
+      "gpu_timing": null,
+      "context": "Opt-in empty-guard patch enabled; one moving-route activity check, no matching control.",
+      "launch": "D:\\GTA6-VIctory-Data\\experiments\\empty-guard-20261129\\diagnostics\\20261129-001933\\launch.json",
+      "settings_sha256": "f84bba1587731ac2cbb5537ddc0e63d733a8fb2a0d8834001d12e66dd7d58430"
     }
   ],
   "samples": [
@@ -364,6 +378,26 @@
       "capture": "D:\\GTA6-VIctory-Data\\experiments\\gpu-timing-20261128\\diagnostics\\20261128-233103",
       "limit": "All-thread totals overlap. List wall includes queue/fence overhead; command timestamps capped at 4096/list. About 44 ms diagnostic copy-back is not normal copy-back cost or recoverable FPS.",
       "source_sha256": "3a1d040143094cfae58a164a31ac771b5e5d0e0d430a6a676116db21402bb222"
+    },
+    {
+      "id": "DRIVE-EMPTY-GUARD-ON-20261129",
+      "run": "empty-guard-drive-1440-20261129",
+      "scene": "driving",
+      "quality": "normal-route-activity-check-not-comparison",
+      "window": "60.046 s; 12 process samples / 12 renderer frame intervals",
+      "metrics": {
+        "frame_ms": 101.317,
+        "prepare_ms": 60.125,
+        "relay_copyback_ms": 20.417,
+        "draws": 10005.333,
+        "fps_from_mean_interval_ms": 9.87
+      },
+      "visual": "User reported no new graphical problems",
+      "observation": "Zero logged empty-guard activity intervals, with 57 normal relay logger calls; startup allocation skips prove prior feature activity. No FPS benefit established.",
+      "source": "D:\\GTA6-VIctory-Data\\experiments\\empty-guard-20261129\\diagnostics\\20261129-001933\\empty-guard-result.json",
+      "source_sha256": "b25836731ffaa72c041d85f116d3db7e183f3d90eb58f8cde9e53cbd6d9ca5d0",
+      "capture": "D:\\GTA6-VIctory-Data\\experiments\\empty-guard-20261129\\diagnostics\\20261129-001933",
+      "limit": "One moving route; no matching same-build control. No logged path activity does not prove it never occurs during loading/streaming; log counters omit entirely idle intervals."
     }
   ],
   "decisions": [
@@ -410,6 +444,13 @@
       "samples": [
         "BALCONY-GPU-DIAG"
       ]
+    },
+    {
+      "patch_id": "empty-guard-notifications-20261129",
+      "verdict": "Unmerged/off: 55 watch tests per mode and Clippy/imports passed, no new route graphics problems, but no logged activity during one-minute drive and no measured FPS gain. Main restored with latest test saves.",
+      "samples": [
+        "DRIVE-EMPTY-GUARD-ON-20261129"
+      ]
     }
   ],
   "review_rule": "For each fork/PR: pin its revision, name a target ID and relevant sample IDs, state the exact mechanism and AMD/32 GiB adaptation, inspect the diff/dependencies, then choose the smallest useful check. A remote FPS/memory claim alone is not evidence for this PC.",
@@ -418,17 +459,22 @@
   "review_candidates": [
     {
       "id": "xen-empty-guard-lock",
-      "priority": "first-performance",
+      "priority": "deferred-low-observed-activity",
       "upstream": "https://github.com/crossducking/RAZDA4A-XEN/commit/77d7fd4421fae07e4ccf49885f3f0f23be536667",
       "revision": "77d7fd4421fae07e4ccf49885f3f0f23be536667",
       "target": "cpu-prepare-record",
       "samples": [
         "STREET-CTRL-1440",
-        "DRIVE-TOUR-1440"
+        "DRIVE-TOUR-1440",
+        "DRIVE-EMPTY-GUARD-ON-20261129"
       ],
-      "status": "reference_only_not_imported",
-      "verdict": "Avoid exclusive GUARDS locks when allocation/write notifications touch no relevant blocks. Our older code remains; benefit unmeasured.",
-      "pc_adaptation": "Keep SeqCst publication, alias/remap ordering, actual guarded writes and descriptor notifications. Test changed paths and actual skipped-call usage. About 49 ms all-thread guard wait is not serial frame-time saving."
+      "status": "experimental_unmerged_no_fps_gain_low_activity",
+      "verdict": "Correctness checks passed; a one-minute driving sample logged no empty-notification activity. Keep opt-in, do not repeat FPS comparisons without matching active workload.",
+      "pc_adaptation": "Keep SeqCst publication, alias/remap ordering, actual guarded writes and descriptor notifications. Test changed paths and actual skipped-call usage. About 49 ms all-thread guard wait is not serial frame-time saving.",
+      "implementation_branch": "codex/perf-empty-guard-lock-20261129",
+      "implementation_report": "docs/empty-guard-lock-experiment.md",
+      "implementation_revision": "e2fa42b0f333a484fb841afc9fc63d75a565ce6f",
+      "validation": "55 passed per off/on mode, zero failures, one ignored each; Clippy, build and imports passed. No gameplay FPS gain yet."
     },
     {
       "id": "xen-mip-clamp",
@@ -446,7 +492,7 @@
     },
     {
       "id": "klbf-rebar-upload",
-      "priority": "second-performance",
+      "priority": "next-performance-review",
       "upstream": "https://github.com/PastiiJay/klbf-lab/commit/cbce8b4099d4f284c387c26e16d4a88109bf1da6",
       "revision": "cbce8b4099d4f284c387c26e16d4a88109bf1da6",
       "target": "memory-retention-streaming",

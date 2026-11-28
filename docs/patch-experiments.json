@@ -446,6 +446,28 @@
       "evidence": "E:\\GTA6-VIctory-Data\\reviews\\fork-followup-20261128",
       "report": "docs/fork-followup-20261128.md",
       "result": "E:\\GTA6-VIctory-Data\\reviews\\fork-followup-20261128\\review.json"
+    },
+    {
+      "id": "empty-guard-notifications-20261129",
+      "upstream": "https://github.com/crossducking/RAZDA4A-XEN/commit/77d7fd4421fae07e4ccf49885f3f0f23be536667",
+      "upstream_revision": "77d7fd4421fae07e4ccf49885f3f0f23be536667",
+      "our_branch": "codex/perf-empty-guard-lock-20261129",
+      "our_base_revision": "cd9e78711fd39a1cbb124cb50e1cf56617576725",
+      "status": "optional_unmerged_off_low_activity_no_fps_gain",
+      "what_worked": "55 watch tests passed each off/on (zero failed, one existing ignored each); Clippy, build and import checks passed. User reported no new graphics problems; bounded drive had zero error/shader/counter failures. Feature logged startup allocation skips. Verified 27 latest save files carried over, originals backed up; normal Main restored.",
+      "what_did_not_work_or_remains": "No empty-guard activity lines during 60.046 s driving capture, despite 57 relay logger calls. Route averaged 101.317 ms/frame; no paired control, no FPS improvement/regression claim. Save-version rotation required whole-directory staging; the first restore stopped before mutation when sets differed.",
+      "pc_adaptation": "Keep 7600/7800XT16/32 settings, descriptor batching, aliases and actual guarded-write notifications. No larger pools, shader changes or timing serialization.",
+      "next_improvement": "Keep feature off/unmerged; revisit only with a workload showing notification calls. Next scoped candidate is bounded GPU-upload support/use verification, preserving VRAM budget and ordinary fallback; no further long empty-guard test.",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\empty-guard-20261129",
+      "report": "docs/empty-guard-lock-experiment.md",
+      "our_revision": "e2fa42b0f333a484fb841afc9fc63d75a565ce6f",
+      "executable_sha256": "B081437B7AA691693BDAB7C1C4FFAEF90A6CA22BC6B5B109B8442FC6822E55FF",
+      "executable": "D:\\GTA6-VIctory-Builds\\codex-perf-empty-guard-lock-20261129-e2fa42b0f333-20261129-001717\\victory.exe",
+      "checks": "D:/GTA6-VIctory-Data/experiments/empty-guard-20261129/checks/results.json",
+      "build": "E:\\GTA6-VIctory-Data\\experiments\\empty-guard-20261129\\build.json",
+      "result": "E:\\GTA6-VIctory-Data\\experiments\\empty-guard-20261129\\result.json",
+      "restoration": "E:\\GTA6-VIctory-Data\\experiments\\empty-guard-20261129\\restoration.json",
+      "capture": "D:\\GTA6-VIctory-Data\\experiments\\empty-guard-20261129\\diagnostics\\20261129-001933"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"

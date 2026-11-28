@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T00:02:42.259657+05:30",
+  "updated": "2026-11-29T00:24:38.946051+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -53,7 +53,7 @@
     "E: is nearly full. Tools and preserved executables remain there; compiler output, new manual build snapshots, save backups, cache and TEMP use D:. No new tools are installed on C:."
   ],
   "promising": [
-    "first-performance: Avoid exclusive GUARDS locks when allocation/write notifications touch no relevant blocks. Our older code remains; benefit unmeasured. Keep SeqCst publication, alias/remap ordering, actual guarded writes and descriptor notifications. Test changed paths and actual skipped-call usage. About 49 ms all-thread guard wait is not serial frame-time saving.",
+    "Next scoped performance candidate: verify bounded ReBAR/GPU_UPLOAD support and actual use before testing. Empty guard notifications were inactive in the sampled drive and remain off/unmerged; no FPS gain.",
     "first-graphics-correctness: Preserve ResourceMinLODClamp when moving tiled views. Our code still subtracts it; no prior artifact traced to this. Port tiles.rs only: our queue already returns split-table slots. Check nonzero-clamp 2D/array views, keep quality/settings unchanged; no FPS claim.",
     "second-performance: Optional mapped GPU-upload attempt may avoid GPU bus reads. Our helpers exist but the attempt is absent; actual support/benefit unverified. Opt-in, at most 32 MiB per upload, under 80% reported VRAM budget, ordinary-upload fallback. About 11.9 GiB dedicated use may often force fallback; never force allocations. Verify actual usage before benchmarking.",
     "medium-follow-up: Reuses SRV/readability preparation across read-only transitions; relevant to high-draw recording, larger correctness surface than empty-lock skips. Review invalidation for descriptor generation, CPU writes, remap/eviction, list reset, depth state and GPU writes; keep raw twins and completed-fence resource retirement.",
@@ -119,18 +119,28 @@
       "branch": "Preset on main: Series S / 1080p",
       "commit": "9ff015f77dbe2be07443794e23a4cf6fbd9c3330",
       "status": "Rejected by user for poor visuals before stationary FPS capture. Series X / 1440p restored. This is a preset result, not a separate source branch or a performance measurement."
+    },
+    {
+      "branch": "codex/perf-empty-guard-lock-20261129",
+      "commit": "e2fa42b0f333a484fb841afc9fc63d75a565ce6f",
+      "status": "Optional/unmerged/off: 55 watch tests each mode, Clippy/build/imports passed; no new route graphics problems, but no logged fast-path activity or confirmed FPS gain. Main restored."
+    },
+    {
+      "branch": "codex/backup-before-empty-guard-20261129",
+      "commit": "cd9e78711fd39a1cbb124cb50e1cf56617576725",
+      "status": "Preserved main source before empty-guard experiment; runtime matches current Main executable."
     }
   ],
   "evidence": "E:/GTA6-VIctory-Data/experiments",
   "reviews": "E:/GTA6-VIctory-Data/reviews/fork-survey-20261128",
-  "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261128-233237-695-Main\\data",
+  "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261129-002308-987-Main\\data",
   "recent_experiment": {
-    "name": "GPU timing / readback investigation",
-    "status": "One-minute balcony capture completed after user accepted diagnostic slowdown. Normal Main / Series X 1440p restored with timing off; no new graphics problems reported.",
-    "settings": "Same merged executable, light DRED and descriptor batching on for normal play. Canonical saves preserved; isolated diagnostic saves and logs retained on D:.",
-    "comparison_limit": "Diagnostic: 242.9 ms/frame, 485 ms all-thread command notes within 718 ms recording; serial waits perturb scheduling. About 64 ms noted title GPU commands, 12 ms prelude wall time. These are not normal critical-path costs or an FPS improvement. No lazy-readback code imported.",
-    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\gpu-timing-20261128",
-    "report": "docs/gpu-timing-investigation.md"
+    "name": "Empty guard notification fast paths",
+    "status": "Short drive complete; no new graphics problems/errors, but no logged empty-guard activity or FPS benefit. Optional branch retained; normal Main restored with latest saves.",
+    "settings": "Main / Series X 1440p, light DRED, descriptor batching; GUARD_EMPTY and GPU_TIMING absent. Experimental build/source remain separate.",
+    "comparison_limit": "One moving route, 101.317 ms mean frame; no matched control. Correctness passed, performance gain unproven. Avoid another long test until path is active.",
+    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\empty-guard-20261129",
+    "report": "docs/empty-guard-lock-experiment.md"
   },
   "bottleneck_record": {
     "source": "docs/bottleneck-samples.json",
