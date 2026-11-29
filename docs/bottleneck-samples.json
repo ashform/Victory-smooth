@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-29T13:07:50.883923+05:30",
+  "updated_ist": "2026-11-29T13:55:08.9420775+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -21,7 +21,7 @@
     "driving": "DRIVE-EMPTY-GUARD-ON-20261129",
     "shop": "GUNSHOP-TOUR-1440",
     "outside-recovery": "OUTSIDE-CTRL-1440",
-    "balcony": "BALCONY-HANDOFF-PHASES-20261129"
+    "balcony": "BALCONY-SNAPSHOT-FUSION-CHECK-20261129"
   },
   "normal_baseline_by_scene": {
     "stationary-street": "STREET-CTRL-1440",
@@ -44,7 +44,8 @@
         "STREET-DESCRIPTOR-AB",
         "DRIVE-EMPTY-GUARD-ON-20261129",
         "BALCONY-MAIN-NORMAL-20261129",
-        "BALCONY-HANDOFF-PHASES-20261129"
+        "BALCONY-HANDOFF-PHASES-20261129",
+        "BALCONY-SNAPSHOT-FUSION-CHECK-20261129"
       ],
       "fork_match": "Submission preparation, refresh planning, command recording, descriptor copies/locks. Avoid more tiny lookup changes without a larger measured mechanism.",
       "local_architecture_proposals": [
@@ -52,7 +53,8 @@
       ],
       "local_design_report": "docs/base-architecture-roadmap.md",
       "local_design_result": "E:\\GTA6-VIctory-Data\\experiments\\effects-plan-20261129\\result.json",
-      "latest_local_diagnostic": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\result.json"
+      "latest_local_diagnostic": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\result.json",
+      "latest_local_experiment": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\result.json"
     },
     {
       "id": "readback-snapshot",
@@ -62,7 +64,8 @@
         "STREET-CTRL-1440",
         "BALCONY-GPU-DIAG",
         "BALCONY-MAIN-NORMAL-20261129",
-        "BALCONY-HANDOFF-PHASES-20261129"
+        "BALCONY-HANDOFF-PHASES-20261129",
+        "BALCONY-SNAPSHOT-FUSION-CHECK-20261129"
       ],
       "fork_match": "host landing, Shadow merges/snapshots, lazy CPU materialization, copy queues. Cover every alias/internal reader/fault/remap and queue lifetime; preserve eager fallback.",
       "local_architecture_proposals": [
@@ -70,7 +73,8 @@
         "A4"
       ],
       "local_design_report": "docs/base-architecture-roadmap.md",
-      "latest_local_diagnostic": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\result.json"
+      "latest_local_diagnostic": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\result.json",
+      "latest_local_experiment": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\result.json"
     },
     {
       "id": "memory-retention-streaming",
@@ -310,6 +314,17 @@
       "kind": "coarse_attribution_diagnostic_normal_scheduling",
       "report": "docs/handoff-stage-attribution.md",
       "source": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\result.json"
+    },
+    {
+      "id": "snapshot-fusion-check-balcony-20261129",
+      "build": "D:\\GTA6-VIctory-Builds\\codex-perf-snapshot-fusion-20261129-90e352ab3755-20261129-133742\\victory.exe",
+      "executable_sha256": "14CA3F14BD6B93044CF6542D9AFB9B480007E49B65907AA00C1BF9543EDA65A6",
+      "source_revision": "90e352ab375588a138af3fac995f13522278d379",
+      "settings": "Series X/native1440p, original Main quality; SNAPSHOT_FUSION=check, no GPU_TIMING/full timeline/HANDOFF_TIMING/A-B. 27 verified isolated save copies.",
+      "settings_source": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\runtime\\latest-launch.json",
+      "kind": "intrusive_byte_validation_and_activity_not_normal_fps",
+      "report": "docs/snapshot-fusion-experiment.md",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\result.json"
     }
   ],
   "samples": [
@@ -672,6 +687,34 @@
       "source_sha256": "b9a8b34394c73e94adf6ddb15e4c0ef2082faa695df0733273e3563a5f652d0f",
       "limit": "No diagnostic-off control or FPSgain claim. Phase and normal summaries use distinct windows; nested/multithread rows overlap. Fence observer only, not exact GPU inactivity/causality.",
       "restoration": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\restoration.json"
+    },
+    {
+      "id": "BALCONY-SNAPSHOT-FUSION-CHECK-20261129",
+      "run": "snapshot-fusion-check-balcony-20261129",
+      "scene": "balcony",
+      "quality": "check-mode-correctness-and-activity-not-FPS-comparison",
+      "window": "60.048seconds,12processsamples; fusion excludes first10seconds,9reportedfive-secondintervals; unweighted interval means",
+      "metrics": {
+        "eligible_mib_per_frame": 94.97150190868933,
+        "copied_mib_per_frame": 94.9745805184,
+        "checked_mib_per_frame": 94.97217539349141,
+        "byte_mismatches": 0,
+        "combined_refresh_with_copies_and_check_ms": 24.736559591136498,
+        "check_mode_frame_ms": 93.282,
+        "check_mode_reported_fps": 10.727,
+        "draws": 10466.818,
+        "pipeline_drops": 311.909,
+        "private_gib": 27.066,
+        "working_gib": 21.501,
+        "gpu_dedicated_gib": 11.496,
+        "gpu_shared_gib": 7.451
+      },
+      "visual": "User confirmed same balcony; holding still, game visible and graphics correct.",
+      "observation": "Non-negligible eligible workload and zero detected baseline mismatch; no unsupported/conflict/older-flight/invalid/cap counters in this window. Does not validate fallback activity or general scenes.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\result.json",
+      "capture": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\runtime\\diagnostics\\20261129-133946",
+      "source_sha256": "015d901ef286b88d40d0058fce4826b24d2796d2bad37c5d411740fa6798fe27",
+      "limit": "One 60-second check-mode capture only; nine five-second intervals after 10-second exclusion, arithmetic interval mean. Check mode adds comparisons; no FPS control. About 312 pipeline drops/frame also occurred at similar scale in prior Main/coarse samples; no new causal attribution. Normal-speed A/B deferred by user. No saved allocations or FPS gain established."
     }
   ],
   "decisions": [
@@ -928,11 +971,43 @@
       "new_gameplay_samples": false
     },
     {
-      "updated_ist": "2026-11-29T11:20:55.193990+05:30",
+      "updated_ist": "2026-11-29T11:20:55.19399+05:30",
       "kind": "local_architecture_design",
       "report": "docs/base-architecture-roadmap.md",
       "runtime_imported": false,
       "new_gameplay_samples": false
+    },
+    {
+      "id": "LOCAL-SNAPSHOT-FUSION-DESIGN-20261129",
+      "kind": "local_implementation_safety_review_not_gameplay",
+      "target_ids": [
+        "cpu-prepare-record",
+        "readback-snapshot"
+      ],
+      "base_revision": "49ed6113843cbad4368b899f7cb5242f57850505",
+      "branch": "codex/perf-snapshot-fusion-20261129",
+      "report": "docs/snapshot-fusion-experiment.md",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129",
+      "finding": "Existing final-refresh owner jobs finish their update before copying tagged snapshots. First-declaration no-old-flight marker, committed mapping provenance, baseline allocation generation and merging.write -> before guards; original global join/fallback retained. Independent review found no blocking correctness issue; added whole-input metadata caps.",
+      "limits": "12 native checks/Clippy pass; synthetic no gain. Balcony check mode eligible94.97MiB/frame, zero byte mismatches and user-correct visuals. Normal-speed comparison deferred by user; no FPS or memory gain."
+    },
+    {
+      "id": "LOCAL-METRALHAS-RED-20261129",
+      "kind": "targeted_local_source_execution_review_and_initial_load_not_FPS",
+      "target_ids": [
+        "cpu-prepare-record",
+        "readback-snapshot",
+        "memory-retention-streaming",
+        "graphics-views"
+      ],
+      "source_tree_sha256": "d26154d6ab89f5e17d0e9fc7b0886ef1a9a1bc9fab667ecd24715847508533fe",
+      "upstream_revision": null,
+      "report": "docs/metralhas-local-review.md",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-red-20261129",
+      "mechanism": "PORT_ALL broad in-place regions/raw constants, descriptor journal/view reuse,10 list workers,guarded texture rehash turn32. No large shader-readback cutoff in our trial.",
+      "result": "User initial crash/stuck report: process remained alive. Bounded startup counter recovered from~0.9 to10-12FPS, then fell with changed draw workload. No errors matched; cold-cache/unknown scene, no confirmed visuals or stable benchmark. Upstream revision unknown due stale.git; source hash pins compiled files.",
+      "pc_adaptation": "7600/7800XT16/32: existing E tools and warmed D compiler cache, distinct loader root17; isolated E cache/data. No RT/FSR4/FG or 1MiB readback cutoff,WC_NO_BACK0. Authored10 list workers initially; investigate6/8 only with a changed CPU hypothesis. Native4K HUD and1440p internal scene preserve layout; output/postprocessing differ from Main.",
+      "limits": "Targeted review only, not a full security audit. No gameplay FPS/correctness claim. Fresh translator cache and different4K presentation, no paired control."
     }
   ],
   "device_capabilities": {
@@ -1062,6 +1137,6 @@
     "report": "docs/base-architecture-roadmap.md",
     "evidence": "E:\\GTA6-VIctory-Data\\reviews\\architecture-20261129\\review.json",
     "source_revision": "b48edae86bfd12dade087c7b0a0d63019aea727f",
-    "updated_ist": "2026-11-29T11:20:55.193990+05:30"
+    "updated_ist": "2026-11-29T11:20:55.19399+05:30"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T13:07:50.883923+05:30",
+  "updated": "2026-11-29T13:55:08.9420775+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -170,17 +170,27 @@
       "branch": "codex/backup-before-handoff-stages-20261129",
       "commit": "5642f8a5d2e817c2f12d87afc3be65cb84b4c0d7",
       "status": "Preserved Main source before coarse attribution; normal executable remains unchanged."
+    },
+    {
+      "branch": "codex/perf-snapshot-fusion-20261129",
+      "commit": "90e352ab375588a138af3fac995f13522278d379",
+      "status": "Unmerged/default-off local scheduling prototype; no measured gain yet."
+    },
+    {
+      "branch": "codex/backup-before-snapshot-fusion-20261129",
+      "commit": "49ed6113843cbad4368b899f7cb5242f57850505",
+      "status": "Preserved Main before snapshot overlap; normal builds/profile/saves retained."
     }
   ],
   "evidence": "E:/GTA6-VIctory-Data/experiments",
   "reviews": "E:/GTA6-VIctory-Data/reviews/fork-survey-20261128",
-  "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261129-130636-917-Main\\data",
+  "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261129-135035-474-LatestBuild\\data",
   "recent_experiment": {
-    "name": "Coarse preparation / landing / reset attribution",
-    "status": "Capture complete; Main restored with latest 27 save files verified and original saves preserved. Diagnostic remains unmerged. Final buffer refresh and snapshots are the strongest specific preparation leads.",
-    "settings": "Normal Main: Series X/native1440p, original 4MiB windows, 2MiB sections, light DRED and descriptor batching. No HANDOFF_TIMING, GPU_TIMING, full timeline, A1/A2/ReBAR or AB cycling.",
-    "comparison_limit": "Measurement only, no FPS gain claimed. Final refresh 12.642 ms/7.748 ms queue overlap; snapshots 8.474/4.956. Scopes overlap; no summed savings.",
-    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\result.json"
+    "name": "User-supplied local metralhas-red no-RT trial",
+    "status": "Built/import-checked and running with isolated data. Initial loading stall partly recovered to10-12FPS, then lower with changed draws. User visual/location confirmation pending; no benchmark or improvement claim.",
+    "settings": "SeriesX/noRT/noFSR4/noFG,4KHUD/1440p internal scene,10 authored translation workers; readbacks retained; separate E saves/cache.",
+    "comparison_limit": "Source tree pinned by SHA256; upstream revision unknown due stale .git. Fresh-cache loading and different output path preclude matched Main FPS conclusions.",
+    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-red-20261129"
   },
   "bottleneck_record": {
     "source": "docs/bottleneck-samples.json",
@@ -215,8 +225,8 @@
     "report": "docs/base-architecture-roadmap.md",
     "evidence": "E:\\GTA6-VIctory-Data\\reviews\\architecture-20261129\\review.json",
     "source_revision": "b48edae86bfd12dade087c7b0a0d63019aea727f",
-    "updated_ist": "2026-11-29T11:20:55.193990+05:30",
-    "status": "coarse_capture_saved_Main_restored_next_frozen_snapshot_design_gate",
+    "updated_ist": "2026-11-29T11:20:55.19399+05:30",
+    "status": "snapshot_fusion_byte_gate_passed_speed_test_deferred_by_user",
     "rt_status": "deferred_by_user",
     "first_candidate": "A2",
     "proposal_ids": [
@@ -225,32 +235,31 @@
       "A3",
       "A4"
     ],
-    "next_step": "Prove frozen-range/owner/baseline lifetime and eligible byte coverage; no earlier asynchronous launch from Shadow::writing. Prior-flight, kept/card/inplace/alias cases keep original path.",
-    "experimental_branch": "codex/diag-handoff-stages-20261129",
-    "preservation": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\preservation.json",
-    "last_result": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\result.json"
+    "next_step": "User deferred normal-speed enabled/off comparison to try a different local build. Preserve prototype, saves and all evidence; do not merge.",
+    "experimental_branch": "codex/perf-snapshot-fusion-20261129",
+    "preservation": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\preservation.json",
+    "last_result": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\result.json"
   },
   "active_diagnostic_session": {
-    "pid": 25292,
-    "executable": "D:\\GTA6-VIctory-Builds\\codex-diag-handoff-stages-20261129-cd8503102a9f-20261129-125711\\victory.exe",
-    "executable_sha256": "1CB7D8262FF796039C3AEA12C537E3A1D779723640610C96688D2CDD9C16E7F3",
-    "source_revision": "cd8503102a9f70e78bdd8eb45fc114b7d3bcaec5",
-    "state": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\state.json",
-    "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\runtime\\latest-launch.json",
-    "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\data",
-    "canonical_source": "E:/GTA6-VIctory-Data/experiments/resolution-1440p/data",
-    "save_promotion": "Complete: 27 latest files verified in Main prelaunch backup; original canonical directory preserved.",
-    "recording_status": "Complete; diagnostic closed normally and Main restored.",
-    "prototype_enabled": "measurement only; A1/A2/ReBAR off",
-    "restoration": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\restoration.json"
+    "pid": 2324,
+    "executable": "D:\\GTA6-VIctory-Builds\\metralhas-red-d26154d6ab89-20261129-135017\\victory.exe",
+    "executable_sha256": "A5B920A7F6F52FBB9ADC7F06234F09B443CE157CA8B4E48454EB6E982A3F4E25",
+    "source_revision": "local-tree-sha256:d26154d6ab89f5e17d0e9fc7b0886ef1a9a1bc9fab667ecd24715847508533fe",
+    "state": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-red-20261129\\state.json",
+    "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-red-20261129\\runtime\\latest-launch.json",
+    "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-red-20261129\\data",
+    "canonical_source": "E:/GTA6-VIctory-Data/experiments/snapshot-fusion-20261129/data",
+    "save_promotion": "None. Latest snapshot-run saves copied/verified; all originals retained.",
+    "recording_status": "90-second startup monitor complete; process stayed alive, no matching errors; user-confirmed gameplay location/visuals pending.",
+    "prototype_enabled": "Independent unmodified metralhas-red noRT combined source/preset; snapshot fusion absent."
   },
   "current_play_session": {
-    "preset": "Main",
-    "pid": 1364,
-    "executable": "E:/GTA6-VIctory-Data/build/descriptor-batch/diag/victory.exe",
-    "source_revision": "9ff015f77dbe2be07443794e23a4cf6fbd9c3330",
-    "launch_manifest": "D:/GTA6-VIctory-Local/logs/latest-launch.json",
-    "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\resolution-1440p\\data",
-    "restored_from": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\restoration.json"
+    "preset": "MetralhasRedNoRT",
+    "pid": 2324,
+    "executable": "D:\\GTA6-VIctory-Builds\\metralhas-red-d26154d6ab89-20261129-135017\\victory.exe",
+    "source_revision": "local-tree-sha256:d26154d6ab89f5e17d0e9fc7b0886ef1a9a1bc9fab667ecd24715847508533fe",
+    "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-red-20261129\\runtime\\latest-launch.json",
+    "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-red-20261129\\data",
+    "recording_status": "90-second startup monitor complete; process stayed alive, no matching errors; user-confirmed gameplay location/visuals pending."
   }
 }
