@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-29T15:47:48.316939+05:30",
+  "updated_ist": "2026-11-29T15:52:32.839621+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -25,7 +25,8 @@
     "street": "STREET-METRALHAS-SECTIONS-20261129",
     "loading": "LOADING-METRALHAS-RT-FSR-20261129",
     "gameplay-location-unspecified": "PLAY-METRALHAS-RT-MEMORY-GROWTH-20261129",
-    "offline-import": "MAIN-FSR-IMPORT-20261129"
+    "offline-import": "MAIN-FSR-IMPORT-20261129",
+    "startup": "MAIN-FSR1440P-STARTUP-20261129"
   },
   "normal_baseline_by_scene": {
     "stationary-street": "STREET-CTRL-1440",
@@ -401,6 +402,16 @@
       "kind": "offline_import_provider_readiness_not_gameplay",
       "source": "E:\\GTA6-VIctory-Data\\experiments\\main-fsr-quality-20261129\\review.json",
       "settings_source": "E:\\GTA6-VIctory-Data\\experiments\\main-fsr-quality-20261129\\profile.json"
+    },
+    {
+      "id": "main-fsr-1440p-startup-20261129",
+      "build": "D:\\GTA6-VIctory-Builds\\fsr-1440p-6fc99a5d68ea-20261129-154937\\victory.exe",
+      "executable_sha256": "12F480FC5615EDED14DF2EF71E553867790BCD20925C7AB0FF3050B1803E2300",
+      "source_revision": "6fc99a5d68eacadfbcf823fe3be29e157c240179",
+      "settings_source": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-quality-20261129\\profile.json",
+      "settings": "1706x960expectedscene to1440p output;4KseparateHUD;Mainmemory/CPUsettings;RT/FGoff.",
+      "kind": "offline_correctness_and_title_context_creation_not_FPS",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-quality-20261129\\build-result.json"
     }
   ],
   "samples": [
@@ -1017,6 +1028,33 @@
       "source": "E:\\GTA6-VIctory-Data\\experiments\\main-fsr-quality-20261129\\review.json",
       "source_sha256": "259b030417aab75429244b99f86d0a1000970a9388c8e33d8501525b73dd0ec5",
       "limit": "Import/provider check only; no titleexecution/FSRdispatch/visual/FPS claim. ExistingQuality1440p internal/4Koutput does not lower scene pixels relative to native1440p Main. Original gameplay consistency is user report; exact CPU-frame gain unproved."
+    },
+    {
+      "id": "MAIN-FSR1440P-STARTUP-20261129",
+      "run": "main-fsr-1440p-startup-20261129",
+      "scene": "startup",
+      "quality": "actual_title_context_plus_offline_GPU_dispatch_not_gameplay_FPS",
+      "window": "16offline tests and launch context proof; no gameplay capture.",
+      "metrics": {
+        "profile_tests": 4,
+        "loader_tests": 11,
+        "gpu_tests": 1,
+        "missing_imports": 0,
+        "render": [
+          1706,
+          960
+        ],
+        "output": [
+          2560,
+          1440
+        ],
+        "provider": "4.1.2"
+      },
+      "visual": "Pending user report; menu FPS excluded.",
+      "observation": "Running;16offline tests,Clippy,build/import passed; actualFSR4.1.2context1706x960to1440p confirmed. Gameplay visual/FPS validation pending.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-quality-20261129\\build-result.json",
+      "source_sha256": "822d63d608442376a5ec5252f50f2137c43e4b252e8c2cd702072f4819b83ca0",
+      "limit": "The current30FPS/11draw menu is not gameplay. No matched FPS gain, new gameplay visual pass, total memory saving or long-term stability claim."
     }
   ],
   "decisions": [
@@ -1415,9 +1453,11 @@
       "samples": [
         "MAIN-FSR-IMPORT-20261129"
       ],
-      "limits": "GPU SDK check/build/import/actualdispatch/visual/gameplay evidence pending. No FPS, total memory or long-term stability claim.",
+      "limits": "The current30FPS/11draw menu is not gameplay. No matched FPS gain, new gameplay visual pass, total memory saving or long-term stability claim.",
       "report": "docs/fsr-1440p-experiment.md",
-      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-quality-20261129"
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-quality-20261129",
+      "source_revision": "6fc99a5d68eacadfbcf823fe3be29e157c240179",
+      "latest_sample": "MAIN-FSR1440P-STARTUP-20261129"
     }
   ],
   "device_capabilities": {

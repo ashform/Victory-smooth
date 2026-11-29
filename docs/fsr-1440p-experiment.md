@@ -48,3 +48,31 @@ limit FPS. Build/provider checks, actual gameplay dispatch sizes, HUD/visual
 correctness and a short play sample must be distinguished in the result.
 No FPS gain, reduced total memory usage or long-term stability is established
 until captured. Main is not merged or replaced by this experiment.
+
+The optimized build is pinned to `6fc99a5d68eacadfbcf823fe3be29e157c240179`:
+`D:/GTA6-VIctory-Builds/fsr-1440p-6fc99a5d68ea-20261129-154937/victory.exe`,
+SHA-256 `12F480FC5615EDED14DF2EF71E553867790BCD20925C7AB0FF3050B1803E2300`.
+All 16 offline tests passed, plus Clippy with `-D warnings -A dead_code`.
+The loader check exited zero with no missing imports in four loaded modules.
+The launched game selected FSR 4.1.2 and created a context with 1706x960 render
+and 2560x1440 output. At recording time the visible counter was a 30 FPS,
+11-draw menu/loading view; it is excluded from gameplay/performance evidence.
+Actual title temporal dispatch, gameplay HUD and visual validation remain
+pending. The GPU fixture's successful two-frame dispatch/readback is separate
+from this pending gameplay check.
+
+Use the separate desktop command `Play VIctory Main FSR 1440p.cmd`, or:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "E:/GTA6-VIctory-Data/launchers/Play-Main-FSR-1440p.ps1"
+```
+
+The launcher verifies the executable/provider identities and makes a verified
+save backup before execution. Close any game normally before launching again.
+To build this feature branch yourself, close the game, select the branch and
+run its preserved build helper:
+
+```powershell
+git -C D:/GTA6-xbox switch codex/fsr-1440p-quality-20261129
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "E:/GTA6-VIctory-Data/experiments/fsr-1440p-quality-20261129/build.ps1"
+```
