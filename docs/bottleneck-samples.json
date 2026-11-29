@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-29T12:24:54.172423+05:30",
+  "updated_ist": "2026-11-29T13:07:50.883923+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -21,7 +21,7 @@
     "driving": "DRIVE-EMPTY-GUARD-ON-20261129",
     "shop": "GUNSHOP-TOUR-1440",
     "outside-recovery": "OUTSIDE-CTRL-1440",
-    "balcony": "BALCONY-MAIN-NORMAL-20261129"
+    "balcony": "BALCONY-HANDOFF-PHASES-20261129"
   },
   "normal_baseline_by_scene": {
     "stationary-street": "STREET-CTRL-1440",
@@ -38,19 +38,21 @@
     {
       "id": "cpu-prepare-record",
       "priority": "high",
-      "status": "Normal balcony queue clock supports prep/landing handoff lead (~28.9ms idle while submitter working); exclusive cause and recoverable saving unproven.",
+      "status": "Confirmed coarse balcony attribution: final-refresh and snapshot preparation overlap queue gaps; no exclusive bottleneck or recoverable saving established.",
       "samples": [
         "STREET-CTRL-1440",
         "STREET-DESCRIPTOR-AB",
         "DRIVE-EMPTY-GUARD-ON-20261129",
-        "BALCONY-MAIN-NORMAL-20261129"
+        "BALCONY-MAIN-NORMAL-20261129",
+        "BALCONY-HANDOFF-PHASES-20261129"
       ],
       "fork_match": "Submission preparation, refresh planning, command recording, descriptor copies/locks. Avoid more tiny lookup changes without a larger measured mechanism.",
       "local_architecture_proposals": [
         "A2"
       ],
       "local_design_report": "docs/base-architecture-roadmap.md",
-      "local_design_result": "E:\\GTA6-VIctory-Data\\experiments\\effects-plan-20261129\\result.json"
+      "local_design_result": "E:\\GTA6-VIctory-Data\\experiments\\effects-plan-20261129\\result.json",
+      "latest_local_diagnostic": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\result.json"
     },
     {
       "id": "readback-snapshot",
@@ -59,14 +61,16 @@
       "samples": [
         "STREET-CTRL-1440",
         "BALCONY-GPU-DIAG",
-        "BALCONY-MAIN-NORMAL-20261129"
+        "BALCONY-MAIN-NORMAL-20261129",
+        "BALCONY-HANDOFF-PHASES-20261129"
       ],
       "fork_match": "host landing, Shadow merges/snapshots, lazy CPU materialization, copy queues. Cover every alias/internal reader/fault/remap and queue lifetime; preserve eager fallback.",
       "local_architecture_proposals": [
         "A1",
         "A4"
       ],
-      "local_design_report": "docs/base-architecture-roadmap.md"
+      "local_design_report": "docs/base-architecture-roadmap.md",
+      "latest_local_diagnostic": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\result.json"
     },
     {
       "id": "memory-retention-streaming",
@@ -79,13 +83,15 @@
         "DRIVE-SECTION-USER",
         "STREET-REBAR-OFF-20261129",
         "STREET-REBAR-ON-20261129",
-        "BALCONY-MAIN-NORMAL-20261129"
+        "BALCONY-MAIN-NORMAL-20261129",
+        "BALCONY-HANDOFF-PHASES-20261129"
       ],
       "fork_match": "Allocation lifetimes, completed-list/pool reuse, unnecessary mirrors, remapping. Check allocation vs residency and fit 32 GiB RAM / 16 GiB AMD VRAM. Prefer evidence of lower retained local VRAM/resource lifetime overhead; bounded upload was refused at about 12,106/14,505 MB local budget usage.",
       "local_architecture_proposals": [
         "A3"
       ],
-      "local_design_report": "docs/base-architecture-roadmap.md"
+      "local_design_report": "docs/base-architecture-roadmap.md",
+      "latest_local_diagnostic": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\result.json"
     },
     {
       "id": "graphics-views",
@@ -260,6 +266,50 @@
       "kind": "normal_scheduling_with_earlier_short_timeline_hooks",
       "report": "docs/architecture-balcony-capture.md",
       "source": "E:\\GTA6-VIctory-Data\\experiments\\architecture-trace-20261129\\result.json"
+    },
+    {
+      "id": "handoff-coarse-balcony-20261129",
+      "build": "D:\\GTA6-VIctory-Builds\\codex-diag-handoff-stages-20261129-cd8503102a9f-20261129-125711\\victory.exe",
+      "executable_sha256": "1CB7D8262FF796039C3AEA12C537E3A1D779723640610C96688D2CDD9C16E7F3",
+      "source_revision": "cd8503102a9f70e78bdd8eb45fc114b7d3bcaec5",
+      "settings": {
+        "VICTORY_RELAY_COPY": "1",
+        "VICTORY_UI_PLANE": "1",
+        "VICTORY_UNDER_WIDE": "0",
+        "VICTORY_AMBIENT": "0.8",
+        "VICTORY_INDIRECT_WINDOW": "1",
+        "VICTORY_JOIN_COPIES": "1",
+        "VICTORY_RESIDENCY": "1",
+        "VICTORY_CARD_STEPS": "0",
+        "VICTORY_OUTPUT": "2560x1440",
+        "VICTORY_WIDE_BACK": "1",
+        "VICTORY_CARD_REHASH_RUNS": "1",
+        "VICTORY_D3D12_DRED": "light",
+        "VICTORY_CARD_AWAKE": "1",
+        "VICTORY_PLANES": "1",
+        "VICTORY_KBM_GTA": "1",
+        "VICTORY_LAND_ECHO": "0",
+        "VICTORY_INDIRECT_BATCH": "2",
+        "VICTORY_TITLE_PRIORITIES": "0",
+        "VICTORY_SHOW_AFTER": "1",
+        "VICTORY_RENDER_SCALE": "1.0",
+        "VICTORY_TEXTURE_NO_WAIT": "0",
+        "VICTORY_RELAY": "1",
+        "VICTORY_RESIDENCY_LIMITED": "1",
+        "VICTORY_MAP_THREADS": "1",
+        "VICTORY_PORT_CONSTANTS": "1",
+        "VICTORY_PORT_DESCRIPTORS": "1",
+        "VICTORY_TEXTURE_DEFER": "1",
+        "VICTORY_SECTION_MB": "2",
+        "VICTORY_SECTION_MIN_MB": "1024",
+        "VICTORY_LIST_RAW_TWINS": "1",
+        "VICTORY_HANDOFF_TIMING": "1",
+        "VICTORY_DESCRIPTOR_BATCH": "1"
+      },
+      "settings_source": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\runtime\\latest-launch.json",
+      "kind": "coarse_attribution_diagnostic_normal_scheduling",
+      "report": "docs/handoff-stage-attribution.md",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\result.json"
     }
   ],
   "samples": [
@@ -591,6 +641,37 @@
       "source_sha256": "c70392c5ff237031ee97fbf232138d488a64ef77671bd783bf9bfc5f681d33d2",
       "observation": "Queue clock measured~28.9ms/frame with our queue empty while submitter working; supports prep/landing handoff investigation, not all recoverable. No detected errors/compilation wait.",
       "limit": "Not a matched prior balcony comparison; normal scheduling with earlier short trace hooks. Timings overlap. Earlier automatic traces predate explicit scene confirmation."
+    },
+    {
+      "id": "BALCONY-HANDOFF-PHASES-20261129",
+      "run": "handoff-coarse-balcony-20261129",
+      "scene": "balcony",
+      "quality": "coarse-attribution-diagnostic-not-FPS-comparison",
+      "window": "60.192seconds,12processsamples; phase table excludes first10seconds,10intervals550weightedframes",
+      "metrics": {
+        "frame_ms": 93.275,
+        "fps_from_mean_interval_ms": 10.721,
+        "draws": 11219.083,
+        "prepare_ms": 51.608,
+        "relay_copyback_ms": 19.3,
+        "host_queue_idle_ms": 35.925,
+        "idle_while_submitter_worked_ms": 26.534,
+        "private_gib": 27.375,
+        "working_gib": 21.608,
+        "gpu_dedicated_gib": 11.889,
+        "gpu_shared_gib": 7.265,
+        "final_refresh_wall_ms": 12.641805454545455,
+        "final_refresh_idle_overlap_ms": 7.748301818181818,
+        "snapshot_wall_ms": 8.474109090909092,
+        "snapshot_idle_overlap_ms": 4.955676363636363
+      },
+      "visual": "User confirmed same balcony, holding still, game visible and graphics correct.",
+      "observation": "Final-refresh and snapshot phases overlap material queue gaps. Settle includes GPU/landing waits; reset work is distributed and helper cleanup already exists. No rendering optimization applied.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\result.json",
+      "capture": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\runtime\\diagnostics\\20261129-125930",
+      "source_sha256": "b9a8b34394c73e94adf6ddb15e4c0ef2082faa695df0733273e3563a5f652d0f",
+      "limit": "No diagnostic-off control or FPSgain claim. Phase and normal summaries use distinct windows; nested/multithread rows overlap. Fence observer only, not exact GPU inactivity/causality.",
+      "restoration": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\restoration.json"
     }
   ],
   "decisions": [
@@ -694,6 +775,22 @@
         "BALCONY-MAIN-NORMAL-20261129"
       ],
       "source": "E:\\GTA6-VIctory-Data\\experiments\\architecture-trace-20261129\\result.json"
+    },
+    {
+      "patch_id": "handoff-stage-attribution-20261129",
+      "verdict": "Measurement only, not mergeable FPS optimization. Final-refresh12.642/7.748wall/idle and snapshots8.474/4.956 justify narrow fusion/readiness investigation with original global join. Existing recycler already handles deferred destruction; no blanket reaper rewrite.",
+      "samples": [
+        "BALCONY-HANDOFF-PHASES-20261129"
+      ],
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\result.json"
+    },
+    {
+      "patch_id": "handoff-stage-attribution-restored-20261129",
+      "verdict": "Main restored with27latestverifiedsaves and originaldirectorypreserved. Diagnostic source unmerged, phase flag absent. Final-phase fusion remains design only pending frozen-range/baseline coverage proof.",
+      "samples": [
+        "BALCONY-HANDOFF-PHASES-20261129"
+      ],
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\restoration.json"
     }
   ],
   "review_rule": "For each fork/PR: pin its revision, name a target ID and relevant sample IDs, state the exact mechanism and AMD/32 GiB adaptation, inspect the diff/dependencies, then choose the smallest useful check. A remote FPS/memory claim alone is not evidence for this PC.",

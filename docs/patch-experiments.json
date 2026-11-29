@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T12:25:49.968626+05:30",
+  "updated": "2026-11-29T13:07:50.883923+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -598,6 +598,31 @@
       "next_improvement": "Split preparation/landing/reset stages before next bounded architecture slice; preserve existing relay/reaper, merging and list lifetime.",
       "evidence": "E:\\GTA6-VIctory-Data\\experiments\\architecture-trace-20261129\\result.json",
       "report": "docs/architecture-balcony-capture.md"
+    },
+    {
+      "id": "handoff-stage-attribution-20261129",
+      "origin": "local_normal_queue_gap_instrumentation",
+      "upstream": null,
+      "upstream_revision": null,
+      "our_branch": "codex/diag-handoff-stages-20261129",
+      "our_base_revision": "5642f8a5d2e817c2f12d87afc3be65cb84b4c0d7",
+      "status": "captured_measurement_only_unmerged_Main_restored",
+      "what_worked": "Seven focused checks, Clippy and native/import checks passed. Confirmed60sbalcony correct with zero detected errors. Final refresh12.642/7.748wall/idle and snapshots8.474/4.956 identified. Main restored with27latestverifiedsaves; originals preserved.",
+      "what_did_not_work_or_remains": "No FPSoptimization. Overlappingwallclocks/fence-observer estimates; no same-buildoffcontrol. Source-review only for frozen-range final-phase fusion. Restorationhelper variable-name collision interrupted only post-launch record update; corrected and running Main/prelaunchsavebackup independentlyverified.",
+      "pc_adaptation": "7600/7800XT16/32: optional coarse aggregate clocks, no per-draw markers, no extra GPU waits, preexisting E tools/D warmed compiler, bounded diagnostic memory. Preserve queue, lifetime, bytes and merge semantics.",
+      "next_improvement": "Prove frozen-range/owner/baseline lifetime and eligible byte coverage; no earlier asynchronous launch from Shadow::writing. Prior-flight, kept/card/inplace/alias cases keep original path.",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129",
+      "preservation": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\preservation.json",
+      "report": "docs/handoff-stage-attribution.md",
+      "checks": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\checks.json",
+      "our_revision": "cd8503102a9f70e78bdd8eb45fc114b7d3bcaec5",
+      "executable_sha256": "1CB7D8262FF796039C3AEA12C537E3A1D779723640610C96688D2CDD9C16E7F3",
+      "build": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\build.json",
+      "launch": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\runtime\\latest-launch.json",
+      "result": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\result.json",
+      "next_design": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\snapshot-next-design.md",
+      "restoration": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\restoration.json",
+      "record_revision": "3d9a61e8ccb54a90ee2d1e4f5bc06c8a80e55c69"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"

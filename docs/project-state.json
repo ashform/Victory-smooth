@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T12:26:25.713413+05:30",
+  "updated": "2026-11-29T13:07:50.883923+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -56,7 +56,7 @@
     "Active architecture evidence: docs/base-architecture-roadmap.md. A1 initial class has zero compute coverage; A2 initial index has no single-use CPU win. Both remain unmerged. The new confirmed Main balcony capture supports investigating preparation/result handoff; no FPS gain claimed.",
     "A1 initial coverage gate: zero candidates among 2,734 cached compute shaders; all 48 direct-root-UAV programs use spilled parameters. Retain the read-only tool. Broader write classes remain future work; docs/write-footprint-census.md.",
     "A2 first per-recording index stays unmerged/off: nine focused checks and Clippy pass; single-use CPU cost gate not met. Consider submission-local direct refresh consumers after critical-path evidence; preserve original loops when disabled.",
-    "Measured next lead: Main balcony queue empty 46.279 ms/frame, with 28.912 ms while the submitter worked. Timings overlap. Split reset payload destruction, pool returns, driver Reset, refresh, snapshots and landing before changing scheduling; docs/architecture-balcony-capture.md.",
+    "Measured next lead: final buffer refresh 12.642 ms/frame with 7.748 ms empty-own-queue overlap; snapshots 8.474/4.956. Investigate bounded final-phase worker fusion/readiness after proving immutable ranges, baseline lifetimes and actual eligible bytes. Preserve global completion barrier and conservative fallback; no additive FPS promise.",
     "A3 memory/lifetimes: census uniquely allocated bytes and holders; split eligible finished payload from allocator grace, preserving recording/CPU/descriptor/merge leases. Conditional bounded upload stages; no ReBAR guard relaxation.",
     "A4 longer term: physical generation + content-version ownership for compatible GPU projections, bounded metadata and eager publication first. Raw/internal/kernel CPU-reader coverage required before lazy readback."
   ],
@@ -160,17 +160,27 @@
       "branch": "codex/backup-before-effects-plan-20261129",
       "commit": "4176dfbfb088ff8e59bd79401c8b3e7ee329da07",
       "status": "Preserved Main before A2. A1 was kept on its separate branch; no combined experimental runtime."
+    },
+    {
+      "branch": "codex/diag-handoff-stages-20261129",
+      "commit": "cd8503102a9f70e78bdd8eb45fc114b7d3bcaec5",
+      "status": "Checked measurement-only build, confirmed balcony captured; unmerged. Main restored. No FPS gain; final refresh/snapshot fusion is a design candidate."
+    },
+    {
+      "branch": "codex/backup-before-handoff-stages-20261129",
+      "commit": "5642f8a5d2e817c2f12d87afc3be65cb84b4c0d7",
+      "status": "Preserved Main source before coarse attribution; normal executable remains unchanged."
     }
   ],
   "evidence": "E:/GTA6-VIctory-Data/experiments",
   "reviews": "E:/GTA6-VIctory-Data/reviews/fork-survey-20261128",
-  "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261129-010917-152-Main\\data",
+  "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261129-130636-917-Main\\data",
   "recent_experiment": {
-    "name": "A1/A2 architecture gates and preserved Main balcony capture",
-    "status": "A1: initial class has zero coverage. A2: correctness checks pass, but single-use CPU gate not met. Both remain unmerged/off. Confirmed Main is running with isolated saves; user reports correct balcony graphics.",
-    "settings": "Series X, native 1440p, original windows, 2 MiB sections, light DRED; GPU_TIMING and architecture prototypes off. Both existing three-frame timeline windows have finished.",
-    "comparison_limit": "No FPS gain claimed. Main balcony: 105.342 ms, about 9.49 FPS. Queue handoff is a lead, not 29 ms of recoverable time. Earlier short traces have unconfirmed scene.",
-    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\architecture-trace-20261129\\result.json"
+    "name": "Coarse preparation / landing / reset attribution",
+    "status": "Capture complete; Main restored with latest 27 save files verified and original saves preserved. Diagnostic remains unmerged. Final buffer refresh and snapshots are the strongest specific preparation leads.",
+    "settings": "Normal Main: Series X/native1440p, original 4MiB windows, 2MiB sections, light DRED and descriptor batching. No HANDOFF_TIMING, GPU_TIMING, full timeline, A1/A2/ReBAR or AB cycling.",
+    "comparison_limit": "Measurement only, no FPS gain claimed. Final refresh 12.642 ms/7.748 ms queue overlap; snapshots 8.474/4.956. Scopes overlap; no summed savings.",
+    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\result.json"
   },
   "bottleneck_record": {
     "source": "docs/bottleneck-samples.json",
@@ -206,7 +216,7 @@
     "evidence": "E:\\GTA6-VIctory-Data\\reviews\\architecture-20261129\\review.json",
     "source_revision": "b48edae86bfd12dade087c7b0a0d63019aea727f",
     "updated_ist": "2026-11-29T11:20:55.193990+05:30",
-    "status": "A1_no_initial_coverage_A2_no_single_use_win_Main_handoff_sample_saved",
+    "status": "coarse_capture_saved_Main_restored_next_frozen_snapshot_design_gate",
     "rt_status": "deferred_by_user",
     "first_candidate": "A2",
     "proposal_ids": [
@@ -215,21 +225,32 @@
       "A3",
       "A4"
     ],
-    "next_step": "Decompose actual reset/preparation/landing costs; consider direct submission-local refresh consumers only if critical-path evidence justifies.",
-    "experimental_branch": "codex/perf-effects-plan-20261129",
-    "preservation": "E:\\GTA6-VIctory-Data\\experiments\\effects-plan-20261129\\preservation.json",
-    "last_result": "E:\\GTA6-VIctory-Data\\experiments\\architecture-trace-20261129\\result.json"
+    "next_step": "Prove frozen-range/owner/baseline lifetime and eligible byte coverage; no earlier asynchronous launch from Shadow::writing. Prior-flight, kept/card/inplace/alias cases keep original path.",
+    "experimental_branch": "codex/diag-handoff-stages-20261129",
+    "preservation": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\preservation.json",
+    "last_result": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\result.json"
   },
   "active_diagnostic_session": {
-    "pid": 6912,
+    "pid": 25292,
+    "executable": "D:\\GTA6-VIctory-Builds\\codex-diag-handoff-stages-20261129-cd8503102a9f-20261129-125711\\victory.exe",
+    "executable_sha256": "1CB7D8262FF796039C3AEA12C537E3A1D779723640610C96688D2CDD9C16E7F3",
+    "source_revision": "cd8503102a9f70e78bdd8eb45fc114b7d3bcaec5",
+    "state": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\state.json",
+    "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\runtime\\latest-launch.json",
+    "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\data",
+    "canonical_source": "E:/GTA6-VIctory-Data/experiments/resolution-1440p/data",
+    "save_promotion": "Complete: 27 latest files verified in Main prelaunch backup; original canonical directory preserved.",
+    "recording_status": "Complete; diagnostic closed normally and Main restored.",
+    "prototype_enabled": "measurement only; A1/A2/ReBAR off",
+    "restoration": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\restoration.json"
+  },
+  "current_play_session": {
+    "preset": "Main",
+    "pid": 1364,
     "executable": "E:/GTA6-VIctory-Data/build/descriptor-batch/diag/victory.exe",
     "source_revision": "9ff015f77dbe2be07443794e23a4cf6fbd9c3330",
-    "state": "E:\\GTA6-VIctory-Data\\experiments\\architecture-trace-20261129\\state.json",
-    "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\architecture-trace-20261129\\runtime\\latest-launch.json",
-    "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\architecture-trace-20261129\\data",
-    "canonical_source": "E:\\GTA6-VIctory-Data\\experiments\\resolution-1440p\\data",
-    "save_promotion": "Isolated latest saves; preserve and carry over only after normal game close.",
-    "recording_status": "60s capture complete; both scheduled3framewindows complete; game left running",
-    "prototype_enabled": false
+    "launch_manifest": "D:/GTA6-VIctory-Local/logs/latest-launch.json",
+    "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\resolution-1440p\\data",
+    "restored_from": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\restoration.json"
   }
 }
