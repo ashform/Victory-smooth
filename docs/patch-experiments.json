@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T16:21:51.117928+05:30",
+  "updated": "2026-11-29T16:57:33.380910+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -922,6 +922,25 @@
       "result": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-performance-20261129\\result.json",
       "executable": "D:\\GTA6-VIctory-Builds\\fsr-1440p-performance-8d56c8a61307-20261129-162033\\victory.exe",
       "executable_sha256": "9A39F1CEDA0AF3438929679130A999D6A8CC40704735532056FD6366ACEC1D6B"
+    },
+    {
+      "id": "main-quality-1440p-fullscreen-20261129",
+      "origin": "own_base_user_requested_window_presentation",
+      "upstream": null,
+      "upstream_revision": null,
+      "upstream_revision_limitation": "Own startup window option; existing FSR provenance retained in earlier experiment entries. No external runtime copied.",
+      "our_branch": "codex/quality-1440p-fullscreen-20261129",
+      "our_revision": "c793e15fcac49e71cf6931051e470888f248642d",
+      "status": "experimental_fullscreen_display_verified",
+      "what_worked": "Quality1706x960to1440p FSR4.1.2context; title logs2560x1440borderless; Skycapture2560x1440at0,0 without titlebar. Clippy/build/import passed.28latest save files copied/verified; Mainandpriorpresets preserved.",
+      "what_did_not_work_or_remains": "Startup fullscreen and titleFSRcontext verified; no gameplayFPS gain, total memory saving or new scene/HUD visual pass.",
+      "pc_adaptation": "7600/7800XT16/32; existing native2560x1440monitor,noOSdisplay/DPIchange. SameMainCPU/memory andQualitysettings,4KHUD,RT/FGoff. Etools/evidence,Dcache/builds/TEMP.",
+      "mechanism": "Choose borderless style and primary-screen bounds in the title UI thread beforewindowcreation; no GPU-thread resize or per-frame work.",
+      "next_improvement": "Keep optional; further FPS claims require a matched gameplay scene. No need to rerun GPU tests for a window-only change.",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\result.json",
+      "report": "docs/quality-1440p-fullscreen.md",
+      "executable": "D:\\GTA6-VIctory-Builds\\quality-1440p-fullscreen-c793e15fcac4-20261129-165412\\victory.exe",
+      "executable_sha256": "9060373B3E6C247744D566B511749D70EAEE3F5B79380C7EECBE863676A6BAE0"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"

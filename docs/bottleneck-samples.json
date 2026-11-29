@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-29T16:21:51.117928+05:30",
+  "updated_ist": "2026-11-29T16:57:33.380910+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -26,7 +26,7 @@
     "loading": "LOADING-METRALHAS-RT-FSR-20261129",
     "gameplay-location-unspecified": "PLAY-METRALHAS-RT-MEMORY-GROWTH-20261129",
     "offline-import": "MAIN-FSR-IMPORT-20261129",
-    "startup": "MAIN-FSR1440P-PERFORMANCE-STARTUP-20261129"
+    "startup": "MAIN-QUALITY1440P-FULLSCREEN-20261129"
   },
   "normal_baseline_by_scene": {
     "stationary-street": "STREET-CTRL-1440",
@@ -422,6 +422,16 @@
       "settings": "1280x720 FSRPerformance to2560x1440;4KseparateHUD;MainCPU/memory;RT/FGoff.",
       "kind": "offline_tests_and_title_startup_not_gameplay_FPS",
       "source": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-performance-20261129\\result.json"
+    },
+    {
+      "id": "main-quality-1440p-fullscreen-20261129",
+      "build": "D:\\GTA6-VIctory-Builds\\quality-1440p-fullscreen-c793e15fcac4-20261129-165412\\victory.exe",
+      "executable_sha256": "9060373B3E6C247744D566B511749D70EAEE3F5B79380C7EECBE863676A6BAE0",
+      "source_revision": "c793e15fcac49e71cf6931051e470888f248642d",
+      "settings_source": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\profile.json",
+      "settings": "Quality1706x960to1440p,borderlessfullscreen,4KHUD,RT/FGoff;MainCPU/memory.",
+      "kind": "startup_presentation_verification_not_FPS",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\result.json"
     }
   ],
   "samples": [
@@ -1093,6 +1103,34 @@
       "source": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-performance-20261129\\result.json",
       "source_sha256": "4a69be43ed313f22751bbf13ea7f56f5abde3565bc1ca2c419c583cca56788cb",
       "limit": "No matched gameplay sample or visual report for Performance yet. OfflineSDK test and title startup are not an FPS gain. MainandQuality remain preserved."
+    },
+    {
+      "id": "MAIN-QUALITY1440P-FULLSCREEN-20261129",
+      "run": "main-quality-1440p-fullscreen-20261129",
+      "scene": "startup",
+      "quality": "read_only_UI_capture_and_title_context",
+      "window": "Single startup capture2560x1440at0,0; no timed gameplay sample.",
+      "metrics": {
+        "window": [
+          2560,
+          1440
+        ],
+        "render": [
+          1706,
+          960
+        ],
+        "output": [
+          2560,
+          1440
+        ],
+        "provider": "4.1.2",
+        "missing_imports": 0
+      },
+      "visual": "Rockstar startup fills display; AMD overlay visible atleft and left untouched. No gameplay visual/FPS claim.",
+      "observation": "Borderless fullscreen verified; no titlebar. Current capture is loading screen.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\result.json",
+      "source_sha256": "b8980ecd242890018359ce7f18c51b4a407caaf0c629acdc279a556c67ee1e56",
+      "limit": "Startup fullscreen and titleFSRcontext verified; no gameplayFPS gain, total memory saving or new scene/HUD visual pass."
     }
   ],
   "decisions": [
@@ -1510,6 +1548,21 @@
       "evidence": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-performance-20261129",
       "source_revision": "8d56c8a61307acb7747ad8bfcc4b0893c3a532fc",
       "latest_sample": "MAIN-FSR1440P-PERFORMANCE-STARTUP-20261129"
+    },
+    {
+      "id": "MAIN-QUALITY1440P-FULLSCREEN-REVIEW-20261129",
+      "kind": "own_window_presentation_option",
+      "target_ids": [
+        "graphics-views"
+      ],
+      "source_revision": "c793e15fcac49e71cf6931051e470888f248642d",
+      "samples": [
+        "MAIN-QUALITY1440P-FULLSCREEN-20261129"
+      ],
+      "mechanism": "Opt-in UI-thread style/primary-screen placement; existingQuality renderer retained.",
+      "limits": "Startup fullscreen and titleFSRcontext verified; no gameplayFPS gain, total memory saving or new scene/HUD visual pass.",
+      "report": "docs/quality-1440p-fullscreen.md",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\result.json"
     }
   ],
   "device_capabilities": {
