@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T16:20:21.940170+05:30",
+  "updated": "2026-11-29T16:21:51.117928+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -909,16 +909,19 @@
       "existing_main_fsr_port": "cd8dfc06ace7ccb91a19431e74bc2d0de2a10145",
       "existing_main_fsr_fallback": "2a8eed9bcc44908e4c2450d07a1e8c5763148c4f",
       "our_branch": "codex/fsr-1440p-performance-20261129",
-      "our_revision": "source checkpoint pending",
-      "status": "experimental_unmerged_offline_checks_passed",
-      "what_worked": "4image/profile+1realFSR4.1.2GPU fixture passed; Performance1280x720to1440p,2temporaldispatches,jitter/queries/readback/device/context checks. Clippy passed. Qualityexe/preset and28latest copied saves preserved.",
-      "what_did_not_work_or_remains": "Playable build/import/actualtitlePerformance dispatch/visual/FPS checks pending. Lower scene resolution may trade image detail; noFPS or total memory saving proved.",
+      "our_revision": "8d56c8a61307acb7747ad8bfcc4b0893c3a532fc",
+      "status": "experimental_unmerged_launched_gameplay_pending",
+      "what_worked": "Fiveoffline tests/Clippy/build/import passed; zero missing imports in4modules. SeparatePerformance build/import passed; FSR4.1.2 selected. Gameplayvisual/FPS check pending. Titlecontext confirms1280x720to2560x1440.",
+      "what_did_not_work_or_remains": "No matched gameplay sample or visual report for Performance yet. OfflineSDK test and title startup are not an FPS gain. MainandQuality remain preserved.",
       "mechanism": "Enable existingSDKPerformance mode3 with0.5checked scale literal at1440p; identicalMainmemory/CPU/UIplane path. Separate preset/image cache.",
       "pc_adaptation": "7600/7800XT16/32: reduce onlyscene pixels to720p,retain1440poutput/4KHUD/MainCPU/memory/2MiBsections;RT/FGoff. Etools/evidence,Dwarmedcache/root14,snapshots,TEMP;no newtools.",
       "next_improvement": "Verify actualtitlePerformance1280x720to1440p dispatch then one familiar-scene visual/play check; compare only matched scenes before FPS claim.",
       "evidence": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-performance-20261129",
       "report": "docs/fsr-1440p-performance.md",
-      "preservation": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-performance-20261129\\preservation.json"
+      "preservation": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-performance-20261129\\preservation.json",
+      "result": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-performance-20261129\\result.json",
+      "executable": "D:\\GTA6-VIctory-Builds\\fsr-1440p-performance-8d56c8a61307-20261129-162033\\victory.exe",
+      "executable_sha256": "9A39F1CEDA0AF3438929679130A999D6A8CC40704735532056FD6366ACEC1D6B"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"

@@ -41,3 +41,12 @@ experiment's `build.json` and `result.json`. Until actual title dispatch and a
 familiar-scene check, neither visual correctness nor an FPS gain is established.
 Main's ordinary desktop launcher retains its native-1440p settings. The Quality
 launcher and executable remain available independently.
+
+Runtime checkpoint: `8d56c8a61307acb7747ad8bfcc4b0893c3a532fc`.
+Executable:
+`D:/GTA6-VIctory-Builds/fsr-1440p-performance-8d56c8a61307-20261129-162033/victory.exe`,
+SHA-256 `9A39F1CEDA0AF3438929679130A999D6A8CC40704735532056FD6366ACEC1D6B`.
+Build/import passed with no missing imports in four loaded modules. Performance
+was launched with its own saves and another verified pre-launch backup. Actual
+title context/dispatch proof is recorded separately in `result.json`; a familiar
+scene visual/performance report is pending.
