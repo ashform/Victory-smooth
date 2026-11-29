@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T15:52:32.839621+05:30",
+  "updated": "2026-11-29T16:21:51.117928+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -899,6 +899,29 @@
       "result": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-quality-20261129\\build-result.json",
       "executable": "D:\\GTA6-VIctory-Builds\\fsr-1440p-6fc99a5d68ea-20261129-154937\\victory.exe",
       "executable_sha256": "12F480FC5615EDED14DF2EF71E553867790BCD20925C7AB0FF3050B1803E2300"
+    },
+    {
+      "id": "main-fsr-1440p-performance-20261129",
+      "origin": "user_requested_own_base_FSR_preset",
+      "upstream": null,
+      "upstream_revision": null,
+      "upstream_revision_limitation": "No new external runtime copied; extends our existingMainFSR path, exact earlier local ports retained.",
+      "existing_main_fsr_port": "cd8dfc06ace7ccb91a19431e74bc2d0de2a10145",
+      "existing_main_fsr_fallback": "2a8eed9bcc44908e4c2450d07a1e8c5763148c4f",
+      "our_branch": "codex/fsr-1440p-performance-20261129",
+      "our_revision": "8d56c8a61307acb7747ad8bfcc4b0893c3a532fc",
+      "status": "experimental_unmerged_launched_gameplay_pending",
+      "what_worked": "Fiveoffline tests/Clippy/build/import passed; zero missing imports in4modules. SeparatePerformance build/import passed; FSR4.1.2 selected. Gameplayvisual/FPS check pending. Titlecontext confirms1280x720to2560x1440.",
+      "what_did_not_work_or_remains": "No matched gameplay sample or visual report for Performance yet. OfflineSDK test and title startup are not an FPS gain. MainandQuality remain preserved.",
+      "mechanism": "Enable existingSDKPerformance mode3 with0.5checked scale literal at1440p; identicalMainmemory/CPU/UIplane path. Separate preset/image cache.",
+      "pc_adaptation": "7600/7800XT16/32: reduce onlyscene pixels to720p,retain1440poutput/4KHUD/MainCPU/memory/2MiBsections;RT/FGoff. Etools/evidence,Dwarmedcache/root14,snapshots,TEMP;no newtools.",
+      "next_improvement": "Verify actualtitlePerformance1280x720to1440p dispatch then one familiar-scene visual/play check; compare only matched scenes before FPS claim.",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-performance-20261129",
+      "report": "docs/fsr-1440p-performance.md",
+      "preservation": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-performance-20261129\\preservation.json",
+      "result": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-performance-20261129\\result.json",
+      "executable": "D:\\GTA6-VIctory-Builds\\fsr-1440p-performance-8d56c8a61307-20261129-162033\\victory.exe",
+      "executable_sha256": "9A39F1CEDA0AF3438929679130A999D6A8CC40704735532056FD6366ACEC1D6B"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"

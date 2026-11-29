@@ -76,3 +76,7 @@ run its preserved build helper:
 git -C D:/GTA6-xbox switch codex/fsr-1440p-quality-20261129
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "E:/GTA6-VIctory-Data/experiments/fsr-1440p-quality-20261129/build.ps1"
 ```
+
+The subsequent [Performance experiment](fsr-1440p-performance.md) adds a
+separate 1280x720-to-1440p preset. This Quality executable and its saves/preset
+remain preserved; the newer source supports both modes independently.

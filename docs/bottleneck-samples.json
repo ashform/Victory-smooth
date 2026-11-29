@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-29T15:52:32.839621+05:30",
+  "updated_ist": "2026-11-29T16:21:51.117928+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -26,7 +26,7 @@
     "loading": "LOADING-METRALHAS-RT-FSR-20261129",
     "gameplay-location-unspecified": "PLAY-METRALHAS-RT-MEMORY-GROWTH-20261129",
     "offline-import": "MAIN-FSR-IMPORT-20261129",
-    "startup": "MAIN-FSR1440P-STARTUP-20261129"
+    "startup": "MAIN-FSR1440P-PERFORMANCE-STARTUP-20261129"
   },
   "normal_baseline_by_scene": {
     "stationary-street": "STREET-CTRL-1440",
@@ -412,6 +412,16 @@
       "settings": "1706x960expectedscene to1440p output;4KseparateHUD;Mainmemory/CPUsettings;RT/FGoff.",
       "kind": "offline_correctness_and_title_context_creation_not_FPS",
       "source": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-quality-20261129\\build-result.json"
+    },
+    {
+      "id": "main-fsr1440p-performance-startup-20261129",
+      "build": "D:\\GTA6-VIctory-Builds\\fsr-1440p-performance-8d56c8a61307-20261129-162033\\victory.exe",
+      "executable_sha256": "9A39F1CEDA0AF3438929679130A999D6A8CC40704735532056FD6366ACEC1D6B",
+      "source_revision": "8d56c8a61307acb7747ad8bfcc4b0893c3a532fc",
+      "settings_source": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-performance-20261129\\profile.json",
+      "settings": "1280x720 FSRPerformance to2560x1440;4KseparateHUD;MainCPU/memory;RT/FGoff.",
+      "kind": "offline_tests_and_title_startup_not_gameplay_FPS",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-performance-20261129\\result.json"
     }
   ],
   "samples": [
@@ -1055,6 +1065,34 @@
       "source": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-quality-20261129\\build-result.json",
       "source_sha256": "822d63d608442376a5ec5252f50f2137c43e4b252e8c2cd702072f4819b83ca0",
       "limit": "The current30FPS/11draw menu is not gameplay. No matched FPS gain, new gameplay visual pass, total memory saving or long-term stability claim."
+    },
+    {
+      "id": "MAIN-FSR1440P-PERFORMANCE-STARTUP-20261129",
+      "run": "main-fsr1440p-performance-startup-20261129",
+      "scene": "startup",
+      "quality": "offline_SDK_correctness_plus_title_startup_not_gameplay_FPS",
+      "window": "Fourprofile/imagechecks,oneGPUfixture and startup; no matched gameplay sample.",
+      "metrics": {
+        "profile_tests": 4,
+        "gpu_tests": 1,
+        "missing_imports": 0,
+        "provider": "4.1.2",
+        "render": [
+          1280,
+          720
+        ],
+        "output": [
+          2560,
+          1440
+        ],
+        "title_context": true,
+        "title_dispatch": false
+      },
+      "visual": "Awaiting user visual report.",
+      "observation": "SeparatePerformance build/import passed; FSR4.1.2 selected. Gameplayvisual/FPS check pending. Titlecontext confirms1280x720to2560x1440.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-performance-20261129\\result.json",
+      "source_sha256": "4a69be43ed313f22751bbf13ea7f56f5abde3565bc1ca2c419c583cca56788cb",
+      "limit": "No matched gameplay sample or visual report for Performance yet. OfflineSDK test and title startup are not an FPS gain. MainandQuality remain preserved."
     }
   ],
   "decisions": [
@@ -1458,6 +1496,20 @@
       "evidence": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-quality-20261129",
       "source_revision": "6fc99a5d68eacadfbcf823fe3be29e157c240179",
       "latest_sample": "MAIN-FSR1440P-STARTUP-20261129"
+    },
+    {
+      "id": "MAIN-FSR-1440P-PERFORMANCE-DESIGN-20261129",
+      "kind": "own_base_existing_preset_extension",
+      "target_ids": [
+        "graphics-views"
+      ],
+      "branch": "codex/fsr-1440p-performance-20261129",
+      "mechanism": "Existing mode3/private0.5literal,720p scene to1440p output; separate4KHUD and Main CPU/memory code unchanged.",
+      "limits": "No matched gameplay sample or visual report for Performance yet. OfflineSDK test and title startup are not an FPS gain. MainandQuality remain preserved.",
+      "report": "docs/fsr-1440p-performance.md",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-performance-20261129",
+      "source_revision": "8d56c8a61307acb7747ad8bfcc4b0893c3a532fc",
+      "latest_sample": "MAIN-FSR1440P-PERFORMANCE-STARTUP-20261129"
     }
   ],
   "device_capabilities": {
