@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T14:21:16.3609608+05:30",
+  "updated": "2026-11-29T14:30:01.632109+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -42,7 +42,7 @@
     "runtime_commit": "34874805ba4e28d3af54d53ee6158d6f8b4e13df",
     "source_rollback": "08648095c24354a42943afe045f338ab97322647",
     "fps": "Typically around 9-12 FPS outdoors in these tests, with dips depending on scene; most recent paired control: street 11.86, house 11.18, outside recovery 11.75 FPS. These are observations, not a guarantee.",
-    "reason": "Prefer this preserved executable when reliability/known visuals matter. It has more local driving/interior evidence than the newly merged descriptor patch. No other tested fork gave a confirmed better overall result on this PC."
+    "reason": "Confirmed retains the broadest repeated driving/interior/shop comparison coverage. New metralhas+sections candidate has promising user street/brief-drive visual/performance reports; no paired controlled gain or equally broad coverage yet."
   },
   "issues": [
     "Low FPS remains the biggest problem. CPU recording/preparation, buffer snapshots/readback and GPU work overlap; no exclusive bottleneck is proven by 100% GPU utilization.",
@@ -53,6 +53,7 @@
     "E: has about 29 GiB free after old compiler-cache cleanup. Keep using the warmed D: build cache and existing E: tools; older E: target helpers regenerate deleted intermediates."
   ],
   "promising": [
+    "New current play candidate: metralhas with our 2 MiB section fix, e3b64a7a. You reported 3-4 FPS more at the same street, better visuals, the face rendering correctly and no severe dips on a short drive. Capture gameplay intervals were 11.3-12.8 FPS; no matched gain is proved. Use the separate desktop test launcher; Main and Confirmed remain available.",
     "Active architecture evidence: docs/base-architecture-roadmap.md. A1 initial class has zero compute coverage; A2 initial index has no single-use CPU win. Both remain unmerged. The new confirmed Main balcony capture supports investigating preparation/result handoff; no FPS gain claimed.",
     "A1 initial coverage gate: zero candidates among 2,734 cached compute shaders; all 48 direct-root-UAV programs use spilled parameters. Retain the read-only tool. Broader write classes remain future work; docs/write-footprint-census.md.",
     "A2 first per-recording index stays unmerged/off: nine focused checks and Clippy pass; single-use CPU cost gate not met. Consider submission-local direct refresh consumers after critical-path evidence; preserve original loops when disabled.",
@@ -184,7 +185,12 @@
     {
       "branch": "codex/experiment-metralhas-sections-20261129",
       "commit": "e3b64a7ac524667e305fa056ec2d8b51a037686a",
-      "status": "Checked isolated fork+our section cap at e3b64a7a; launched, awaiting short route; unmerged and original Main/fork retained."
+      "status": "Promising isolated play candidate: user visual/+3-4FPS/no-severe-dip reports; not controlled gain. Original fallback retained,unmerged."
+    },
+    {
+      "branch": "codex/backup-metralhas-sections-street-good-20261129",
+      "commit": "e3b64a7ac524667e305fa056ec2d8b51a037686a",
+      "status": "Pinned runtime for positive same-street and brief-drive report; exact exe/preset retained in good-street-recovery.json."
     }
   ],
   "evidence": "E:/GTA6-VIctory-Data/experiments",
@@ -192,10 +198,10 @@
   "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261129-142013-879-LatestBuild\\data",
   "recent_experiment": {
     "name": "Our section consistency fix on metralhas",
-    "status": "Patched metralhas build checked and launched. Native committed/reserved/registry checks pass; awaiting user-ready drive/visual report. No improvement claimed.",
-    "settings": "Section cap2MiB/minimum1024MiB; preserve fork commit mode. Same quality/workers; no FSR/FG/RT.",
-    "comparison_limit": "Gameplay effect not measured yet; PORT_ALL may lose direct coverage across2MiB boundaries and use copies. Missing face/sea not promised fixed. Same graphics settings and FSRoff; copied cache reuse must be observed in actual run.",
-    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129"
+    "status": "Positive street and short-drive report: better visuals, face rendering correctly, 3-4 FPS more reported and no severe dips so far. The 45-second capture logged no renderer or shader errors. Exact code, executable and preset are preserved on an experimental branch.",
+    "settings": "2 MiB sections for physical pools of at least 1 GiB; original commit behavior and graphics settings retained. FSR, frame generation and RT are off.",
+    "comparison_limit": "One 45-second capture contains nine process samples and mixed workloads. Five gameplay intervals reported 11.3-12.8 FPS at 5,777-11,657 draws. Low-draw intervals are excluded from that range. There is no matched Main/control comparison; the exact gain and which change corrected the face remain unproved. No memory saving or long-term stability claim.",
+    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\result.json"
   },
   "bottleneck_record": {
     "source": "docs/bottleneck-samples.json",
@@ -255,7 +261,7 @@
     "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\data",
     "canonical_source": "E:/GTA6-VIctory-Data/experiments/metralhas-red-20261129/data",
     "save_promotion": "No canonical promotion: latest fork saves copied and verified; originals retained.",
-    "recording_status": "Awaiting user-ready driving/visual report; no gameplay capture started.",
+    "recording_status": "45s capture saved; user driving report positive, no severe dips so far. Game remains open on isolated candidate saves.",
     "prototype_enabled": "SECTION_MB2,SECTION_MIN_MB1024,required registry support; same prior fork quality/workers/RT-FSR-FGoff."
   },
   "current_play_session": {
@@ -265,6 +271,23 @@
     "source_revision": "e3b64a7ac524667e305fa056ec2d8b51a037686a",
     "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\runtime\\latest-launch.json",
     "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\data",
-    "recording_status": "Awaiting user-ready driving/visual report; no gameplay capture started."
+    "recording_status": "45s capture saved; user driving report positive, no severe dips so far. Game remains open on isolated candidate saves."
+  },
+  "best_current_candidate": {
+    "name": "Metralhas + our section consistency fix",
+    "status": "Promising current play candidate, kept on its own branch. Main and Confirmed remain available as fallbacks.",
+    "desktop_launcher": "Play VIctory Metralhas Test.cmd",
+    "branch": "codex/experiment-metralhas-sections-20261129",
+    "runtime_commit": "e3b64a7ac524667e305fa056ec2d8b51a037686a",
+    "recovery_branch": "codex/backup-metralhas-sections-street-good-20261129",
+    "executable": "D:\\GTA6-VIctory-Builds\\metralhas-sections-e3b64a7ac524-20261129-141949\\victory.exe",
+    "executable_sha256": "E2601E1A481939E562E57D2DAF6C288AD833529965CAE601738AC18D50D91A2E",
+    "profile": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\profile.json",
+    "source_worktree": "E:\\GTA6-VIctory-Data\\worktrees\\remap-sections",
+    "build_script": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\build.ps1",
+    "launch_script": "E:/GTA6-VIctory-Data/launchers/Play-Metralhas-Sections.ps1",
+    "observation": "You reported 3-4 FPS more than Main at the same street, better visuals and Jason's missing face now rendering correctly. A short drive had no severe dips so far. The distant sea has not been explicitly rechecked.",
+    "limit": "One 45-second capture contains nine process samples and mixed workloads. Five gameplay intervals reported 11.3-12.8 FPS at 5,777-11,657 draws. Low-draw intervals are excluded from that range. There is no matched Main/control comparison; the exact gain and which change corrected the face remain unproved. No memory saving or long-term stability claim.",
+    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\result.json"
   }
 }

@@ -61,3 +61,30 @@ Build/run helpers are retained in the evidence folder as `build.ps1` and
 `launch.ps1`. They use the dedicated source worktree, checked manifest and
 isolated test profile. The generic Main launcher remains the preserved
 fallback; the foreign build is not published as Desktop's Latest Build.
+
+## Promising street result and preserved recovery point
+
+The user reports the same street view is 3-4 FPS faster than Main, visuals look
+better and Jason's missing face is gone. They then report no severe dips so far
+during a short drive. This is positive user evidence for this combined build,
+not a controlled gain or proof that the section cap alone fixed the face.
+Cache warming, scene population and the fork's other changes remain confounds.
+The distant sea has not been explicitly rechecked.
+
+The 45.041-second capture saved nine process samples with no renderer/shader or
+counter errors. It contains low-draw intervals (12-469 draws, up to 59.5 FPS)
+mixed with gameplay. Do not use its raw mean reported FPS as a street result.
+The five intervals above 5,000 draws report 11.3-12.8 FPS / 78.0-88.2 ms across
+5,777-11,657 draws. Two 6k-band intervals have median 81.55 ms, but there is no
+matched Main/control or repeated per-band comparison. These are reported
+intervals, not frame-exact lows. Direct-memory coverage remains active around
+810 MB. Private memory/GPU commitment is still high; no memory saving is proved.
+
+The exact runtime is pinned by
+`codex/backup-metralhas-sections-street-good-20261129` at
+`e3b64a7ac524667e305fa056ec2d8b51a037686a`. Executable, preset and original
+fallbacks are preserved; `good-street-recovery.json` identifies them. Desktop
+`Play VIctory Metralhas Test.cmd` launches this isolated profile with its verified
+save-backup behavior. Main and Confirmed shortcuts are unchanged. The branch
+stays unmerged while this is the most promising current play candidate; the
+Confirmed build retains broader route/shop comparison coverage.

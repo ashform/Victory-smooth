@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-29T14:21:16.3609608+05:30",
+  "updated_ist": "2026-11-29T14:30:01.632109+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -21,7 +21,8 @@
     "driving": "DRIVE-EMPTY-GUARD-ON-20261129",
     "shop": "GUNSHOP-TOUR-1440",
     "outside-recovery": "OUTSIDE-CTRL-1440",
-    "balcony": "BALCONY-SNAPSHOT-FUSION-CHECK-20261129"
+    "balcony": "BALCONY-SNAPSHOT-FUSION-CHECK-20261129",
+    "street": "STREET-METRALHAS-SECTIONS-20261129"
   },
   "normal_baseline_by_scene": {
     "stationary-street": "STREET-CTRL-1440",
@@ -46,7 +47,8 @@
         "BALCONY-MAIN-NORMAL-20261129",
         "BALCONY-HANDOFF-PHASES-20261129",
         "BALCONY-SNAPSHOT-FUSION-CHECK-20261129",
-        "GAMEPLAY-METRALHAS-MIXED-20261129"
+        "GAMEPLAY-METRALHAS-MIXED-20261129",
+        "STREET-METRALHAS-SECTIONS-20261129"
       ],
       "fork_match": "Submission preparation, refresh planning, command recording, descriptor copies/locks. Avoid more tiny lookup changes without a larger measured mechanism.",
       "local_architecture_proposals": [
@@ -67,7 +69,8 @@
         "BALCONY-MAIN-NORMAL-20261129",
         "BALCONY-HANDOFF-PHASES-20261129",
         "BALCONY-SNAPSHOT-FUSION-CHECK-20261129",
-        "GAMEPLAY-METRALHAS-MIXED-20261129"
+        "GAMEPLAY-METRALHAS-MIXED-20261129",
+        "STREET-METRALHAS-SECTIONS-20261129"
       ],
       "fork_match": "host landing, Shadow merges/snapshots, lazy CPU materialization, copy queues. Cover every alias/internal reader/fault/remap and queue lifetime; preserve eager fallback.",
       "local_architecture_proposals": [
@@ -91,7 +94,8 @@
         "STREET-REBAR-ON-20261129",
         "BALCONY-MAIN-NORMAL-20261129",
         "BALCONY-HANDOFF-PHASES-20261129",
-        "GAMEPLAY-METRALHAS-MIXED-20261129"
+        "GAMEPLAY-METRALHAS-MIXED-20261129",
+        "STREET-METRALHAS-SECTIONS-20261129"
       ],
       "fork_match": "Allocation lifetimes, completed-list/pool reuse, unnecessary mirrors, remapping. Check allocation vs residency and fit 32 GiB RAM / 16 GiB AMD VRAM. Prefer evidence of lower retained local VRAM/resource lifetime overhead; bounded upload was refused at about 12,106/14,505 MB local budget usage.",
       "local_architecture_proposals": [
@@ -107,7 +111,8 @@
       "samples": [
         "JEWELLERY-TOUR-1440",
         "GUNSHOP-TOUR-1440",
-        "GAMEPLAY-METRALHAS-MIXED-20261129"
+        "GAMEPLAY-METRALHAS-MIXED-20261129",
+        "STREET-METRALHAS-SECTIONS-20261129"
       ],
       "fork_match": "Raw-view alignment, listed heap views, mip spans/layout, texture refresh. Match a reproducible artifact before porting; correct shops do not prove all scenes fixed."
     },
@@ -340,6 +345,17 @@
       "kind": "passive_loaded_gameplay_and_user_visual_report_not_matched_fps",
       "report": "docs/metralhas-local-review.md",
       "source": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-red-20261129\\result.json"
+    },
+    {
+      "id": "metralhas-sections-street-20261129",
+      "build": "D:\\GTA6-VIctory-Builds\\metralhas-sections-e3b64a7ac524-20261129-141949\\victory.exe",
+      "executable_sha256": "E2601E1A481939E562E57D2DAF6C288AD833529965CAE601738AC18D50D91A2E",
+      "source_revision": "e3b64a7ac524667e305fa056ec2d8b51a037686a",
+      "settings": "Section cap2MiB/min1024MiB with actual commitment preserved. Same supplied forkSeriesX4KHUD/1440p internal3D,noRT/FSR/FG,10listworkers,mandatoryreadbacksretained,copied warmedcache/isolatedlatest saves.",
+      "settings_source": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\runtime\\diagnostics\\20261129-142406\\launch.json",
+      "kind": "normal_play_candidate_mixed_intervals_and_user_report_not_matched_gain",
+      "report": "docs/metralhas-section-port.md",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\result.json"
     }
   ],
   "samples": [
@@ -758,6 +774,38 @@
       "capture": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-red-20261129\\runtime\\diagnostics\\20261129-135846",
       "source_sha256": "cdc03083f63c7a85a0b64e392c700ba80d2adb39b1554e63358a6b626a21fe90",
       "limit": "Single30s passive capture, changing/unknown scene, different draw counts and4K output; not a paired comparison. User FPS report is not a measured gain. Working/private/GPU memory metrics differ and timings overlap."
+    },
+    {
+      "id": "STREET-METRALHAS-SECTIONS-20261129",
+      "run": "metralhas-sections-street-20261129",
+      "scene": "street",
+      "quality": "positive-user-report-with-mixed-workload-capture-not-paired-FPS",
+      "window": "45.041s,9processsamples,8five-secondframe rows;3lowdraw intervals retained/excluded from gameplaylike range; brief drive is separate user report.",
+      "metrics": {
+        "gameplaylike_intervals": 5,
+        "gameplaylike_fps_min": 11.3,
+        "gameplaylike_fps_max": 12.8,
+        "gameplaylike_ms_min": 78.0,
+        "gameplaylike_ms_max": 88.2,
+        "six_k_band_n": 2,
+        "six_k_band_median_ms": 81.55,
+        "direct_memory_reported_mb": 810,
+        "section_cap_mib": 2,
+        "split_pool_mib": 6236,
+        "backing_sections": 3118,
+        "private_gib": 28.097,
+        "working_gib": 21.725,
+        "gpu_dedicated_gib": 13.4,
+        "gpu_shared_gib": 7.889,
+        "logged_renderer_errors": 0,
+        "logged_shader_errors": 0
+      },
+      "visual": "You reported 3-4 FPS more than Main at the same street, better visuals and Jason's missing face now rendering correctly. A short drive had no severe dips so far. The distant sea has not been explicitly rechecked.",
+      "observation": "Promising combined fork+cap candidate; causal contribution of cap/cache/otherfork changes unproven. Recovery point preserved; no Main runtime merge.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\result.json",
+      "capture": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\runtime\\diagnostics\\20261129-142406",
+      "source_sha256": "c91c12b2fb65a244d2379d6466f607a5181f362989d3b55ca164f2170cacf40a",
+      "limit": "One 45-second capture contains nine process samples and mixed workloads. Five gameplay intervals reported 11.3-12.8 FPS at 5,777-11,657 draws. Low-draw intervals are excluded from that range. There is no matched Main/control comparison; the exact gain and which change corrected the face remain unproved. No memory saving or long-term stability claim."
     }
   ],
   "decisions": [
@@ -1064,8 +1112,9 @@
       "report": "docs/metralhas-section-port.md",
       "evidence": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129",
       "mechanism": "Cap large physical backing sections; preserve actual committed/reserved GPU admission and constants exceptions. Coupled registry conversion avoids linear cost/leaked metadata.",
-      "limits": "Native cases pass(committed/reserved plus registry),Clippyexit0,build+five-moduleimports passed. Isolated launch pending drive/visual report. No FPS or memory gain established; PORT_ALLcopyfallbacktradeoff.",
-      "next": "Run native committed/reserved/boundary/alias/DirectStorage checks and imports; one short driving/house check. Track PORT_ALL coverage/copy traffic alongside stalls. FSR Quality separately after consistency result."
+      "limits": "One 45-second capture contains nine process samples and mixed workloads. Five gameplay intervals reported 11.3-12.8 FPS at 5,777-11,657 draws. Low-draw intervals are excluded from that range. There is no matched Main/control comparison; the exact gain and which change corrected the face remain unproved. No memory saving or long-term stability claim.",
+      "next": "Run native committed/reserved/boundary/alias/DirectStorage checks and imports; one short driving/house check. Track PORT_ALL coverage/copy traffic alongside stalls. FSR Quality separately after consistency result.",
+      "result": "You reported 3-4 FPS more than Main at the same street, better visuals and Jason's missing face now rendering correctly. A short drive had no severe dips so far. The distant sea has not been explicitly rechecked."
     }
   ],
   "device_capabilities": {

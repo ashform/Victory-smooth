@@ -115,6 +115,25 @@ if ($state.PSObject.Properties.Name -contains 'recent_experiment') {
     Line ("Evidence: " + $state.recent_experiment.evidence)
     Line 'Main/Confirmed desktop launchers retain the recorded default settings unless explicitly changed below.'
 }
+if ($state.PSObject.Properties.Name -contains 'best_current_candidate') {
+    $candidate = $state.best_current_candidate
+    Heading 'PROMISING PLAY BUILD - PRESERVED SEPARATELY'
+    Line $candidate.name
+    Line $candidate.status
+    Line ("Desktop launcher: " + $candidate.desktop_launcher)
+    Line ("Runtime branch / commit: " + $candidate.branch + ' / ' + $candidate.runtime_commit)
+    Line ("Recovery branch: " + $candidate.recovery_branch)
+    Line ("Executable: " + $candidate.executable)
+    Line ("SHA-256: " + $candidate.executable_sha256)
+    Line ("Preset: " + $candidate.profile)
+    Line ("Source worktree: " + $candidate.source_worktree)
+    Line 'To rebuild this candidate, close the game normally, then run:'
+    Line ('powershell.exe -NoProfile -ExecutionPolicy Bypass -File "' + $candidate.build_script + '"')
+    Line $candidate.observation
+    Line $candidate.limit
+    Line ("Evidence: " + $candidate.evidence)
+    Line 'Close the game normally before changing builds. Main/Confirmed remain available through their existing launchers.'
+}
 Heading 'QUICK START - NO REBUILD NEEDED'
 Line '1. Save and close any running game normally.'
 Line '2. Double-click Play VIctory Main.cmd on the desktop for merged main.'
@@ -240,6 +259,10 @@ $commands = @(
     @{Name='Build VIctory Current Branch.cmd'; Script='Build-Local.ps1'; Args=('-SourcePath "' + $state.repo_path + '"'); Pause=$true},
     @{Name='Refresh VIctory Guide.cmd'; Script='Update-Project-Guide.ps1'; Args=('-RepoPath "' + $state.repo_path + '"'); Pause=$false}
 )
+if (($state.PSObject.Properties.Name -contains 'best_current_candidate') -and
+    (Test-Path -LiteralPath (Join-Path $launchers 'Play-Metralhas-Sections.ps1'))) {
+    $commands += @{Name='Play VIctory Metralhas Test.cmd'; Script='Play-Metralhas-Sections.ps1'; Args=''; Pause=$false}
+}
 foreach ($command in $commands) {
     $path = Join-Path $desktop $command.Name
     $script = Join-Path $launchers $command.Script
