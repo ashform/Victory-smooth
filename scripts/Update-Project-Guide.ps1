@@ -115,6 +115,14 @@ if ($state.PSObject.Properties.Name -contains 'recent_experiment') {
     Line ("Evidence: " + $state.recent_experiment.evidence)
     Line 'Main/Confirmed desktop launchers retain the recorded default settings unless explicitly changed below.'
 }
+if ($state.PSObject.Properties.Name -contains 'team_review') {
+    Heading 'LATEST TEAM REVIEW AND NEXT WORK'
+    Line $state.team_review.status
+    foreach ($item in $state.team_review.ranking) { Line ('* ' + $item) }
+    Line ('Report: ' + $state.team_review.report)
+    Line ('Evidence: ' + $state.team_review.evidence)
+    Line $state.team_review.limits
+}
 if ($state.PSObject.Properties.Name -contains 'best_current_candidate') {
     $candidate = $state.best_current_candidate
     Heading 'PROMISING PLAY BUILD - PRESERVED SEPARATELY'

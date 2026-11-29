@@ -13,7 +13,8 @@ refresh traffic repeats, rather than whether its work can move between phases.
 ## What is counted
 
 Only normal `Shadow::copy` refreshes into explicitly identified committed
-write-back CPU mappings are scoped. The existing guarded kernel copy runs first.
+write-back CPU mappings are scoped. The existing fault-safe copy runs first
+(default-on `safecopy`; ReadProcessMemory is the explicit fallback).
 Successful complete copies contribute virtual source-range overlap and sampled
 content fingerprints; failed/partial copies are counted but never inspected.
 Mapped VRAM, in-place memory and unknown/test mapping provenance are excluded.
@@ -121,3 +122,8 @@ The diagnostic closed normally at 19:01:09 IST. The preserved fullscreen Quality
 build was relaunched at 19:02:20 with census and FG off. All 28 latest isolated
 save files were copied back and hash-verified after backing up both folders to
 `D:/GTA6-VIctory-Backups/saves/return-from-copy-census-20261129-190219`.
+
+The later [team review](team-copy-architecture-review.md) corrected the historical
+kernel-copy wording and ranked same-scope cost attribution before destination
+sampling. The original measurements are unchanged. Verify that actual copying
+cost is material before treating repeated contents as an optimization target.

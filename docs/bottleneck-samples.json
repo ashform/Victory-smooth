@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-29T19:03:56.047447+05:30",
+  "updated_ist": "2026-11-29T19:19:41.055464+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -70,7 +70,8 @@
       "latest_normal_speed_fusion_result": "No materialgain onQualitybalcony; scheduling-only prototypeparked.",
       "latest_quality_balcony_control": "BALCONY-SNAPSHOT-FUSION-QUALITY-OFF-20261129",
       "latest_copy_census": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\result.json",
-      "copy_census_finding": "63.151MiB/frame tracked;1.213/3.496MiB sampledrepeat(~34.7%),mostlytemporal;safeelisionunproved. Geometrysame-submitoverlap~0.17MiBof47.29covered,withcaps."
+      "copy_census_finding": "63.151MiB/frame tracked;1.213/3.496MiB sampledrepeat(~34.7%),mostlytemporal;safeelisionunproved. Geometrysame-submitoverlap~0.17MiBof47.29covered,withcaps.",
+      "latest_team_review": "E:\\GTA6-VIctory-Data\\reviews\\team-copy-architecture-20261129\\result.json"
     },
     {
       "id": "readback-snapshot",
@@ -101,7 +102,8 @@
       "latest_normal_speed_fusion_result": "No materialgain onQualitybalcony; scheduling-only prototypeparked.",
       "latest_quality_balcony_control": "BALCONY-SNAPSHOT-FUSION-QUALITY-OFF-20261129",
       "latest_copy_census": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\result.json",
-      "copy_census_finding": "63.151MiB/frame tracked;1.213/3.496MiB sampledrepeat(~34.7%),mostlytemporal;safeelisionunproved. Geometrysame-submitoverlap~0.17MiBof47.29covered,withcaps."
+      "copy_census_finding": "63.151MiB/frame tracked;1.213/3.496MiB sampledrepeat(~34.7%),mostlytemporal;safeelisionunproved. Geometrysame-submitoverlap~0.17MiBof47.29covered,withcaps.",
+      "latest_team_review": "E:\\GTA6-VIctory-Data\\reviews\\team-copy-architecture-20261129\\result.json"
     },
     {
       "id": "memory-retention-streaming",
@@ -127,7 +129,8 @@
       "local_design_report": "docs/base-architecture-roadmap.md",
       "latest_local_diagnostic": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\result.json",
       "latest_rt_memory_review": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\memory-growth-review.json",
-      "rt_trial_status": "RTfork1382e916: allocatedAS640to2624MiB/637s; noAS-map eviction/backing release. Retention mechanism confirmed; total RAM trend, stale-entry fraction and FPS causality unproved."
+      "rt_trial_status": "RTfork1382e916: allocatedAS640to2624MiB/637s; noAS-map eviction/backing release. Retention mechanism confirmed; total RAM trend, stale-entry fraction and FPS causality unproved.",
+      "latest_team_review": "E:\\GTA6-VIctory-Data\\reviews\\team-copy-architecture-20261129\\result.json"
     },
     {
       "id": "graphics-views",
@@ -2034,6 +2037,10 @@
     {
       "patch_id": "bounded-copy-census-20261129",
       "verdict": "Keepdiagnosticseparate/offforplay. Temporalrepeatcandidatefound; no35%global-savingclaim or safe-skippedbytes. Provecurrentdestination/invalidation before optimization; preservecaps/unknownfallthrough. NormalQualityrestored."
+    },
+    {
+      "patch_id": "team-copy-architecture-review-20261129",
+      "verdict": "Keepbase; cheapSAME-scopecostgatefirst, initialized/exclusivedestinationprobe conditional; noforeignimport/newruntime. No globalhashcache orrevivingunchangednogainexperiments."
     }
   ],
   "review_rule": "For each fork/PR: pin its revision, name a target ID and relevant sample IDs, state the exact mechanism and AMD/32 GiB adaptation, inspect the diff/dependencies, then choose the smallest useful check. A remote FPS/memory claim alone is not evidence for this PC.",
@@ -2165,6 +2172,48 @@
       "report": "docs/quality-frame-generation.md",
       "status": "experimental_rejected_for_normal_play_visual_motion_regression",
       "verdict": "Native analytical3.1.6 FG context/PrepareV2/generation active on7800XT. Driving mean10.326renderedFPS,19.654SDKpresents/s;557successful callbacks/outputs for557of616hostpresents(90.422%). Input copies126MiB across window; no loggedrenderer/shader errors. This proves activity, not a realFPS gain or acceptable visuals. User: New artifacts or motion feels worse. Later: a few artifacts, counter18-20FPS, does not feel good; prefers normal12FPS."
+    },
+    {
+      "id": "metralhas-broad-placement-team-review-20261129",
+      "upstream": "Suppliedlocalarchive; authenticupstreamunknown",
+      "revision": "e3b64a7ac524667e305fa056ec2d8b51a037686a",
+      "target": "cpu-prepare-record",
+      "samples": [
+        "BALCONY-COPY-CENSUS-20261129"
+      ],
+      "status": "reference_only_no_import_eligibility_unproved",
+      "verdict": "Broader directplacement beyondlowregion removesseparatemirror/refresh/send/fetch foradmittedregions. Mainalreadyhasrawconstant/inplace paths;port_cbvidentical. Noeligiblecostlyvolumefound bycensus (inplace excluded); CPUreaderassumption, physicalgeneration/alias/remap/fence/pinning unproved. Mixedpriorstreet/city/visualreports preventbaseclaim.",
+      "priority": "conditional_reference_only",
+      "pc_adaptation": "Startbounded CPU-produced/GPU-read-onlyfamily; retain2MiBsections/eagerfallback. Do notadopt8GiBpinallowance on32GiB orrelaxVRAMbudget. MeasureGPUshared-memorytradeoff.",
+      "report": "docs/team-copy-architecture-review.md"
+    },
+    {
+      "id": "xen-landed-reuse-team-review-20261129",
+      "upstream": "https://github.com/crossducking/RAZDA4A-XEN",
+      "revision": "46723850df3571a45b3de06dde6a24ee9e04863a",
+      "target": "memory-retention-streaming",
+      "samples": [
+        "BALCONY-COPY-CENSUS-20261129"
+      ],
+      "status": "reference_only_no_import_retention_gate_required",
+      "verdict": "Separate retiredpayload grace from command-objectreuse afterlanding, list392-404/host7834-7840. DistinctfromearlierNVIDIA/Skornuta idletrim. No measureduniquegrace-onlybytes/freshallocatorcost on7800XT; noFPS/memorygain. Recording-ownedpayload andCPUlanding outliveGPUfence alone.",
+      "priority": "conditional_reference_only",
+      "pc_adaptation": "Census uniqueAMDallocator/reset/retention first, preserveGPU+CPUlandingcompletion, recording/descriptors/baselineleases; boundedqueue, noforeignMB-per-allocatorassumption.",
+      "report": "docs/team-copy-architecture-review.md"
+    },
+    {
+      "id": "xen-direct-memo-team-review-20261129",
+      "upstream": "https://github.com/crossducking/RAZDA4A-XEN/pull/10",
+      "revision": "6d62e1f5776a17b4d86ae13e02b33d17ab3341d1",
+      "target": "cpu-prepare-record",
+      "samples": [
+        "BALCONY-COPY-CENSUS-20261129"
+      ],
+      "status": "reference_only_no_import_invalidation_gate_required",
+      "verdict": "Frame/list-epoch direct-entry readinessmemo, draw4131-4212/5508-5523; notdescriptorcopybatching orcross-submissioncoherence. Descriptorwords/frame/list/depth/stores do notindependently provebackingfreshness afterintraframeCPU/aliaswrites/remap. AuthorCPUwin/noFPSwin is notlocalproof.",
+      "priority": "conditional_reference_only",
+      "pc_adaptation": "Onlyboundedmetadata aftercritical-chainattribution andcompletegeneration/content invalidation proof; retainUAVdeclarations/rawtwins.",
+      "report": "docs/team-copy-architecture-review.md"
     }
   ],
   "latest_fork_review": {
@@ -2380,6 +2429,27 @@
       "limits": "Initial compile countertype/Dropconstructor errors fixed beforetests. No gameplaytraffic measuredyet. SameVA/equalhashes do not provephysicalidentity/currentGPUdestination/safeavoidability. Partial/mappedVRAM/inplace/specialwordpaths/snapshot/texture/readback excluded. No FPS/memorygain.",
       "evidence": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129",
       "report": "docs/copy-census.md"
+    },
+    {
+      "id": "TEAM-COPY-ARCHITECTURE-20261129",
+      "kind": "three_agent_read_only_challenged_ranking",
+      "target_ids": [
+        "cpu-prepare-record",
+        "readback-snapshot",
+        "memory-retention-streaming"
+      ],
+      "review_base": "a131f3f2096b9336c3be3d982ff6c44afb86718a",
+      "report": "docs/team-copy-architecture-review.md",
+      "evidence": "E:\\GTA6-VIctory-Data\\reviews\\team-copy-architecture-20261129",
+      "finding": "Keepcurrentbase. Costgatebeforeconditionaldestinationprobe. Pinnedforeignarchitectures are references, not imports or base replacements.",
+      "limits": "No newFPS/memorygain, gameplay/build/runtimechange or latest-tip survey. Pinnedsourceonly; noforeignbinary/helper execution, nofull-fork securitycertification. Broadmoves9.953/watch21.898ms are overlappingworkers/differentscopes, not recoverablesavings.",
+      "ranking": [
+        "1. Attribute actual cost to the exact ordinaryWBcopy family; separatewatch/planning, fault-safe copy, fallback, dirtybookkeeping and observercost.",
+        "2. Only ifmaterial: exactinitialized/exclusive current-destination PRE/POST probe, withoriginalcopy/coherence retained.",
+        "3. Ifcopyingcheap: census XEN command-object/allocator reuse versus payloadgrace, preservingGPU+CPUlanding/recording lifetimes.",
+        "4. Audit one bounded direct-placement family frommetralhas, withphysical/remap/CPUreader/pinning proof; no broadPORT_ALL.",
+        "5. XENdirect-entrymemo only aftermaterialcritical-chain work andcompleteinvalidation proof."
+      ]
     }
   ],
   "device_capabilities": {
