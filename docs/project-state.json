@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T17:08:02.178259+05:30",
+  "updated": "2026-11-29T17:41:30.348593+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -196,25 +196,32 @@
       "branch": "codex/experiment-metralhas-rt-fsr-20261129",
       "commit": "1382e9166dda13d8706ee14a69f0632f539e33c4",
       "status": "Isolated RT source plus validated section fix; building. No-RT recovery retained, no result yet."
+    },
+    {
+      "branch": "codex/fg-quality-fullscreen-20261129",
+      "commit": "af22bf8551ec6d17dc1154d538b00d7e0b8e4b10",
+      "status": "experimental_waiting_for_player_gameplay_unverified",
+      "report": "docs/quality-frame-generation.md"
     }
   ],
   "evidence": "E:/GTA6-VIctory-Data/experiments",
   "reviews": "E:/GTA6-VIctory-Data/reviews/fork-survey-20261128",
   "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261129-165502-851-LatestBuild\\data",
   "recent_experiment": {
-    "name": "FSR Quality fullscreen1440p",
-    "status": "Quality fullscreenrunning; userstreetlooks correct.30s freeplay11.8mean reportedFPS,9.8-12.6range;0renderer/shader errors. No paired gain.",
-    "settings": "Quality,fullscreen2560x1440,4KHUD,RT/FGoff;MainCPU/memory.",
-    "comparison_limit": "30.07s free play,6renderer/process intervals. User confirmedstreet/correctgraphics around capture; exact response time, position/camera/route and whole-window stationarity unconfirmed. No matched native/Qualityoff control; no FPS or memory-saving gain. Timings overlap; reported GPUwait is not isolated GPUexecution. No broad visual/long-term stability claim.",
-    "source_revision": "c793e15fcac49e71cf6931051e470888f248642d",
-    "executable": "D:\\GTA6-VIctory-Builds\\quality-1440p-fullscreen-c793e15fcac4-20261129-165412\\victory.exe",
-    "executable_sha256": "9060373B3E6C247744D566B511749D70EAEE3F5B79380C7EECBE863676A6BAE0",
-    "result": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\result.json",
-    "report": "docs/quality-1440p-fullscreen.md",
-    "launch_script": "E:/GTA6-VIctory-Data/launchers/Play-Main-FSR-1440p-Fullscreen.ps1",
-    "desktop_launcher": "Play VIctory Main FSR 1440p.cmd",
-    "latest_gameplay_result": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\street-result-20261129-170411.json",
-    "next_step": "Keep Quality fullscreen as optional current play preset. Next realFPS candidate is deferred snapshot-fusion normal-speed comparison after compatibility with this base; prior byte gate passed, performance unproved."
+    "name": "Quality fullscreen1440p + analytical frame generation",
+    "status": "experimental_waiting_for_player_gameplay_unverified",
+    "settings": "SeriesX; FSRQuality1706x960tofullscreen2560x1440,4KHUD; FGon, RToff; originalMainmemory/CPU.",
+    "comparison_limit": "Sky observed localPlayer(A)/AccountPicker(Y) screen, not gameplay. Two synthesizedEnter attempts did not advance it. Latest30SDK intervals are menu30rendered/30reportedpresents,0generation callbacks,0inputcopies; not a gameplayFPS result. ActualtitleFGprepare/generation, motion/HUD visuals, realFPS cost, physical refreshes, totalFGmemory/lifetime remain unverified. Worldcamera vectors remain unknown/zero; analytical interpolation quality needs assessment.",
+    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129",
+    "report": "docs/quality-frame-generation.md",
+    "source_revision": "af22bf8551ec6d17dc1154d538b00d7e0b8e4b10",
+    "launch_script": "E:/GTA6-VIctory-Data/launchers/Play-Main-FSR-1440p-FG.ps1",
+    "desktop_launcher": "Play VIctory Quality 1440p FG.cmd",
+    "rollback": "Play VIctory Main FSR 1440p.cmd; preserved fullscreenQuality sourcec793e15f/EXE9060373B..., FGoff.",
+    "next_step": "One familiar scene including camera movement/HUD, separate real rendered and SDK present/callback counters, observe allocation plateau and artifacts. Keep normalQuality fallback; no long repeatedA/B until a useful hypothesis.",
+    "executable": "D:\\GTA6-VIctory-Builds\\quality-fg-1440p-af22bf8551ec-20261129-173643\\victory.exe",
+    "executable_sha256": "99EB263A2ECE78F33AA688E64C58310685981614F6110C4F07F826E3899BE0F0",
+    "result": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129\\result.json"
   },
   "bottleneck_record": {
     "source": "docs/bottleneck-samples.json",
@@ -286,27 +293,26 @@
     "last_result": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\result.json"
   },
   "active_diagnostic_session": {
-    "preset": "Quality1440pFullscreen",
-    "pid": 17028,
+    "preset": "Quality1440pFullscreenFG",
+    "pid": 9096,
     "running": true,
-    "executable": "D:\\GTA6-VIctory-Builds\\quality-1440p-fullscreen-c793e15fcac4-20261129-165412\\victory.exe",
-    "source_revision": "c793e15fcac49e71cf6931051e470888f248642d",
-    "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\runtime\\latest-launch.json",
-    "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\data",
-    "recording_status": "30s street sample saved; usergraphicscorrect. Gameleft running, no on/offcycling.",
-    "state": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\state.json",
-    "executable_sha256": "9060373B3E6C247744D566B511749D70EAEE3F5B79380C7EECBE863676A6BAE0",
-    "save_promotion": "Isolated latestPerformance save copy; originals untouched."
+    "executable": "D:\\GTA6-VIctory-Builds\\quality-fg-1440p-af22bf8551ec-20261129-173643\\victory.exe",
+    "executable_sha256": "99EB263A2ECE78F33AA688E64C58310685981614F6110C4F07F826E3899BE0F0",
+    "source_revision": "af22bf8551ec6d17dc1154d538b00d7e0b8e4b10",
+    "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129\\runtime\\latest-launch.json",
+    "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129\\data",
+    "recording_status": "SeparateFG build launched; waiting at localplayerselection. No generation or gameplay gain confirmed; usualQuality fallback unchanged."
   },
   "current_play_session": {
-    "preset": "Quality1440pFullscreen",
-    "pid": 17028,
+    "preset": "Quality1440pFullscreenFG",
+    "pid": 9096,
     "running": true,
-    "executable": "D:\\GTA6-VIctory-Builds\\quality-1440p-fullscreen-c793e15fcac4-20261129-165412\\victory.exe",
-    "source_revision": "c793e15fcac49e71cf6931051e470888f248642d",
-    "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\runtime\\latest-launch.json",
-    "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\data",
-    "recording_status": "30s street sample saved; usergraphicscorrect. Gameleft running, no on/offcycling."
+    "executable": "D:\\GTA6-VIctory-Builds\\quality-fg-1440p-af22bf8551ec-20261129-173643\\victory.exe",
+    "executable_sha256": "99EB263A2ECE78F33AA688E64C58310685981614F6110C4F07F826E3899BE0F0",
+    "source_revision": "af22bf8551ec6d17dc1154d538b00d7e0b8e4b10",
+    "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129\\runtime\\latest-launch.json",
+    "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129\\data",
+    "recording_status": "SeparateFG build launched; waiting at localplayerselection. No generation or gameplay gain confirmed; usualQuality fallback unchanged."
   },
   "best_current_candidate": {
     "name": "Original Main, chosen development base",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-29T17:08:02.178259+05:30",
+  "updated_ist": "2026-11-29T17:41:30.348593+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -161,6 +161,15 @@
       "status": "historical user report, not profiled",
       "samples": [],
       "fork_match": "Phone speaker routing / DSP convolution. Reproduce and inspect the affected audio path; no FPS conclusion."
+    },
+    {
+      "id": "frame-generation-presentation",
+      "priority": "optional-presentation-feature-not-realFPS-fix",
+      "status": "experimental_waiting_for_player_gameplay_unverified; TwoFG tests/nativeRX7800XT analytical3.1.6 context create/destroy pass; GPU combined/scene/UI alpha readbacks, Clippy, build/import pass. SDKswapchain created and adapter offers3.1.6. All28latest saves isolated/hashverified; fallback preserved.",
+      "fork_match": "Title-matched depth/motion, lateSDK prepare, separateHUD, bounded input lifetimes, analytical7800XTprovider. Keep renderedFPS separate.",
+      "samples": [
+        "QUALITY-FG-STARTUP-20261129"
+      ]
     }
   ],
   "runs": [
@@ -448,6 +457,19 @@
       "settings": "FSR4.1.2Quality1706x960to1440p,borderless,4KHUD;MainCPU/memory;RT/FGoff.",
       "kind": "normal_freeplay_street_not_matched_FPS",
       "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\street-result-20261129-170411.json"
+    },
+    {
+      "id": "quality-fg-startup-20261129",
+      "branch": "codex/fg-quality-fullscreen-20261129",
+      "runtime_commit": "af22bf8551ec6d17dc1154d538b00d7e0b8e4b10",
+      "console": "series-x",
+      "output": "2560x1440fullscreenQuality",
+      "dred": "light",
+      "gpu_timing": "off",
+      "context": "NativeSDK/D3D12changedpath checks then startup only; no gameplay measurement. RT off.",
+      "launch": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129\\runtime\\latest-launch.json",
+      "build": "D:\\GTA6-VIctory-Builds\\quality-fg-1440p-af22bf8551ec-20261129-173643\\victory.exe",
+      "executable_sha256": "99EB263A2ECE78F33AA688E64C58310685981614F6110C4F07F826E3899BE0F0"
     }
   ],
   "samples": [
@@ -1260,6 +1282,24 @@
       "source_sha256": "0cf1ede6ad7ca76e542d7991413d6fb172399fc7b59ef869933f64d86b10f73c",
       "capture": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\runtime\\diagnostics\\20261129-170411",
       "limit": "30.07s free play,6renderer/process intervals. User confirmedstreet/correctgraphics around capture; exact response time, position/camera/route and whole-window stationarity unconfirmed. No matched native/Qualityoff control; no FPS or memory-saving gain. Timings overlap; reported GPUwait is not isolated GPUexecution. No broad visual/long-term stability claim."
+    },
+    {
+      "id": "QUALITY-FG-STARTUP-20261129",
+      "run": "quality-fg-startup-20261129",
+      "scene": "local_player_selection",
+      "quality": "offline_nativeSDK_plus_startup_only",
+      "window": "Nativecontext/GPUreadbackchecks; startup17:37:25IST, playerselection observed around17:39IST.",
+      "metrics": {
+        "native_fg_checks_passed": 2,
+        "gpu_composition_modes_readback_passed": 3,
+        "gameplay_fps": null,
+        "generation_callbacks_latest": 0,
+        "input_copy_mib": 0
+      },
+      "visual": "Sky screenshot:2560x1440 gray background with localPlayer(A)/AccountPicker(Y); no gameplayvisual report yet.",
+      "observation": "SeparateFG build launched; waiting at localplayerselection. No generation or gameplay gain confirmed; usualQuality fallback unchanged.",
+      "limit": "Sky observed localPlayer(A)/AccountPicker(Y) screen, not gameplay. Two synthesizedEnter attempts did not advance it. Latest30SDK intervals are menu30rendered/30reportedpresents,0generation callbacks,0inputcopies; not a gameplayFPS result. ActualtitleFGprepare/generation, motion/HUD visuals, realFPS cost, physical refreshes, totalFGmemory/lifetime remain unverified. Worldcamera vectors remain unknown/zero; analytical interpolation quality needs assessment.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129\\result.json"
     }
   ],
   "decisions": [
@@ -1398,6 +1438,10 @@
         "BALCONY-SNAPSHOT-FUSION-CHECK-20261129"
       ],
       "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\street-result-20261129-170411.json"
+    },
+    {
+      "patch_id": "main-quality-framegen-20261129",
+      "verdict": "experimental_waiting_for_player_gameplay_unverified; experimental separatepreset. No realFPS gain claimed. Preserve nonFGQuality."
     }
   ],
   "review_rule": "For each fork/PR: pin its revision, name a target ID and relevant sample IDs, state the exact mechanism and AMD/32 GiB adaptation, inspect the diff/dependencies, then choose the smallest useful check. A remote FPS/memory claim alone is not evidence for this PC.",
@@ -1514,6 +1558,20 @@
       "priority": "secondary_compute_rt_reference",
       "report": "docs/rt-research-20261129.md",
       "deferred_prior_status": "reference_only_not_base_replacement"
+    },
+    {
+      "id": "main-quality-framegen-20261129",
+      "upstream": "Supplied localmetralhas archive; upstreamunknown. OfficialAMDSDK7539ae8b6568ad29ed78a753404351daf3b5cca7",
+      "revision": "1382e9166dda13d8706ee14a69f0632f539e33c4",
+      "target": "frame-generation-presentation",
+      "samples": [
+        "QUALITY-FG-STARTUP-20261129"
+      ],
+      "priority": "optional_displayed_frames",
+      "pc_adaptation": "7600/7800XT16/32: analytical adapter-offered3.1 provider only, Quality1706x960tofullscreen1440p/4KHUD, RT off, originalMainCPU/memory preserved. Eight input slots,256MiB cap on committed depth/motion copies; SDK/UI/swapchain memory additional. Size/format change disables FG instead of retaining unlimited retired textures. Etools/evidence,Dcache/builds/TEMP/savebackups.",
+      "report": "docs/quality-frame-generation.md",
+      "status": "experimental_waiting_for_player_gameplay_unverified",
+      "verdict": "TwoFG tests/nativeRX7800XT analytical3.1.6 context create/destroy pass; GPU combined/scene/UI alpha readbacks, Clippy, build/import pass. SDKswapchain created and adapter offers3.1.6. All28latest saves isolated/hashverified; fallback preserved. Sky observed localPlayer(A)/AccountPicker(Y) screen, not gameplay. Two synthesizedEnter attempts did not advance it. Latest30SDK intervals are menu30rendered/30reportedpresents,0generation callbacks,0inputcopies; not a gameplayFPS result. ActualtitleFGprepare/generation, motion/HUD visuals, realFPS cost, physical refreshes, totalFGmemory/lifetime remain unverified. Worldcamera vectors remain unknown/zero; analytical interpolation quality needs assessment."
     }
   ],
   "latest_fork_review": {

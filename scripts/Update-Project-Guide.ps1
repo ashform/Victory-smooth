@@ -272,6 +272,9 @@ if (Test-Path -LiteralPath (Join-Path $launchers 'Play-Main-FSR-1440p.ps1')) {
 if (Test-Path -LiteralPath (Join-Path $launchers 'Play-Main-FSR-1440p-Performance.ps1')) {
     $commands += @{Name='Play VIctory Main FSR Performance.cmd'; Script='Play-Main-FSR-1440p-Performance.ps1'; Args=''; Pause=$false}
 }
+if (Test-Path -LiteralPath (Join-Path $launchers 'Play-Main-FSR-1440p-FG.ps1')) {
+    $commands += @{Name='Play VIctory Quality 1440p FG.cmd'; Script='Play-Main-FSR-1440p-FG.ps1'; Args=''; Pause=$false}
+}
 foreach ($command in $commands) {
     $path = Join-Path $desktop $command.Name
     $script = Join-Path $launchers $command.Script

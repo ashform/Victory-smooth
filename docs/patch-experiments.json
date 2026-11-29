@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T17:08:02.178259+05:30",
+  "updated": "2026-11-29T17:41:30.348593+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -943,6 +943,36 @@
       "executable_sha256": "9060373B3E6C247744D566B511749D70EAEE3F5B79380C7EECBE863676A6BAE0",
       "latest_gameplay_result": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\street-result-20261129-170411.json",
       "later_gameplay": "Userstreet/correctgraphics.30s freeplay:11.8mean reportedFPS,9.8-12.6range,85.483ms mean;0loggedrenderer/shader errors,0pipelines compiling."
+    },
+    {
+      "id": "main-quality-framegen-20261129",
+      "origin": "adapted_supplied_local_metralhas_FG_only",
+      "upstream": null,
+      "upstream_revision": null,
+      "upstream_revision_limitation": "Authentic metralhas URL/revision unknown. Inherited PastiiJay/mintymerry7-create/VIctory-7900XTX short9e7082f1 unverified; pin actual supplied bytes/local import instead.",
+      "reference_local_revision": "1382e9166dda13d8706ee14a69f0632f539e33c4",
+      "reference_import_revision": "734d35f65a363c90b346b25e386c686b4c97e50c",
+      "reference_manifest_sha256": "86f6209a69cbf513058b1fae909c88c561ca461b893fd5d8ea28167ecb8e9427",
+      "sdk_upstream": "https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK",
+      "sdk_revision": "7539ae8b6568ad29ed78a753404351daf3b5cca7",
+      "sdk_dll_sha256": "e6843252f58b0341a0d80f6a20bc0d840643ee95bc48c22cac08745344577bb6",
+      "base_revision": "c793e15fcac49e71cf6931051e470888f248642d",
+      "our_branch": "codex/fg-quality-fullscreen-20261129",
+      "our_revision": "af22bf8551ec6d17dc1154d538b00d7e0b8e4b10",
+      "mechanism": "SDK FG swapchain; title-matched depth/motion copies; host-present preparation; separate premultiplied HUD. Configure before prepare; one configuration per enabled frame; local context pointers published atomically.",
+      "pc_adaptation": "7600/7800XT16/32: analytical adapter-offered3.1 provider only, Quality1706x960tofullscreen1440p/4KHUD, RT off, originalMainCPU/memory preserved. Eight input slots,256MiB cap on committed depth/motion copies; SDK/UI/swapchain memory additional. Size/format change disables FG instead of retaining unlimited retired textures. Etools/evidence,Dcache/builds/TEMP/savebackups.",
+      "security_review": "Scoped copied runtime review: explicit signedAMD DLL load only; no added process launch, network, credentials or filesystem writes. Not a security audit of the whole fork. NoRT or foreignmemory stack copied.",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129",
+      "report": "docs/quality-frame-generation.md",
+      "preservation": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129\\preservation.json",
+      "what_did_not_work_or_remains": "Sky observed localPlayer(A)/AccountPicker(Y) screen, not gameplay. Two synthesizedEnter attempts did not advance it. Latest30SDK intervals are menu30rendered/30reportedpresents,0generation callbacks,0inputcopies; not a gameplayFPS result. ActualtitleFGprepare/generation, motion/HUD visuals, realFPS cost, physical refreshes, totalFGmemory/lifetime remain unverified. Worldcamera vectors remain unknown/zero; analytical interpolation quality needs assessment.",
+      "next_improvement": "One familiar scene including camera movement/HUD, separate real rendered and SDK present/callback counters, observe allocation plateau and artifacts. Keep normalQuality fallback; no long repeatedA/B until a useful hypothesis.",
+      "status": "experimental_waiting_for_player_gameplay_unverified",
+      "what_worked": "TwoFG tests/nativeRX7800XT analytical3.1.6 context create/destroy pass; GPU combined/scene/UI alpha readbacks, Clippy, build/import pass. SDKswapchain created and adapter offers3.1.6. All28latest saves isolated/hashverified; fallback preserved.",
+      "executable": "D:\\GTA6-VIctory-Builds\\quality-fg-1440p-af22bf8551ec-20261129-173643\\victory.exe",
+      "executable_sha256": "99EB263A2ECE78F33AA688E64C58310685981614F6110C4F07F826E3899BE0F0",
+      "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129\\runtime\\latest-launch.json",
+      "result": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129\\result.json"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"
