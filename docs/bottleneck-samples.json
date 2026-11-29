@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-29T14:30:01.632109+05:30",
+  "updated_ist": "2026-11-29T14:57:00.028615+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -22,7 +22,9 @@
     "shop": "GUNSHOP-TOUR-1440",
     "outside-recovery": "OUTSIDE-CTRL-1440",
     "balcony": "BALCONY-SNAPSHOT-FUSION-CHECK-20261129",
-    "street": "STREET-METRALHAS-SECTIONS-20261129"
+    "street": "STREET-METRALHAS-SECTIONS-20261129",
+    "loading": "LOADING-METRALHAS-RT-FSR-20261129",
+    "gameplay-location-unspecified": "GAMEPLAY-METRALHAS-RT-FSR-20261129"
   },
   "normal_baseline_by_scene": {
     "stationary-street": "STREET-CTRL-1440",
@@ -119,13 +121,16 @@
     {
       "id": "rt-builder-missing",
       "priority": "graphics-feature-not-fps-fix",
-      "status": "deferred by user; disabled builder remains confirmed feature gap",
+      "status": "NativeRT+FSR4.1.2 activity confirmed on RX7800XT; warmed restart has short positive visual report,9-10FPS with one4FPS interval. Experimental, no paired gain; Main RT remains off.",
       "samples": [
-        "BALCONY-GPU-DIAG"
+        "BALCONY-GPU-DIAG",
+        "LOADING-METRALHAS-RT-FSR-20261129",
+        "GAMEPLAY-METRALHAS-RT-FSR-20261129"
       ],
       "fork_match": "Native DXR host-AS + shader RayQuery lifting lead at maren-halv/VIctory-Fast 2472db10; compute fallback reference DexNom 4ad86927. Both research only. Disabled work is a graphics feature gap, not demonstrated FPS saving or cause of every artifact.",
       "latest_review": "docs/rt-research-20261129.md",
-      "deferred_reason": "RT maturity; active direction is own-base architecture work."
+      "active_trial": "docs/metralhas-rt-fsr-trial.md",
+      "historical_deferral_reason": "RT maturity; active direction is own-base architecture work."
     },
     {
       "id": "diagnostic-overhead",
@@ -356,6 +361,28 @@
       "kind": "normal_play_candidate_mixed_intervals_and_user_report_not_matched_gain",
       "report": "docs/metralhas-section-port.md",
       "source": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\result.json"
+    },
+    {
+      "id": "metralhas-rt-fsr-first-load-20261129",
+      "build": "D:\\GTA6-VIctory-Builds\\metralhas-rt-fsr-1382e9166dda-20261129-144521\\victory.exe",
+      "executable_sha256": "00C0C174055CAA9597BF5B77D29BFBD0C67DC245618FCBB5816E5CB67E0ADD6C",
+      "source_revision": "1382e9166dda13d8706ee14a69f0632f539e33c4",
+      "settings": "SeriesX nativeDXR/author5pass compute filter; FSR4.1.2 Quality1440p scene/4K output;FGoff;2MiB physical sections; separate cache/saves.",
+      "settings_source": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\runtime\\diagnostics\\20261129-144958\\launch.json",
+      "kind": "first_RT_cache_warmup_user_loading_not_gameplay_benchmark",
+      "report": "docs/metralhas-rt-fsr-trial.md",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\result.json"
+    },
+    {
+      "id": "metralhas-rt-fsr-warmed-restart-20261129",
+      "build": "D:\\GTA6-VIctory-Builds\\metralhas-rt-fsr-1382e9166dda-20261129-144521\\victory.exe",
+      "executable_sha256": "00C0C174055CAA9597BF5B77D29BFBD0C67DC245618FCBB5816E5CB67E0ADD6C",
+      "source_revision": "1382e9166dda13d8706ee14a69f0632f539e33c4",
+      "settings": "Identical nativeDXR+FSR4.1.2Quality/FGoff/2MiBsections preset; restart with generated cache retained.",
+      "settings_source": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\runtime\\diagnostics\\20261129-145455\\launch.json",
+      "kind": "short_loaded_visual_trial_freeplay_not_paired_FPS",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\result.json",
+      "report": "docs/metralhas-rt-fsr-trial.md"
     }
   ],
   "samples": [
@@ -806,6 +833,95 @@
       "capture": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\runtime\\diagnostics\\20261129-142406",
       "source_sha256": "c91c12b2fb65a244d2379d6466f607a5181f362989d3b55ca164f2170cacf40a",
       "limit": "One 45-second capture contains nine process samples and mixed workloads. Five gameplay intervals reported 11.3-12.8 FPS at 5,777-11,657 draws. Low-draw intervals are excluded from that range. There is no matched Main/control comparison; the exact gain and which change corrected the face remain unproved. No memory saving or long-term stability claim."
+    },
+    {
+      "id": "LOADING-METRALHAS-RT-FSR-20261129",
+      "run": "metralhas-rt-fsr-first-load-20261129",
+      "scene": "loading",
+      "quality": "first-cache-warmup-not-confirmed-gameplay",
+      "window": "30.044s;6process samples;5renderer intervals,2026-11-29T14:49:58+05:30 to14:50:28+05:30.",
+      "metrics": {
+        "renderer_interval_count": 5,
+        "renderer_reported_fps_mean": 3.2,
+        "renderer_reported_fps_min": 2.5,
+        "renderer_reported_fps_max": 3.4,
+        "renderer_reported_ms_mean": 318.4,
+        "cpu_percent_machine_mean": 81.145,
+        "private_gib_mean": 29.517,
+        "working_gib_mean": 21.952,
+        "gpu_dedicated_gib_mean": 11.598,
+        "gpu_shared_gib_mean": 9.186,
+        "available_ram_mib_min": 2256.0,
+        "pipelines_being_made_mean": 167.6,
+        "renderer_error_matches": 0,
+        "shader_error_matches": 0,
+        "counter_error_samples": 0
+      },
+      "visual": "Still loading or stuck; user then requested another launch. No visual pass established.",
+      "observation": "Native Tier1.1 supported; nonzero dynamic/static BLAS and TLAS; FSR4.1.2 context and temporal dispatch at1440p to4K. First run ended via normal window close; same preset restarted with warmed cache.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\first-run-result.json",
+      "capture": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\runtime\\diagnostics\\20261129-144958",
+      "source_sha256": "8e3f2186592b155df18f0f4767fb4f0087b184d2d0dd9282a93855a1ffd340ec",
+      "limit": "First RT-cache warm-up; user reported still loading/stuck, with no confirmed scene or visual correctness. Five renderer interval averages are not a gameplay benchmark or RT-only/FSR-only cost. Fresh pipelines, coupled source changes, population and memory pressure confound comparisons. CPU/GPU timings overlap; system paging is not proof of game pagefile thrashing. Native AS/FSR dispatch proves activity, not complete or correct RT coverage."
+    },
+    {
+      "id": "GAMEPLAY-METRALHAS-RT-FSR-20261129",
+      "run": "metralhas-rt-fsr-warmed-restart-20261129",
+      "scene": "gameplay-location-unspecified",
+      "quality": "short_visual_pass_not_paired_FPS",
+      "window": "30.04s;6process/renderer intervals;2026-11-29T14:54:55+05:30 to14:55:25+05:30",
+      "metrics": {
+        "fps": {
+          "count": 6,
+          "mean": 8.833,
+          "median": 9.7,
+          "min": 4.0,
+          "max": 10.3,
+          "first": 9.3,
+          "last": 10.1
+        },
+        "frame_ms": {
+          "count": 6,
+          "mean": 127.05,
+          "median": 103.15,
+          "min": 97.0,
+          "max": 252.1,
+          "first": 107.3,
+          "last": 98.7
+        },
+        "draws": {
+          "count": 6,
+          "mean": 10977.167,
+          "median": 11618.5,
+          "min": 8213.0,
+          "max": 12469.0,
+          "first": 11890.0,
+          "last": 11680.0
+        },
+        "pipelines_being_made": {
+          "count": 6,
+          "mean": 1.333,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 4.0,
+          "first": 0.0,
+          "last": 4.0
+        },
+        "cpu_percent_machine": 57.566,
+        "private_gib": 27.699,
+        "working_gib": 22.479,
+        "gpu_dedicated_gib": 11.908,
+        "gpu_shared_gib": 8.511,
+        "renderer_error_matches": 0,
+        "shader_error_matches": 0,
+        "counter_error_samples": 0
+      },
+      "visual": "Loaded; graphics look correct, in response to question about faces, lighting and water.",
+      "observation": "Warmed restart reached gameplay; ongoing nativeAS activity with no missing/nullBLAS in inspected capture lines; actualFSR4.1.2dispatch.9.7reportedmedianFPS,one4FPSinterval.",
+      "capture": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\runtime\\diagnostics\\20261129-145455",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\result.json",
+      "source_sha256": "913471da0463e1987fd4c93c3937e0d752c81980a9b03f12aa87c858cb05ed08",
+      "limit": "One30.04s free-play sample,6renderer/process intervals; exact scene/camera/stationarity unconfirmed. Five intervals reported9.3-10.3FPS, one4FPS interval retained. No paired no-RT or FSR-off control, no isolated RT/FSR cost, memory saving or FPS gain. User visual report is brief, not exhaustive. Native AS activity does not prove every RT effect or filter is correct. Timings overlap and are not additive."
     }
   ],
   "decisions": [
@@ -1115,6 +1231,26 @@
       "limits": "One 45-second capture contains nine process samples and mixed workloads. Five gameplay intervals reported 11.3-12.8 FPS at 5,777-11,657 draws. Low-draw intervals are excluded from that range. There is no matched Main/control comparison; the exact gain and which change corrected the face remain unproved. No memory saving or long-term stability claim.",
       "next": "Run native committed/reserved/boundary/alias/DirectStorage checks and imports; one short driving/house check. Track PORT_ALL coverage/copy traffic alongside stalls. FSR Quality separately after consistency result.",
       "result": "You reported 3-4 FPS more than Main at the same street, better visuals and Jason's missing face now rendering correctly. A short drive had no severe dips so far. The distant sea has not been explicitly rechecked."
+    },
+    {
+      "id": "METRALHAS-RT-FSR-REVIEW-20261129",
+      "kind": "combined_RT_FSR_runtime_activity_and_short_visual_pass",
+      "target_ids": [
+        "rt-builder-missing",
+        "graphics-views",
+        "memory-retention-streaming"
+      ],
+      "source_tree_sha256": "86f6209a69cbf513058b1fae909c88c561ca461b893fd5d8ea28167ecb8e9427",
+      "source_revision": "1382e9166dda13d8706ee14a69f0632f539e33c4",
+      "mechanism": "Native AS builder,RayQuery lifting and officialFSRQuality with retained section fix; separate cache/saves.",
+      "limits": "One30.04s free-play sample,6renderer/process intervals; exact scene/camera/stationarity unconfirmed. Five intervals reported9.3-10.3FPS, one4FPS interval retained. No paired no-RT or FSR-off control, no isolated RT/FSR cost, memory saving or FPS gain. User visual report is brief, not exhaustive. Native AS activity does not prove every RT effect or filter is correct. Timings overlap and are not additive.",
+      "report": "docs/metralhas-rt-fsr-trial.md",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129",
+      "sample": "LOADING-METRALHAS-RT-FSR-20261129",
+      "samples": [
+        "LOADING-METRALHAS-RT-FSR-20261129",
+        "GAMEPLAY-METRALHAS-RT-FSR-20261129"
+      ]
     }
   ],
   "device_capabilities": {

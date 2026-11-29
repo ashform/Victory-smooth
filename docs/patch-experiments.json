@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T14:30:01.632109+05:30",
+  "updated": "2026-11-29T14:57:00.028615+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -698,6 +698,98 @@
       "executable_sha256": "E2601E1A481939E562E57D2DAF6C288AD833529965CAE601738AC18D50D91A2E",
       "result": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\result.json",
       "recovery": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\good-street-recovery.json"
+    },
+    {
+      "id": "metralhas-native-rt-fsr-quality-20261129",
+      "origin": "user_requested_combined_feature_trial",
+      "upstream": null,
+      "upstream_revision": null,
+      "upstream_path": "E:/metralhas-red/rt-dxr",
+      "upstream_source_tree_sha256": "86f6209a69cbf513058b1fae909c88c561ca461b893fd5d8ea28167ecb8e9427",
+      "upstream_revision_limitation": "Supplied RT snapshot has no authentic Git history; exact manifest and local import commit retained.",
+      "our_import_revision": "734d35f65a363c90b346b25e386c686b4c97e50c",
+      "our_branch": "codex/experiment-metralhas-rt-fsr-20261129",
+      "our_revision": "1382e9166dda13d8706ee14a69f0632f539e33c4",
+      "our_worktree": "E:/GTA6-VIctory-Data/worktrees/cool-fox",
+      "status": "experimental_unmerged_short_visual_pass",
+      "what_worked": "Optimized build/import check passed, zero missing imports in three loaded modules. RX7800XT Tier1.1, native AS builds and FSR4.1.2 context/temporal dispatch confirmed. Section port and isolated27save files retained; original no-RT candidate untouched. Warmed restart loaded; user reports correct faces/lighting/water.30s capture has no renderer/shader error matches.",
+      "what_did_not_work_or_remains": "First loading run slow/stuck per user; restarted normally. Loaded sample has9.7median reportedFPS,4-10.3range; no paired gain, isolated RT cost or long-term stability proof.",
+      "pc_adaptation": "7600/7800XT16/32: E tools,warmed D cache,2 build jobs,loader root19,2MiB sections/min1024MiB,required readbacks retained.1440p scene/4K output,FSRQuality,nativeDXR,author five-pass compute filter; framegen off. Actual upscaler provider may be4.1.2or3.1fallback; inspect logs. Actual provider4.1.2 and nativeDXR activity confirmed on this RX7800XT; no driver or system settings changed.",
+      "next_improvement": "Keep opt-in rather than merge as performance improvement. If further RT work is desired, diagnose remaining compute fallback/cull coverage and the4FPS dip before changing memory architecture. Return to no-RT candidate for performance development.",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129",
+      "report": "docs/metralhas-rt-fsr-trial.md",
+      "preservation": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\preservation.json",
+      "sdk_upstream": "https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK",
+      "sdk_tag": "v2.4.0",
+      "sdk_revision": "7539ae8b6568ad29ed78a753404351daf3b5cca7",
+      "sdk_verification": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\fidelityfx-verification.json",
+      "result": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\result.json",
+      "metrics": {
+        "renderer_interval_count": 5,
+        "renderer_reported_fps_mean": 3.2,
+        "renderer_reported_fps_min": 2.5,
+        "renderer_reported_fps_max": 3.4,
+        "renderer_reported_ms_mean": 318.4,
+        "cpu_percent_machine_mean": 81.145,
+        "private_gib_mean": 29.517,
+        "working_gib_mean": 21.952,
+        "gpu_dedicated_gib_mean": 11.598,
+        "gpu_shared_gib_mean": 9.186,
+        "available_ram_mib_min": 2256.0,
+        "pipelines_being_made_mean": 167.6,
+        "renderer_error_matches": 0,
+        "shader_error_matches": 0,
+        "counter_error_samples": 0
+      },
+      "executable": "D:\\GTA6-VIctory-Builds\\metralhas-rt-fsr-1382e9166dda-20261129-144521\\victory.exe",
+      "executable_sha256": "00C0C174055CAA9597BF5B77D29BFBD0C67DC245618FCBB5816E5CB67E0ADD6C",
+      "evidence_limit": "One30.04s free-play sample,6renderer/process intervals; exact scene/camera/stationarity unconfirmed. Five intervals reported9.3-10.3FPS, one4FPS interval retained. No paired no-RT or FSR-off control, no isolated RT/FSR cost, memory saving or FPS gain. User visual report is brief, not exhaustive. Native AS activity does not prove every RT effect or filter is correct. Timings overlap and are not additive.",
+      "latest_gameplay_metrics": {
+        "fps": {
+          "count": 6,
+          "mean": 8.833,
+          "median": 9.7,
+          "min": 4.0,
+          "max": 10.3,
+          "first": 9.3,
+          "last": 10.1
+        },
+        "frame_ms": {
+          "count": 6,
+          "mean": 127.05,
+          "median": 103.15,
+          "min": 97.0,
+          "max": 252.1,
+          "first": 107.3,
+          "last": 98.7
+        },
+        "draws": {
+          "count": 6,
+          "mean": 10977.167,
+          "median": 11618.5,
+          "min": 8213.0,
+          "max": 12469.0,
+          "first": 11890.0,
+          "last": 11680.0
+        },
+        "pipelines_being_made": {
+          "count": 6,
+          "mean": 1.333,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 4.0,
+          "first": 0.0,
+          "last": 4.0
+        },
+        "cpu_percent_machine": 57.566,
+        "private_gib": 27.699,
+        "working_gib": 22.479,
+        "gpu_dedicated_gib": 11.908,
+        "gpu_shared_gib": 8.511,
+        "renderer_error_matches": 0,
+        "shader_error_matches": 0,
+        "counter_error_samples": 0
+      }
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"

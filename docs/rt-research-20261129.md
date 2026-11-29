@@ -1,5 +1,10 @@
 # Ray-tracing research, 29 November 2026
 
+Later that day the user requested an isolated native RT plus FSR Quality trial
+on the supplied metralhas RT tree. See [the trial record](metralhas-rt-fsr-trial.md).
+That reopens this feature experiment; the working no-RT candidate and Main are
+preserved. The deferral and research below remain historical evidence.
+
 Later decision, 29 November: **RT work is deferred by the user because it is not
 mature enough.** The source pins below remain reference material. The active
 direction is the [architecture roadmap for our own base](base-architecture-roadmap.md);
