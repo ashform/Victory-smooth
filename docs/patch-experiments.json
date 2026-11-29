@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T15:19:29.527407+05:30",
+  "updated": "2026-11-29T15:47:48.316939+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -875,6 +875,27 @@
       "next_improvement": "Separate native1440p FSR profile; then independent FG port with defaultoff and original presentation fallback. RT needs lifetime-aware AS management first.",
       "evidence": "E:\\GTA6-VIctory-Data\\experiments\\main-fsr-quality-20261129\\review.json",
       "report": "docs/graphics-feature-port-plan.md"
+    },
+    {
+      "id": "main-fsr-1440p-quality-20261129",
+      "origin": "own_base_extension_of_existing_FSR_and_UI_plane",
+      "upstream": null,
+      "upstream_revision": null,
+      "upstream_revision_limitation": "No new external runtime copied. Existing MainFSR port/fallback local history is exact; original DexNom source short reference is recorded in history. Supplied metralhas snapshot has no authentic upstream history.",
+      "existing_main_fsr_port": "cd8dfc06ace7ccb91a19431e74bc2d0de2a10145",
+      "existing_main_fsr_fallback": "2a8eed9bcc44908e4c2450d07a1e8c5763148c4f",
+      "reference_snapshot_revision": "1382e9166dda13d8706ee14a69f0632f539e33c4",
+      "our_branch": "codex/fsr-1440p-quality-20261129",
+      "our_revision": "source checkpoint pending",
+      "status": "experimental_unmerged_offline_checks_passed",
+      "what_worked": "4image/profile+11loader+1realSDKGPU tests passed; FSR4.1.2two-frame1706x960to1440p readback,queries/jitter/device/context checks passed. Clippy passed-Dwarnings-Adead_code.28latest saves isolated/verified.",
+      "what_did_not_work_or_remains": "Optimized executable/import/actualgameplay dispatch and visuals pending. No FPS or total memory gain claimed.",
+      "pc_adaptation": "7600/7800XT16/32: retain MainCPU/memory settings,2MiBsections,rawtwins/UIplane/descriptorbatch;1706x960scene to1440p output with4KHUD. SignedFSR4.1.2SDK onE,2buildjobs,warmedDcache/root14,TEMP/snapshotsD. NoFG/RT.",
+      "mechanism": "Prepare existing separateUI patch transactionally in the checked image; enable FSRQuality with an explicit1440p target; distinct image cache. No HLE/GPU/shader runtime change.",
+      "next_improvement": "Verify realSDKtarget sizes/jitter/two-frame output, then optimized build/import and one short familiar gameplay scene.",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-quality-20261129",
+      "report": "docs/fsr-1440p-experiment.md",
+      "preservation": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-quality-20261129\\preservation.json"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"

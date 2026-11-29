@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-29T15:19:29.527407+05:30",
+  "updated_ist": "2026-11-29T15:47:48.316939+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -1403,6 +1403,21 @@
       "limits": "Import/provider check only; no titleexecution/FSRdispatch/visual/FPS claim. ExistingQuality1440p internal/4Koutput does not lower scene pixels relative to native1440p Main. Original gameplay consistency is user report; exact CPU-frame gain unproved.",
       "report": "docs/graphics-feature-port-plan.md",
       "evidence": "E:\\GTA6-VIctory-Data\\experiments\\main-fsr-quality-20261129\\review.json"
+    },
+    {
+      "id": "MAIN-FSR-1440P-DESIGN-20261129",
+      "kind": "own_base_profile_implementation",
+      "target_ids": [
+        "graphics-views"
+      ],
+      "mechanism": "Prepare existing separateUI patch transactionally in the checked image; enable FSRQuality with an explicit1440p target; distinct image cache. No HLE/GPU/shader runtime change.",
+      "branch": "codex/fsr-1440p-quality-20261129",
+      "samples": [
+        "MAIN-FSR-IMPORT-20261129"
+      ],
+      "limits": "GPU SDK check/build/import/actualdispatch/visual/gameplay evidence pending. No FPS, total memory or long-term stability claim.",
+      "report": "docs/fsr-1440p-experiment.md",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-quality-20261129"
     }
   ],
   "device_capabilities": {

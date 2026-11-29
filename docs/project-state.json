@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T15:19:29.527407+05:30",
+  "updated": "2026-11-29T15:47:48.316939+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -202,12 +202,12 @@
   "reviews": "E:/GTA6-VIctory-Data/reviews/fork-survey-20261128",
   "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261129-145228-565-LatestBuild\\data",
   "recent_experiment": {
-    "name": "Original Main FSR-only readiness",
-    "status": "Prepared separate preset; import check exited0/fourmodules/zero missing/provider4.1.2. No game executed.",
-    "settings": "ExistingMain executable;FSRQuality1440p scene/4Koutput;RT/FGoff;28verified isolated latest save files.",
-    "comparison_limit": "Import/provider check only; no titleexecution/FSRdispatch/visual/FPS claim. ExistingQuality1440p internal/4Koutput does not lower scene pixels relative to native1440p Main. Original gameplay consistency is user report; exact CPU-frame gain unproved.",
-    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\main-fsr-quality-20261129\\review.json",
-    "launch_script": "E:/GTA6-VIctory-Data/launchers/Play-Main-FSR.ps1"
+    "name": "Main FSR Quality at1440p",
+    "status": "All16offline correctness tests and Clippy passed; optimized build and gameplay check pending.",
+    "settings": "1706x960 expected scene;2560x1440 FSRoutput;4KseparateHUD;MainCPU/memory settings retained;RT/FGoff.",
+    "comparison_limit": "Correctness checks only so far; no new gameplay or FPS gain.",
+    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-quality-20261129",
+    "report": "docs/fsr-1440p-experiment.md"
   },
   "bottleneck_record": {
     "source": "docs/bottleneck-samples.json",

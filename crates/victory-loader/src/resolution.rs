@@ -63,6 +63,29 @@ pub fn parse_output(spec: &str) -> Option<(u32, u32)> {
     MODES.contains(&size).then_some(size)
 }
 
+/// Prepare a supported scene size with the existing 4K interface plane.
+/// Validate every RVA and original byte before changing the prepared copy.
+/// This shares the normal display patch, including its display-pool sizing.
+#[cfg(any(windows, test))]
+pub fn prepare_separate_ui(image: &mut crate::PreparedImage, output: (u32, u32)) -> anyhow::Result<()> {
+    use anyhow::{Context, ensure};
+
+    let sites = ui_plane::image_sites(output).context("unsupported separate-interface output size")?;
+    let mut patches = Vec::with_capacity(sites.len());
+    for (site, code) in sites {
+        ensure!(code.len() <= site.bytes.len(), "display replacement exceeds its checked bytes");
+        let rva = u32::try_from(site.at).context("display RVA exceeds the image address space")?;
+        let offset = image.info.rva_to_file_offset(rva).context("display profile RVA missing")? as usize;
+        let end = offset.checked_add(site.bytes.len()).context("display profile range overflow")?;
+        ensure!(image.bytes.get(offset..end) == Some(site.bytes), "unexpected title bytes for {}", site.what);
+        patches.push((offset, code));
+    }
+    for (offset, code) in patches {
+        image.bytes[offset..offset + code.len()].copy_from_slice(&code);
+    }
+    Ok(())
+}
+
 /// `VICTORY_RENDER_SCALE=<s>`, 0.5 to 1.0 (0.5: half the output's width and
 /// height): the title's own upscaler's scale (Series X; 2/3 without it).
 /// Tested at 1.0 (run res-4); below 2/3 the title's largest render size

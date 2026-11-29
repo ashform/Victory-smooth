@@ -86,6 +86,24 @@ fn output_code(output: (u32, u32)) -> Option<Vec<u8>> {
     Some(code)
 }
 
+/// The same display patch for an image prepared before mapping. Read-only
+/// mode entries are included unchanged so all dependencies are checked first.
+pub(super) fn image_sites(output: (u32, u32)) -> Option<Vec<(&'static Site, Vec<u8>)>> {
+    let code = output_code(output)?;
+    let pool = pool_code(output)?;
+    let mut sites = Vec::new();
+    if output == (2560, 1440) {
+        sites.push((&MODE_1440, MODE_1440.bytes.to_vec()));
+        sites.push((&MODE_4K, MODE_4K.bytes.to_vec()));
+    }
+    sites.extend([
+        (&super::POOL_CHECK, super::pool_check_code()),
+        (&POOL, pool.to_vec()),
+        (&OUTPUT, code),
+    ]);
+    Some(sites)
+}
+
 #[cfg(windows)]
 pub(super) unsafe fn apply(base: usize, size: usize, scene: (u32, u32)) -> super::Patched {
     let (Some(output), Some(pool)) = (output_code(scene), pool_code(scene)) else {

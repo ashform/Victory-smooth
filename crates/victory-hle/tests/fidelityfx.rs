@@ -278,13 +278,23 @@ fn the_titles_upscaler_runs_on_the_host() {
         );
         out
     };
-    // Exercise FidelityFX Quality at a 4K output resolution.
-    let render = match std::env::var("VICTORY_FSR_TEST_PRESET").as_deref() {
-        Ok("balanced") => [2258u32, 1270],
-        Ok("performance") => [1920, 1080],
-        _ => [2560, 1440],
+    // Exercise the selected real output size, including the non-integer
+    // Quality width at 1440p. The default retains the existing 4K case.
+    let output = match std::env::var("VICTORY_FSR_TEST_OUTPUT").as_deref() {
+        Ok("2560x1440") => [2560u32, 1440],
+        Ok("3840x2160") | Err(_) => [3840, 2160],
+        Ok(other) => panic!("unsupported FidelityFX test output: {other}"),
     };
-    let output = [3840u32, 2160];
+    let expected_sizes = if output == [2560, 1440] {
+        [[1706u32, 960], [1505, 847], [1280, 720]]
+    } else {
+        [[2560, 1440], [2258, 1270], [1920, 1080]]
+    };
+    let render = expected_sizes[match std::env::var("VICTORY_FSR_TEST_PRESET").as_deref() {
+        Ok("balanced") => 1,
+        Ok("performance") => 2,
+        _ => 0,
+    }];
     let at = |size: [u32; 2], format, flags| make(texture(size[0].into(), size[1], format, flags));
     let target = D3D12_RESOURCE_FLAG_ALLOW_RENDER_TARGET;
     let color = at(render, DXGI_FORMAT_R16G16B16A16_FLOAT, target);
@@ -400,7 +410,8 @@ fn the_titles_upscaler_runs_on_the_host() {
         width: &mut render_width,
         height: &mut render_height,
     };
-    for (mode, expected) in [(1, [2560, 1440]), (2, [2258, 1270]), (3, [1920, 1080])] {
+    for (index, expected) in expected_sizes.into_iter().enumerate() {
+        let mode = index as u32 + 1;
         resolution.quality = mode;
         assert_eq!(query(&mut context, &mut resolution.header), 0);
         assert_eq!([render_width, render_height], expected);
