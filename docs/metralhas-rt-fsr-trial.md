@@ -106,3 +106,38 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "E:/GTA6-VIctory-Data/la
 
 The preserved no-RT desktop launcher still selects the no-RT candidate. This
 RT helper uses isolated saves/cache and makes a verified save backup at launch.
+
+Later memory review, 29 November: the user noticed growth during longer play.
+The same run's saved counters confirm AS backing capacity increased from
+640 MiB at 14:54:55 to 2624 MiB at 15:05:33 IST, a 1984 MiB increase over
+637.4 seconds. Across 605 counter rows, backing capacity never decreased.
+The AS map grew from 3474 to 9018 entries; available slab space ended at
+115.7 MiB. Thus this is not merely a large empty pool. Unavailable capacity
+includes both live and not-yet-reclaimed slices, not solely live geometry.
+
+Source review at runtime revision `1382e9166dda` found two retention mechanisms
+in `crates/victory-gpu/src/dxr.rs`. The private global `AS_MAP` inserts/replaces
+entries, with no age/lifetime eviction path. `SlabAllocator` recycles retired
+ranges after completion, but retains backing slabs for the process lifetime.
+Its 1536 MiB `dxr_room_kept` setting is texture headroom accounting; it saturates
+at zero as AS memory grows and does not cap AS allocations. Individual free-pool
+bounds therefore do not make the whole RT memory stack bounded.
+
+The final three reported frame intervals were 5.0, 4.7 and 5.8 FPS at
+7251-8170 draws, with zero pipelines being made. Shader warm-up alone does not
+explain these later intervals. The route and camera were unconfirmed, however,
+so memory retention is not proved to cause the slowdown or to be its only cause.
+No new visual pass, final private-RAM measurement or actual VRAM residency trend
+is established by these AS counters. Cumulative upload MB measures traffic.
+
+The game had closed normally before the attempted extra live capture; no game
+was relaunched and no runtime change was applied. This qualifies the earlier
+short positive report: keep RT experimental. The next useful RT change would
+track guest-allocation lifetime and live TLAS references, retire obsolete
+structures after safe GPU completion, then release wholly unused backing slabs
+without breaking stable slice indices. A blind hard cap or empty-pool trim alone
+would not address all observed retained capacity safely.
+
+Evidence: `memory-growth-review.json`, `memory-growth-timeline.json` and catalog
+sample `PLAY-METRALHAS-RT-MEMORY-GROWTH-20261129`. Main/no-RT do not use this native
+RT allocator, so this finding does not establish the same problem in those builds.

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T14:57:00.028615+05:30",
+  "updated": "2026-11-29T15:09:56.512599+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -47,7 +47,7 @@
   "issues": [
     "Low FPS remains the biggest problem. CPU recording/preparation, buffer snapshots/readback and GPU work overlap; no exclusive bottleneck is proven by 100% GPU utilization.",
     "Older intermittent cutscene/interior shader artifacts and some foliage flicker may remain. Tree raw-view repair improved appearance; 1440p HUD sizing/overlap is fixed. Correct-looking current shops do not establish every scene is fixed.",
-    "RT remains opt-in: native DXR and FSR4.1.2 are active in a separate trial, with a short positive visual report after restart; one4FPS dip and long-term behavior remain unproven. Main and the working no-RT candidate remain unchanged.",
+    "RT trial has confirmed allocation retention: AS backing grew640to2624MiB over10.6min; noAS entry eviction/backing-release path found. LaterFPS around5 is not a matched causal test. KeepRT opt-in; working no-RT candidate and Main preserved.",
     "Memory pressure remains: private commitment was around 28-29 GiB after driving/interiors. Lower resident RAM in one combined test did not prove lower allocations. Pagefile/VRAM changes are not an established FPS fix.",
     "Missing phone-call speaker voice was reported earlier; a targeted DSP/audio fix remains unverified.",
     "E: has about 29 GiB free after old compiler-cache cleanup. Keep using the warmed D: build cache and existing E: tools; older E: target helpers regenerate deleted intermediates."
@@ -203,15 +203,16 @@
   "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261129-145228-565-LatestBuild\\data",
   "recent_experiment": {
     "name": "Native RT plus FSR Quality",
-    "status": "RT+FSRQuality running,FGoff. Warmed restart loaded; user reports correct graphics.30s sample mostly9-10FPS with one4FPS interval; no paired gain.",
+    "status": "RT trial closed normally15:05:33IST. LaterAS growth640to2624MiB/10.6min confirmed; laterFPS4.7-5.8 with no pipeline compilation. No source/preset fix or relaunch performed.",
     "settings": "1440p scene/4K output, native DXR, FSR Quality, 2MiB sections; frame generation off. Isolated cache and latest save copy.",
-    "comparison_limit": "One30.04s free-play sample,6renderer/process intervals; exact scene/camera/stationarity unconfirmed. Five intervals reported9.3-10.3FPS, one4FPS interval retained. No paired no-RT or FSR-off control, no isolated RT/FSR cost, memory saving or FPS gain. User visual report is brief, not exhaustive. Native AS activity does not prove every RT effect or filter is correct. Timings overlap and are not additive.",
+    "comparison_limit": "Allocation retention confirmed in RT allocator; total RAM growth, stale-entry fraction and exact FPS impact unproven. No matched camera/route/control.",
     "evidence": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129",
     "executable": "D:\\GTA6-VIctory-Builds\\metralhas-rt-fsr-1382e9166dda-20261129-144521\\victory.exe",
     "executable_sha256": "00C0C174055CAA9597BF5B77D29BFBD0C67DC245618FCBB5816E5CB67E0ADD6C",
     "source_revision": "1382e9166dda13d8706ee14a69f0632f539e33c4",
     "result": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\result.json",
-    "latest_sample": "GAMEPLAY-METRALHAS-RT-FSR-20261129"
+    "latest_sample": "PLAY-METRALHAS-RT-MEMORY-GROWTH-20261129",
+    "memory_review": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\memory-growth-review.json"
   },
   "bottleneck_record": {
     "source": "docs/bottleneck-samples.json",
@@ -248,7 +249,7 @@
     "source_revision": "b48edae86bfd12dade087c7b0a0d63019aea727f",
     "updated_ist": "2026-11-29T11:20:55.19399+05:30",
     "status": "snapshot_fusion_byte_gate_passed_speed_test_deferred_by_user",
-    "rt_status": "RT+FSRQuality running,FGoff. Warmed restart loaded; user reports correct graphics.30s sample mostly9-10FPS with one4FPS interval; no paired gain.",
+    "rt_status": "RT trial closed normally15:05:33IST. LaterAS growth640to2624MiB/10.6min confirmed; laterFPS4.7-5.8 with no pipeline compilation. No source/preset fix or relaunch performed.",
     "first_candidate": "A2",
     "proposal_ids": [
       "A1",
@@ -268,12 +269,14 @@
     "source_revision": "1382e9166dda13d8706ee14a69f0632f539e33c4",
     "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\runtime\\latest-launch.json",
     "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\data",
-    "recording_status": "RT+FSRQuality running,FGoff. Warmed restart loaded; user reports correct graphics.30s sample mostly9-10FPS with one4FPS interval; no paired gain.",
+    "recording_status": "RT trial closed normally15:05:33IST. LaterAS growth640to2624MiB/10.6min confirmed; laterFPS4.7-5.8 with no pipeline compilation. No source/preset fix or relaunch performed.",
     "state": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\state.json",
     "executable_sha256": "00C0C174055CAA9597BF5B77D29BFBD0C67DC245618FCBB5816E5CB67E0ADD6C",
     "prototype_enabled": "NativeRT+FSRQuality,FGoff,sectioncap2MiB",
     "save_promotion": "Isolated copies only; no canonical/Main save promotion.",
-    "result": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\result.json"
+    "result": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\result.json",
+    "running": false,
+    "latest_memory_review": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\memory-growth-review.json"
   },
   "current_play_session": {
     "preset": "MetralhasRTFSR",
@@ -282,7 +285,9 @@
     "source_revision": "1382e9166dda13d8706ee14a69f0632f539e33c4",
     "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\runtime\\latest-launch.json",
     "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\data",
-    "recording_status": "RT+FSRQuality running,FGoff. Warmed restart loaded; user reports correct graphics.30s sample mostly9-10FPS with one4FPS interval; no paired gain."
+    "recording_status": "RT trial closed normally15:05:33IST. LaterAS growth640to2624MiB/10.6min confirmed; laterFPS4.7-5.8 with no pipeline compilation. No source/preset fix or relaunch performed.",
+    "running": false,
+    "latest_memory_review": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\memory-growth-review.json"
   },
   "best_current_candidate": {
     "name": "Metralhas + our section consistency fix",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-29T14:57:00.028615+05:30",
+  "updated_ist": "2026-11-29T15:09:56.512599+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -24,7 +24,7 @@
     "balcony": "BALCONY-SNAPSHOT-FUSION-CHECK-20261129",
     "street": "STREET-METRALHAS-SECTIONS-20261129",
     "loading": "LOADING-METRALHAS-RT-FSR-20261129",
-    "gameplay-location-unspecified": "GAMEPLAY-METRALHAS-RT-FSR-20261129"
+    "gameplay-location-unspecified": "PLAY-METRALHAS-RT-MEMORY-GROWTH-20261129"
   },
   "normal_baseline_by_scene": {
     "stationary-street": "STREET-CTRL-1440",
@@ -86,7 +86,7 @@
     {
       "id": "memory-retention-streaming",
       "priority": "medium",
-      "status": "Large private/VRAM commitment; confirmed 80% admission blocker for bounded ReBAR in sampled street, not an exclusive FPS bottleneck.",
+      "status": "Large private/VRAM commitment; confirmed 80% admission blocker for bounded ReBAR in sampled street, not an exclusive FPS bottleneck. Separate RT trial now confirms growing AS backing capacity without eviction; no claim that the same RT mechanism exists in Main/no-RT.",
       "samples": [
         "HOUSE-CTRL-1440",
         "OUTSIDE-CTRL-1440",
@@ -97,14 +97,17 @@
         "BALCONY-MAIN-NORMAL-20261129",
         "BALCONY-HANDOFF-PHASES-20261129",
         "GAMEPLAY-METRALHAS-MIXED-20261129",
-        "STREET-METRALHAS-SECTIONS-20261129"
+        "STREET-METRALHAS-SECTIONS-20261129",
+        "PLAY-METRALHAS-RT-MEMORY-GROWTH-20261129"
       ],
       "fork_match": "Allocation lifetimes, completed-list/pool reuse, unnecessary mirrors, remapping. Check allocation vs residency and fit 32 GiB RAM / 16 GiB AMD VRAM. Prefer evidence of lower retained local VRAM/resource lifetime overhead; bounded upload was refused at about 12,106/14,505 MB local budget usage.",
       "local_architecture_proposals": [
         "A3"
       ],
       "local_design_report": "docs/base-architecture-roadmap.md",
-      "latest_local_diagnostic": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\result.json"
+      "latest_local_diagnostic": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\result.json",
+      "latest_rt_memory_review": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\memory-growth-review.json",
+      "rt_trial_status": "RTfork1382e916: allocatedAS640to2624MiB/637s; noAS-map eviction/backing release. Retention mechanism confirmed; total RAM trend, stale-entry fraction and FPS causality unproved."
     },
     {
       "id": "graphics-views",
@@ -121,16 +124,19 @@
     {
       "id": "rt-builder-missing",
       "priority": "graphics-feature-not-fps-fix",
-      "status": "NativeRT+FSR4.1.2 activity confirmed on RX7800XT; warmed restart has short positive visual report,9-10FPS with one4FPS interval. Experimental, no paired gain; Main RT remains off.",
+      "status": "Activity/short visuals confirmed; longer RT play reveals AS retention growth and later4.7-5.8reportedFPS. Keep experimental, not merged; MainRT stays off.",
       "samples": [
         "BALCONY-GPU-DIAG",
         "LOADING-METRALHAS-RT-FSR-20261129",
-        "GAMEPLAY-METRALHAS-RT-FSR-20261129"
+        "GAMEPLAY-METRALHAS-RT-FSR-20261129",
+        "PLAY-METRALHAS-RT-MEMORY-GROWTH-20261129"
       ],
       "fork_match": "Native DXR host-AS + shader RayQuery lifting lead at maren-halv/VIctory-Fast 2472db10; compute fallback reference DexNom 4ad86927. Both research only. Disabled work is a graphics feature gap, not demonstrated FPS saving or cause of every artifact.",
       "latest_review": "docs/rt-research-20261129.md",
       "active_trial": "docs/metralhas-rt-fsr-trial.md",
-      "historical_deferral_reason": "RT maturity; active direction is own-base architecture work."
+      "historical_deferral_reason": "RT maturity; active direction is own-base architecture work.",
+      "latest_rt_memory_review": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\memory-growth-review.json",
+      "rt_trial_status": "RTfork1382e916: allocatedAS640to2624MiB/637s; noAS-map eviction/backing release. Retention mechanism confirmed; total RAM trend, stale-entry fraction and FPS causality unproved."
     },
     {
       "id": "diagnostic-overhead",
@@ -382,7 +388,8 @@
       "settings_source": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\runtime\\diagnostics\\20261129-145455\\launch.json",
       "kind": "short_loaded_visual_trial_freeplay_not_paired_FPS",
       "source": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\result.json",
-      "report": "docs/metralhas-rt-fsr-trial.md"
+      "report": "docs/metralhas-rt-fsr-trial.md",
+      "later_memory_review": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\memory-growth-review.json"
     }
   ],
   "samples": [
@@ -922,6 +929,64 @@
       "source": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\result.json",
       "source_sha256": "913471da0463e1987fd4c93c3937e0d752c81980a9b03f12aa87c858cb05ed08",
       "limit": "One30.04s free-play sample,6renderer/process intervals; exact scene/camera/stationarity unconfirmed. Five intervals reported9.3-10.3FPS, one4FPS interval retained. No paired no-RT or FSR-off control, no isolated RT/FSR cost, memory saving or FPS gain. User visual report is brief, not exhaustive. Native AS activity does not prove every RT effect or filter is correct. Timings overlap and are not additive."
+    },
+    {
+      "id": "PLAY-METRALHAS-RT-MEMORY-GROWTH-20261129",
+      "run": "metralhas-rt-fsr-warmed-restart-20261129",
+      "scene": "gameplay-location-unspecified",
+      "quality": "post_session_logged_RT_retention_trend_not_paired_FPS",
+      "window": "2026-11-29 14:54:55 to15:05:33 IST;637.419s;605AS counter rows. Existing30s process sample plus previously uncaptured log suffix; no new live process capture.",
+      "metrics": {
+        "first": {
+          "at": "2026-11-29T14:54:55.609268+05:30",
+          "host_as_map_entries": 3474,
+          "slab_allocated_mib": 640.0,
+          "slab_available_mib": 326.1,
+          "slab_unavailable_mib": 313.9
+        },
+        "last": {
+          "at": "2026-11-29T15:05:33.028674+05:30",
+          "host_as_map_entries": 9018,
+          "slab_allocated_mib": 2624.0,
+          "slab_available_mib": 115.7,
+          "slab_unavailable_mib": 2508.3
+        },
+        "delta_slab_allocated_mib": 1984.0,
+        "delta_slab_unavailable_mib": 2194.4,
+        "delta_host_as_entries": 5544,
+        "slab_decreases": 0,
+        "dxr_samples": 605,
+        "frame_intervals": 121,
+        "final_frame_intervals": [
+          {
+            "at": "2026-11-29T15:05:20.054529+05:30",
+            "fps": 5.0,
+            "ms": 200.6,
+            "draws": 7251,
+            "pipelines_being_made": 0
+          },
+          {
+            "at": "2026-11-29T15:05:25.482612+05:30",
+            "fps": 4.7,
+            "ms": 213.7,
+            "draws": 7505,
+            "pipelines_being_made": 0
+          },
+          {
+            "at": "2026-11-29T15:05:30.850589+05:30",
+            "fps": 5.8,
+            "ms": 172.4,
+            "draws": 8170,
+            "pipelines_being_made": 0
+          }
+        ]
+      },
+      "visual": "Earlier short positive visual report retained. This later review establishes memory growth, not a new visual pass.",
+      "observation": "AS backing capacity640to2624MiB; map3474to9018entries. No slab-capacity decreases. AS_MAP has no entry eviction and slabs have no backing-release path in reviewed source. Final loggedFPS4.7-5.8 with zero pipelines compiling; scene/route not matched.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\memory-growth-review.json",
+      "source_sha256": "baadf3a926753d19b21ac80c4db27bd8bbeaafdd9f640e7fb23fe64b6b83cabd",
+      "settings_source": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\runtime\\diagnostics\\20261129-145455\\launch.json",
+      "limit": "Exact scenes/routes/camera and workload differ; no paired RT-off/FSR-off comparison. Logged slab_mb is allocated backing capacity in MiB, not actual DXGI-resident VRAM or total process RAM. Unavailable includes live and not-yet-reclaimed slices. resident_as is map length; it does not independently establish hardware residency or that an entry is obsolete. No live process sample was possible because the game had already closed; final private RAM/GPU residency cannot be reconstructed from these counters. Cumulative texture-upload MB is traffic, not resident memory. Growth/slowdown correlation does not isolate FPS cost. No runtime/preset/source fix applied and no game relaunched. Main and the working no-RT candidate remain preserved."
     }
   ],
   "decisions": [
@@ -1251,6 +1316,34 @@
         "LOADING-METRALHAS-RT-FSR-20261129",
         "GAMEPLAY-METRALHAS-RT-FSR-20261129"
       ]
+    },
+    {
+      "id": "METRALHAS-RT-MEMORY-REVIEW-20261129",
+      "kind": "targeted_live_lifetime_and_AS_allocator_review",
+      "target_ids": [
+        "memory-retention-streaming",
+        "rt-builder-missing"
+      ],
+      "source_revision": "1382e9166dda13d8706ee14a69f0632f539e33c4",
+      "sample": "PLAY-METRALHAS-RT-MEMORY-GROWTH-20261129",
+      "mechanism": {
+        "file": "crates/victory-gpu/src/dxr.rs",
+        "source_revision": "1382e9166dda13d8706ee14a69f0632f539e33c4",
+        "allocator": "SlabAllocator::alloc_with appends slabs; drain_retired recycles eligible ranges after completion. Backing slab vector has no release/trim path.",
+        "cache": "AS_MAP is a process-global private HashMap; inspected write sites insert/replace or update entries. No removal, age/visibility eviction or total AS-memory budget found.",
+        "headroom": "dxr_room_kept defaults to1536MiB minus allocated AS slabs, saturating at0. This is texture headroom accounting, not an AS allocation cap.",
+        "implication": "Growth has a concrete retention mechanism. It does not prove every cached entry is stale, every allocation leaked, or that this is the sole FPS bottleneck."
+      },
+      "next_fix": "Track guest allocation lifetime and live TLAS references; fence-safe invalidation/eviction of obsolete entries, then release completely unused backing slabs without invalidating stable slice indices. Budget/rebuild fallback requires correctness proof before a hard cap.",
+      "limits": [
+        "Exact scenes/routes/camera and workload differ; no paired RT-off/FSR-off comparison.",
+        "Logged slab_mb is allocated backing capacity in MiB, not actual DXGI-resident VRAM or total process RAM. Unavailable includes live and not-yet-reclaimed slices.",
+        "resident_as is map length; it does not independently establish hardware residency or that an entry is obsolete.",
+        "No live process sample was possible because the game had already closed; final private RAM/GPU residency cannot be reconstructed from these counters.",
+        "Cumulative texture-upload MB is traffic, not resident memory. Growth/slowdown correlation does not isolate FPS cost.",
+        "No runtime/preset/source fix applied and no game relaunched. Main and the working no-RT candidate remain preserved."
+      ],
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\memory-growth-review.json"
     }
   ],
   "device_capabilities": {

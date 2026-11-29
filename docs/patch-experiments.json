@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T14:57:00.028615+05:30",
+  "updated": "2026-11-29T15:09:56.512599+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -711,11 +711,11 @@
       "our_branch": "codex/experiment-metralhas-rt-fsr-20261129",
       "our_revision": "1382e9166dda13d8706ee14a69f0632f539e33c4",
       "our_worktree": "E:/GTA6-VIctory-Data/worktrees/cool-fox",
-      "status": "experimental_unmerged_short_visual_pass",
+      "status": "experimental_unmerged_RT_memory_retention_issue",
       "what_worked": "Optimized build/import check passed, zero missing imports in three loaded modules. RX7800XT Tier1.1, native AS builds and FSR4.1.2 context/temporal dispatch confirmed. Section port and isolated27save files retained; original no-RT candidate untouched. Warmed restart loaded; user reports correct faces/lighting/water.30s capture has no renderer/shader error matches.",
-      "what_did_not_work_or_remains": "First loading run slow/stuck per user; restarted normally. Loaded sample has9.7median reportedFPS,4-10.3range; no paired gain, isolated RT cost or long-term stability proof.",
+      "what_did_not_work_or_remains": "Firstload slow; restart shortvisual pass did not establish longer-session behavior. LaterAS capacity640to2624MiB over637s, map3474to9018entries; noAS entry eviction/backing-slab release found. FinalreportedFPS4.7-5.8,pipelinesbeingmade0. Total privateRAM/endVRAM trend and FPS causality not proved; user already closed normally before attemptedlivecapture.",
       "pc_adaptation": "7600/7800XT16/32: E tools,warmed D cache,2 build jobs,loader root19,2MiB sections/min1024MiB,required readbacks retained.1440p scene/4K output,FSRQuality,nativeDXR,author five-pass compute filter; framegen off. Actual upscaler provider may be4.1.2or3.1fallback; inspect logs. Actual provider4.1.2 and nativeDXR activity confirmed on this RX7800XT; no driver or system settings changed.",
-      "next_improvement": "Keep opt-in rather than merge as performance improvement. If further RT work is desired, diagnose remaining compute fallback/cull coverage and the4FPS dip before changing memory architecture. Return to no-RT candidate for performance development.",
+      "next_improvement": "Track guest allocation lifetime and live TLAS references; fence-safe invalidation/eviction of obsolete entries, then release completely unused backing slabs without invalidating stable slice indices. Budget/rebuild fallback requires correctness proof before a hard cap.",
       "evidence": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129",
       "report": "docs/metralhas-rt-fsr-trial.md",
       "preservation": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\preservation.json",
@@ -743,7 +743,7 @@
       },
       "executable": "D:\\GTA6-VIctory-Builds\\metralhas-rt-fsr-1382e9166dda-20261129-144521\\victory.exe",
       "executable_sha256": "00C0C174055CAA9597BF5B77D29BFBD0C67DC245618FCBB5816E5CB67E0ADD6C",
-      "evidence_limit": "One30.04s free-play sample,6renderer/process intervals; exact scene/camera/stationarity unconfirmed. Five intervals reported9.3-10.3FPS, one4FPS interval retained. No paired no-RT or FSR-off control, no isolated RT/FSR cost, memory saving or FPS gain. User visual report is brief, not exhaustive. Native AS activity does not prove every RT effect or filter is correct. Timings overlap and are not additive.",
+      "evidence_limit": "Exact scenes/routes/camera and workload differ; no paired RT-off/FSR-off comparison. Logged slab_mb is allocated backing capacity in MiB, not actual DXGI-resident VRAM or total process RAM. Unavailable includes live and not-yet-reclaimed slices. resident_as is map length; it does not independently establish hardware residency or that an entry is obsolete. No live process sample was possible because the game had already closed; final private RAM/GPU residency cannot be reconstructed from these counters. Cumulative texture-upload MB is traffic, not resident memory. Growth/slowdown correlation does not isolate FPS cost. No runtime/preset/source fix applied and no game relaunched. Main and the working no-RT candidate remain preserved.",
       "latest_gameplay_metrics": {
         "fps": {
           "count": 6,
@@ -789,6 +789,52 @@
         "renderer_error_matches": 0,
         "shader_error_matches": 0,
         "counter_error_samples": 0
+      },
+      "memory_review": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\memory-growth-review.json",
+      "memory_growth_metrics": {
+        "first": {
+          "at": "2026-11-29T14:54:55.609268+05:30",
+          "host_as_map_entries": 3474,
+          "slab_allocated_mib": 640.0,
+          "slab_available_mib": 326.1,
+          "slab_unavailable_mib": 313.9
+        },
+        "last": {
+          "at": "2026-11-29T15:05:33.028674+05:30",
+          "host_as_map_entries": 9018,
+          "slab_allocated_mib": 2624.0,
+          "slab_available_mib": 115.7,
+          "slab_unavailable_mib": 2508.3
+        },
+        "delta_slab_allocated_mib": 1984.0,
+        "delta_slab_unavailable_mib": 2194.4,
+        "delta_host_as_entries": 5544,
+        "slab_decreases": 0,
+        "dxr_samples": 605,
+        "frame_intervals": 121,
+        "final_frame_intervals": [
+          {
+            "at": "2026-11-29T15:05:20.054529+05:30",
+            "fps": 5.0,
+            "ms": 200.6,
+            "draws": 7251,
+            "pipelines_being_made": 0
+          },
+          {
+            "at": "2026-11-29T15:05:25.482612+05:30",
+            "fps": 4.7,
+            "ms": 213.7,
+            "draws": 7505,
+            "pipelines_being_made": 0
+          },
+          {
+            "at": "2026-11-29T15:05:30.850589+05:30",
+            "fps": 5.8,
+            "ms": 172.4,
+            "draws": 8170,
+            "pipelines_being_made": 0
+          }
+        ]
       }
     }
   ],
