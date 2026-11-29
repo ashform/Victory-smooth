@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T19:19:41.055464+05:30",
+  "updated": "2026-11-29T19:48:24.623024+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -220,19 +220,16 @@
   "reviews": "E:/GTA6-VIctory-Data/reviews/fork-survey-20261128",
   "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261129-165502-851-LatestBuild\\data",
   "recent_experiment": {
-    "name": "Bounded buffer-copy census",
-    "status": "census_complete_temporal_repeat_candidates_safe_elision_unproved",
-    "settings": "Qualityfullscreen1440p/4KHUD,RT/FGoff,COPY_CENSUS1. No copyelision or otheroptimization.",
-    "comparison_limit": "One30sconfirmedbalcony; primaryanalysis10-30s,4intervalmeans, no frameweighting. Initial60scapture had late scenemarker48.088s and is supplementary, not primary. Scope onlynormalWBShadowrefresh copies, not allcopy-prep/snapshots/readback. Geometrycap11.744MiB/frame,fallback1.646,remaprejected2.473; sampled5.537%oftracked. Firstreference1.717MiB/49.1%ofsample is unknown, not evidence of changed/nonredundantdata. VAoverlap and hashes do not provephysicalidentity/currentdestination or safeelision. No extrapolation, FPSgain or memorysaving. Observer~2.96ms/frame sumsworkers/omits someearly-exit/scopeoverhead; intrusive, not criticalpathcopycost.",
-    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129",
-    "report": "docs/copy-census.md",
-    "source_revision": "b3dd75a35da06f28301ad1493dc905c26c96f343",
-    "result": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\result.json",
-    "next_step": "1. Measure the cost of the exact buffer copies observed by the census. Separate copying, watch checks, fallback, bookkeeping and diagnostic overhead. Destination sampling is conditional; see the team review.",
-    "rollback": "UsualPlay VIctory Main FSR1440p; preservedc793e15f/9060373B... and latest28savefiles.",
-    "build_script": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\build.ps1",
-    "launch_script": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\launch.ps1",
-    "restoration": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\quality-restoration.json"
+    "id": "copy-cost-quality-20261129",
+    "branch": "codex/diagnostic-copy-cost-20261129",
+    "source_revision": "8b7b5cf59402b8e2e25cedcad8eca2086e0fb5e5",
+    "status": "Cost gate complete. Quality restored with28verified latest saves; diagnostic not merged.",
+    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\copy-cost-20261129",
+    "report": "docs/copy-cost-probe.md",
+    "preservation": "E:\\GTA6-VIctory-Data\\experiments\\copy-cost-20261129\\preservation.json",
+    "finding": "Copying61.261MiB/frame costs10.150ms summedworkerelapsed; watchlookups25.672ms. Bookkeeping0.123ms/fallback0.141ms are weak targets. No FPSgain.",
+    "capture": "E:\\GTA6-VIctory-Data\\experiments\\copy-cost-20261129\\runtime\\diagnostics\\20261129-194337",
+    "next_step": "Split WB watch::writes routes and scan/lock/kernel/guard/journal time by refresh context. Final flush already batches; only consider per-wave refresh_ahead batching if its kernel queries dominate. Preserve write/reset/remap/published ordering and no cross-step reuse."
   },
   "bottleneck_record": {
     "source": "docs/bottleneck-samples.json",
@@ -289,7 +286,7 @@
     "evidence": "E:\\GTA6-VIctory-Data\\reviews\\architecture-20261129\\review.json",
     "source_revision": "b48edae86bfd12dade087c7b0a0d63019aea727f",
     "updated_ist": "2026-11-29T11:20:55.19399+05:30",
-    "status": "team_ranked_exact_scope_cost_gate_before_destination_probe",
+    "status": "scoped_cost_gate_complete_watch_route_refinement_next",
     "rt_status": "RT trial closed normally15:05:33IST. LaterAS growth640to2624MiB/10.6min confirmed; laterFPS4.7-5.8 with no pipeline compilation. No source/preset fix or relaunch performed.",
     "first_candidate": "A2",
     "proposal_ids": [
@@ -298,34 +295,35 @@
       "A3",
       "A4"
     ],
-    "next_step": "1. Measure the cost of the exact buffer copies observed by the census. Separate copying, watch checks, fallback, bookkeeping and diagnostic overhead.",
+    "next_step": "Split WB watch::writes routes and scan/lock/kernel/guard/journal time by refresh context. Final flush already batches; only consider per-wave refresh_ahead batching if its kernel queries dominate. Preserve write/reset/remap/published ordering and no cross-step reuse.",
     "experimental_branch": "codex/perf-snapshot-fusion-20261129",
     "preservation": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\preservation.json",
     "last_result": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\result.json",
     "normal_speed_result": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\comparison-result.json",
     "copy_census_result": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\result.json",
-    "team_review": "E:\\GTA6-VIctory-Data\\reviews\\team-copy-architecture-20261129\\result.json"
+    "team_review": "E:\\GTA6-VIctory-Data\\reviews\\team-copy-architecture-20261129\\result.json",
+    "copy_cost_probe": "E:\\GTA6-VIctory-Data\\experiments\\copy-cost-20261129\\result.json"
   },
   "active_diagnostic_session": {
-    "preset": "CopyCensusQuality",
-    "pid": 26028,
+    "preset": "CopyCostQuality",
+    "pid": 26072,
     "running": false,
-    "source_revision": "b3dd75a35da06f28301ad1493dc905c26c96f343",
-    "executable": "D:\\GTA6-VIctory-Builds\\copy-census-quality-b3dd75a35da0-20261129-185113\\victory.exe",
-    "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\runtime\\latest-launch.json",
-    "capture": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\runtime\\diagnostics\\20261129-185733",
-    "recording_status": "Censuscomplete,diagnosticclosednormally. Primary30sconfirmedbalcony; initialscenelimitedcapturepreserved. No recorder running."
+    "source_revision": "8b7b5cf59402b8e2e25cedcad8eca2086e0fb5e5",
+    "executable": "D:\\GTA6-VIctory-Builds\\copy-cost-quality-8b7b5cf59402-20261129-194040\\victory.exe",
+    "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\copy-cost-20261129\\runtime\\latest-launch.json",
+    "recording_status": "Complete; no recorder running. Normal exit and Quality restoration verified; no new graphics problems reported.",
+    "capture": "E:\\GTA6-VIctory-Data\\experiments\\copy-cost-20261129\\runtime\\diagnostics\\20261129-194337"
   },
   "current_play_session": {
     "preset": "Quality1440pFullscreen",
-    "pid": 8824,
-    "running": false,
+    "pid": 1916,
+    "running": true,
     "source_revision": "c793e15fcac49e71cf6931051e470888f248642d",
     "executable": "D:\\GTA6-VIctory-Builds\\quality-1440p-fullscreen-c793e15fcac4-20261129-165412\\victory.exe",
     "executable_sha256": "9060373B3E6C247744D566B511749D70EAEE3F5B79380C7EECBE863676A6BAE0",
-    "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\runtime\\latest-launch.json",
+    "launch_manifest": "E:/GTA6-VIctory-Data/experiments/quality-1440p-fullscreen-20261129/runtime/latest-launch.json",
     "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\data",
-    "recording_status": "NormalQualityrestored;28latestcensussavefiles verified/backedup/copied. Census/FGoff; no capture/cycling."
+    "recording_status": "Normal Quality restored,28 latest save files backed up/copied/hash-verified. Copy-cost/census/RT/FG off. No recorder running."
   },
   "best_current_candidate": {
     "name": "Original Main, chosen development base",
@@ -364,6 +362,8 @@
     "report": "docs/team-copy-architecture-review.md",
     "evidence": "E:\\GTA6-VIctory-Data\\reviews\\team-copy-architecture-20261129",
     "result": "E:\\GTA6-VIctory-Data\\reviews\\team-copy-architecture-20261129\\result.json",
-    "limits": "Read-only review of pinned earlier sources. No new gameplay, build, FPS gain or memory saving. Worker timings overlap and are not recoverable frame-time savings."
+    "limits": "Read-only review of pinned earlier sources. No new gameplay, build, FPS gain or memory saving. Worker timings overlap and are not recoverable frame-time savings.",
+    "latest_cost_gate": "E:\\GTA6-VIctory-Data\\experiments\\copy-cost-20261129\\result.json",
+    "next_after_cost_gate": "Split WB watch::writes routes and scan/lock/kernel/guard/journal time by refresh context. Final flush already batches; only consider per-wave refresh_ahead batching if its kernel queries dominate. Preserve write/reset/remap/published ordering and no cross-step reuse."
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-29T19:19:41.055464+05:30",
+  "updated_ist": "2026-11-29T19:48:24.623024+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -21,7 +21,7 @@
     "driving": "DRIVE-EMPTY-GUARD-ON-20261129",
     "shop": "GUNSHOP-TOUR-1440",
     "outside-recovery": "OUTSIDE-CTRL-1440",
-    "balcony": "BALCONY-SNAPSHOT-FUSION-CHECK-20261129",
+    "balcony": "BALCONY-COPY-COST-20261129",
     "street": "STREET-QUALITY-FULLSCREEN-20261129",
     "loading": "LOADING-METRALHAS-RT-FSR-20261129",
     "gameplay-location-unspecified": "PLAY-METRALHAS-RT-MEMORY-GROWTH-20261129",
@@ -56,7 +56,8 @@
         "STREET-QUALITY-FULLSCREEN-20261129",
         "BALCONY-SNAPSHOT-FUSION-QUALITY-OFF-20261129",
         "BALCONY-SNAPSHOT-FUSION-QUALITY-ENABLED-20261129",
-        "BALCONY-COPY-CENSUS-20261129"
+        "BALCONY-COPY-CENSUS-20261129",
+        "BALCONY-COPY-COST-20261129"
       ],
       "fork_match": "Submission preparation, refresh planning, command recording, descriptor copies/locks. Avoid more tiny lookup changes without a larger measured mechanism.",
       "local_architecture_proposals": [
@@ -71,7 +72,10 @@
       "latest_quality_balcony_control": "BALCONY-SNAPSHOT-FUSION-QUALITY-OFF-20261129",
       "latest_copy_census": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\result.json",
       "copy_census_finding": "63.151MiB/frame tracked;1.213/3.496MiB sampledrepeat(~34.7%),mostlytemporal;safeelisionunproved. Geometrysame-submitoverlap~0.17MiBof47.29covered,withcaps.",
-      "latest_team_review": "E:\\GTA6-VIctory-Data\\reviews\\team-copy-architecture-20261129\\result.json"
+      "latest_team_review": "E:\\GTA6-VIctory-Data\\reviews\\team-copy-architecture-20261129\\result.json",
+      "latest_copy_cost": "E:\\GTA6-VIctory-Data\\experiments\\copy-cost-20261129\\result.json",
+      "copy_cost_status": "Balcony scopedcopy10.150ms workerelapsed/frame; watch25.672ms is stronger refinement lead. No exclusive bottleneck/avoidability proof.",
+      "next_local_gate": "Split WB watch::writes routes and scan/lock/kernel/guard/journal time by refresh context. Final flush already batches; only consider per-wave refresh_ahead batching if its kernel queries dominate. Preserve write/reset/remap/published ordering and no cross-step reuse."
     },
     {
       "id": "readback-snapshot",
@@ -88,7 +92,8 @@
         "STREET-QUALITY-FULLSCREEN-20261129",
         "BALCONY-SNAPSHOT-FUSION-QUALITY-OFF-20261129",
         "BALCONY-SNAPSHOT-FUSION-QUALITY-ENABLED-20261129",
-        "BALCONY-COPY-CENSUS-20261129"
+        "BALCONY-COPY-CENSUS-20261129",
+        "BALCONY-COPY-COST-20261129"
       ],
       "fork_match": "host landing, Shadow merges/snapshots, lazy CPU materialization, copy queues. Cover every alias/internal reader/fault/remap and queue lifetime; preserve eager fallback.",
       "local_architecture_proposals": [
@@ -103,7 +108,9 @@
       "latest_quality_balcony_control": "BALCONY-SNAPSHOT-FUSION-QUALITY-OFF-20261129",
       "latest_copy_census": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\result.json",
       "copy_census_finding": "63.151MiB/frame tracked;1.213/3.496MiB sampledrepeat(~34.7%),mostlytemporal;safeelisionunproved. Geometrysame-submitoverlap~0.17MiBof47.29covered,withcaps.",
-      "latest_team_review": "E:\\GTA6-VIctory-Data\\reviews\\team-copy-architecture-20261129\\result.json"
+      "latest_team_review": "E:\\GTA6-VIctory-Data\\reviews\\team-copy-architecture-20261129\\result.json",
+      "latest_copy_cost": "E:\\GTA6-VIctory-Data\\experiments\\copy-cost-20261129\\result.json",
+      "copy_cost_status": "Balcony scopedcopy10.150ms workerelapsed/frame; watch25.672ms is stronger refinement lead. No exclusive bottleneck/avoidability proof."
     },
     {
       "id": "memory-retention-streaming",
@@ -540,6 +547,19 @@
       "launch": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\runtime\\diagnostics\\20261129-185733\\launch.json",
       "build": "D:\\GTA6-VIctory-Builds\\copy-census-quality-b3dd75a35da0-20261129-185113\\victory.exe",
       "executable_sha256": "38FF867B118D714B51A616D823A17D1BC9D20D514D83BF34CF9FA3121EC700A3"
+    },
+    {
+      "id": "copy-cost-quality-20261129",
+      "branch": "codex/diagnostic-copy-cost-20261129",
+      "runtime_commit": "8b7b5cf59402b8e2e25cedcad8eca2086e0fb5e5",
+      "console": "series-x",
+      "output": "Quality1706x960tofullscreen2560x1440/4KHUD",
+      "dred": "light",
+      "gpu_timing": "off",
+      "context": "Complete metadata-only cost capture; normal Quality restored. No copy skipping, FPS gain or memory saving.",
+      "build": "D:\\GTA6-VIctory-Builds\\copy-cost-quality-8b7b5cf59402-20261129-194040\\victory.exe",
+      "executable_sha256": "CA367E080D51B94058086D5B24382CD82DFE37827DFAD1E31F3F1252C1CAC19B",
+      "launch": "E:\\GTA6-VIctory-Data\\experiments\\copy-cost-20261129\\runtime\\latest-launch.json"
     }
   ],
   "samples": [
@@ -1887,6 +1907,178 @@
       "limit": "Not a matchedFPS or fullyconfirmedstationarywindow.",
       "source": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\runtime\\diagnostics\\20261129-185548\\markers.jsonl",
       "capture": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\runtime\\diagnostics\\20261129-185548"
+    },
+    {
+      "id": "BALCONY-COPY-COST-20261129",
+      "run": "copy-cost-quality-20261129",
+      "scene": "balcony",
+      "quality": "intrusive_metadata_only_scoped_cost_no_FPS_gain_claim",
+      "window": "60.882s capture;10complete report blocks emitted10.926-58.420s,599countedframes. Blocks include preceding interval;not50sFPS.",
+      "metrics": {
+        "buffer_flush": {
+          "ms_per_frame": 13.346136894824708,
+          "calls_per_frame": 44.075125208681136,
+          "logical_requested_mib_per_frame": 0.0,
+          "max_invocation_ms": 11.1026
+        },
+        "bulk_rpm_failed": {
+          "ms_per_frame": 0.0,
+          "calls_per_frame": 0.0,
+          "logical_requested_mib_per_frame": 0.0,
+          "max_invocation_ms": 0.0
+        },
+        "bulk_rpm_ok": {
+          "ms_per_frame": 0.0,
+          "calls_per_frame": 0.0,
+          "logical_requested_mib_per_frame": 0.0,
+          "max_invocation_ms": 0.0
+        },
+        "bulk_safe_failed": {
+          "ms_per_frame": 0.022642070116861437,
+          "calls_per_frame": 6.370617696160267,
+          "logical_requested_mib_per_frame": 1.6017261371389653,
+          "max_invocation_ms": 0.2273
+        },
+        "bulk_safe_ok": {
+          "ms_per_frame": 9.711470283806344,
+          "calls_per_frame": 1263.542570951586,
+          "logical_requested_mib_per_frame": 59.659673139925594,
+          "max_invocation_ms": 5.2405
+        },
+        "card_changed": {
+          "ms_per_frame": 0.07533439065108513,
+          "calls_per_frame": 1269.9131886477462,
+          "logical_requested_mib_per_frame": 0.0,
+          "max_invocation_ms": 2.6039
+        },
+        "changed": {
+          "ms_per_frame": 0.047642237061769614,
+          "calls_per_frame": 1269.9131886477462,
+          "logical_requested_mib_per_frame": 0.0,
+          "max_invocation_ms": 1.0445
+        },
+        "fallback": {
+          "ms_per_frame": 0.14067996661101836,
+          "calls_per_frame": 6.370617696160267,
+          "logical_requested_mib_per_frame": 1.6017261371389653,
+          "max_invocation_ms": 0.4578
+        },
+        "free_refresh": {
+          "ms_per_frame": 36.695111352253754,
+          "calls_per_frame": 900.1435726210351,
+          "logical_requested_mib_per_frame": 1224.175238970723,
+          "max_invocation_ms": 7.3861
+        },
+        "mixed_front": {
+          "ms_per_frame": 0.0,
+          "calls_per_frame": 0.0,
+          "logical_requested_mib_per_frame": 0.0,
+          "max_invocation_ms": 0.0
+        },
+        "nothing_new": {
+          "ms_per_frame": 6.183939065108515,
+          "calls_per_frame": 6578.9098497495825,
+          "logical_requested_mib_per_frame": 7115.395892402764,
+          "max_invocation_ms": 4.6914
+        },
+        "ordinary_copy": {
+          "ms_per_frame": 10.149630884808014,
+          "calls_per_frame": 1269.9131886477462,
+          "logical_requested_mib_per_frame": 61.261399277064555,
+          "max_invocation_ms": 5.2422
+        },
+        "publish": {
+          "ms_per_frame": 0.6080829716193656,
+          "calls_per_frame": 12418.051752921536,
+          "logical_requested_mib_per_frame": 0.0,
+          "max_invocation_ms": 2.4774
+        },
+        "ranged_update": {
+          "ms_per_frame": 0.03105642737896494,
+          "calls_per_frame": 900.160267111853,
+          "logical_requested_mib_per_frame": 0.0,
+          "max_invocation_ms": 0.2007
+        },
+        "read_call": {
+          "ms_per_frame": 10.026654257095158,
+          "calls_per_frame": 1269.9131886477462,
+          "logical_requested_mib_per_frame": 61.261399277064555,
+          "max_invocation_ms": 5.2415
+        },
+        "run_plan": {
+          "ms_per_frame": 1.2085133555926544,
+          "calls_per_frame": 900.1535893155259,
+          "logical_requested_mib_per_frame": 1224.175365549893,
+          "max_invocation_ms": 4.3436
+        },
+        "shared_ahead": {
+          "ms_per_frame": 0.08302871452420701,
+          "calls_per_frame": 24.290484140233723,
+          "logical_requested_mib_per_frame": 0.0,
+          "max_invocation_ms": 0.3591
+        },
+        "take_all": {
+          "ms_per_frame": 9.342470951585977,
+          "calls_per_frame": 900.1535893155259,
+          "logical_requested_mib_per_frame": 61.27507056616781,
+          "max_invocation_ms": 7.2877
+        },
+        "unexpected_read": {
+          "ms_per_frame": 0.0,
+          "calls_per_frame": 0.0,
+          "logical_requested_mib_per_frame": 0.0,
+          "max_invocation_ms": 0.0
+        },
+        "watch_lookup": {
+          "ms_per_frame": 25.672294490818032,
+          "calls_per_frame": 900.1435726210351,
+          "logical_requested_mib_per_frame": 1224.175238970723,
+          "max_invocation_ms": 6.5245
+        }
+      },
+      "visual": "After capture user reported no new graphical problems.",
+      "observation": "Watch route/phase refinement first; ordinary copying is substantial but not proven on critical path. Keep destination comparison second. Dirty bookkeeping/fallback are weak targets; no copy skip or automatic cache.",
+      "limit": [
+        "Worker sums and nested/mixed invocation wall scopes overlap; never sum as savings.",
+        "Read-call includes existing/probe boundary bookkeeping. Publish is partial aggregation overhead, not all observer cost.",
+        "Requested logical bytes are not physical memory traffic or successful-read volume.",
+        "Independent atomic swaps can skew individual boundaries; use sustained-window totals. Histogram is per invocation, not frame percentiles.",
+        "Mixed front includes textures/non-WB work; its latency does not establish ordinary-copy critical-path contribution.",
+        "Readiness reply was im here; stillness was requested rather than independently measured. Initial recorder labels corrected; originals preserved.",
+        "Earlier34.689%sampled equality cannot be multiplied by these copy timings from another run.",
+        "Zero partition delta is a mechanical timestamp partition, not overhead calibration."
+      ],
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\copy-cost-20261129\\runtime\\diagnostics\\20261129-194337\\cost-summary.json",
+      "capture": "E:\\GTA6-VIctory-Data\\experiments\\copy-cost-20261129\\runtime\\diagnostics\\20261129-194337",
+      "consistency": {
+        "ordinary_calls": 760678.0,
+        "initial_outcome_calls": 760678.0,
+        "unexpected_reads": 0.0,
+        "boundary_call_skew": 0.0,
+        "copy_partition_delta_ms_per_frame": 0.0,
+        "histogram_skew": {
+          "buffer_flush": 0.0,
+          "bulk_rpm_failed": 0.0,
+          "bulk_rpm_ok": 0.0,
+          "bulk_safe_failed": 0.0,
+          "bulk_safe_ok": 0.0,
+          "card_changed": 0.0,
+          "changed": 0.0,
+          "fallback": 0.0,
+          "free_refresh": 0.0,
+          "mixed_front": 0.0,
+          "nothing_new": 0.0,
+          "ordinary_copy": 0.0,
+          "publish": 0.0,
+          "ranged_update": 0.0,
+          "read_call": 0.0,
+          "run_plan": 0.0,
+          "shared_ahead": 0.0,
+          "take_all": 0.0,
+          "unexpected_read": 0.0,
+          "watch_lookup": 0.0
+        }
+      }
     }
   ],
   "decisions": [
@@ -2041,6 +2233,10 @@
     {
       "patch_id": "team-copy-architecture-review-20261129",
       "verdict": "Keepbase; cheapSAME-scopecostgatefirst, initialized/exclusivedestinationprobe conditional; noforeignimport/newruntime. No globalhashcache orrevivingunchangednogainexperiments."
+    },
+    {
+      "patch_id": "copy-cost-quality-20261129",
+      "verdict": "Watch route/phase refinement first; ordinary copying is substantial but not proven on critical path. Keep destination comparison second. Dirty bookkeeping/fallback are weak targets; no copy skip or automatic cache."
     }
   ],
   "review_rule": "For each fork/PR: pin its revision, name a target ID and relevant sample IDs, state the exact mechanism and AMD/32 GiB adaptation, inspect the diff/dependencies, then choose the smallest useful check. A remote FPS/memory claim alone is not evidence for this PC.",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T19:19:41.055464+05:30",
+  "updated": "2026-11-29T19:48:24.623024+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -1109,6 +1109,37 @@
       "next_improvement": "Lowerrank; rejectifepochmaintenanceexceedsremovedwork orframetimesunchanged.",
       "evidence": "E:\\GTA6-VIctory-Data\\reviews\\team-copy-architecture-20261129\\fork-scout.md",
       "report": "docs/team-copy-architecture-review.md"
+    },
+    {
+      "id": "copy-cost-quality-20261129",
+      "origin": "original_local_diagnostic_team_cost_gate",
+      "upstream": null,
+      "upstream_revision": null,
+      "local_design": "docs/team-copy-architecture-review.md",
+      "implementation_base": "47da0a63d1aea9daaa015b4deace4937d1e806a0",
+      "preserved_quality_runtime": "c793e15fcac49e71cf6931051e470888f248642d",
+      "our_branch": "codex/diagnostic-copy-cost-20261129",
+      "our_revision": "8b7b5cf59402b8e2e25cedcad8eca2086e0fb5e5",
+      "status": "experimental_diagnostic_complete_not_merged",
+      "mechanism": "Fixed counters/timers for exact ordinary WB copies, original initial-read route/outcome, sparse fallback and unchanged dirty bookkeeping. Broader WB refresh/planning and mixed batch latency are separate nested scopes. No copy elision or new payload reads.",
+      "what_worked": "Eight focused on/off checks, final Quality application Clippy, non-diagnostic GPU check, FidelityFX test, fresh optimized build/import and1min balcony capture.760678initialoutcomes exactlymatchordinarycalls; no unexpectedreads/histskew. No new graphical problems reported.28 latest saves restored/verified.",
+      "what_did_not_work_or_remains": [
+        "Worker sums and nested/mixed invocation wall scopes overlap; never sum as savings.",
+        "Read-call includes existing/probe boundary bookkeeping. Publish is partial aggregation overhead, not all observer cost.",
+        "Requested logical bytes are not physical memory traffic or successful-read volume.",
+        "Independent atomic swaps can skew individual boundaries; use sustained-window totals. Histogram is per invocation, not frame percentiles.",
+        "Mixed front includes textures/non-WB work; its latency does not establish ordinary-copy critical-path contribution.",
+        "Readiness reply was im here; stillness was requested rather than independently measured. Initial recorder labels corrected; originals preserved.",
+        "Earlier34.689%sampled equality cannot be multiplied by these copy timings from another run.",
+        "Zero partition delta is a mechanical timestamp partition, not overhead calibration."
+      ],
+      "pc_adaptation": "Ryzen 5 7600 / RX7800XT16GiB /32GiB:32 aligned atomic banks, no hot maps/locks, no retained resources or new GPU buffers. Keep Quality/1440p, raw twins,2MiB sections,RT/FG off. Isolated28 verified saves, warmed D compiler/cache/TEMP, E tools/evidence.",
+      "next_improvement": "Split WB watch::writes routes and scan/lock/kernel/guard/journal time by refresh context. Final flush already batches; only consider per-wave refresh_ahead batching if its kernel queries dominate. Preserve write/reset/remap/published ordering and no cross-step reuse.",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\copy-cost-20261129\\result.json",
+      "report": "docs/copy-cost-probe.md",
+      "preservation": "E:\\GTA6-VIctory-Data\\experiments\\copy-cost-20261129\\preservation.json",
+      "measured_gameplay_cost": "599countedframes across10 emittedblocks:61.261MiB/frame ordinarycopy10.150ms workerelapsed; watch25.672,nothing_new6.184,plan1.209,dirty0.123,fallback0.141. Nested scopes; not exclusive frame time.",
+      "result": "E:\\GTA6-VIctory-Data\\experiments\\copy-cost-20261129\\result.json"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"
