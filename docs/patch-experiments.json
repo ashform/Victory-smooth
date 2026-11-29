@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T19:48:24.623024+05:30",
+  "updated": "2026-11-29T20:15:35.222708+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -1140,6 +1140,51 @@
       "preservation": "E:\\GTA6-VIctory-Data\\experiments\\copy-cost-20261129\\preservation.json",
       "measured_gameplay_cost": "599countedframes across10 emittedblocks:61.261MiB/frame ordinarycopy10.150ms workerelapsed; watch25.672,nothing_new6.184,plan1.209,dirty0.123,fallback0.141. Nested scopes; not exclusive frame time.",
       "result": "E:\\GTA6-VIctory-Data\\experiments\\copy-cost-20261129\\result.json"
+    },
+    {
+      "id": "watch-cost-quality-20261129",
+      "origin": "original_local_diagnostic",
+      "upstream": null,
+      "upstream_revision": null,
+      "our_branch": "codex/diagnostic-watch-cost-20261129",
+      "our_revision": "dab263bf56fa8403cafc17aedde2402be5dcc10b",
+      "runtime_parent": "8b7b5cf59402b8e2e25cedcad8eca2086e0fb5e5",
+      "status": "experimental_diagnostic_complete_not_merged",
+      "mechanism": "Exactly one scoped eligible-WB watch::writes observation. Disjoint terminal routes, nested acquisition/scan/kernel/guard/notes/publication phases, actual-worker before-write/front/flush context. All query/reset/coherence operations preserved.",
+      "what_worked": "Focused/native checks, Clippy,non-diagnostic check,build/import and60.957s confirmed balcony sample passed. No new graphics reported;zero ERRORlines.28 latest saves backedup/restored/verified.",
+      "what_did_not_work_or_remains": [
+        "Phases nest/overlap; worker elapsed durations and invocation maxima are not exclusive frame-time savings.",
+        "Acquisition includes local work and waits; explicit wait phases are subsets. Producer-empty can return older journal notes.",
+        "Item units differ: kernel requested/returned4KiB entries vs returned64KiB journal notes. Logical bytes are not physical traffic.",
+        "Independent swaps can split boundaries; zero rows omitted. Observer publication is partial, not all overhead.",
+        "Old watch_lookup includes new aggregation; no direct comparison to earlier25.672ms as a gain/regression.",
+        "GuardWait covers all raw contended guard acquisitions including publication; GuardAcquire only timed wrappers. Different nested populations explain9.260>6.640; do not subtract.",
+        "Unknown execution context97.84calls/frame remains explicit/cheap; no inference that those calls belong to a named path.",
+        "Four extra terminal-route records versus336725flushCall records retained as atomic-boundary skew; zero violations/Unknown routes.",
+        "Older fullP6 no-gain trial recovered outside catalog. Publication-only is a changed hypothesis, not evidence of benefit; Claims allocation/spins and reader/writer latency can offset it."
+      ],
+      "pc_adaptation": "7600/7800XT16GiB/32GiB: fixed32banks(~195KiB), local numeric reports, no payload reads/maps/locks/GPU allocations. Prior copy-cost counters enabled together only as scope denominator. Quality1440p/RTFGoff;28verified isolated saves. E tools/evidence; reuse warmed D compiler/cache/build/TEMP.",
+      "next_improvement": "Prepare an independent default-off publication-only shared-GUARDS plus existing ordered Claims path; keep legacy guard/fault/protection, planning and hot-rest unchanged. Native alias/BESIDE/remap/mixed-mode/progress gates before one short normal comparison. Full P6 already had no credible gain; do not repeat its global toggle.",
+      "report": "docs/watch-cost-probe.md",
+      "result": "E:\\GTA6-VIctory-Data\\experiments\\watch-cost-20261129\\result.json",
+      "preservation": "E:\\GTA6-VIctory-Data\\experiments\\watch-cost-20261129\\preservation.json",
+      "measured_gameplay_cost": "8blocks/452countedframes:flushwatchCall15.749ms workerelapsed,guard_written15.031,guard_helper11.077,centralguardwait9.260,publish2.832. Kernelonly2.62failedcalls0.014ms;beforewrite0.190ms allcached/published. Nested timings,not FPSsavings."
+    },
+    {
+      "id": "legacy-full-guard-port-20261127",
+      "origin": "recovered_original_local_trial_record_not_new_import",
+      "upstream": null,
+      "upstream_revision": null,
+      "our_branch": "codex/reviewed-parent-prs",
+      "our_revision": "8bc12633d016355a645f12692ac1e6637f79eefc",
+      "status": "not_promoted_no_credible_gain_aggregate_confounded",
+      "mechanism": "Full VICTORY_PORT_GUARD plus its existing parallel preparation, SeriesX1080p fixed-balcony A/B.",
+      "what_worked": "Historicalmarker confirms fixedbalcony/correctgraphics;existing record and rawphase summaries preserved without rerunning.",
+      "what_did_not_work_or_remains": "Comparablepair98.0off97.5on no crediblegain;fourphase97.45off100.93on confounded12.9%drawcountdifference. No globalP6 rerun authorized by this finding.",
+      "pc_adaptation": "SameuserPC; older1080p/native preset and broader coupled switch do not establish benefit of present Quality1440p publication-only design.",
+      "next_improvement": "Use as negative prior; isolate only changed publication-sharing hypothesis with existing Claims and unchanged guard/protection/fault paths.",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\guard-locks\\evaluation.json",
+      "result": "E:\\GTA6-VIctory-Data\\experiments\\guard-locks\\ab-result.json"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"
