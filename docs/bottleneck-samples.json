@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-29T15:52:32.839621+05:30",
+  "updated_ist": "2026-11-29T16:20:21.940170+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -1458,6 +1458,18 @@
       "evidence": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-quality-20261129",
       "source_revision": "6fc99a5d68eacadfbcf823fe3be29e157c240179",
       "latest_sample": "MAIN-FSR1440P-STARTUP-20261129"
+    },
+    {
+      "id": "MAIN-FSR-1440P-PERFORMANCE-DESIGN-20261129",
+      "kind": "own_base_existing_preset_extension",
+      "target_ids": [
+        "graphics-views"
+      ],
+      "branch": "codex/fsr-1440p-performance-20261129",
+      "mechanism": "Existing mode3/private0.5literal,720p scene to1440p output; separate4KHUD and Main CPU/memory code unchanged.",
+      "limits": "5offline tests,not gameplayFPS/visuals; Quality andMain executables/saves retained.",
+      "report": "docs/fsr-1440p-performance.md",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\fsr-1440p-performance-20261129"
     }
   ],
   "device_capabilities": {

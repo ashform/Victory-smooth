@@ -80,8 +80,8 @@ impl FsrProfile {
             other => anyhow::bail!("VICTORY_FSR_OUTPUT={other}: expected 2560x1440 or 3840x2160"),
         };
         ensure!(
-            output == [3840, 2160] || preset == FsrPreset::Quality,
-            "1440p FSR currently supports Quality; other presets need separate validation"
+            output == [3840, 2160] || matches!(preset, FsrPreset::Quality | FsrPreset::Performance),
+            "1440p FSR currently supports Quality or Performance; Balanced needs separate validation"
         );
         Ok(Self { preset, output })
     }
@@ -263,40 +263,52 @@ mod tests {
         assert_eq!(qhd.preset.render_size(qhd.output), [1706, 960]);
         assert_ne!(old.cache_subdir(), qhd.cache_subdir());
         assert!(FsrProfile::from_output(FsrPreset::Quality, Some("1920x1080")).is_err());
-        assert!(FsrProfile::from_output(FsrPreset::Performance, Some("2560x1440")).is_err());
+        let perf = FsrProfile::from_output(FsrPreset::Performance, Some("2560x1440")).unwrap();
+        assert_eq!(perf.preset.render_size(perf.output), [1280, 720]);
+        assert_ne!(perf.cache_subdir(), qhd.cache_subdir());
+        assert!(FsrProfile::from_output(FsrPreset::Balanced, Some("2560x1440")).is_err());
     }
 
     #[test]
-    fn qhd_quality_keeps_the_interface_mode_and_original_display_calls() {
+    fn qhd_profiles_keep_the_interface_mode_and_original_display_calls() {
         let Some(path) = std::env::var_os("VICTORY_DISPLAY_PROFILE_TEST_IMAGE") else {
             return;
         };
         let bytes = std::fs::read(path).unwrap();
-        let mut image = victory_loader::prepare(&bytes).unwrap();
-        let output = victory_loader::resolution::OUTPUT;
-        let original_tail = field::<61>(&mut image, output.at as u32).unwrap()[35..].to_vec();
-        let profile = FsrProfile::from_output(FsrPreset::Quality, Some("2560x1440")).unwrap();
-        prepare_fsr(&mut image, profile).unwrap();
-        assert_eq!(*field::<16>(&mut image, SDR_MODE).unwrap(), STOCK_SDR_MODE);
-        assert_eq!(
-            u32::from_le_bytes(*field::<4>(&mut image, 0x247ad4b).unwrap()),
-            94 << 20
-        );
-        let code = *field::<61>(&mut image, output.at as u32).unwrap();
-        assert_eq!(&code[35..], original_tail);
-        for (end, expected) in [(14, 0x615c0f0), (25, 0x615c100)] {
-            let disp = i32::from_le_bytes(code[end - 4..end].try_into().unwrap());
-            assert_eq!((output.at + end) as i64 + i64::from(disp), expected);
+        for preset in [FsrPreset::Quality, FsrPreset::Performance] {
+            let mut image = victory_loader::prepare(&bytes).unwrap();
+            let output = victory_loader::resolution::OUTPUT;
+            let original_tail = field::<61>(&mut image, output.at as u32).unwrap()[35..].to_vec();
+            let profile = FsrProfile::from_output(preset, Some("2560x1440")).unwrap();
+            prepare_fsr(&mut image, profile).unwrap();
+            assert_eq!(*field::<16>(&mut image, SDR_MODE).unwrap(), STOCK_SDR_MODE);
+            assert_eq!(
+                u32::from_le_bytes(*field::<4>(&mut image, 0x247ad4b).unwrap()),
+                94 << 20
+            );
+            let code = *field::<61>(&mut image, output.at as u32).unwrap();
+            assert_eq!(&code[35..], original_tail);
+            for (end, expected) in [(14, 0x615c0f0), (25, 0x615c100)] {
+                let disp = i32::from_le_bytes(code[end - 4..end].try_into().unwrap());
+                assert_eq!((output.at + end) as i64 + i64::from(disp), expected);
+            }
+            assert_eq!(code[29..32], [0xc6, 0x01, 0x01]); // enable the separate HUD
+            assert_eq!(
+                *field::<4>(&mut image, 0x007e_9422).unwrap(),
+                7u32.to_le_bytes()
+            );
+            assert_eq!(
+                *field::<4>(&mut image, 0x028e_f69b).unwrap(),
+                u32::from(preset.mode()).to_le_bytes()
+            );
+            let disp = i32::from_le_bytes(*field::<4>(&mut image, 0x028e_f6b6).unwrap());
+            let reference = 0x028e_f6ba_u32.wrapping_add_signed(disp);
+            let scale = f32::from_le_bytes(*field::<4>(&mut image, reference).unwrap());
+            assert_eq!(
+                profile.output.map(|size| (size as f32 * scale) as u32),
+                preset.render_size(profile.output)
+            );
         }
-        assert_eq!(code[29..32], [0xc6, 0x01, 0x01]); // enable the separate HUD
-        assert_eq!(
-            *field::<4>(&mut image, 0x007e_9422).unwrap(),
-            7u32.to_le_bytes()
-        );
-        assert_eq!(
-            *field::<4>(&mut image, 0x028e_f69b).unwrap(),
-            1u32.to_le_bytes()
-        );
     }
 
     #[test]
