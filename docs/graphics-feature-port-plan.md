@@ -56,3 +56,9 @@ For this Ryzen 5 7600 / RX 7800 XT 16 GiB / 32 GiB machine, preserve measured
 base-frame consistency as the priority. Keep new features independent and
 opt-in; report generated/displayed FPS separately from real title frames.
 Reusing bounded SDK effects does not establish bounded total VRAM use.
+
+The [1440p FSR experiment](fsr-1440p-experiment.md) is now implemented on its own
+branch. Offline GPU/image/display checks and the optimized build/import check
+passed; the title created the intended 1706x960 to 2560x1440 context. Gameplay
+visuals and FPS remain pending. Its separate desktop command is
+`Play VIctory Main FSR 1440p.cmd`; Main's ordinary default remains native 1440p.
