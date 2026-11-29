@@ -43,3 +43,23 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "E:/GTA6-VIctory-Data/la
 Close any game normally before switching. To rebuild, select the fullscreen
 branch and run its experiment `build.ps1`. Tools/evidence remain on E:; the
 warmed compiler cache, build snapshots, TEMP and save backups remain on D:.
+
+The subsequent 30.07-second free-play street sample (17:04:11-17:04:41 IST)
+contains six renderer/process intervals. The user confirmed street and correct
+graphics; exact position/camera/route and response timing are unconfirmed.
+Reported FPS averaged 11.8 (median 12.4, range 9.8-12.6); mean interval frame
+time was 85.483 ms at 6695-10543 draws. No renderer/shader errors or pipelines
+being compiled were logged in the sample. Private commitment averaged
+27.97 GiB; GPU dedicated/shared counters averaged 11.66/7.44 GiB. There is no
+paired native-resolution control or proved FPS/memory saving.
+
+Preparation averaged 55.05 ms, including reported copy preparation of
+21.82 ms; relay copy-back averaged 17.85 ms. These overlapping timings are not
+added or treated as recoverable savings. The next real-FPS candidate is the
+deferred [snapshot-fusion experiment](snapshot-fusion-experiment.md): its prior
+byte/activity gate passed, but synthetic scheduling showed no gain and normal
+gameplay speed remains unmeasured. Resume that comparison on this base before
+claiming any benefit. FG remains a separate feature for displayed frames.
+
+Evidence: `street-result-20261129-170411.json` and catalog sample
+`STREET-QUALITY-FULLSCREEN-20261129`; original startup evidence is retained.

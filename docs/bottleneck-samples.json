@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-29T16:57:33.380910+05:30",
+  "updated_ist": "2026-11-29T17:08:02.178259+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -22,7 +22,7 @@
     "shop": "GUNSHOP-TOUR-1440",
     "outside-recovery": "OUTSIDE-CTRL-1440",
     "balcony": "BALCONY-SNAPSHOT-FUSION-CHECK-20261129",
-    "street": "STREET-METRALHAS-SECTIONS-20261129",
+    "street": "STREET-QUALITY-FULLSCREEN-20261129",
     "loading": "LOADING-METRALHAS-RT-FSR-20261129",
     "gameplay-location-unspecified": "PLAY-METRALHAS-RT-MEMORY-GROWTH-20261129",
     "offline-import": "MAIN-FSR-IMPORT-20261129",
@@ -52,7 +52,8 @@
         "BALCONY-HANDOFF-PHASES-20261129",
         "BALCONY-SNAPSHOT-FUSION-CHECK-20261129",
         "GAMEPLAY-METRALHAS-MIXED-20261129",
-        "STREET-METRALHAS-SECTIONS-20261129"
+        "STREET-METRALHAS-SECTIONS-20261129",
+        "STREET-QUALITY-FULLSCREEN-20261129"
       ],
       "fork_match": "Submission preparation, refresh planning, command recording, descriptor copies/locks. Avoid more tiny lookup changes without a larger measured mechanism.",
       "local_architecture_proposals": [
@@ -61,7 +62,8 @@
       "local_design_report": "docs/base-architecture-roadmap.md",
       "local_design_result": "E:\\GTA6-VIctory-Data\\experiments\\effects-plan-20261129\\result.json",
       "latest_local_diagnostic": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\result.json",
-      "latest_local_experiment": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\result.json"
+      "latest_local_experiment": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\result.json",
+      "latest_quality_fullscreen_sample": "STREET-QUALITY-FULLSCREEN-20261129"
     },
     {
       "id": "readback-snapshot",
@@ -74,7 +76,8 @@
         "BALCONY-HANDOFF-PHASES-20261129",
         "BALCONY-SNAPSHOT-FUSION-CHECK-20261129",
         "GAMEPLAY-METRALHAS-MIXED-20261129",
-        "STREET-METRALHAS-SECTIONS-20261129"
+        "STREET-METRALHAS-SECTIONS-20261129",
+        "STREET-QUALITY-FULLSCREEN-20261129"
       ],
       "fork_match": "host landing, Shadow merges/snapshots, lazy CPU materialization, copy queues. Cover every alias/internal reader/fault/remap and queue lifetime; preserve eager fallback.",
       "local_architecture_proposals": [
@@ -83,7 +86,8 @@
       ],
       "local_design_report": "docs/base-architecture-roadmap.md",
       "latest_local_diagnostic": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\result.json",
-      "latest_local_experiment": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\result.json"
+      "latest_local_experiment": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\result.json",
+      "latest_quality_fullscreen_sample": "STREET-QUALITY-FULLSCREEN-20261129"
     },
     {
       "id": "memory-retention-streaming",
@@ -119,9 +123,11 @@
         "JEWELLERY-TOUR-1440",
         "GUNSHOP-TOUR-1440",
         "GAMEPLAY-METRALHAS-MIXED-20261129",
-        "STREET-METRALHAS-SECTIONS-20261129"
+        "STREET-METRALHAS-SECTIONS-20261129",
+        "STREET-QUALITY-FULLSCREEN-20261129"
       ],
-      "fork_match": "Raw-view alignment, listed heap views, mip spans/layout, texture refresh. Match a reproducible artifact before porting; correct shops do not prove all scenes fixed."
+      "fork_match": "Raw-view alignment, listed heap views, mip spans/layout, texture refresh. Match a reproducible artifact before porting; correct shops do not prove all scenes fixed.",
+      "latest_quality_fullscreen_sample": "STREET-QUALITY-FULLSCREEN-20261129"
     },
     {
       "id": "rt-builder-missing",
@@ -432,6 +438,16 @@
       "settings": "Quality1706x960to1440p,borderlessfullscreen,4KHUD,RT/FGoff;MainCPU/memory.",
       "kind": "startup_presentation_verification_not_FPS",
       "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\result.json"
+    },
+    {
+      "id": "street-quality-fullscreen-20261129",
+      "build": "D:\\GTA6-VIctory-Builds\\quality-1440p-fullscreen-c793e15fcac4-20261129-165412\\victory.exe",
+      "executable_sha256": "9060373B3E6C247744D566B511749D70EAEE3F5B79380C7EECBE863676A6BAE0",
+      "source_revision": "c793e15fcac49e71cf6931051e470888f248642d",
+      "settings_source": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\runtime\\diagnostics\\20261129-170411\\launch.json",
+      "settings": "FSR4.1.2Quality1706x960to1440p,borderless,4KHUD;MainCPU/memory;RT/FGoff.",
+      "kind": "normal_freeplay_street_not_matched_FPS",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\street-result-20261129-170411.json"
     }
   ],
   "samples": [
@@ -1131,6 +1147,119 @@
       "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\result.json",
       "source_sha256": "b8980ecd242890018359ce7f18c51b4a407caaf0c629acdc279a556c67ee1e56",
       "limit": "Startup fullscreen and titleFSRcontext verified; no gameplayFPS gain, total memory saving or new scene/HUD visual pass."
+    },
+    {
+      "id": "STREET-QUALITY-FULLSCREEN-20261129",
+      "run": "street-quality-fullscreen-20261129",
+      "scene": "street",
+      "quality": "short_user_visual_confirmation_and_freeplay_intervals",
+      "window": "30.07s,6process/renderer intervals;17:04:11to17:04:41IST. Userstreet label; exact camera/movement unconfirmed.",
+      "metrics": {
+        "fps": {
+          "count": 6,
+          "mean": 11.8,
+          "median": 12.4,
+          "min": 9.8,
+          "max": 12.6,
+          "first": 9.8,
+          "last": 12.6
+        },
+        "frame_ms": {
+          "count": 6,
+          "mean": 85.483,
+          "median": 80.45,
+          "min": 79.6,
+          "max": 102.5,
+          "first": 102.5,
+          "last": 79.6
+        },
+        "draws": {
+          "count": 6,
+          "mean": 7944.167,
+          "median": 7636.0,
+          "min": 6695.0,
+          "max": 10543.0,
+          "first": 10543.0,
+          "last": 6813.0
+        },
+        "prepare_ms": {
+          "count": 6,
+          "mean": 55.05,
+          "median": 52.55,
+          "min": 51.6,
+          "max": 64.7,
+          "first": 64.7,
+          "last": 52.2
+        },
+        "copy_prepare_ms": {
+          "count": 6,
+          "mean": 21.817,
+          "median": 21.1,
+          "min": 18.9,
+          "max": 26.8,
+          "first": 26.8,
+          "last": 21.0
+        },
+        "copy_mb": {
+          "count": 6,
+          "mean": 77.75,
+          "median": 77.8,
+          "min": 69.6,
+          "max": 92.4,
+          "first": 92.4,
+          "last": 69.7
+        },
+        "relay_copyback_ms": {
+          "count": 6,
+          "mean": 17.85,
+          "median": 17.7,
+          "min": 16.5,
+          "max": 19.7,
+          "first": 18.3,
+          "last": 19.7
+        },
+        "copyback_mb": {
+          "count": 6,
+          "mean": 18.817,
+          "median": 19.2,
+          "min": 16.6,
+          "max": 20.5,
+          "first": 17.2,
+          "last": 19.3
+        },
+        "submission_gpu_wait_ms": {
+          "count": 6,
+          "mean": 17.05,
+          "median": 18.9,
+          "min": 8.4,
+          "max": 25.8,
+          "first": 25.8,
+          "last": 8.4
+        },
+        "pipelines_being_made": {
+          "count": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "first": 0.0,
+          "last": 0.0
+        },
+        "private_gib": 27.966,
+        "working_gib": 23.607,
+        "gpu_dedicated_gib": 11.659,
+        "gpu_shared_gib": 7.439,
+        "cpu_percent_machine": 61.513,
+        "renderer_errors": 0,
+        "shader_errors": 0,
+        "counter_error_samples": 0
+      },
+      "visual": "User: On the street; graphics look correct.",
+      "observation": "No logged renderer/shader errors or pipeline compilation;11.8reportedmeanFPS. Prep55.05ms,relaycopyback17.85ms overlap and are not added.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\street-result-20261129-170411.json",
+      "source_sha256": "0cf1ede6ad7ca76e542d7991413d6fb172399fc7b59ef869933f64d86b10f73c",
+      "capture": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\runtime\\diagnostics\\20261129-170411",
+      "limit": "30.07s free play,6renderer/process intervals. User confirmedstreet/correctgraphics around capture; exact response time, position/camera/route and whole-window stationarity unconfirmed. No matched native/Qualityoff control; no FPS or memory-saving gain. Timings overlap; reported GPUwait is not isolated GPUexecution. No broad visual/long-term stability claim."
     }
   ],
   "decisions": [
@@ -1260,6 +1389,15 @@
         "PLAY-METRALHAS-RT-MEMORY-GROWTH-20261129"
       ],
       "source": "E:\\GTA6-VIctory-Data\\experiments\\main-fsr-quality-20261129\\review.json"
+    },
+    {
+      "patch_id": "quality-fullscreen-street-and-next-CPU-step-20261129",
+      "verdict": "Short Qualitystreetvisualpass,not FPSgain. Next candidate:finish deferred snapshot-fusion normal-speed comparison,keeping current preset/rollback. No new source change or test restart now.",
+      "samples": [
+        "STREET-QUALITY-FULLSCREEN-20261129",
+        "BALCONY-SNAPSHOT-FUSION-CHECK-20261129"
+      ],
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\street-result-20261129-170411.json"
     }
   ],
   "review_rule": "For each fork/PR: pin its revision, name a target ID and relevant sample IDs, state the exact mechanism and AMD/32 GiB adaptation, inspect the diff/dependencies, then choose the smallest useful check. A remote FPS/memory claim alone is not evidence for this PC.",

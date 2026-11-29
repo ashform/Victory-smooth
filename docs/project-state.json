@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T16:57:33.380910+05:30",
+  "updated": "2026-11-29T17:08:02.178259+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -203,16 +203,18 @@
   "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261129-165502-851-LatestBuild\\data",
   "recent_experiment": {
     "name": "FSR Quality fullscreen1440p",
-    "status": "Running; borderless2560x1440 visually verified and FSR4.1.2 Qualitycontext1706x960to1440p confirmed.",
+    "status": "Quality fullscreenrunning; userstreetlooks correct.30s freeplay11.8mean reportedFPS,9.8-12.6range;0renderer/shader errors. No paired gain.",
     "settings": "Quality,fullscreen2560x1440,4KHUD,RT/FGoff;MainCPU/memory.",
-    "comparison_limit": "Startup fullscreen and titleFSRcontext verified; no gameplayFPS gain, total memory saving or new scene/HUD visual pass.",
+    "comparison_limit": "30.07s free play,6renderer/process intervals. User confirmedstreet/correctgraphics around capture; exact response time, position/camera/route and whole-window stationarity unconfirmed. No matched native/Qualityoff control; no FPS or memory-saving gain. Timings overlap; reported GPUwait is not isolated GPUexecution. No broad visual/long-term stability claim.",
     "source_revision": "c793e15fcac49e71cf6931051e470888f248642d",
     "executable": "D:\\GTA6-VIctory-Builds\\quality-1440p-fullscreen-c793e15fcac4-20261129-165412\\victory.exe",
     "executable_sha256": "9060373B3E6C247744D566B511749D70EAEE3F5B79380C7EECBE863676A6BAE0",
     "result": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\result.json",
     "report": "docs/quality-1440p-fullscreen.md",
     "launch_script": "E:/GTA6-VIctory-Data/launchers/Play-Main-FSR-1440p-Fullscreen.ps1",
-    "desktop_launcher": "Play VIctory Main FSR 1440p.cmd"
+    "desktop_launcher": "Play VIctory Main FSR 1440p.cmd",
+    "latest_gameplay_result": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\street-result-20261129-170411.json",
+    "next_step": "Keep Quality fullscreen as optional current play preset. Next realFPS candidate is deferred snapshot-fusion normal-speed comparison after compatibility with this base; prior byte gate passed, performance unproved."
   },
   "bottleneck_record": {
     "source": "docs/bottleneck-samples.json",
@@ -291,7 +293,7 @@
     "source_revision": "c793e15fcac49e71cf6931051e470888f248642d",
     "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\runtime\\latest-launch.json",
     "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\data",
-    "recording_status": "Fullscreenstartup verified; no FPS comparison.",
+    "recording_status": "30s street sample saved; usergraphicscorrect. Gameleft running, no on/offcycling.",
     "state": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\state.json",
     "executable_sha256": "9060373B3E6C247744D566B511749D70EAEE3F5B79380C7EECBE863676A6BAE0",
     "save_promotion": "Isolated latestPerformance save copy; originals untouched."
@@ -304,7 +306,7 @@
     "source_revision": "c793e15fcac49e71cf6931051e470888f248642d",
     "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\runtime\\latest-launch.json",
     "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\data",
-    "recording_status": "Fullscreenstartup verified; no FPS comparison."
+    "recording_status": "30s street sample saved; usergraphicscorrect. Gameleft running, no on/offcycling."
   },
   "best_current_candidate": {
     "name": "Original Main, chosen development base",
