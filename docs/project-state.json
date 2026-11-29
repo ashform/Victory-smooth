@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T18:06:57.4287492+05:30",
+  "updated": "2026-11-29T18:28:25.0401983+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -53,11 +53,11 @@
     "E: has about 29 GiB free after old compiler-cache cleanup. Keep using the warmed D: build cache and existing E: tools; older E: target helpers regenerate deleted intermediates."
   ],
   "promising": [
-    "OriginalMain is the selected base. Reuse existingFSR, add native1440p output support separately, then review/portFG independently; nativeRT requires AS retention fixes before adoption.",
+    "OriginalMain remains the base. Fullscreen1440pQuality works; FGactivity confirmed but userrejectedartifacts/worsemotion. Normal-speed snapshotfusiongave no usefulgain and remainsunmerged. NativeRTstillneedsretentionfixes.",
     "Active architecture evidence: docs/base-architecture-roadmap.md. A1 initial class has zero compute coverage; A2 initial index has no single-use CPU win. Both remain unmerged. The new confirmed Main balcony capture supports investigating preparation/result handoff; no FPS gain claimed.",
     "A1 initial coverage gate: zero candidates among 2,734 cached compute shaders; all 48 direct-root-UAV programs use spilled parameters. Retain the read-only tool. Broader write classes remain future work; docs/write-footprint-census.md.",
     "A2 first per-recording index stays unmerged/off: nine focused checks and Clippy pass; single-use CPU cost gate not met. Consider submission-local direct refresh consumers after critical-path evidence; preserve original loops when disabled.",
-    "Measured next lead: final buffer refresh 12.642 ms/frame with 7.748 ms empty-own-queue overlap; snapshots 8.474/4.956. Investigate bounded final-phase worker fusion/readiness after proving immutable ranges, baseline lifetimes and actual eligible bytes. Preserve global completion barrier and conservative fallback; no additive FPS promise.",
+    "Completed normal-speed final-refresh/snapshot fusion: active89.43MiB/frame but11.45vs11.47FPS/87.4vs87.3ms. Park scheduling-onlyprototype; target provablyavoidablework/bytes on a measuredcriticalpath. Preserveglobalbarriers/coherencefallback. No memory-saving or FPSgain claim.",
     "A3 memory/lifetimes: census uniquely allocated bytes and holders; split eligible finished payload from allocator grace, preserving recording/CPU/descriptor/merge leases. Conditional bounded upload stages; no ReBAR guard relaxation.",
     "A4 longer term: physical generation + content-version ownership for compatible GPU projections, bounded metadata and eager publication first. Raw/internal/kernel CPU-reader coverage required before lazy readback."
   ],
@@ -202,28 +202,33 @@
       "commit": "af22bf8551ec6d17dc1154d538b00d7e0b8e4b10",
       "status": "experimental_rejected_for_normal_play_visual_motion_regression",
       "report": "docs/quality-frame-generation.md"
+    },
+    {
+      "branch": "codex/perf-snapshot-fusion-quality-20261129",
+      "commit": "d5aa61f298dfa6711e77f2b1c96cbe42c5ec62fa",
+      "status": "experimental_unmerged_normal_speed_no_material_gain",
+      "report": "docs/snapshot-fusion-experiment.md"
     }
   ],
   "evidence": "E:/GTA6-VIctory-Data/experiments",
   "reviews": "E:/GTA6-VIctory-Data/reviews/fork-survey-20261128",
   "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261129-165502-851-LatestBuild\\data",
   "recent_experiment": {
-    "name": "Quality fullscreen1440p + analytical frame generation",
-    "status": "FGactive but rejectedfornormalplay; restored fullscreenQualityFGoff withlatestverifiedsaves.",
-    "settings": "SeriesX; FSRQuality1706x960tofullscreen2560x1440,4KHUD; FGon, RToff; originalMainmemory/CPU.",
-    "comparison_limit": "60.048s free driving, exact route/camera/time/weather unpaired. User driving label recorded47.839s into capture; whole-window scene not independently verified. User visual/pacing regression, not a matched measured realFPS loss. SDK presents/requested outputs are not physical panel refreshes or responsiveness. Input copies126MiB stable for this minute, not proof of bounded totalFG/process memory or long-term lifetime. Logged0errors does not contradict visible artifacts. Zero/unknown worldcamera vectors and skippedFG eligibility are unresolved hypotheses, not confirmed artifact causes.",
-    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129",
-    "report": "docs/quality-frame-generation.md",
-    "source_revision": "af22bf8551ec6d17dc1154d538b00d7e0b8e4b10",
-    "launch_script": "E:/GTA6-VIctory-Data/launchers/Play-Main-FSR-1440p-FG.ps1",
-    "desktop_launcher": "Play VIctory Quality 1440p FG.cmd",
-    "rollback": "Play VIctory Main FSR 1440p.cmd; preserved fullscreenQuality sourcec793e15f/EXE9060373B..., FGoff.",
-    "next_step": "Return to nonFGfullscreenQuality. Before another FGtrial, investigate missing/late frame inputs and camera/motion correctness; no repeat of unchanged preset. Resume base renderer frame-time work for realFPS.",
-    "executable": "D:\\GTA6-VIctory-Builds\\quality-fg-1440p-af22bf8551ec-20261129-173643\\victory.exe",
-    "executable_sha256": "99EB263A2ECE78F33AA688E64C58310685981614F6110C4F07F826E3899BE0F0",
-    "result": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129\\driving-result-20261129-180125.json",
-    "visual_report": "User: New artifacts or motion feels worse. Later: a few artifacts, counter18-20FPS, does not feel good; prefers normal12FPS.",
-    "restoration": "E:/GTA6-VIctory-Data/experiments/quality-fg-1440p-20261129/quality-restoration.json"
+    "name": "Snapshot fusion normal-speed test on fullscreenQuality",
+    "status": "Complete: no usefulgain; fusionunmerged/off. PreservedfullscreenQuality restored withlatestverifiedsaves.",
+    "settings": "Same-build fusion0/1; Quality1706x960tofullscreen1440p/4KHUD;RT/FGoff. No checkmode or on/offcycling.",
+    "comparison_limit": "One ordered off/on balcony pair,10reportedfive-second intervals per variant after10s exclusion; arithmetic interval means, not frame-weighted. User reported sameview/correctgraphics, then interrupted first enabledcapture by jumping; it is explicitly excluded and a fresh60s retry used. Camera/visibility not independently verified; drawmean+0.83%, NPC/time/weather/streaming can vary. No sustainedroute/lifetime or allocation-saving claim. Timings nest/overlap and must not be added as savings. Bytechecking off; earlierzero-mismatch gate reused by exactGPUtree identity, not remeasured.",
+    "source_revision": "d5aa61f298dfa6711e77f2b1c96cbe42c5ec62fa",
+    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129",
+    "report": "docs/snapshot-fusion-experiment.md",
+    "result": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\comparison-result.json",
+    "rollback": "PreservedQualityc793e15f EXE9060373B...; usualPlay VIctory Main FSR1440p launcher unchanged.",
+    "next_step": "Park scheduling-only fusion. Next design must avoid actualwork/bytes on an evidencedcriticalpath, not repeat this same schedulingtest.",
+    "build_script": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\build.ps1",
+    "launch_script": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\launch-mode.ps1",
+    "off_result": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\result-off.json",
+    "enabled_result": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\result-enabled.json",
+    "restoration": "E:/GTA6-VIctory-Data/experiments/snapshot-fusion-quality-20261129/quality-restoration.json"
   },
   "bottleneck_record": {
     "source": "docs/bottleneck-samples.json",
@@ -280,7 +285,7 @@
     "evidence": "E:\\GTA6-VIctory-Data\\reviews\\architecture-20261129\\review.json",
     "source_revision": "b48edae86bfd12dade087c7b0a0d63019aea727f",
     "updated_ist": "2026-11-29T11:20:55.19399+05:30",
-    "status": "snapshot_fusion_byte_gate_passed_speed_test_deferred_by_user",
+    "status": "snapshot_fusion_normal_speed_no_material_gain_unmerged",
     "rt_status": "RT trial closed normally15:05:33IST. LaterAS growth640to2624MiB/10.6min confirmed; laterFPS4.7-5.8 with no pipeline compilation. No source/preset fix or relaunch performed.",
     "first_candidate": "A2",
     "proposal_ids": [
@@ -289,32 +294,33 @@
       "A3",
       "A4"
     ],
-    "next_step": "User deferred normal-speed enabled/off comparison to try a different local build. Preserve prototype, saves and all evidence; do not merge.",
+    "next_step": "Park scheduling-only fusion. Next design must avoid actualwork/bytes on an evidencedcriticalpath, not repeat this same schedulingtest.",
     "experimental_branch": "codex/perf-snapshot-fusion-20261129",
     "preservation": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\preservation.json",
-    "last_result": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\result.json"
+    "last_result": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\result.json",
+    "normal_speed_result": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\comparison-result.json"
   },
   "active_diagnostic_session": {
-    "preset": "Quality1440pFullscreenFG",
-    "pid": 9096,
+    "preset": "SnapshotFusionQuality-enabled",
+    "pid": 26440,
     "running": false,
-    "executable": "D:\\GTA6-VIctory-Builds\\quality-fg-1440p-af22bf8551ec-20261129-173643\\victory.exe",
-    "executable_sha256": "99EB263A2ECE78F33AA688E64C58310685981614F6110C4F07F826E3899BE0F0",
-    "source_revision": "af22bf8551ec6d17dc1154d538b00d7e0b8e4b10",
-    "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129\\runtime\\latest-launch.json",
-    "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129\\data",
-    "recording_status": "FG capture complete; game closed normally18:03:58IST. Rejected for normal play after userreported artifacts/worsemotion. No recorder running."
+    "source_revision": "d5aa61f298dfa6711e77f2b1c96cbe42c5ec62fa",
+    "executable": "D:\\GTA6-VIctory-Builds\\snapshot-fusion-quality-d5aa61f298df-20261129-181500\\victory.exe",
+    "executable_sha256": "BA92B6888D5FB5D509A0764780613606C9887F6B15F1B06B173EB0CF8A3C0B65",
+    "launch_manifest": "E:/GTA6-VIctory-Data/experiments/snapshot-fusion-quality-20261129/runtime-enabled/latest-launch.json",
+    "capture": "E:/GTA6-VIctory-Data/experiments/snapshot-fusion-quality-20261129/runtime-enabled/diagnostics/20261129-182258",
+    "recording_status": "Complete; interruptedcaptureexcluded, normal60sretryused. No usefulFPSgain or newgraphicalproblems. Gameclosednormally; recorderfinished."
   },
   "current_play_session": {
     "preset": "Quality1440pFullscreen",
-    "pid": 17676,
+    "pid": 3000,
     "running": true,
     "executable": "D:\\GTA6-VIctory-Builds\\quality-1440p-fullscreen-c793e15fcac4-20261129-165412\\victory.exe",
     "executable_sha256": "9060373B3E6C247744D566B511749D70EAEE3F5B79380C7EECBE863676A6BAE0",
     "source_revision": "c793e15fcac49e71cf6931051e470888f248642d",
     "launch_manifest": "E:/GTA6-VIctory-Data/experiments/quality-1440p-fullscreen-20261129/runtime/latest-launch.json",
     "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\data",
-    "recording_status": "Restored nonFGQuality after FGvisual/motion regression; latest28test savefiles backedup/copied/hashverified. No comparison cycling."
+    "recording_status": "Restored preservedQuality after no-gain snapshotfusioncomparison;28latest enabledsavefiles backedup/copied/hashverified. Fusion/FGoff; no comparisoncycling."
   },
   "best_current_candidate": {
     "name": "Original Main, chosen development base",

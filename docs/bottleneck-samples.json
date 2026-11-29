@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-29T18:05:44.854300+05:30",
+  "updated_ist": "2026-11-29T18:26:40.772782+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -53,7 +53,9 @@
         "BALCONY-SNAPSHOT-FUSION-CHECK-20261129",
         "GAMEPLAY-METRALHAS-MIXED-20261129",
         "STREET-METRALHAS-SECTIONS-20261129",
-        "STREET-QUALITY-FULLSCREEN-20261129"
+        "STREET-QUALITY-FULLSCREEN-20261129",
+        "BALCONY-SNAPSHOT-FUSION-QUALITY-OFF-20261129",
+        "BALCONY-SNAPSHOT-FUSION-QUALITY-ENABLED-20261129"
       ],
       "fork_match": "Submission preparation, refresh planning, command recording, descriptor copies/locks. Avoid more tiny lookup changes without a larger measured mechanism.",
       "local_architecture_proposals": [
@@ -62,8 +64,10 @@
       "local_design_report": "docs/base-architecture-roadmap.md",
       "local_design_result": "E:\\GTA6-VIctory-Data\\experiments\\effects-plan-20261129\\result.json",
       "latest_local_diagnostic": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\result.json",
-      "latest_local_experiment": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\result.json",
-      "latest_quality_fullscreen_sample": "STREET-QUALITY-FULLSCREEN-20261129"
+      "latest_local_experiment": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\comparison-result.json",
+      "latest_quality_fullscreen_sample": "STREET-QUALITY-FULLSCREEN-20261129",
+      "latest_normal_speed_fusion_result": "No materialgain onQualitybalcony; scheduling-only prototypeparked.",
+      "latest_quality_balcony_control": "BALCONY-SNAPSHOT-FUSION-QUALITY-OFF-20261129"
     },
     {
       "id": "readback-snapshot",
@@ -77,7 +81,9 @@
         "BALCONY-SNAPSHOT-FUSION-CHECK-20261129",
         "GAMEPLAY-METRALHAS-MIXED-20261129",
         "STREET-METRALHAS-SECTIONS-20261129",
-        "STREET-QUALITY-FULLSCREEN-20261129"
+        "STREET-QUALITY-FULLSCREEN-20261129",
+        "BALCONY-SNAPSHOT-FUSION-QUALITY-OFF-20261129",
+        "BALCONY-SNAPSHOT-FUSION-QUALITY-ENABLED-20261129"
       ],
       "fork_match": "host landing, Shadow merges/snapshots, lazy CPU materialization, copy queues. Cover every alias/internal reader/fault/remap and queue lifetime; preserve eager fallback.",
       "local_architecture_proposals": [
@@ -86,8 +92,10 @@
       ],
       "local_design_report": "docs/base-architecture-roadmap.md",
       "latest_local_diagnostic": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\result.json",
-      "latest_local_experiment": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\result.json",
-      "latest_quality_fullscreen_sample": "STREET-QUALITY-FULLSCREEN-20261129"
+      "latest_local_experiment": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\comparison-result.json",
+      "latest_quality_fullscreen_sample": "STREET-QUALITY-FULLSCREEN-20261129",
+      "latest_normal_speed_fusion_result": "No materialgain onQualitybalcony; scheduling-only prototypeparked.",
+      "latest_quality_balcony_control": "BALCONY-SNAPSHOT-FUSION-QUALITY-OFF-20261129"
     },
     {
       "id": "memory-retention-streaming",
@@ -484,6 +492,32 @@
       "launch": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129\\runtime\\diagnostics\\20261129-180125\\launch.json",
       "build": "D:\\GTA6-VIctory-Builds\\quality-fg-1440p-af22bf8551ec-20261129-173643\\victory.exe",
       "executable_sha256": "99EB263A2ECE78F33AA688E64C58310685981614F6110C4F07F826E3899BE0F0"
+    },
+    {
+      "id": "snapshot-fusion-quality-off-20261129",
+      "branch": "codex/perf-snapshot-fusion-quality-20261129",
+      "runtime_commit": "d5aa61f298dfa6711e77f2b1c96cbe42c5ec62fa",
+      "console": "series-x",
+      "output": "Quality1706x960tofullscreen2560x1440/4KHUD",
+      "dred": "light",
+      "gpu_timing": "off",
+      "context": "Normal fusionoff; RT/FGoff; sameEXE/starting snapshot, separate data.",
+      "launch": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\runtime-off\\diagnostics\\20261129-181718\\launch.json",
+      "build": "D:\\GTA6-VIctory-Builds\\snapshot-fusion-quality-d5aa61f298df-20261129-181500\\victory.exe",
+      "executable_sha256": "BA92B6888D5FB5D509A0764780613606C9887F6B15F1B06B173EB0CF8A3C0B65"
+    },
+    {
+      "id": "snapshot-fusion-quality-enabled-20261129",
+      "branch": "codex/perf-snapshot-fusion-quality-20261129",
+      "runtime_commit": "d5aa61f298dfa6711e77f2b1c96cbe42c5ec62fa",
+      "console": "series-x",
+      "output": "Quality1706x960tofullscreen2560x1440/4KHUD",
+      "dred": "light",
+      "gpu_timing": "off",
+      "context": "Normal fusionenabled; RT/FGoff; sameEXE/starting snapshot, separate data.",
+      "launch": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\runtime-enabled\\diagnostics\\20261129-182258\\launch.json",
+      "build": "D:\\GTA6-VIctory-Builds\\snapshot-fusion-quality-d5aa61f298df-20261129-181500\\victory.exe",
+      "executable_sha256": "BA92B6888D5FB5D509A0764780613606C9887F6B15F1B06B173EB0CF8A3C0B65"
     }
   ],
   "samples": [
@@ -1390,6 +1424,275 @@
       "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129\\driving-result-20261129-180125.json",
       "source_sha256": "54742c9e04a51be7a35ca10c0509be8f78a69c67fe50ca7762f0645aabe937b1",
       "capture": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129\\runtime\\diagnostics\\20261129-180125"
+    },
+    {
+      "id": "BALCONY-SNAPSHOT-FUSION-QUALITY-OFF-20261129",
+      "run": "snapshot-fusion-quality-off-20261129",
+      "scene": "balcony",
+      "quality": "user_confirmed_stationary_normal_speed",
+      "window": "10-60s after user readiness, arithmetic reported interval statistics; no per-frame weighting. Full capture60.043s.",
+      "metrics": {
+        "fps": {
+          "count": 10,
+          "mean": 11.45,
+          "median": 11.55,
+          "min": 10.7,
+          "max": 11.7,
+          "first": 11.4,
+          "last": 10.7
+        },
+        "frame_ms": {
+          "count": 10,
+          "mean": 87.4,
+          "median": 86.7,
+          "min": 85.8,
+          "max": 93.2,
+          "first": 87.3,
+          "last": 93.2
+        },
+        "draws": {
+          "count": 10,
+          "mean": 10466.4,
+          "median": 10453.5,
+          "min": 10444.0,
+          "max": 10538.0,
+          "first": 10481.0,
+          "last": 10447.0
+        },
+        "prepare_ms": {
+          "count": 10,
+          "mean": 50.09,
+          "median": 49.5,
+          "min": 47.4,
+          "max": 56.4,
+          "first": 49.8,
+          "last": 56.4
+        },
+        "copy_prepare_ms": {
+          "count": 10,
+          "mean": 19.67,
+          "median": 19.5,
+          "min": 18.6,
+          "max": 21.1,
+          "first": 20.3,
+          "last": 21.0
+        },
+        "relay_copyback_ms": {
+          "count": 10,
+          "mean": 14.6,
+          "median": 14.6,
+          "min": 13.8,
+          "max": 15.6,
+          "first": 14.6,
+          "last": 14.7
+        },
+        "private_gib": {
+          "count": 10,
+          "mean": 25.9506,
+          "median": 25.9695,
+          "min": 25.891529083251953,
+          "max": 26.00119400024414,
+          "first": 25.894866943359375,
+          "last": 25.991012573242188
+        },
+        "cpu_percent_machine": {
+          "count": 10,
+          "mean": 61.0452,
+          "median": 61.1445,
+          "min": 59.379,
+          "max": 62.403,
+          "first": 62.403,
+          "last": 61.757
+        },
+        "fusion": {},
+        "renderer_errors": 0,
+        "shader_errors": 0
+      },
+      "visual": "User confirmed correct graphics and holding character/camera still with game visible.",
+      "observation": "Normal fusionoff capture saved; no bytechecking or FPS gain conclusion from a single variant.",
+      "limit": "One stationary balcony per variant, not a route/lifetime test. User confirmation does not independently verify full-window camera/visibility; NPCs/weather/time/load may differ. Reported timings overlap and cannot be added as savings. Shared/system/working-set counters are not allocation savings. Byte checking off; prior gate reused by exactGPUcode identity.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\result-off.json",
+      "source_sha256": "3b8f71b8800940d5aece9d916dc310584637df28905540792deab35a75e9c523",
+      "capture": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\runtime-off\\diagnostics\\20261129-181718"
+    },
+    {
+      "id": "BALCONY-SNAPSHOT-FUSION-QUALITY-ENABLED-20261129",
+      "run": "snapshot-fusion-quality-enabled-20261129",
+      "scene": "balcony",
+      "quality": "user_confirmed_stationary_normal_speed",
+      "window": "10-60s after user readiness, arithmetic reported interval statistics; no per-frame weighting. Full capture60.035s.",
+      "metrics": {
+        "fps": {
+          "count": 10,
+          "mean": 11.47,
+          "median": 11.5,
+          "min": 11.3,
+          "max": 11.6,
+          "first": 11.4,
+          "last": 11.3
+        },
+        "frame_ms": {
+          "count": 10,
+          "mean": 87.3,
+          "median": 87.05,
+          "min": 86.2,
+          "max": 88.9,
+          "first": 88.0,
+          "last": 88.2
+        },
+        "draws": {
+          "count": 10,
+          "mean": 10553.3,
+          "median": 10541.5,
+          "min": 10310.0,
+          "max": 10994.0,
+          "first": 10636.0,
+          "last": 10665.0
+        },
+        "prepare_ms": {
+          "count": 10,
+          "mean": 48.33,
+          "median": 48.55,
+          "min": 44.7,
+          "max": 50.1,
+          "first": 48.3,
+          "last": 49.8
+        },
+        "copy_prepare_ms": {
+          "count": 10,
+          "mean": 23.1,
+          "median": 22.65,
+          "min": 20.3,
+          "max": 27.8,
+          "first": 25.1,
+          "last": 21.9
+        },
+        "relay_copyback_ms": {
+          "count": 10,
+          "mean": 15.14,
+          "median": 15.15,
+          "min": 14.7,
+          "max": 15.5,
+          "first": 15.0,
+          "last": 14.9
+        },
+        "private_gib": {
+          "count": 10,
+          "mean": 26.4824,
+          "median": 26.4691,
+          "min": 26.44217300415039,
+          "max": 26.548927307128906,
+          "first": 26.46601104736328,
+          "last": 26.548927307128906
+        },
+        "cpu_percent_machine": {
+          "count": 10,
+          "mean": 62.1834,
+          "median": 62.392,
+          "min": 61.139,
+          "max": 63.512,
+          "first": 62.49,
+          "last": 61.186
+        },
+        "fusion": {
+          "batches_per_frame": {
+            "mean": 14.05183615819209,
+            "minimum": 13.9,
+            "maximum": 14.283333333333333
+          },
+          "considered_mib_per_frame": {
+            "mean": 89.42863168306944,
+            "minimum": 86.92359342575074,
+            "maximum": 91.26460615793864
+          },
+          "eligible_mib_per_frame": {
+            "mean": 89.42863168306944,
+            "minimum": 86.92359342575074,
+            "maximum": 91.26460615793864
+          },
+          "copied_mib_per_frame": {
+            "mean": 89.4243052968063,
+            "minimum": 86.92359342575074,
+            "maximum": 91.26460615793864
+          },
+          "owners_per_frame": {
+            "mean": 304.5591242937853,
+            "minimum": 300.18333333333334,
+            "maximum": 308.0833333333333
+          },
+          "older_flight_per_frame": {
+            "mean": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "unsupported_per_frame": {
+            "mean": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "conflict_per_frame": {
+            "mean": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "cap_per_frame": {
+            "mean": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "invalid_per_frame": {
+            "mean": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "unknown_writer_per_frame": {
+            "mean": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "summed_copy_ms_per_frame": {
+            "mean": 14.020600395480226,
+            "minimum": 13.44035,
+            "maximum": 14.879083333333334
+          },
+          "combined_refresh_ms_per_frame": {
+            "mean": 12.595754745762711,
+            "minimum": 11.69725,
+            "maximum": 13.655847457627118
+          },
+          "checked_mib_per_frame": {
+            "mean": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "mismatches": {
+            "mean": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        },
+        "renderer_errors": 0,
+        "shader_errors": 0
+      },
+      "visual": "User confirmed correct graphics and holding character/camera still with game visible.",
+      "observation": "Normal fusionenabled capture saved; no bytechecking or FPS gain conclusion from a single variant.",
+      "limit": "One stationary balcony per variant, not a route/lifetime test. User confirmation does not independently verify full-window camera/visibility; NPCs/weather/time/load may differ. Reported timings overlap and cannot be added as savings. Shared/system/working-set counters are not allocation savings. Byte checking off; prior gate reused by exactGPUcode identity.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\result-enabled.json",
+      "source_sha256": "a4ad9a00544e215a2b16c1ee3b731a6c746502761272a671fb231669447b3c23",
+      "capture": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\runtime-enabled\\diagnostics\\20261129-182258"
+    },
+    {
+      "id": "BALCONY-SNAPSHOT-FUSION-QUALITY-INTERRUPTED-20261129",
+      "run": "snapshot-fusion-quality-enabled-20261129",
+      "scene": "balcony_interrupted_by_jump",
+      "quality": "invalid_for_comparison_preserved",
+      "window": "18:21:40to18:22:41IST,61.066s; user left stationaryview.",
+      "metrics": {},
+      "visual": "User reported jumping/leaving view, asked to wait, then returned.",
+      "observation": "Entire sample excluded; fresh60s capture at18:22:58 used.",
+      "limit": "No FPS/phase inference from interruptedwindow.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\runtime-enabled\\diagnostics\\20261129-182140\\invalid-for-comparison.json",
+      "capture": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\runtime-enabled\\diagnostics\\20261129-182140"
     }
   ],
   "decisions": [
@@ -1532,6 +1835,10 @@
     {
       "patch_id": "main-quality-framegen-20261129",
       "verdict": "Keepexperimentalunmerged; userprefersnormal12FPSovergenerated18-20withartifacts/worsemotion. RestoreQualityFGoff. No matched realFPSgain; no totalmemorysaving. Revisit input/cadence correctness onlywithnewhypothesis."
+    },
+    {
+      "patch_id": "local-snapshot-fusion-quality-speed-20261129",
+      "verdict": "Park/unmerged/defaultoff.89.43MiB/frame fusion active but11.45vs11.47FPS/87.4vs87.3ms establishes no useful gain; cost shifted between refresh/snapshot phases. Interruptedcaptureexcluded. RestorepreservedQuality; do not repeat unchangedhypothesis."
     }
   ],
   "review_rule": "For each fork/PR: pin its revision, name a target ID and relevant sample IDs, state the exact mechanism and AMD/32 GiB adaptation, inspect the diff/dependencies, then choose the smallest useful check. A remote FPS/memory claim alone is not evidence for this PC.",
@@ -1850,6 +2157,20 @@
       "limits": "Startup fullscreen and titleFSRcontext verified; no gameplayFPS gain, total memory saving or new scene/HUD visual pass.",
       "report": "docs/quality-1440p-fullscreen.md",
       "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\result.json"
+    },
+    {
+      "id": "LOCAL-SNAPSHOT-FUSION-QUALITY-INTEGRATION-20261129",
+      "kind": "unchanged_local_prototype_compatibility",
+      "target_ids": [
+        "cpu-prepare-record",
+        "readback-snapshot"
+      ],
+      "branch": "codex/perf-snapshot-fusion-quality-20261129",
+      "source_revision": "d5aa61f298dfa6711e77f2b1c96cbe42c5ec62fa",
+      "finding": "UnchangedGPUtree reuses12nativechecks/bytegate; fresh applicationClippy/build/import passed. Both comparison profiles share exactEXE/settings except fusion0/1, with equal verified starting saves.",
+      "limits": "Earlier synthetic1.686ms original vs1.704ms fused had no gain; check-modebalcony95MiB/frame/zero mismatch is not normalFPS. CurrentQuality normal-speed0/1 and visuals pending.",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129",
+      "report": "docs/snapshot-fusion-experiment.md"
     }
   ],
   "device_capabilities": {

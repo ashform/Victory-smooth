@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T18:06:57.4287492+05:30",
+  "updated": "2026-11-29T18:28:25.0401983+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -644,7 +644,8 @@
       "executable_sha256": "14CA3F14BD6B93044CF6542D9AFB9B480007E49B65907AA00C1BF9543EDA65A6",
       "build": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\build.json",
       "launch": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\runtime\\latest-launch.json",
-      "result": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\result.json"
+      "result": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\result.json",
+      "resumed_in_experiment": "local-snapshot-fusion-quality-speed-20261129"
     },
     {
       "id": "local-metralhas-red-trial-20261129",
@@ -977,6 +978,45 @@
       "latest_gameplay_sample": "DRIVING-QUALITY-FG-20261129",
       "restoration": "E:/GTA6-VIctory-Data/experiments/quality-fg-1440p-20261129/quality-restoration.json",
       "restoration_note": "FG closednormally18:03:58IST; previousfullscreenQualityc793e15f/9060373B... relaunched18:06:09.28latestFGsavefiles backedup/copied/hashverified; originaltestfiles remain."
+    },
+    {
+      "id": "local-snapshot-fusion-quality-speed-20261129",
+      "origin": "own_unchanged_prototype_normal_speed_comparison",
+      "upstream": null,
+      "upstream_revision": null,
+      "our_branch": "codex/perf-snapshot-fusion-quality-20261129",
+      "our_base_revision": "c793e15fcac49e71cf6931051e470888f248642d",
+      "our_revision": "d5aa61f298dfa6711e77f2b1c96cbe42c5ec62fa",
+      "reused_gpu_revision": "90e352ab375588a138af3fac995f13522278d379",
+      "status": "experimental_unmerged_normal_speed_no_material_gain",
+      "what_worked": "Normal fusion1 was active:89.43MiB/frame copied overabout14batches/frame,checking0. Original12nativechecks/bytegate reused by exactGPUtree; freshClippy/build/import pass. Both user-confirmedbalcony samples logged0renderer/shader errors. Snapshotphase7.9813to1.7298ms while refreshphase15.125to21.2468ms; scheduling moved work, with no useful whole-frame improvement.",
+      "what_did_not_work_or_remains": "Off11.45FPS/87.4ms vsenabled11.47FPS/87.3ms. Difference+0.02FPS/-0.1ms is not a confirmed useful gain; medianframe86.7to87.05ms. Earlier synthetic1.686vs1.704ms also had no gain. No newmemory-saving claim; privatecommit25.9506to26.4824GiB in differentruns is not an attributedallocationdelta. One ordered off/on balcony pair,10reportedfive-second intervals per variant after10s exclusion; arithmetic interval means, not frame-weighted. User reported sameview/correctgraphics, then interrupted first enabledcapture by jumping; it is explicitly excluded and a fresh60s retry used. Camera/visibility not independently verified; drawmean+0.83%, NPC/time/weather/streaming can vary. No sustainedroute/lifetime or allocation-saving claim. Timings nest/overlap and must not be added as savings. Bytechecking off; earlierzero-mismatch gate reused by exactGPUtree identity, not remeasured.",
+      "pc_adaptation": "7600 6C/12T unchanged3helpers+submitter; originalbounded8MiB/owner,64MiB/batch,256owners/16384tags. No additionalGPUbuffer.7800XT16/32: reuseMainmemory/2MiBsections/rawtwins; fullscreenQuality1706x960to1440p/4KHUD,RT/FGoff. No bytecheck; Etools/evidence,Dwarmedcompiler/root14/builds/TEMP/savebackups.",
+      "next_improvement": "Park scheduling-only fusion. Next design must avoid actualwork/bytes on an evidencedcriticalpath, not repeat this same schedulingtest.",
+      "report": "docs/snapshot-fusion-experiment.md",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129",
+      "preservation": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\preservation.json",
+      "reused_tests": "E:/GTA6-VIctory-Data/experiments/snapshot-fusion-20261129/checks.json",
+      "reused_gameplay": "BALCONY-SNAPSHOT-FUSION-CHECK-20261129",
+      "executable": "D:\\GTA6-VIctory-Builds\\snapshot-fusion-quality-d5aa61f298df-20261129-181500\\victory.exe",
+      "executable_sha256": "BA92B6888D5FB5D509A0764780613606C9887F6B15F1B06B173EB0CF8A3C0B65",
+      "normal_speed_captures": {
+        "off": {
+          "sample": "BALCONY-SNAPSHOT-FUSION-QUALITY-OFF-20261129",
+          "result": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\result-off.json",
+          "fps_mean": 11.45,
+          "frame_ms_mean": 87.4
+        },
+        "enabled": {
+          "sample": "BALCONY-SNAPSHOT-FUSION-QUALITY-ENABLED-20261129",
+          "result": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\result-enabled.json",
+          "fps_mean": 11.47,
+          "frame_ms_mean": 87.3
+        }
+      },
+      "result": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\comparison-result.json",
+      "restoration": "E:/GTA6-VIctory-Data/experiments/snapshot-fusion-quality-20261129/quality-restoration.json",
+      "final_visual_report": "User: no new graphicalproblems. PreviousQuality relaunched after normalexit, latest28savefiles verified/backedup/copied."
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"
