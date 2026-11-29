@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T13:55:08.9420775+05:30",
+  "updated": "2026-11-29T14:01:57.289057+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -187,10 +187,10 @@
   "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261129-135035-474-LatestBuild\\data",
   "recent_experiment": {
     "name": "User-supplied local metralhas-red no-RT trial",
-    "status": "Built/import-checked and running with isolated data. Initial loading stall partly recovered to10-12FPS, then lower with changed draws. User visual/location confirmation pending; no benchmark or improvement claim.",
+    "status": "Loaded, mixed: user reports better house and2-3FPS more, but missing Jason face/poor distant sea/dips3FPS. Keep Main as base; foreign code unmerged.",
     "settings": "SeriesX/noRT/noFSR4/noFG,4KHUD/1440p internal scene,10 authored translation workers; readbacks retained; separate E saves/cache.",
-    "comparison_limit": "Source tree pinned by SHA256; upstream revision unknown due stale .git. Fresh-cache loading and different output path preclude matched Main FPS conclusions.",
-    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-red-20261129"
+    "comparison_limit": "Single30s passive capture, changing/unknown scene, different draw counts and4K output; not a paired comparison. User FPS report is not a measured gain. Working/private/GPU memory metrics differ and timings overlap.",
+    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-red-20261129\\result.json"
   },
   "bottleneck_record": {
     "source": "docs/bottleneck-samples.json",
@@ -250,7 +250,7 @@
     "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-red-20261129\\data",
     "canonical_source": "E:/GTA6-VIctory-Data/experiments/snapshot-fusion-20261129/data",
     "save_promotion": "None. Latest snapshot-run saves copied/verified; all originals retained.",
-    "recording_status": "90-second startup monitor complete; process stayed alive, no matching errors; user-confirmed gameplay location/visuals pending.",
+    "recording_status": "Passive30s mixed gameplay sample saved; exact scene unconfirmed. No new active recorder; game remains open.",
     "prototype_enabled": "Independent unmodified metralhas-red noRT combined source/preset; snapshot fusion absent."
   },
   "current_play_session": {
@@ -260,6 +260,6 @@
     "source_revision": "local-tree-sha256:d26154d6ab89f5e17d0e9fc7b0886ef1a9a1bc9fab667ecd24715847508533fe",
     "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-red-20261129\\runtime\\latest-launch.json",
     "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-red-20261129\\data",
-    "recording_status": "90-second startup monitor complete; process stayed alive, no matching errors; user-confirmed gameplay location/visuals pending."
+    "recording_status": "Passive30s mixed gameplay sample saved; exact scene unconfirmed. No new active recorder; game remains open."
   }
 }

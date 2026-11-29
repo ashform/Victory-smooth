@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-29T13:55:08.9420775+05:30",
+  "updated_ist": "2026-11-29T14:01:57.289057+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -45,7 +45,8 @@
         "DRIVE-EMPTY-GUARD-ON-20261129",
         "BALCONY-MAIN-NORMAL-20261129",
         "BALCONY-HANDOFF-PHASES-20261129",
-        "BALCONY-SNAPSHOT-FUSION-CHECK-20261129"
+        "BALCONY-SNAPSHOT-FUSION-CHECK-20261129",
+        "GAMEPLAY-METRALHAS-MIXED-20261129"
       ],
       "fork_match": "Submission preparation, refresh planning, command recording, descriptor copies/locks. Avoid more tiny lookup changes without a larger measured mechanism.",
       "local_architecture_proposals": [
@@ -65,7 +66,8 @@
         "BALCONY-GPU-DIAG",
         "BALCONY-MAIN-NORMAL-20261129",
         "BALCONY-HANDOFF-PHASES-20261129",
-        "BALCONY-SNAPSHOT-FUSION-CHECK-20261129"
+        "BALCONY-SNAPSHOT-FUSION-CHECK-20261129",
+        "GAMEPLAY-METRALHAS-MIXED-20261129"
       ],
       "fork_match": "host landing, Shadow merges/snapshots, lazy CPU materialization, copy queues. Cover every alias/internal reader/fault/remap and queue lifetime; preserve eager fallback.",
       "local_architecture_proposals": [
@@ -88,7 +90,8 @@
         "STREET-REBAR-OFF-20261129",
         "STREET-REBAR-ON-20261129",
         "BALCONY-MAIN-NORMAL-20261129",
-        "BALCONY-HANDOFF-PHASES-20261129"
+        "BALCONY-HANDOFF-PHASES-20261129",
+        "GAMEPLAY-METRALHAS-MIXED-20261129"
       ],
       "fork_match": "Allocation lifetimes, completed-list/pool reuse, unnecessary mirrors, remapping. Check allocation vs residency and fit 32 GiB RAM / 16 GiB AMD VRAM. Prefer evidence of lower retained local VRAM/resource lifetime overhead; bounded upload was refused at about 12,106/14,505 MB local budget usage.",
       "local_architecture_proposals": [
@@ -103,7 +106,8 @@
       "status": "tree/HUD improvements accepted; older interior/cutscene artifacts intermittent",
       "samples": [
         "JEWELLERY-TOUR-1440",
-        "GUNSHOP-TOUR-1440"
+        "GUNSHOP-TOUR-1440",
+        "GAMEPLAY-METRALHAS-MIXED-20261129"
       ],
       "fork_match": "Raw-view alignment, listed heap views, mip spans/layout, texture refresh. Match a reproducible artifact before porting; correct shops do not prove all scenes fixed."
     },
@@ -325,6 +329,17 @@
       "kind": "intrusive_byte_validation_and_activity_not_normal_fps",
       "report": "docs/snapshot-fusion-experiment.md",
       "source": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\result.json"
+    },
+    {
+      "id": "metralhas-local-mixed-20261129",
+      "build": "D:\\GTA6-VIctory-Builds\\metralhas-red-d26154d6ab89-20261129-135017\\victory.exe",
+      "executable_sha256": "A5B920A7F6F52FBB9ADC7F06234F09B443CE157CA8B4E48454EB6E982A3F4E25",
+      "source_revision": "local-tree-sha256:d26154d6ab89f5e17d0e9fc7b0886ef1a9a1bc9fab667ecd24715847508533fe",
+      "settings": "Independent unmodified metralhas root/noRT,SeriesX,4KHUD/1440p internal3D,noFSR4/FG,mandatoryreadbacksretained,10listworkers,isolatedfreshcache. Combined source/preset.",
+      "settings_source": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-red-20261129\\runtime\\diagnostics\\20261129-135846\\launch.json",
+      "kind": "passive_loaded_gameplay_and_user_visual_report_not_matched_fps",
+      "report": "docs/metralhas-local-review.md",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-red-20261129\\result.json"
     }
   ],
   "samples": [
@@ -715,6 +730,34 @@
       "capture": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\runtime\\diagnostics\\20261129-133946",
       "source_sha256": "015d901ef286b88d40d0058fce4826b24d2796d2bad37c5d411740fa6798fe27",
       "limit": "One 60-second check-mode capture only; nine five-second intervals after 10-second exclusion, arithmetic interval mean. Check mode adds comparisons; no FPS control. About 312 pipeline drops/frame also occurred at similar scale in prior Main/coarse samples; no new causal attribution. Normal-speed A/B deferred by user. No saved allocations or FPS gain established."
+    },
+    {
+      "id": "GAMEPLAY-METRALHAS-MIXED-20261129",
+      "run": "metralhas-local-mixed-20261129",
+      "scene": "loaded-gameplay-current-location-unconfirmed",
+      "quality": "passive-mixed-visual-report-no-matched-control",
+      "window": "30.027seconds,6processsamples,5reportedframeintervals; passive changing/unknown view, not a held scene",
+      "metrics": {
+        "frame_ms": 96.54,
+        "reported_fps": 10.98,
+        "draws": 6045.2,
+        "prepare_ms": 30.02,
+        "relay_copyback_ms": 29.54,
+        "dropped_pipeline": 291.8,
+        "dropped_indirect": 962.4,
+        "instantaneous_pipelines_being_made": 0.0,
+        "private_gib": 27.683,
+        "working_gib": 22.601,
+        "gpu_dedicated_gib": 12.088,
+        "gpu_shared_gib": 7.816,
+        "cpu_percent_machine": 43.161
+      },
+      "visual": "User: loaded; Jason face missing, distant sea looks bad/low-resolution; Jason house looks better; roughly2-3FPS more than ours with dips to3FPS. Current exact location not confirmed.",
+      "observation": "Loaded, not an observed crash. House visual lead, but face/sea regressions and user-reported severe dips. Detailed drop reasons include being-made uses; instantaneous making0/indirect/no-pipeline counters differ. Indirect budget exhausted0, so no demonstrated budget cause. No specific offending shader/settings confirmed.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-red-20261129\\result.json",
+      "capture": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-red-20261129\\runtime\\diagnostics\\20261129-135846",
+      "source_sha256": "cdc03083f63c7a85a0b64e392c700ba80d2adb39b1554e63358a6b626a21fe90",
+      "limit": "Single30s passive capture, changing/unknown scene, different draw counts and4K output; not a paired comparison. User FPS report is not a measured gain. Working/private/GPU memory metrics differ and timings overlap."
     }
   ],
   "decisions": [
@@ -1005,7 +1048,7 @@
       "report": "docs/metralhas-local-review.md",
       "evidence": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-red-20261129",
       "mechanism": "PORT_ALL broad in-place regions/raw constants, descriptor journal/view reuse,10 list workers,guarded texture rehash turn32. No large shader-readback cutoff in our trial.",
-      "result": "User initial crash/stuck report: process remained alive. Bounded startup counter recovered from~0.9 to10-12FPS, then fell with changed draw workload. No errors matched; cold-cache/unknown scene, no confirmed visuals or stable benchmark. Upstream revision unknown due stale.git; source hash pins compiled files.",
+      "result": "User: missing Jason face, degraded distant sea, dips3FPS. Passive30s96.54ms/10.98reportedFPS at6045draws, no matched control. Private27.683GiB/GPUded12.088/shared7.816: no memory-saving claim. Drop-reason being-made rows conflict in scope with instantaneous making0; no specific shader tied to symptoms. No renderer/shader errors in capture.",
       "pc_adaptation": "7600/7800XT16/32: existing E tools and warmed D compiler cache, distinct loader root17; isolated E cache/data. No RT/FSR4/FG or 1MiB readback cutoff,WC_NO_BACK0. Authored10 list workers initially; investigate6/8 only with a changed CPU hypothesis. Native4K HUD and1440p internal scene preserve layout; output/postprocessing differ from Main.",
       "limits": "Targeted review only, not a full security audit. No gameplay FPS/correctness claim. Fresh translator cache and different4K presentation, no paired control."
     }

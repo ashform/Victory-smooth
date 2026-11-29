@@ -54,7 +54,45 @@ alive/responding, producing about 0.9 FPS / 1069 ms with 19,703 draws while
 compiling new shaders/pipelines. No device-loss, allocation error, new crash log
 or contemporaneous HAL15/display-reset event was found at that check. That is
 a startup observation, not an open-world benchmark or proof of eventual recovery.
-Further result is pending; no FPS/memory or visual improvement is established.
+That initial report was a stall rather than an observed process exit. Startup
+monitoring later reached 10-12 FPS but remained uneven as the workload changed.
+
+## Loaded gameplay: mixed result
+
+The user subsequently confirmed loading completed: Jason's face is missing and
+the distant sea looks worse/low-resolution, while Jason's house looks better
+than our build. They report roughly 2-3 FPS more with dips to about 3 FPS. This
+is valuable visual/user evidence, not a measured matched FPS improvement.
+
+A passive 30.027-second capture (six process samples, exact current location
+unconfirmed) reported mean frame intervals 96.54 ms / 10.98 FPS, about 6,045
+draws/frame, 30.02 ms preparation and 29.54 ms relay copy-back. Process private
+memory averaged 27.683 GiB, working set 22.601 GiB, GPU dedicated 12.088 GiB and
+shared 7.816 GiB. No renderer/shader error was logged in this window. The short
+sample did not establish the cause of the reported 3 FPS dips.
+
+The detailed drop reports repeatedly name `being made`; the five-second
+reason rows average about 1,075 skipped uses/frame. The main frame rows instead
+show 292 no-host-pipeline and 962 indirect drops/frame while their instantaneous
+`being made` count is zero. These counters have distinct scopes/intervals;
+retain the contradiction and do not sum them or claim every drop is compiling.
+Indirect-clamp diagnostics report zero budget-exhausted records, so that budget
+is not the demonstrated cause of the missing face. No specific failed shader
+or setting has been tied to Jason or the sea.
+
+The fresh cache now records roughly 2,200 used pipeline keys; it has not received
+an offline warm pass. Resolving pending/omitted pipelines is the first useful
+correctness gate before attributing graphics faults to the more invasive
+in-place/raw-constant paths or descriptor-view reuse. Warming is not proven to
+fix them. The source explicitly calls descriptor-view caching experimental
+because the title may change the descriptor during a pass. Only change that
+feature separately if the same defect survives cache preparation.
+
+This is not a base replacement on current evidence. Keep the better house
+report as a targeted rendering lead, preserve required readbacks and our known
+tree/HUD fixes, and isolate mechanisms before any port. No FPS or memory-saving
+claim is established. Different scenes/draw counts and 4K output prevent a
+direct comparison with Main's 1440p samples.
 
 Evidence/profile/launch helpers and logs:
 `E:/GTA6-VIctory-Data/experiments/metralhas-red-20261129`.
