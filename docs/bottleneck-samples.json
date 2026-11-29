@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-29T14:01:57.289057+05:30",
+  "updated_ist": "2026-11-29T14:21:16.3609608+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -1051,6 +1051,21 @@
       "result": "User: missing Jason face, degraded distant sea, dips3FPS. Passive30s96.54ms/10.98reportedFPS at6045draws, no matched control. Private27.683GiB/GPUded12.088/shared7.816: no memory-saving claim. Drop-reason being-made rows conflict in scope with instantaneous making0; no specific shader tied to symptoms. No renderer/shader errors in capture.",
       "pc_adaptation": "7600/7800XT16/32: existing E tools and warmed D compiler cache, distinct loader root17; isolated E cache/data. No RT/FSR4/FG or 1MiB readback cutoff,WC_NO_BACK0. Authored10 list workers initially; investigate6/8 only with a changed CPU hypothesis. Native4K HUD and1440p internal scene preserve layout; output/postprocessing differ from Main.",
       "limits": "Targeted review only, not a full security audit. No gameplay FPS/correctness claim. Fresh translator cache and different4K presentation, no paired control."
+    },
+    {
+      "id": "METRALHAS-SECTION-PORT-20261129",
+      "kind": "local_backport_review_no_gameplay_gain",
+      "target_ids": [
+        "memory-retention-streaming",
+        "cpu-prepare-record"
+      ],
+      "source_revision": "e3b64a7ac524667e305fa056ec2d8b51a037686a",
+      "adapted_fix_revision": "69543cd16e92b23feb9f854b684a90c0c3f2dee9",
+      "report": "docs/metralhas-section-port.md",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129",
+      "mechanism": "Cap large physical backing sections; preserve actual committed/reserved GPU admission and constants exceptions. Coupled registry conversion avoids linear cost/leaked metadata.",
+      "limits": "Native cases pass(committed/reserved plus registry),Clippyexit0,build+five-moduleimports passed. Isolated launch pending drive/visual report. No FPS or memory gain established; PORT_ALLcopyfallbacktradeoff.",
+      "next": "Run native committed/reserved/boundary/alias/DirectStorage checks and imports; one short driving/house check. Track PORT_ALL coverage/copy traffic alongside stalls. FSR Quality separately after consistency result."
     }
   ],
   "device_capabilities": {

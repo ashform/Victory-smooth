@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T14:01:57.289057+05:30",
+  "updated": "2026-11-29T14:21:16.3609608+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -670,6 +670,32 @@
       "preservation": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-red-20261129\\preservation.json",
       "source_identity": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-red-20261129\\source-identity.json",
       "result": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-red-20261129\\result.json"
+    },
+    {
+      "id": "metralhas-section-consistency-port-20261129",
+      "origin": "accepted_local_fix_adapted_to_user_supplied_fork",
+      "upstream": null,
+      "upstream_revision": null,
+      "upstream_path": "E:/metralhas-red",
+      "upstream_source_tree_sha256": "d26154d6ab89f5e17d0e9fc7b0886ef1a9a1bc9fab667ecd24715847508533fe",
+      "upstream_revision_limitation": "Imported stale.git; exact local source manifest retained, authentic upstream Git revision unknown.",
+      "adapted_our_fix_revision": "69543cd16e92b23feb9f854b684a90c0c3f2dee9",
+      "our_import_revision": "45a254a5a58cc2bcb37b30ae3964938f8216969b",
+      "our_branch": "codex/experiment-metralhas-sections-20261129",
+      "our_revision": "e3b64a7ac524667e305fa056ec2d8b51a037686a",
+      "our_worktree": "E:\\GTA6-VIctory-Data\\worktrees\\remap-sections",
+      "status": "experimental_unmerged_checked_build_launched_sample_pending",
+      "what_worked": "5nativeHLEcases passed in each committed/reserved process and1GPUregistrycasepassed. Constants,pageidentity,boundarywrites,aliases and DirectStorage preserved in those checks. Latest saves/cache isolated and originals verified. Clippy completed exit0; four warnings outside changed paths. Exact source checkpoint e3b64a7ac524667e305fa056ec2d8b51a037686a. Exact source built; five-module imports0missing. Patched preset launched on latest copied saves and copied warmed cache, retaining original source/executables.",
+      "what_did_not_work_or_remains": "Gameplay effect not measured yet; PORT_ALL may lose direct coverage across2MiB boundaries and use copies. Missing face/sea not promised fixed. Same graphics settings and FSRoff; copied cache reuse must be observed in actual run.",
+      "pc_adaptation": "7600/7800XT16/32:2MiB cap only>=1024MiB requests,protect graphics reservations; preserve POOL_COMMIT/fallback per section. Existing E tools and D cache; loader root18. Same quality/workers/readbacks; FSR/FG/RT off. Required registry cleanup supports many small sections.",
+      "next_improvement": "Run native committed/reserved/boundary/alias/DirectStorage checks and imports; one short driving/house check. Track PORT_ALL coverage/copy traffic alongside stalls. FSR Quality separately after consistency result.",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129",
+      "report": "docs/metralhas-section-port.md",
+      "preservation": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\preservation.json",
+      "checks": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\checks.json",
+      "build": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\build.json",
+      "launch": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\runtime\\latest-launch.json",
+      "executable_sha256": "E2601E1A481939E562E57D2DAF6C288AD833529965CAE601738AC18D50D91A2E"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"
