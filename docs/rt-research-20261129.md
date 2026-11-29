@@ -1,5 +1,10 @@
 # Ray-tracing research, 29 November 2026
 
+Later decision, 29 November: **RT work is deferred by the user because it is not
+mature enough.** The source pins below remain reference material. The active
+direction is the [architecture roadmap for our own base](base-architecture-roadmap.md);
+the morning RT recommendation below is superseded, with no RT code imported.
+
 Research only, requested for the next morning's work. No renderer code,
 launch settings, executable, saves or running game were changed. Review base:
 `main` at `d1e80b88bc2de6cc5022f70db3127798437301c4`; normal executable remains

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-29T01:25:11.592884+05:30",
+  "updated_ist": "2026-11-29T11:20:55.193990+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -43,7 +43,11 @@
         "STREET-DESCRIPTOR-AB",
         "DRIVE-EMPTY-GUARD-ON-20261129"
       ],
-      "fork_match": "Submission preparation, refresh planning, command recording, descriptor copies/locks. Avoid more tiny lookup changes without a larger measured mechanism."
+      "fork_match": "Submission preparation, refresh planning, command recording, descriptor copies/locks. Avoid more tiny lookup changes without a larger measured mechanism.",
+      "local_architecture_proposals": [
+        "A2"
+      ],
+      "local_design_report": "docs/base-architecture-roadmap.md"
     },
     {
       "id": "readback-snapshot",
@@ -53,7 +57,12 @@
         "STREET-CTRL-1440",
         "BALCONY-GPU-DIAG"
       ],
-      "fork_match": "host landing, Shadow merges/snapshots, lazy CPU materialization, copy queues. Cover every alias/internal reader/fault/remap and queue lifetime; preserve eager fallback."
+      "fork_match": "host landing, Shadow merges/snapshots, lazy CPU materialization, copy queues. Cover every alias/internal reader/fault/remap and queue lifetime; preserve eager fallback.",
+      "local_architecture_proposals": [
+        "A1",
+        "A4"
+      ],
+      "local_design_report": "docs/base-architecture-roadmap.md"
     },
     {
       "id": "memory-retention-streaming",
@@ -67,7 +76,11 @@
         "STREET-REBAR-OFF-20261129",
         "STREET-REBAR-ON-20261129"
       ],
-      "fork_match": "Allocation lifetimes, completed-list/pool reuse, unnecessary mirrors, remapping. Check allocation vs residency and fit 32 GiB RAM / 16 GiB AMD VRAM. Prefer evidence of lower retained local VRAM/resource lifetime overhead; bounded upload was refused at about 12,106/14,505 MB local budget usage."
+      "fork_match": "Allocation lifetimes, completed-list/pool reuse, unnecessary mirrors, remapping. Check allocation vs residency and fit 32 GiB RAM / 16 GiB AMD VRAM. Prefer evidence of lower retained local VRAM/resource lifetime overhead; bounded upload was refused at about 12,106/14,505 MB local budget usage.",
+      "local_architecture_proposals": [
+        "A3"
+      ],
+      "local_design_report": "docs/base-architecture-roadmap.md"
     },
     {
       "id": "graphics-views",
@@ -82,12 +95,13 @@
     {
       "id": "rt-builder-missing",
       "priority": "graphics-feature-not-fps-fix",
-      "status": "disabled builder stage confirmed in diagnostic",
+      "status": "deferred by user; disabled builder remains confirmed feature gap",
       "samples": [
         "BALCONY-GPU-DIAG"
       ],
       "fork_match": "Native DXR host-AS + shader RayQuery lifting lead at maren-halv/VIctory-Fast 2472db10; compute fallback reference DexNom 4ad86927. Both research only. Disabled work is a graphics feature gap, not demonstrated FPS saving or cause of every artifact.",
-      "latest_review": "docs/rt-research-20261129.md"
+      "latest_review": "docs/rt-research-20261129.md",
+      "deferred_reason": "RT maturity; active direction is own-base architecture work."
     },
     {
       "id": "diagnostic-overhead",
@@ -569,6 +583,17 @@
         "BALCONY-GPU-DIAG"
       ],
       "source": "E:\\GTA6-VIctory-Data\\reviews\\ray-tracing-20261129\\review.json"
+    },
+    {
+      "patch_id": "own-base-architecture-design-20261129",
+      "verdict": "RT deferred. Four local proposals documented, not implemented. First gate is existing normal timeline plus bounded write-contract coverage; preserve all samples, fallback runtime and saves. No predicted additive FPS savings.",
+      "samples": [
+        "STREET-CTRL-1440",
+        "STREET-DESCRIPTOR-AB",
+        "HOUSE-CTRL-1440",
+        "STREET-REBAR-ON-20261129"
+      ],
+      "source": "E:\\GTA6-VIctory-Data\\reviews\\architecture-20261129\\review.json"
     }
   ],
   "review_rule": "For each fork/PR: pin its revision, name a target ID and relevant sample IDs, state the exact mechanism and AMD/32 GiB adaptation, inspect the diff/dependencies, then choose the smallest useful check. A remote FPS/memory claim alone is not evidence for this PC.",
@@ -664,11 +689,12 @@
       "samples": [
         "BALCONY-GPU-DIAG"
       ],
-      "status": "reference_only_large_port_no_local_test",
+      "status": "deferred_by_user_reference_only",
       "verdict": "Best native-DXR source lead: HLE builder, static/dynamic host structures and DXIL RayQuery lifting are coupled; different RDNA4/FSR author benchmarks do not predict our FPS. Not a small cherry-pick.",
       "pc_adaptation": "7600/7800XT16/32: actual DXR/SM capability probe, retain Main HUD/tree fixes, bounded VRAM/scratch, fence retirement, isolated saves/cache; do not inherit unrelated RDNA4/FSR/8-way settings. Review cache PR #2 and exact dependency closure before porting.",
       "priority": "optional_graphics_feature_large_port",
-      "report": "docs/rt-research-20261129.md"
+      "report": "docs/rt-research-20261129.md",
+      "deferred_prior_status": "reference_only_large_port_no_local_test"
     },
     {
       "id": "rt-raytime-reference-20261129",
@@ -678,11 +704,12 @@
       "samples": [
         "BALCONY-GPU-DIAG"
       ],
-      "status": "reference_only_not_base_replacement",
+      "status": "deferred_by_user_reference_only",
       "verdict": "Compute builder/traversal and write-tracking reference. Author RT benchmark 969 ms/1.03 FPS on 7900 XTX; 64 GB README test rig. No predicted gain or complete visual correctness on our PC.",
       "pc_adaptation": "Review individual RT-write/addressing fixes if using compute fallback; static-only tracing omits dynamic-object effects. Preserve normal preset and local memory limits.",
       "priority": "secondary_compute_rt_reference",
-      "report": "docs/rt-research-20261129.md"
+      "report": "docs/rt-research-20261129.md",
+      "deferred_prior_status": "reference_only_not_base_replacement"
     }
   ],
   "latest_fork_review": {
@@ -702,6 +729,13 @@
       "updated_ist": "2026-11-29T01:25:11.592884+05:30",
       "runtime_imported": false,
       "new_gameplay_samples": false
+    },
+    {
+      "updated_ist": "2026-11-29T11:20:55.193990+05:30",
+      "kind": "local_architecture_design",
+      "report": "docs/base-architecture-roadmap.md",
+      "runtime_imported": false,
+      "new_gameplay_samples": false
     }
   ],
   "device_capabilities": {
@@ -714,5 +748,121 @@
       "process_memory_copy_to_gpu_mapping_passed": true,
       "performance_gain_confirmed": false
     }
+  },
+  "architecture_proposals": [
+    {
+      "id": "A1",
+      "name": "Proven GPU write ranges",
+      "target": "readback-snapshot",
+      "priority": "first_candidate_after_coverage_and_critical_path_gate",
+      "samples": [
+        "STREET-CTRL-1440",
+        "BALCONY-GPU-DIAG"
+      ],
+      "mechanism": "Complete conservative buffer-store contracts narrow snapshot/compare domains independently from refresh-read/binding size; Unknown preserves current behavior.",
+      "source_functions": [
+        "draw.rs::root_uav",
+        "emit/lower.rs buffer stores",
+        "host.rs::declared_writes/card_before",
+        "shadow.rs snapshot/merge"
+      ],
+      "gate": "Eligible shaders must cover meaningful oversized domains; static conservative completeness and runtime-input validity, not changed-byte observations alone.",
+      "reject_if": "Supported domains rarely shrink or analysis/normal frame cost outweighs eliminated byte work.",
+      "next": "Bounded coverage/classification first, then one supported buffer-store class in checking mode; no lazy CPU publication.",
+      "status": "design_only_not_implemented",
+      "origin": "local_base_analysis",
+      "report": "docs/base-architecture-roadmap.md",
+      "source_revision": "b48edae86bfd12dade087c7b0a0d63019aea727f",
+      "pc_adaptation": "Ryzen7600 six-core bounded workers; 7800XT16GiB/32GiB: bounded metadata/staging, explicit leases and original eager/direct fallback; no quality/RT/FSR changes.",
+      "measured_gain": null
+    },
+    {
+      "id": "A2",
+      "name": "Shared ordered submission plan",
+      "target": "cpu-prepare-record",
+      "priority": "cpu_alternative_and_shared_interface",
+      "samples": [
+        "STREET-CTRL-1440",
+        "STREET-DESCRIPTOR-AB"
+      ],
+      "mechanism": "Seal static per-recording effects; compose occurrence-specific ordered plans shared by preparation consumers, preserving runtime generation/dirty validation. Later conditional per-owner readiness within one submission.",
+      "source_functions": [
+        "HostList::close/reset",
+        "Host::submit",
+        "Batch",
+        "shadow::wide_each"
+      ],
+      "gate": "Repeated analysis or preparation barrier tails must delay useful execution; already-existing parallel recording/work stealing/relay are not the new feature.",
+      "reject_if": "Construction/retention outweighs removed scans or lower CPU totals leave frame critical path unchanged.",
+      "next": "Metadata-only projection equivalence with old executor and existing submission lock; no cross-submission mutable Shadow concurrency.",
+      "status": "design_only_not_implemented",
+      "origin": "local_base_analysis",
+      "report": "docs/base-architecture-roadmap.md",
+      "source_revision": "b48edae86bfd12dade087c7b0a0d63019aea727f",
+      "pc_adaptation": "Ryzen7600 six-core bounded workers; 7800XT16GiB/32GiB: bounded metadata/staging, explicit leases and original eager/direct fallback; no quality/RT/FSR changes.",
+      "measured_gain": null
+    },
+    {
+      "id": "A3",
+      "name": "Payload leases separate from allocator grace",
+      "target": "memory-retention-streaming",
+      "priority": "after_lifetime_census",
+      "samples": [
+        "HOUSE-CTRL-1440",
+        "OUTSIDE-CTRL-1440",
+        "STREET-REBAR-ON-20261129"
+      ],
+      "mechanism": "Separate per-flight payload, CPU landing, descriptor, recording and command-object lifetimes; reclaim truly finished transients while retaining conservative allocator grace. Conditional bounded staged upload redesign.",
+      "source_functions": [
+        "host.rs::land/relay_land",
+        "list.rs::Detached/recycle",
+        "HostList::scratch_at",
+        "host/send.rs",
+        "host/upq.rs",
+        "shadow.rs::card_merge_relay"
+      ],
+      "gate": "Count unique allocations by holder; significant grace-only payload and allocation churn must exist. Closed resubmittable recordings remain pinned until reset/destruction/replacement.",
+      "reject_if": "Most bytes remain live/recording-owned, grace-only payload is small, or publication/copy fences prevent overlap.",
+      "next": "Bounded lifetime census, then explicit leases; preserve Card::sent provenance/merge baselines independently of upload-source storage.",
+      "status": "design_only_not_implemented",
+      "origin": "local_base_analysis",
+      "report": "docs/base-architecture-roadmap.md",
+      "source_revision": "b48edae86bfd12dade087c7b0a0d63019aea727f",
+      "pc_adaptation": "Ryzen7600 six-core bounded workers; 7800XT16GiB/32GiB: bounded metadata/staging, explicit leases and original eager/direct fallback; no quality/RT/FSR changes.",
+      "measured_gain": null
+    },
+    {
+      "id": "A4",
+      "name": "Physical backing versions and ownership",
+      "target": "readback-snapshot",
+      "priority": "long_term_high_risk",
+      "samples": [
+        "STREET-CTRL-1440",
+        "HOUSE-CTRL-1440",
+        "OUTSIDE-CTRL-1440"
+      ],
+      "mechanism": "Physical allocation-generation identities and per-flight content versions make compatible Shadow projections share hazard/ownership knowledge; reuse valid GPU projections or required span transfers.",
+      "source_functions": [
+        "inplace.rs backing identity",
+        "watch.rs mapping/write tracking",
+        "shadow.rs versioned projections/merge",
+        "Host::submit/relay_land"
+      ],
+      "gate": "Compatible family, alias/generation/fence correctness, bounded metadata and existing eager CPU publication first. Raw/internal/kernel CPU-reader coverage required before demand materialization.",
+      "reject_if": "Compatible reuse is rare or registry/pinning overhead outweighs avoided work. Metadata alone cannot consolidate different GPU layouts.",
+      "next": "One compatible buffer family with eager publication; demand readback remains later research.",
+      "status": "design_only_not_implemented",
+      "origin": "local_base_analysis",
+      "report": "docs/base-architecture-roadmap.md",
+      "source_revision": "b48edae86bfd12dade087c7b0a0d63019aea727f",
+      "pc_adaptation": "Ryzen7600 six-core bounded workers; 7800XT16GiB/32GiB: bounded metadata/staging, explicit leases and original eager/direct fallback; no quality/RT/FSR changes.",
+      "measured_gain": null
+    }
+  ],
+  "latest_architecture_review": {
+    "report": "docs/base-architecture-roadmap.md",
+    "evidence": "E:\\GTA6-VIctory-Data\\reviews\\architecture-20261129\\review.json",
+    "source_revision": "b48edae86bfd12dade087c7b0a0d63019aea727f",
+    "updated_ist": "2026-11-29T11:20:55.193990+05:30"
   }
 }

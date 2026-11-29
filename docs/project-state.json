@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T01:25:11.592884+05:30",
+  "updated": "2026-11-29T11:20:55.193990+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -47,17 +47,17 @@
   "issues": [
     "Low FPS remains the biggest problem. CPU recording/preparation, buffer snapshots/readback and GPU work overlap; no exclusive bottleneck is proven by 100% GPU utilization.",
     "Older intermittent cutscene/interior shader artifacts and some foliage flicker may remain. Tree raw-view repair improved appearance; 1440p HUD sizing/overlap is fixed. Correct-looking current shops do not establish every scene is fixed.",
-    "Dropped-work counters include disabled RT structure-builder stages (about 319/frame in the intrusive balcony run) with zero pipeline compilation wait. Distinguish feature gaps from cache warm-up; no earlier artifact was attributed to a specific skipped stage.",
+    "RT work is deferred by user. Dropped-work counters include disabled structure-builder stages (about 319/frame in intrusive balcony diagnostic), with no compilation wait; feature gap is not a confirmed cause of all visual artifacts or low FPS.",
     "Memory pressure remains: private commitment was around 28-29 GiB after driving/interiors. Lower resident RAM in one combined test did not prove lower allocations. Pagefile/VRAM changes are not an established FPS fix.",
     "Missing phone-call speaker voice was reported earlier; a targeted DSP/audio fix remains unverified.",
     "E: has about 29 GiB free after old compiler-cache cleanup. Keep using the warmed D: build cache and existing E: tools; older E: target helpers regenerate deleted intermediates."
   ],
   "promising": [
-    "Investigate retained local VRAM/resource pooling: bounded ReBAR support works on this GPU, but its 80% admission gate closed at the matched street. Review lifetimes/packing and reasoned headroom before another upload FPS test; no current gain established.",
-    "first-graphics-correctness: Preserve ResourceMinLODClamp when moving tiled views. Our code still subtracts it; no prior artifact traced to this. Port tiles.rs only: our queue already returns split-table slots. Check nonzero-clamp 2D/array views, keep quality/settings unchanged; no FPS claim.",
-    "medium-follow-up: Reuses SRV/readability preparation across read-only transitions; relevant to high-draw recording, larger correctness surface than empty-lock skips. Review invalidation for descriptor generation, CPU writes, remap/eviction, list reset, depth state and GPU writes; keep raw twins and completed-fence resource retirement.",
-    "large-longer-term: Largest readback hypothesis, unchanged reference. Normal about 16 ms copy-back is a lead; avoidability and critical-path saving unproven. Not drop-in: cover every alias, CPU/internal reader, fault, kernel write, remap/free and queue lifetime. Bounded scratch on 32 GiB RAM / 16 GiB VRAM, eager fallback. Never treat diagnostic 44 ms as predicted savings.",
-    "Optional ray-tracing research: maren-halv/VIctory-Fast 2472db10 has native DXR host structures + RayQuery lifting; coupled large port, review open cache PR #2 first. Keep Main, probe actual adapter support, isolated cache/saves and bounded 16 GiB VRAM. Foreign 9070 XT/FSR FPS is not ours. See docs/rt-research-20261129.md; no runtime changed."
+    "Active architecture roadmap: D:/GTA6-xbox/docs/base-architecture-roadmap.md. Original local designs and three-agent peer review; no implementation or new FPS claim. RT deferred. Reuse existing short normal timeline first.",
+    "A1 first candidate: prove conservative GPU write footprints; narrow snapshot/compare domains only for Complete cases, keep reads/views/eager landing unchanged. Coverage and critical-path benefit unmeasured; Unknown uses original path.",
+    "A2 CPU alternative: share static ordered effect metadata across submission preparation consumers; revalidate dynamic mappings/descriptors/dirty data at execution. Preserve lock and executor first; scheduler only if normal barrier tails matter.",
+    "A3 memory/lifetimes: census uniquely allocated bytes and holders; split eligible finished payload from allocator grace, preserving recording/CPU/descriptor/merge leases. Conditional bounded upload stages; no ReBAR guard relaxation.",
+    "A4 longer term: physical generation + content-version ownership for compatible GPU projections, bounded metadata and eager publication first. Raw/internal/kernel CPU-reader coverage required before lazy readback."
   ],
   "branches": [
     {
@@ -157,7 +157,7 @@
     "desktop_guide_name": "VIctory Bottleneck Samples.txt",
     "normal_performance_only": "Use normal_baseline_by_scene; latest_by_scene can point to intrusive diagnostics.",
     "maintenance": "Read relevant target/sample IDs before fork/PR review; append new evidence and refresh the guide.",
-    "latest_review": "docs/fork-followup-20261128.md"
+    "latest_review": "docs/base-architecture-roadmap.md"
   },
   "latest_fork_review": {
     "report": "docs/rt-research-20261129.md",
@@ -173,5 +173,28 @@
     "free_e_bytes_at_verification": 31122112512,
     "protected_files_verified": 243,
     "active_compiler_cache_preserved": "D:/GTA6-xbox/target/refresh-summary-build"
+  },
+  "prior_promising_candidates": [
+    "Investigate retained local VRAM/resource pooling: bounded ReBAR support works on this GPU, but its 80% admission gate closed at the matched street. Review lifetimes/packing and reasoned headroom before another upload FPS test; no current gain established.",
+    "first-graphics-correctness: Preserve ResourceMinLODClamp when moving tiled views. Our code still subtracts it; no prior artifact traced to this. Port tiles.rs only: our queue already returns split-table slots. Check nonzero-clamp 2D/array views, keep quality/settings unchanged; no FPS claim.",
+    "medium-follow-up: Reuses SRV/readability preparation across read-only transitions; relevant to high-draw recording, larger correctness surface than empty-lock skips. Review invalidation for descriptor generation, CPU writes, remap/eviction, list reset, depth state and GPU writes; keep raw twins and completed-fence resource retirement.",
+    "large-longer-term: Largest readback hypothesis, unchanged reference. Normal about 16 ms copy-back is a lead; avoidability and critical-path saving unproven. Not drop-in: cover every alias, CPU/internal reader, fault, kernel write, remap/free and queue lifetime. Bounded scratch on 32 GiB RAM / 16 GiB VRAM, eager fallback. Never treat diagnostic 44 ms as predicted savings.",
+    "Optional ray-tracing research: maren-halv/VIctory-Fast 2472db10 has native DXR host structures + RayQuery lifting; coupled large port, review open cache PR #2 first. Keep Main, probe actual adapter support, isolated cache/saves and bounded 16 GiB VRAM. Foreign 9070 XT/FSR FPS is not ours. See docs/rt-research-20261129.md; no runtime changed."
+  ],
+  "architecture_plan": {
+    "report": "docs/base-architecture-roadmap.md",
+    "evidence": "E:\\GTA6-VIctory-Data\\reviews\\architecture-20261129\\review.json",
+    "source_revision": "b48edae86bfd12dade087c7b0a0d63019aea727f",
+    "updated_ist": "2026-11-29T11:20:55.193990+05:30",
+    "status": "proposed_not_implemented",
+    "rt_status": "deferred_by_user",
+    "first_candidate": "A1",
+    "proposal_ids": [
+      "A1",
+      "A2",
+      "A3",
+      "A4"
+    ],
+    "next_step": "Existing short normal timeline plus bounded A1 contract-coverage/cost census. No full profiler recreation."
   }
 }

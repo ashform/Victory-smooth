@@ -1,6 +1,7 @@
 # Ray tracing in this fork: what the title does and what has been built
 
-Current local research, 29 November 2026: Main still leaves the builder off.
+Current local status, 29 November 2026: Main still leaves the builder off; the
+user deferred RT work in favor of [our own architecture roadmap](base-architecture-roadmap.md).
 [The native-DXR candidate review](rt-research-20261129.md) describes another
 fork's newer approach, exact source pins and limitations. The dated observations
 below describe the inherited compute implementation; they are not new tests on
