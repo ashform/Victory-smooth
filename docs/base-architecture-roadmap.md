@@ -191,6 +191,13 @@ separately; lower working set alone is insufficient.
 
 ## A4: physical backing versions and ownership
 
+Later November 29 research expands this proposal into
+[PC placement tiers and budget/coherence rules](pc-memory-architecture-research.md),
+with official AMD/Microsoft references and a pinned partial RHI-rewrite review.
+It clarifies why a 12 GB VRAM / 8 GB CPU-cache policy is not a demonstrated
+12/8 total-memory requirement. Current guarded-view measurements remain the
+nearer implementation target; the original A4 design below is retained.
+
 Give compatible bytes a canonical backing identity, allocation generation and
 content versions. A Shadow becomes a projection of those bytes. Per-flight
 records identify input/output versions, covered spans, merge baseline, producer

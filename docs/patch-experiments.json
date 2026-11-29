@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T20:15:35.222708+05:30",
+  "updated": "2026-11-29T20:27:43.309702+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -1185,6 +1185,49 @@
       "next_improvement": "Use as negative prior; isolate only changed publication-sharing hypothesis with existing Claims and unchanged guard/protection/fault paths.",
       "evidence": "E:\\GTA6-VIctory-Data\\experiments\\guard-locks\\evaluation.json",
       "result": "E:\\GTA6-VIctory-Data\\experiments\\guard-locks\\ab-result.json"
+    },
+    {
+      "id": "rhi-split-memory-reference-20261129",
+      "origin": "pinned_external_architecture_reference_only",
+      "upstream": "https://github.com/cyberclanker/victory-rhi",
+      "upstream_revision": "974deee3e5a569c76f03ae9c8bc31e64eae98d9f",
+      "upstream_branch": "gtx970",
+      "our_branch": "main",
+      "our_revision": "8c2dee7f84bab093489edf6ac6a496edc39dc980",
+      "our_revision_kind": "reviewed_base_no_runtime_import",
+      "status": "reference_only_partial_RHI_not_enabled",
+      "mechanism": "Descriptorwritersnotifybackend;RusttrackerpreservestitleABI. Broaderresourceownership/uploadring/splitplacementremainplanned.",
+      "what_worked": "Pinned2docs+minimaldispatch confirmsopt-inimplementedlayers,notjustscaffold;usefulproducer-intentreference.",
+      "what_did_not_work_or_remains": "Authorstatestrackerunready:~0.4%trackercallsskippedcheckerbounds;~430whiteframesenabledversus1captureoff. No12/8budgetfoundinscopedreview. No localcode/build/gameplayvalidation.",
+      "pc_adaptation": "7600/7800XT16GB/32GB:gatebyexacttitlewritercoverage,boundedmetadata andexistingA4alias/generation/mergecontract. Descriptornotificationsdo notproveguardedrawmemorycostremoved.",
+      "next_improvement": "Keep measured publication-sharing prototype first. Extend canonical backing/lifetime accounting for one compatible bufferfamily with eagerCPUpublication; dynamicbudgets andprovenreadonlyplacementlater. Full RHIrewrite stays research.",
+      "report": "docs/pc-memory-architecture-research.md",
+      "evidence": "E:\\GTA6-VIctory-Data\\reviews\\unified-memory-20261129\\rhi-review.md",
+      "result": "E:\\GTA6-VIctory-Data\\reviews\\unified-memory-20261129\\result.json"
+    },
+    {
+      "id": "pc-memory-architecture-research-20261129",
+      "origin": "original_local_design_extending_existing_A4_with_primary_docs",
+      "upstream": null,
+      "upstream_revision": null,
+      "our_branch": "main",
+      "our_revision": "8c2dee7f84bab093489edf6ac6a496edc39dc980",
+      "our_revision_kind": "reviewed_base_no_runtime_change",
+      "status": "reference_only_unimplemented_architecture",
+      "mechanism": "Compatiblebackingidentity+aliasgenerations+mergeawareversions;per-familyRAM/VRAM/optionalGPUuploadplacement;wholebudgetadmissionwithheadroom/hysteresis.",
+      "what_worked": "PrimaryAMD/Microsoftguidance andlocalReBAR/watch/copy/no-gain evidence reconcileinto bounded stagedplan.",
+      "what_did_not_work_or_remains": [
+        "Exact12GBVRAM+8GBtotalRAMclaimnotverified;relateddiscussion/scopedRHIreviewcontainsnoprovenrecipe.",
+        "Canonicalidentityneedsphysicalbacking/alias/partialremapcoverage;versionsmustpreserveoverlappingCPU/GPUmerges.",
+        "WriteguardsdonotcovereveryCPUread;keep eagerCPUpublicationandconservativeunknownfallback.",
+        "GPU-uploadcapabilitypassedlocallybutpriorboundedtesthadzeroactualGPUbytesduebudgetguard;no gaininferred.",
+        "Remoteauthortrackerchecks/whiteframereportsandotherGPUmetricsarenotlocalvalidation. Scopedsourceinspectionisnotwholereposecurityaudit."
+      ],
+      "pc_adaptation": "12GBlocalsofttarget/8GBoptionalCPUcacheceilingareillustrativepolicies,notverifiedtotalmemoryrequirements. No caps installed.",
+      "next_improvement": "Keep measured publication-sharing prototype first. Extend canonical backing/lifetime accounting for one compatible bufferfamily with eagerCPUpublication; dynamicbudgets andprovenreadonlyplacementlater. Full RHIrewrite stays research.",
+      "report": "docs/pc-memory-architecture-research.md",
+      "evidence": "E:\\GTA6-VIctory-Data\\reviews\\unified-memory-20261129\\sources.json",
+      "result": "E:\\GTA6-VIctory-Data\\reviews\\unified-memory-20261129\\result.json"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"

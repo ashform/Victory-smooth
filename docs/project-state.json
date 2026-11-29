@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T20:15:35.222708+05:30",
+  "updated": "2026-11-29T20:27:43.309702+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -303,7 +303,9 @@
     "copy_census_result": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\result.json",
     "team_review": "E:\\GTA6-VIctory-Data\\reviews\\team-copy-architecture-20261129\\result.json",
     "copy_cost_probe": "E:\\GTA6-VIctory-Data\\experiments\\copy-cost-20261129\\result.json",
-    "watch_cost_probe": "E:\\GTA6-VIctory-Data\\experiments\\watch-cost-20261129\\result.json"
+    "watch_cost_probe": "E:\\GTA6-VIctory-Data\\experiments\\watch-cost-20261129\\result.json",
+    "pc_memory_research": "E:\\GTA6-VIctory-Data\\reviews\\unified-memory-20261129\\result.json",
+    "memory_ownership_extension": "docs/pc-memory-architecture-research.md"
   },
   "active_diagnostic_session": {
     "preset": "WatchCostQuality",
@@ -372,5 +374,13 @@
       "5. Consider XEN readiness caching after proving its cost matters and all writes/remaps invalidate it."
     ],
     "initial_report": "docs/team-copy-architecture-review.md"
+  },
+  "recent_research": {
+    "status": "Read-only research complete. A4 memory placement/budget/alias-coherence design documented; no runtime changes or new gains.",
+    "memory_budget_note": "12GBlocalsofttarget/8GBoptionalCPUcacheceilingareillustrativepolicies,notverifiedtotalmemoryrequirements. No caps installed.",
+    "recommendation": "Keep measured publication-sharing prototype first. Extend canonical backing/lifetime accounting for one compatible bufferfamily with eagerCPUpublication; dynamicbudgets andprovenreadonlyplacementlater. Full RHIrewrite stays research.",
+    "report": "docs/pc-memory-architecture-research.md",
+    "evidence": "E:\\GTA6-VIctory-Data\\reviews\\unified-memory-20261129",
+    "source_revision": "8c2dee7f84bab093489edf6ac6a496edc39dc980"
   }
 }

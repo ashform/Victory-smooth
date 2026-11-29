@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-29T20:15:35.222708+05:30",
+  "updated_ist": "2026-11-29T20:27:43.309702+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -80,7 +80,8 @@
       "next_local_gate": "Prepare an independent default-off publication-only shared-GUARDS plus existing ordered Claims path; keep legacy guard/fault/protection, planning and hot-rest unchanged. Native alias/BESIDE/remap/mixed-mode/progress gates before one short normal comparison. Full P6 already had no credible gain; do not repeat its global toggle.",
       "latest_watch_cost": "E:\\GTA6-VIctory-Data\\experiments\\watch-cost-20261129\\result.json",
       "watch_cost_status": "Reject missing before-write kernel batching for this workload. Dominant scoped flush work is guarded-view refresh/synchronization; no exclusive frame bottleneck or recoverable time established.",
-      "legacy_guard_P6_evidence": "E:\\GTA6-VIctory-Data\\experiments\\guard-locks\\evaluation.json"
+      "legacy_guard_P6_evidence": "E:\\GTA6-VIctory-Data\\experiments\\guard-locks\\evaluation.json",
+      "pc_memory_architecture_reference": "E:\\GTA6-VIctory-Data\\reviews\\unified-memory-20261129\\result.json"
     },
     {
       "id": "readback-snapshot",
@@ -115,7 +116,8 @@
       "copy_census_finding": "63.151MiB/frame tracked;1.213/3.496MiB sampledrepeat(~34.7%),mostlytemporal;safeelisionunproved. Geometrysame-submitoverlap~0.17MiBof47.29covered,withcaps.",
       "latest_team_review": "E:\\GTA6-VIctory-Data\\reviews\\team-copy-architecture-20261129\\result.json",
       "latest_copy_cost": "E:\\GTA6-VIctory-Data\\experiments\\copy-cost-20261129\\result.json",
-      "copy_cost_status": "Balcony scopedcopy10.150ms workerelapsed/frame; watch25.672ms is stronger refinement lead. No exclusive bottleneck/avoidability proof."
+      "copy_cost_status": "Balcony scopedcopy10.150ms workerelapsed/frame; watch25.672ms is stronger refinement lead. No exclusive bottleneck/avoidability proof.",
+      "pc_memory_architecture_reference": "E:\\GTA6-VIctory-Data\\reviews\\unified-memory-20261129\\result.json"
     },
     {
       "id": "memory-retention-streaming",
@@ -142,7 +144,8 @@
       "latest_local_diagnostic": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\result.json",
       "latest_rt_memory_review": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\memory-growth-review.json",
       "rt_trial_status": "RTfork1382e916: allocatedAS640to2624MiB/637s; noAS-map eviction/backing release. Retention mechanism confirmed; total RAM trend, stale-entry fraction and FPS causality unproved.",
-      "latest_team_review": "E:\\GTA6-VIctory-Data\\reviews\\team-copy-architecture-20261129\\result.json"
+      "latest_team_review": "E:\\GTA6-VIctory-Data\\reviews\\team-copy-architecture-20261129\\result.json",
+      "pc_memory_architecture_reference": "E:\\GTA6-VIctory-Data\\reviews\\unified-memory-20261129\\result.json"
     },
     {
       "id": "graphics-views",
@@ -3186,6 +3189,17 @@
       "negative_prior": "LEGACY-BALCONY-P6-GUARD-AB-20261127",
       "limits": "Publish2.832msworkerelapsed includeswaiting;Claims Vec allocations/spins andwriterprogress mayoffsetbenefit. No gainproven.",
       "report": "docs/watch-cost-probe.md"
+    },
+    {
+      "id": "cyberclanker-rhi-split-memory",
+      "priority": "long_term_reference_only",
+      "target": "readback-snapshot",
+      "upstream": "https://github.com/cyberclanker/victory-rhi",
+      "upstream_revision": "974deee3e5a569c76f03ae9c8bc31e64eae98d9f",
+      "status": "reference_only_not_imported",
+      "verdict": "PartialRHIwithunreadytracker;ownedplacementremainsplanned. No12/8orlocalFPSproof.",
+      "report": "docs/pc-memory-architecture-research.md",
+      "evidence": "E:\\GTA6-VIctory-Data\\reviews\\unified-memory-20261129\\rhi-review.md"
     }
   ],
   "latest_fork_review": {
@@ -3422,6 +3436,24 @@
         "4. Audit one bounded direct-placement family frommetralhas, withphysical/remap/CPUreader/pinning proof; no broadPORT_ALL.",
         "5. XENdirect-entrymemo only aftermaterialcritical-chain work andcompleteinvalidation proof."
       ]
+    },
+    {
+      "id": "pc-memory-architecture-research-20261129",
+      "updated_ist": "2026-11-29T20:27:43.309702+05:30",
+      "kind": "read_only_architecture_research",
+      "review_base": "8c2dee7f84bab093489edf6ac6a496edc39dc980",
+      "report": "docs/pc-memory-architecture-research.md",
+      "result": "E:\\GTA6-VIctory-Data\\reviews\\unified-memory-20261129\\result.json",
+      "upstream": "https://github.com/cyberclanker/victory-rhi",
+      "upstream_revision": "974deee3e5a569c76f03ae9c8bc31e64eae98d9f",
+      "verdict": "Keep measured publication-sharing prototype first. Extend canonical backing/lifetime accounting for one compatible bufferfamily with eagerCPUpublication; dynamicbudgets andprovenreadonlyplacementlater. Full RHIrewrite stays research.",
+      "limits": [
+        "Exact12GBVRAM+8GBtotalRAMclaimnotverified;relateddiscussion/scopedRHIreviewcontainsnoprovenrecipe.",
+        "Canonicalidentityneedsphysicalbacking/alias/partialremapcoverage;versionsmustpreserveoverlappingCPU/GPUmerges.",
+        "WriteguardsdonotcovereveryCPUread;keep eagerCPUpublicationandconservativeunknownfallback.",
+        "GPU-uploadcapabilitypassedlocallybutpriorboundedtesthadzeroactualGPUbytesduebudgetguard;no gaininferred.",
+        "Remoteauthortrackerchecks/whiteframereportsandotherGPUmetricsarenotlocalvalidation. Scopedsourceinspectionisnotwholereposecurityaudit."
+      ]
     }
   ],
   "device_capabilities": {
@@ -3552,5 +3584,23 @@
     "evidence": "E:\\GTA6-VIctory-Data\\reviews\\architecture-20261129\\review.json",
     "source_revision": "b48edae86bfd12dade087c7b0a0d63019aea727f",
     "updated_ist": "2026-11-29T11:20:55.19399+05:30"
+  },
+  "latest_pc_memory_research": {
+    "id": "pc-memory-architecture-research-20261129",
+    "updated_ist": "2026-11-29T20:27:43.309702+05:30",
+    "kind": "read_only_architecture_research",
+    "review_base": "8c2dee7f84bab093489edf6ac6a496edc39dc980",
+    "report": "docs/pc-memory-architecture-research.md",
+    "result": "E:\\GTA6-VIctory-Data\\reviews\\unified-memory-20261129\\result.json",
+    "upstream": "https://github.com/cyberclanker/victory-rhi",
+    "upstream_revision": "974deee3e5a569c76f03ae9c8bc31e64eae98d9f",
+    "verdict": "Keep measured publication-sharing prototype first. Extend canonical backing/lifetime accounting for one compatible bufferfamily with eagerCPUpublication; dynamicbudgets andprovenreadonlyplacementlater. Full RHIrewrite stays research.",
+    "limits": [
+      "Exact12GBVRAM+8GBtotalRAMclaimnotverified;relateddiscussion/scopedRHIreviewcontainsnoprovenrecipe.",
+      "Canonicalidentityneedsphysicalbacking/alias/partialremapcoverage;versionsmustpreserveoverlappingCPU/GPUmerges.",
+      "WriteguardsdonotcovereveryCPUread;keep eagerCPUpublicationandconservativeunknownfallback.",
+      "GPU-uploadcapabilitypassedlocallybutpriorboundedtesthadzeroactualGPUbytesduebudgetguard;no gaininferred.",
+      "Remoteauthortrackerchecks/whiteframereportsandotherGPUmetricsarenotlocalvalidation. Scopedsourceinspectionisnotwholereposecurityaudit."
+    ]
   }
 }

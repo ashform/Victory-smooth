@@ -115,6 +115,14 @@ if ($state.PSObject.Properties.Name -contains 'recent_experiment') {
     Line ("Evidence: " + $state.recent_experiment.evidence)
     Line 'Main/Confirmed desktop launchers retain the recorded default settings unless explicitly changed below.'
 }
+if ($state.PSObject.Properties.Name -contains 'recent_research') {
+    Heading 'PC MEMORY ARCHITECTURE RESEARCH'
+    Line $state.recent_research.status
+    Line $state.recent_research.memory_budget_note
+    Line $state.recent_research.recommendation
+    Line ('Report: ' + $state.recent_research.report)
+    Line ('Evidence: ' + $state.recent_research.evidence)
+}
 if ($state.PSObject.Properties.Name -contains 'team_review') {
     Heading 'LATEST TEAM REVIEW AND NEXT WORK'
     Line $state.team_review.status
