@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T15:09:56.512599+05:30",
+  "updated": "2026-11-29T15:19:29.527407+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -42,7 +42,7 @@
     "runtime_commit": "34874805ba4e28d3af54d53ee6158d6f8b4e13df",
     "source_rollback": "08648095c24354a42943afe045f338ab97322647",
     "fps": "Typically around 9-12 FPS outdoors in these tests, with dips depending on scene; most recent paired control: street 11.86, house 11.18, outside recovery 11.75 FPS. These are observations, not a guarantee.",
-    "reason": "Confirmed retains the broadest repeated driving/interior/shop comparison coverage. New metralhas+sections candidate has promising user street/brief-drive visual/performance reports; no paired controlled gain or equally broad coverage yet."
+    "reason": "Confirmed retains the broadest repeated route/shop comparison coverage. User selected originalMain as development/play base for reported city consistency. No new paired city result supersedes earlier samples."
   },
   "issues": [
     "Low FPS remains the biggest problem. CPU recording/preparation, buffer snapshots/readback and GPU work overlap; no exclusive bottleneck is proven by 100% GPU utilization.",
@@ -53,7 +53,7 @@
     "E: has about 29 GiB free after old compiler-cache cleanup. Keep using the warmed D: build cache and existing E: tools; older E: target helpers regenerate deleted intermediates."
   ],
   "promising": [
-    "New current play candidate: metralhas with our 2 MiB section fix, e3b64a7a. You reported 3-4 FPS more at the same street, better visuals, the face rendering correctly and no severe dips on a short drive. Capture gameplay intervals were 11.3-12.8 FPS; no matched gain is proved. Use the separate desktop test launcher; Main and Confirmed remain available.",
+    "OriginalMain is the selected base. Reuse existingFSR, add native1440p output support separately, then review/portFG independently; nativeRT requires AS retention fixes before adoption.",
     "Active architecture evidence: docs/base-architecture-roadmap.md. A1 initial class has zero compute coverage; A2 initial index has no single-use CPU win. Both remain unmerged. The new confirmed Main balcony capture supports investigating preparation/result handoff; no FPS gain claimed.",
     "A1 initial coverage gate: zero candidates among 2,734 cached compute shaders; all 48 direct-root-UAV programs use spilled parameters. Retain the read-only tool. Broader write classes remain future work; docs/write-footprint-census.md.",
     "A2 first per-recording index stays unmerged/off: nine focused checks and Clippy pass; single-use CPU cost gate not met. Consider submission-local direct refresh consumers after critical-path evidence; preserve original loops when disabled.",
@@ -202,17 +202,12 @@
   "reviews": "E:/GTA6-VIctory-Data/reviews/fork-survey-20261128",
   "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261129-145228-565-LatestBuild\\data",
   "recent_experiment": {
-    "name": "Native RT plus FSR Quality",
-    "status": "RT trial closed normally15:05:33IST. LaterAS growth640to2624MiB/10.6min confirmed; laterFPS4.7-5.8 with no pipeline compilation. No source/preset fix or relaunch performed.",
-    "settings": "1440p scene/4K output, native DXR, FSR Quality, 2MiB sections; frame generation off. Isolated cache and latest save copy.",
-    "comparison_limit": "Allocation retention confirmed in RT allocator; total RAM growth, stale-entry fraction and exact FPS impact unproven. No matched camera/route/control.",
-    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129",
-    "executable": "D:\\GTA6-VIctory-Builds\\metralhas-rt-fsr-1382e9166dda-20261129-144521\\victory.exe",
-    "executable_sha256": "00C0C174055CAA9597BF5B77D29BFBD0C67DC245618FCBB5816E5CB67E0ADD6C",
-    "source_revision": "1382e9166dda13d8706ee14a69f0632f539e33c4",
-    "result": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\result.json",
-    "latest_sample": "PLAY-METRALHAS-RT-MEMORY-GROWTH-20261129",
-    "memory_review": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\memory-growth-review.json"
+    "name": "Original Main FSR-only readiness",
+    "status": "Prepared separate preset; import check exited0/fourmodules/zero missing/provider4.1.2. No game executed.",
+    "settings": "ExistingMain executable;FSRQuality1440p scene/4Koutput;RT/FGoff;28verified isolated latest save files.",
+    "comparison_limit": "Import/provider check only; no titleexecution/FSRdispatch/visual/FPS claim. ExistingQuality1440p internal/4Koutput does not lower scene pixels relative to native1440p Main. Original gameplay consistency is user report; exact CPU-frame gain unproved.",
+    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\main-fsr-quality-20261129\\review.json",
+    "launch_script": "E:/GTA6-VIctory-Data/launchers/Play-Main-FSR.ps1"
   },
   "bottleneck_record": {
     "source": "docs/bottleneck-samples.json",
@@ -241,7 +236,28 @@
     "first-graphics-correctness: Preserve ResourceMinLODClamp when moving tiled views. Our code still subtracts it; no prior artifact traced to this. Port tiles.rs only: our queue already returns split-table slots. Check nonzero-clamp 2D/array views, keep quality/settings unchanged; no FPS claim.",
     "medium-follow-up: Reuses SRV/readability preparation across read-only transitions; relevant to high-draw recording, larger correctness surface than empty-lock skips. Review invalidation for descriptor generation, CPU writes, remap/eviction, list reset, depth state and GPU writes; keep raw twins and completed-fence resource retirement.",
     "large-longer-term: Largest readback hypothesis, unchanged reference. Normal about 16 ms copy-back is a lead; avoidability and critical-path saving unproven. Not drop-in: cover every alias, CPU/internal reader, fault, kernel write, remap/free and queue lifetime. Bounded scratch on 32 GiB RAM / 16 GiB VRAM, eager fallback. Never treat diagnostic 44 ms as predicted savings.",
-    "Optional ray-tracing research: maren-halv/VIctory-Fast 2472db10 has native DXR host structures + RayQuery lifting; coupled large port, review open cache PR #2 first. Keep Main, probe actual adapter support, isolated cache/saves and bounded 16 GiB VRAM. Foreign 9070 XT/FSR FPS is not ours. See docs/rt-research-20261129.md; no runtime changed."
+    "Optional ray-tracing research: maren-halv/VIctory-Fast 2472db10 has native DXR host structures + RayQuery lifting; coupled large port, review open cache PR #2 first. Keep Main, probe actual adapter support, isolated cache/saves and bounded 16 GiB VRAM. Foreign 9070 XT/FSR FPS is not ours. See docs/rt-research-20261129.md; no runtime changed.",
+    {
+      "updated": "2026-11-29T15:19:29.527407+05:30",
+      "reason": "User selected originalMain for city consistency and future feature ports.",
+      "preserved_candidate": {
+        "name": "Metralhas + our section consistency fix",
+        "status": "Promising current play candidate, kept on its own branch. Main and Confirmed remain available as fallbacks.",
+        "desktop_launcher": "Play VIctory Metralhas Test.cmd",
+        "branch": "codex/experiment-metralhas-sections-20261129",
+        "runtime_commit": "e3b64a7ac524667e305fa056ec2d8b51a037686a",
+        "recovery_branch": "codex/backup-metralhas-sections-street-good-20261129",
+        "executable": "D:\\GTA6-VIctory-Builds\\metralhas-sections-e3b64a7ac524-20261129-141949\\victory.exe",
+        "executable_sha256": "E2601E1A481939E562E57D2DAF6C288AD833529965CAE601738AC18D50D91A2E",
+        "profile": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\profile.json",
+        "source_worktree": "E:\\GTA6-VIctory-Data\\worktrees\\remap-sections",
+        "build_script": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\build.ps1",
+        "launch_script": "E:/GTA6-VIctory-Data/launchers/Play-Metralhas-Sections.ps1",
+        "observation": "You reported 3-4 FPS more than Main at the same street, better visuals and Jason's missing face now rendering correctly. A short drive had no severe dips so far. The distant sea has not been explicitly rechecked.",
+        "limit": "One 45-second capture contains nine process samples and mixed workloads. Five gameplay intervals reported 11.3-12.8 FPS at 5,777-11,657 draws. Low-draw intervals are excluded from that range. There is no matched Main/control comparison; the exact gain and which change corrected the face remain unproved. No memory saving or long-term stability claim.",
+        "evidence": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\result.json"
+      }
+    }
   ],
   "architecture_plan": {
     "report": "docs/base-architecture-roadmap.md",
@@ -290,20 +306,22 @@
     "latest_memory_review": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\memory-growth-review.json"
   },
   "best_current_candidate": {
-    "name": "Metralhas + our section consistency fix",
-    "status": "Promising current play candidate, kept on its own branch. Main and Confirmed remain available as fallbacks.",
-    "desktop_launcher": "Play VIctory Metralhas Test.cmd",
-    "branch": "codex/experiment-metralhas-sections-20261129",
-    "runtime_commit": "e3b64a7ac524667e305fa056ec2d8b51a037686a",
-    "recovery_branch": "codex/backup-metralhas-sections-street-good-20261129",
-    "executable": "D:\\GTA6-VIctory-Builds\\metralhas-sections-e3b64a7ac524-20261129-141949\\victory.exe",
-    "executable_sha256": "E2601E1A481939E562E57D2DAF6C288AD833529965CAE601738AC18D50D91A2E",
-    "profile": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\profile.json",
-    "source_worktree": "E:\\GTA6-VIctory-Data\\worktrees\\remap-sections",
-    "build_script": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\build.ps1",
-    "launch_script": "E:/GTA6-VIctory-Data/launchers/Play-Metralhas-Sections.ps1",
-    "observation": "You reported 3-4 FPS more than Main at the same street, better visuals and Jason's missing face now rendering correctly. A short drive had no severe dips so far. The distant sea has not been explicitly rechecked.",
-    "limit": "One 45-second capture contains nine process samples and mixed workloads. Five gameplay intervals reported 11.3-12.8 FPS at 5,777-11,657 draws. Low-draw intervals are excluded from that range. There is no matched Main/control comparison; the exact gain and which change corrected the face remain unproved. No memory saving or long-term stability claim.",
-    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\result.json"
-  }
+    "name": "Original Main, chosen development base",
+    "status": "User-selected base for consistent play and separate graphics-feature work; no new FPS gain claimed.",
+    "desktop_launcher": "Play VIctory Main.cmd",
+    "branch": "main",
+    "runtime_commit": "9ff015f77dbe2be07443794e23a4cf6fbd9c3330",
+    "recovery_branch": "codex/backup-main-before-graphics-features-20261129",
+    "recovery_commit": "819fdf297df37992a2c5318be6c1bf2974772e4f",
+    "executable": "E:/GTA6-VIctory-Data/build/descriptor-batch/diag/victory.exe",
+    "executable_sha256": "9CCEED71D11C89064069658E3916B6DEEBCE40C94840D0B6B3EE70F40CCA8029",
+    "profile": "E:/GTA6-VIctory-Data/experiments/resolution-1440p/profile.json",
+    "source_worktree": "D:/GTA6-xbox",
+    "build_script": "E:/GTA6-VIctory-Data/launchers/Build-Local.ps1",
+    "launch_script": "E:/GTA6-VIctory-Data/launchers/Play-Local.ps1",
+    "observation": "Original build stays10+FPS consistently including city; foreign build loses consistency in city even beforeRT/FSR. Exact source/exe of those user observations not independently recaptured.",
+    "limit": "Preference/consistency report, not a new paired city benchmark. Confirmed retains broadest repeated test coverage; foreign candidates retained separately.",
+    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\main-fsr-quality-20261129\\review.json"
+  },
+  "graphics_feature_plan": "docs/graphics-feature-port-plan.md"
 }

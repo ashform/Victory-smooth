@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-29T15:09:56.512599+05:30",
+  "updated_ist": "2026-11-29T15:19:29.527407+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -24,7 +24,8 @@
     "balcony": "BALCONY-SNAPSHOT-FUSION-CHECK-20261129",
     "street": "STREET-METRALHAS-SECTIONS-20261129",
     "loading": "LOADING-METRALHAS-RT-FSR-20261129",
-    "gameplay-location-unspecified": "PLAY-METRALHAS-RT-MEMORY-GROWTH-20261129"
+    "gameplay-location-unspecified": "PLAY-METRALHAS-RT-MEMORY-GROWTH-20261129",
+    "offline-import": "MAIN-FSR-IMPORT-20261129"
   },
   "normal_baseline_by_scene": {
     "stationary-street": "STREET-CTRL-1440",
@@ -390,6 +391,16 @@
       "source": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\result.json",
       "report": "docs/metralhas-rt-fsr-trial.md",
       "later_memory_review": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\memory-growth-review.json"
+    },
+    {
+      "id": "main-fsr-import-20261129",
+      "build": "E:/GTA6-VIctory-Data/build/descriptor-batch/diag/victory.exe",
+      "executable_sha256": "9CCEED71D11C89064069658E3916B6DEEBCE40C94840D0B6B3EE70F40CCA8029",
+      "source_revision": "9ff015f77dbe2be07443794e23a4cf6fbd9c3330",
+      "settings": "ExistingMain FSRQuality1440p internal/4Koutput;RT/FGoff;Mainrawtwins/UIplane/2MiBsections/descriptorbatch retained.",
+      "kind": "offline_import_provider_readiness_not_gameplay",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\main-fsr-quality-20261129\\review.json",
+      "settings_source": "E:\\GTA6-VIctory-Data\\experiments\\main-fsr-quality-20261129\\profile.json"
     }
   ],
   "samples": [
@@ -987,6 +998,25 @@
       "source_sha256": "baadf3a926753d19b21ac80c4db27bd8bbeaafdd9f640e7fb23fe64b6b83cabd",
       "settings_source": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\runtime\\diagnostics\\20261129-145455\\launch.json",
       "limit": "Exact scenes/routes/camera and workload differ; no paired RT-off/FSR-off comparison. Logged slab_mb is allocated backing capacity in MiB, not actual DXGI-resident VRAM or total process RAM. Unavailable includes live and not-yet-reclaimed slices. resident_as is map length; it does not independently establish hardware residency or that an entry is obsolete. No live process sample was possible because the game had already closed; final private RAM/GPU residency cannot be reconstructed from these counters. Cumulative texture-upload MB is traffic, not resident memory. Growth/slowdown correlation does not isolate FPS cost. No runtime/preset/source fix applied and no game relaunched. Main and the working no-RT candidate remain preserved."
+    },
+    {
+      "id": "MAIN-FSR-IMPORT-20261129",
+      "run": "main-fsr-import-20261129",
+      "scene": "offline-import",
+      "quality": "provider_import_check_only",
+      "window": "Check exits without --execute; no gameplay window or timing capture.",
+      "metrics": {
+        "exit_code": 0,
+        "loaded_modules": 4,
+        "missing_imports": 0,
+        "selected_upscaler_provider": "4.1.2",
+        "verified_save_files": 28
+      },
+      "visual": "No gameplay visual check.",
+      "observation": "ExistingMain FSR path can load the verifiedSDK4.1.2 provider without importing foreign memory/RT code.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\main-fsr-quality-20261129\\review.json",
+      "source_sha256": "259b030417aab75429244b99f86d0a1000970a9388c8e33d8501525b73dd0ec5",
+      "limit": "Import/provider check only; no titleexecution/FSRdispatch/visual/FPS claim. ExistingQuality1440p internal/4Koutput does not lower scene pixels relative to native1440p Main. Original gameplay consistency is user report; exact CPU-frame gain unproved."
     }
   ],
   "decisions": [
@@ -1106,6 +1136,16 @@
         "BALCONY-HANDOFF-PHASES-20261129"
       ],
       "source": "E:\\GTA6-VIctory-Data\\experiments\\handoff-stages-20261129\\restoration.json"
+    },
+    {
+      "patch_id": "original-main-graphics-feature-base-20261129",
+      "verdict": "original Main selected by user. Preserve previous foreign street positives and later city/memory negatives; port features individually rather than replace core.",
+      "samples": [
+        "MAIN-FSR-IMPORT-20261129",
+        "STREET-METRALHAS-SECTIONS-20261129",
+        "PLAY-METRALHAS-RT-MEMORY-GROWTH-20261129"
+      ],
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\main-fsr-quality-20261129\\review.json"
     }
   ],
   "review_rule": "For each fork/PR: pin its revision, name a target ID and relevant sample IDs, state the exact mechanism and AMD/32 GiB adaptation, inspect the diff/dependencies, then choose the smallest useful check. A remote FPS/memory claim alone is not evidence for this PC.",
@@ -1344,6 +1384,25 @@
         "No runtime/preset/source fix applied and no game relaunched. Main and the working no-RT candidate remain preserved."
       ],
       "evidence": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\memory-growth-review.json"
+    },
+    {
+      "id": "MAIN-GRAPHICS-FEATURE-ISOLATION-20261129",
+      "kind": "user_selected_original_base_and_targeted_feature_review",
+      "target_ids": [
+        "graphics-views",
+        "memory-retention-streaming",
+        "rt-builder-missing"
+      ],
+      "source_revision": "9ff015f77dbe2be07443794e23a4cf6fbd9c3330",
+      "reference_revision": "1382e9166dda13d8706ee14a69f0632f539e33c4",
+      "source_sha256": "86f6209a69cbf513058b1fae909c88c561ca461b893fd5d8ea28167ecb8e9427",
+      "mechanism": "Reuse existingMainFSR; reviewFG as independent optional swapchain/HLE integration; gateRT on AS lifetime/budget correctness.",
+      "samples": [
+        "MAIN-FSR-IMPORT-20261129"
+      ],
+      "limits": "Import/provider check only; no titleexecution/FSRdispatch/visual/FPS claim. ExistingQuality1440p internal/4Koutput does not lower scene pixels relative to native1440p Main. Original gameplay consistency is user report; exact CPU-frame gain unproved.",
+      "report": "docs/graphics-feature-port-plan.md",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\main-fsr-quality-20261129\\review.json"
     }
   ],
   "device_capabilities": {

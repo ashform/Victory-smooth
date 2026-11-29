@@ -263,6 +263,9 @@ if (($state.PSObject.Properties.Name -contains 'best_current_candidate') -and
     (Test-Path -LiteralPath (Join-Path $launchers 'Play-Metralhas-Sections.ps1'))) {
     $commands += @{Name='Play VIctory Metralhas Test.cmd'; Script='Play-Metralhas-Sections.ps1'; Args=''; Pause=$false}
 }
+if (Test-Path -LiteralPath (Join-Path $launchers 'Play-Main-FSR.ps1')) {
+    $commands += @{Name='Play VIctory Main FSR Quality.cmd'; Script='Play-Main-FSR.ps1'; Args=''; Pause=$false}
+}
 foreach ($command in $commands) {
     $path = Join-Path $desktop $command.Name
     $script = Join-Path $launchers $command.Script

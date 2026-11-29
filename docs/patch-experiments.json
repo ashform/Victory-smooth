@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T15:09:56.512599+05:30",
+  "updated": "2026-11-29T15:19:29.527407+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -697,7 +697,8 @@
       "launch": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\runtime\\latest-launch.json",
       "executable_sha256": "E2601E1A481939E562E57D2DAF6C288AD833529965CAE601738AC18D50D91A2E",
       "result": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\result.json",
-      "recovery": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\good-street-recovery.json"
+      "recovery": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-sections-20261129\\good-street-recovery.json",
+      "later_user_report": "Original build stays10+FPS consistently including city; foreign build loses consistency in city even beforeRT/FSR. Exact source/exe of those user observations not independently recaptured. Earlier positive street and brief-drive evidence preserved."
     },
     {
       "id": "metralhas-native-rt-fsr-quality-20261129",
@@ -836,6 +837,44 @@
           }
         ]
       }
+    },
+    {
+      "id": "main-fsr-feature-readiness-20261129",
+      "origin": "user_selected_original_Main_feature_isolation",
+      "upstream": null,
+      "upstream_revision": null,
+      "upstream_path": "E:/metralhas-red/rt-dxr",
+      "upstream_source_tree_sha256": "86f6209a69cbf513058b1fae909c88c561ca461b893fd5d8ea28167ecb8e9427",
+      "upstream_revision_limitation": "Supplied snapshot lacks authentic Git history; local checkpoint and component hashes pin reviewed bytes.",
+      "reference_revision": "1382e9166dda13d8706ee14a69f0632f539e33c4",
+      "our_branch": "main",
+      "our_revision": "9ff015f77dbe2be07443794e23a4cf6fbd9c3330",
+      "status": "experimental_existing_runtime_preset_import_checked",
+      "what_worked": "Already inMain; identical fsr_4k helper. HLE reference differs only by26FG hook lines. No new runtime code copied.",
+      "what_did_not_work_or_remains": "Import/provider check only; no titleexecution/FSRdispatch/visual/FPS claim. ExistingQuality1440p internal/4Koutput does not lower scene pixels relative to native1440p Main. Original gameplay consistency is user report; exact CPU-frame gain unproved.",
+      "pc_adaptation": "Retain7600 Main CPU/memory settings,2MiBsections,rawtwins/UIplane/descriptorbatch. Existing signedFSR4.1.2 providers onE; reuse warmed Main cache.28latest save files isolated/verified. RT/FGoff.",
+      "next_improvement": "Separate native1440p FSR profile; then independent FG port with defaultoff and original presentation fallback. RT needs lifetime-aware AS management first.",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\main-fsr-quality-20261129\\review.json",
+      "report": "docs/graphics-feature-port-plan.md"
+    },
+    {
+      "id": "metralhas-fg-isolation-review-20261129",
+      "origin": "user_selected_original_Main_feature_isolation",
+      "upstream": null,
+      "upstream_revision": null,
+      "upstream_path": "E:/metralhas-red/rt-dxr",
+      "upstream_source_tree_sha256": "86f6209a69cbf513058b1fae909c88c561ca461b893fd5d8ea28167ecb8e9427",
+      "upstream_revision_limitation": "Supplied snapshot lacks authentic Git history; local checkpoint and component hashes pin reviewed bytes.",
+      "reference_revision": "1382e9166dda13d8706ee14a69f0632f539e33c4",
+      "our_branch": "main",
+      "our_revision": "9ff015f77dbe2be07443794e23a4cf6fbd9c3330",
+      "status": "reference-only",
+      "what_worked": "Reference-only.778-line module plus host swapchain/presentation/UI and HLEhooks; no directDXR dependency. Full callback/synchronization/lifetime audit and implementation pending.",
+      "what_did_not_work_or_remains": "FG not ported/enabled/tested; requires scoped lifetime/state/synchronization review. Displayed/generated frames must not be reported as real titleFPS.",
+      "pc_adaptation": "Retain7600 Main CPU/memory settings,2MiBsections,rawtwins/UIplane/descriptorbatch. Existing signedFSR4.1.2 providers onE; reuse warmed Main cache.28latest save files isolated/verified. RT/FGoff.",
+      "next_improvement": "Separate native1440p FSR profile; then independent FG port with defaultoff and original presentation fallback. RT needs lifetime-aware AS management first.",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\main-fsr-quality-20261129\\review.json",
+      "report": "docs/graphics-feature-port-plan.md"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"
