@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T18:28:25.0401983+05:30",
+  "updated": "2026-11-29T19:03:56.047447+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -1017,6 +1017,28 @@
       "result": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\comparison-result.json",
       "restoration": "E:/GTA6-VIctory-Data/experiments/snapshot-fusion-quality-20261129/quality-restoration.json",
       "final_visual_report": "User: no new graphicalproblems. PreviousQuality relaunched after normalexit, latest28savefiles verified/backedup/copied."
+    },
+    {
+      "id": "bounded-copy-census-20261129",
+      "origin": "original_local_read_only_census",
+      "upstream": null,
+      "upstream_revision": null,
+      "our_branch": "codex/diagnostic-copy-census-20261129",
+      "our_base_revision": "c793e15fcac49e71cf6931051e470888f248642d",
+      "our_revision": "b3dd75a35da06f28301ad1493dc905c26c96f343",
+      "status": "census_complete_temporal_repeat_candidates_safe_elision_unproved",
+      "mechanism": "Scope only ordinary Shadow::copy with explicitwritebackmapping provenance. Observe successfulguardedcopies: boundedVA-overlap unions and1/16selected4KiBcontenthashes,owner/submission/remap classes. No copies skipped orGPUcoherence changes.",
+      "what_worked": "Sevenfocusednativechecks/applicationClippy/non-diagnosticcompile/build/import pass. Confirmed30sbalcony,4censusintervals after10sexclusion:63.151MiB/frame tracked;47.289MiB geometrycovered;3.496MiB sampled.1.213MiB sampled matched earlierhashes(34.689%ofsample),mostly sameowneracrosssubmissions(1.060MiB). Usercorrectgraphics/no newproblems;0loggedrenderer/shader errors. No copies skipped.",
+      "what_did_not_work_or_remains": "One30sconfirmedbalcony; primaryanalysis10-30s,4intervalmeans, no frameweighting. Initial60scapture had late scenemarker48.088s and is supplementary, not primary. Scope onlynormalWBShadowrefresh copies, not allcopy-prep/snapshots/readback. Geometrycap11.744MiB/frame,fallback1.646,remaprejected2.473; sampled5.537%oftracked. Firstreference1.717MiB/49.1%ofsample is unknown, not evidence of changed/nonredundantdata. VAoverlap and hashes do not provephysicalidentity/currentdestination or safeelision. No extrapolation, FPSgain or memorysaving. Observer~2.96ms/frame sumsworkers/omits someearly-exit/scopeoverhead; intrusive, not criticalpathcopycost.",
+      "pc_adaptation": "7600/7800XT16/32: reuseworkers,64MiB per1s hashadmissionbucket,8192hashes/4096geometrynodes/256owners/8192scanblocks-per-copy. Numericmetadata only; no retainedpayloads/COMrefs. Qualityfullscreen1440p/4KHUD,RT/FGoff. Etools/evidence,Dwarmedcache/builds/TEMP/savebackups.",
+      "next_improvement": "Before copyelision, verifycurrentdestinationcontents/invalidation for a narrow bufferfamily. Sameowneracross-submissionrepeat is the mainlead; do not treat35%ofsample as35%ofglobaltraffic or safelysavable.",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129",
+      "report": "docs/copy-census.md",
+      "preservation": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\preservation.json",
+      "executable": "D:\\GTA6-VIctory-Builds\\copy-census-quality-b3dd75a35da0-20261129-185113\\victory.exe",
+      "executable_sha256": "38FF867B118D714B51A616D823A17D1BC9D20D514D83BF34CF9FA3121EC700A3",
+      "result": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\result.json",
+      "restoration": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\quality-restoration.json"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"

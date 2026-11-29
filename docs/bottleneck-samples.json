@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-29T18:26:40.772782+05:30",
+  "updated_ist": "2026-11-29T19:03:56.047447+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -55,7 +55,8 @@
         "STREET-METRALHAS-SECTIONS-20261129",
         "STREET-QUALITY-FULLSCREEN-20261129",
         "BALCONY-SNAPSHOT-FUSION-QUALITY-OFF-20261129",
-        "BALCONY-SNAPSHOT-FUSION-QUALITY-ENABLED-20261129"
+        "BALCONY-SNAPSHOT-FUSION-QUALITY-ENABLED-20261129",
+        "BALCONY-COPY-CENSUS-20261129"
       ],
       "fork_match": "Submission preparation, refresh planning, command recording, descriptor copies/locks. Avoid more tiny lookup changes without a larger measured mechanism.",
       "local_architecture_proposals": [
@@ -67,7 +68,9 @@
       "latest_local_experiment": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\comparison-result.json",
       "latest_quality_fullscreen_sample": "STREET-QUALITY-FULLSCREEN-20261129",
       "latest_normal_speed_fusion_result": "No materialgain onQualitybalcony; scheduling-only prototypeparked.",
-      "latest_quality_balcony_control": "BALCONY-SNAPSHOT-FUSION-QUALITY-OFF-20261129"
+      "latest_quality_balcony_control": "BALCONY-SNAPSHOT-FUSION-QUALITY-OFF-20261129",
+      "latest_copy_census": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\result.json",
+      "copy_census_finding": "63.151MiB/frame tracked;1.213/3.496MiB sampledrepeat(~34.7%),mostlytemporal;safeelisionunproved. Geometrysame-submitoverlap~0.17MiBof47.29covered,withcaps."
     },
     {
       "id": "readback-snapshot",
@@ -83,7 +86,8 @@
         "STREET-METRALHAS-SECTIONS-20261129",
         "STREET-QUALITY-FULLSCREEN-20261129",
         "BALCONY-SNAPSHOT-FUSION-QUALITY-OFF-20261129",
-        "BALCONY-SNAPSHOT-FUSION-QUALITY-ENABLED-20261129"
+        "BALCONY-SNAPSHOT-FUSION-QUALITY-ENABLED-20261129",
+        "BALCONY-COPY-CENSUS-20261129"
       ],
       "fork_match": "host landing, Shadow merges/snapshots, lazy CPU materialization, copy queues. Cover every alias/internal reader/fault/remap and queue lifetime; preserve eager fallback.",
       "local_architecture_proposals": [
@@ -95,7 +99,9 @@
       "latest_local_experiment": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\comparison-result.json",
       "latest_quality_fullscreen_sample": "STREET-QUALITY-FULLSCREEN-20261129",
       "latest_normal_speed_fusion_result": "No materialgain onQualitybalcony; scheduling-only prototypeparked.",
-      "latest_quality_balcony_control": "BALCONY-SNAPSHOT-FUSION-QUALITY-OFF-20261129"
+      "latest_quality_balcony_control": "BALCONY-SNAPSHOT-FUSION-QUALITY-OFF-20261129",
+      "latest_copy_census": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\result.json",
+      "copy_census_finding": "63.151MiB/frame tracked;1.213/3.496MiB sampledrepeat(~34.7%),mostlytemporal;safeelisionunproved. Geometrysame-submitoverlap~0.17MiBof47.29covered,withcaps."
     },
     {
       "id": "memory-retention-streaming",
@@ -518,6 +524,19 @@
       "launch": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\runtime-enabled\\diagnostics\\20261129-182258\\launch.json",
       "build": "D:\\GTA6-VIctory-Builds\\snapshot-fusion-quality-d5aa61f298df-20261129-181500\\victory.exe",
       "executable_sha256": "BA92B6888D5FB5D509A0764780613606C9887F6B15F1B06B173EB0CF8A3C0B65"
+    },
+    {
+      "id": "copy-census-quality-20261129",
+      "branch": "codex/diagnostic-copy-census-20261129",
+      "runtime_commit": "b3dd75a35da06f28301ad1493dc905c26c96f343",
+      "console": "series-x",
+      "output": "Quality1706x960tofullscreen2560x1440/4KHUD",
+      "dred": "light",
+      "gpu_timing": "off",
+      "context": "Intrusiveboundedcopycensus; allrendering/copies unchanged,RT/FGoff. No FPScomparison.",
+      "launch": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\runtime\\diagnostics\\20261129-185733\\launch.json",
+      "build": "D:\\GTA6-VIctory-Builds\\copy-census-quality-b3dd75a35da0-20261129-185113\\victory.exe",
+      "executable_sha256": "38FF867B118D714B51A616D823A17D1BC9D20D514D83BF34CF9FA3121EC700A3"
     }
   ],
   "samples": [
@@ -1693,6 +1712,178 @@
       "limit": "No FPS/phase inference from interruptedwindow.",
       "source": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\runtime-enabled\\diagnostics\\20261129-182140\\invalid-for-comparison.json",
       "capture": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\runtime-enabled\\diagnostics\\20261129-182140"
+    },
+    {
+      "id": "BALCONY-COPY-CENSUS-20261129",
+      "run": "copy-census-quality-20261129",
+      "scene": "balcony",
+      "quality": "intrusive_read_only_census_not_FPS_baseline",
+      "window": "18:57:33to18:58:03IST;30.064s;10-30s4intervals primary.",
+      "metrics": {
+        "budget_capped_mib_per_frame": {
+          "count": 4,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "changed_mib_per_frame": {
+          "count": 4,
+          "mean": 0.566608,
+          "min": 0.5121459303231075,
+          "max": 0.6341647444100216
+        },
+        "copies_per_frame": {
+          "count": 4,
+          "mean": 1358.944185,
+          "min": 1339.949152542373,
+          "max": 1367.4137931034484
+        },
+        "cross_owner_cross_submit_equal_mib_per_frame": {
+          "count": 4,
+          "mean": 0.127924,
+          "min": 0.11584051724137931,
+          "max": 0.14251077586206898
+        },
+        "cross_owner_same_submit_equal_mib_per_frame": {
+          "count": 4,
+          "mean": 0.024514,
+          "min": 0.015288254310344827,
+          "max": 0.035421080508474576
+        },
+        "cross_owner_va_overlap_mib_per_frame": {
+          "count": 4,
+          "mean": 0.162817,
+          "min": 0.11810809168322332,
+          "max": 0.21352307549838362
+        },
+        "fallback_mib_per_frame": {
+          "count": 4,
+          "mean": 1.645671,
+          "min": 1.4083996788930084,
+          "max": 1.7925399911814723
+        },
+        "filter_skipped_mib_per_frame": {
+          "count": 4,
+          "mean": 55.536178,
+          "min": 55.02984250825027,
+          "max": 55.858772080520104
+        },
+        "first_mib_per_frame": {
+          "count": 4,
+          "mean": 1.716937,
+          "min": 1.4929613573797818,
+          "max": 1.8615712132947198
+        },
+        "geometry_capped_mib_per_frame": {
+          "count": 4,
+          "mean": 11.743828,
+          "min": 11.066726421487742,
+          "max": 12.91790506395243
+        },
+        "geometry_mib_per_frame": {
+          "count": 4,
+          "mean": 47.289052,
+          "min": 46.23974686962063,
+          "max": 47.80975486492289
+        },
+        "geometry_nodes": {
+          "count": 4,
+          "mean": 92.5,
+          "min": 10.0,
+          "max": 318.0
+        },
+        "hash_capped_mib_per_frame": {
+          "count": 4,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "hash_entries": {
+          "count": 4,
+          "mean": 783.5,
+          "min": 117.0,
+          "max": 1112.0
+        },
+        "invalid_mib_per_frame": {
+          "count": 4,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "observer_ms_per_frame": {
+          "count": 4,
+          "mean": 2.960033,
+          "min": 2.737706896551724,
+          "max": 3.191189655172414
+        },
+        "remap_rejected_mib_per_frame": {
+          "count": 4,
+          "mean": 2.472941,
+          "min": 1.8842662229376324,
+          "max": 2.89146666691221
+        },
+        "same_owner_cross_submit_equal_mib_per_frame": {
+          "count": 4,
+          "mean": 1.060267,
+          "min": 0.9724165817786907,
+          "max": 1.183044302052465
+        },
+        "same_owner_same_submit_equal_mib_per_frame": {
+          "count": 4,
+          "mean": 0.000167,
+          "min": 0.0,
+          "max": 0.00039724576271186443
+        },
+        "same_owner_va_overlap_mib_per_frame": {
+          "count": 4,
+          "mean": 0.006938,
+          "min": 0.005452649346713362,
+          "max": 0.008738501597259004
+        },
+        "sampled_blocks_per_frame": {
+          "count": 4,
+          "mean": 909.135885,
+          "min": 903.2931034482758,
+          "max": 915.3793103448276
+        },
+        "sampled_mib_per_frame": {
+          "count": 4,
+          "mean": 3.496417,
+          "min": 3.4728185719457167,
+          "max": 3.5207113068679283
+        },
+        "scan_capped_mib_per_frame": {
+          "count": 4,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "tracked_mib_per_frame": {
+          "count": 4,
+          "mean": 63.151207,
+          "min": 62.44985438201387,
+          "max": 63.97273852907378
+        }
+      },
+      "visual": "User confirmed balcony/still/correctgraphics and later no newgraphicalproblems.",
+      "observation": "Sevenfocusednativechecks/applicationClippy/non-diagnosticcompile/build/import pass. Confirmed30sbalcony,4censusintervals after10sexclusion:63.151MiB/frame tracked;47.289MiB geometrycovered;3.496MiB sampled.1.213MiB sampled matched earlierhashes(34.689%ofsample),mostly sameowneracrosssubmissions(1.060MiB). Usercorrectgraphics/no newproblems;0loggedrenderer/shader errors. No copies skipped.",
+      "limit": "One30sconfirmedbalcony; primaryanalysis10-30s,4intervalmeans, no frameweighting. Initial60scapture had late scenemarker48.088s and is supplementary, not primary. Scope onlynormalWBShadowrefresh copies, not allcopy-prep/snapshots/readback. Geometrycap11.744MiB/frame,fallback1.646,remaprejected2.473; sampled5.537%oftracked. Firstreference1.717MiB/49.1%ofsample is unknown, not evidence of changed/nonredundantdata. VAoverlap and hashes do not provephysicalidentity/currentdestination or safeelision. No extrapolation, FPSgain or memorysaving. Observer~2.96ms/frame sumsworkers/omits someearly-exit/scopeoverhead; intrusive, not criticalpathcopycost.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\result.json",
+      "source_sha256": "07ce5e9fb3f483b5329ad260c2f673a31ab2a3e72d7a61d2d1e249ca217877c4",
+      "capture": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\runtime\\diagnostics\\20261129-185733"
+    },
+    {
+      "id": "COPY-CENSUS-INITIAL-SCENE-LIMITED-20261129",
+      "run": "copy-census-quality-20261129",
+      "scene": "initial_scene_unconfirmed_then_balcony",
+      "quality": "supplementary_late_scene_label_excluded_from_primary",
+      "window": "18:55:48to18:56:48IST;60.051s,sceneconfirmation recorded48.088s.",
+      "metrics": {},
+      "visual": "User laterconfirmedbalcony/still/correctgraphics. Exactearlierconfirmationtimeunknown.",
+      "observation": "Preservedrawsource; fresh30sconfirmedcaptureusedforprimaryresult.",
+      "limit": "Not a matchedFPS or fullyconfirmedstationarywindow.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\runtime\\diagnostics\\20261129-185548\\markers.jsonl",
+      "capture": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\runtime\\diagnostics\\20261129-185548"
     }
   ],
   "decisions": [
@@ -1839,6 +2030,10 @@
     {
       "patch_id": "local-snapshot-fusion-quality-speed-20261129",
       "verdict": "Park/unmerged/defaultoff.89.43MiB/frame fusion active but11.45vs11.47FPS/87.4vs87.3ms establishes no useful gain; cost shifted between refresh/snapshot phases. Interruptedcaptureexcluded. RestorepreservedQuality; do not repeat unchangedhypothesis."
+    },
+    {
+      "patch_id": "bounded-copy-census-20261129",
+      "verdict": "Keepdiagnosticseparate/offforplay. Temporalrepeatcandidatefound; no35%global-savingclaim or safe-skippedbytes. Provecurrentdestination/invalidation before optimization; preservecaps/unknownfallthrough. NormalQualityrestored."
     }
   ],
   "review_rule": "For each fork/PR: pin its revision, name a target ID and relevant sample IDs, state the exact mechanism and AMD/32 GiB adaptation, inspect the diff/dependencies, then choose the smallest useful check. A remote FPS/memory claim alone is not evidence for this PC.",
@@ -2171,6 +2366,20 @@
       "limits": "Earlier synthetic1.686ms original vs1.704ms fused had no gain; check-modebalcony95MiB/frame/zero mismatch is not normalFPS. CurrentQuality normal-speed0/1 and visuals pending.",
       "evidence": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129",
       "report": "docs/snapshot-fusion-experiment.md"
+    },
+    {
+      "id": "BOUNDED-COPY-CENSUS-DESIGN-20261129",
+      "kind": "local_diagnostic_not_optimization",
+      "target_ids": [
+        "cpu-prepare-record",
+        "readback-snapshot"
+      ],
+      "branch": "codex/diagnostic-copy-census-20261129",
+      "source_revision": "b3dd75a35da06f28301ad1493dc905c26c96f343",
+      "finding": "Scope only ordinary Shadow::copy with explicitwritebackmapping provenance. Observe successfulguardedcopies: boundedVA-overlap unions and1/16selected4KiBcontenthashes,owner/submission/remap classes. No copies skipped orGPUcoherence changes. Sevenfocused tests and applicationClippy pass.28latest saves/profile/executable preserved/hashverified. Boundedmetadata/budget, no resourceleases/GPUallocations.",
+      "limits": "Initial compile countertype/Dropconstructor errors fixed beforetests. No gameplaytraffic measuredyet. SameVA/equalhashes do not provephysicalidentity/currentGPUdestination/safeavoidability. Partial/mappedVRAM/inplace/specialwordpaths/snapshot/texture/readback excluded. No FPS/memorygain.",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129",
+      "report": "docs/copy-census.md"
     }
   ],
   "device_capabilities": {

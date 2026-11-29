@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T18:28:25.0401983+05:30",
+  "updated": "2026-11-29T19:03:56.047447+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -208,27 +208,31 @@
       "commit": "d5aa61f298dfa6711e77f2b1c96cbe42c5ec62fa",
       "status": "experimental_unmerged_normal_speed_no_material_gain",
       "report": "docs/snapshot-fusion-experiment.md"
+    },
+    {
+      "branch": "codex/diagnostic-copy-census-20261129",
+      "commit": "b3dd75a35da06f28301ad1493dc905c26c96f343",
+      "status": "census_complete_temporal_repeat_candidates_safe_elision_unproved",
+      "report": "docs/copy-census.md"
     }
   ],
   "evidence": "E:/GTA6-VIctory-Data/experiments",
   "reviews": "E:/GTA6-VIctory-Data/reviews/fork-survey-20261128",
   "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261129-165502-851-LatestBuild\\data",
   "recent_experiment": {
-    "name": "Snapshot fusion normal-speed test on fullscreenQuality",
-    "status": "Complete: no usefulgain; fusionunmerged/off. PreservedfullscreenQuality restored withlatestverifiedsaves.",
-    "settings": "Same-build fusion0/1; Quality1706x960tofullscreen1440p/4KHUD;RT/FGoff. No checkmode or on/offcycling.",
-    "comparison_limit": "One ordered off/on balcony pair,10reportedfive-second intervals per variant after10s exclusion; arithmetic interval means, not frame-weighted. User reported sameview/correctgraphics, then interrupted first enabledcapture by jumping; it is explicitly excluded and a fresh60s retry used. Camera/visibility not independently verified; drawmean+0.83%, NPC/time/weather/streaming can vary. No sustainedroute/lifetime or allocation-saving claim. Timings nest/overlap and must not be added as savings. Bytechecking off; earlierzero-mismatch gate reused by exactGPUtree identity, not remeasured.",
-    "source_revision": "d5aa61f298dfa6711e77f2b1c96cbe42c5ec62fa",
-    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129",
-    "report": "docs/snapshot-fusion-experiment.md",
-    "result": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\comparison-result.json",
-    "rollback": "PreservedQualityc793e15f EXE9060373B...; usualPlay VIctory Main FSR1440p launcher unchanged.",
-    "next_step": "Park scheduling-only fusion. Next design must avoid actualwork/bytes on an evidencedcriticalpath, not repeat this same schedulingtest.",
-    "build_script": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\build.ps1",
-    "launch_script": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\launch-mode.ps1",
-    "off_result": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\result-off.json",
-    "enabled_result": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\result-enabled.json",
-    "restoration": "E:/GTA6-VIctory-Data/experiments/snapshot-fusion-quality-20261129/quality-restoration.json"
+    "name": "Bounded buffer-copy census",
+    "status": "census_complete_temporal_repeat_candidates_safe_elision_unproved",
+    "settings": "Qualityfullscreen1440p/4KHUD,RT/FGoff,COPY_CENSUS1. No copyelision or otheroptimization.",
+    "comparison_limit": "One30sconfirmedbalcony; primaryanalysis10-30s,4intervalmeans, no frameweighting. Initial60scapture had late scenemarker48.088s and is supplementary, not primary. Scope onlynormalWBShadowrefresh copies, not allcopy-prep/snapshots/readback. Geometrycap11.744MiB/frame,fallback1.646,remaprejected2.473; sampled5.537%oftracked. Firstreference1.717MiB/49.1%ofsample is unknown, not evidence of changed/nonredundantdata. VAoverlap and hashes do not provephysicalidentity/currentdestination or safeelision. No extrapolation, FPSgain or memorysaving. Observer~2.96ms/frame sumsworkers/omits someearly-exit/scopeoverhead; intrusive, not criticalpathcopycost.",
+    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129",
+    "report": "docs/copy-census.md",
+    "source_revision": "b3dd75a35da06f28301ad1493dc905c26c96f343",
+    "result": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\result.json",
+    "next_step": "Before copyelision, verifycurrentdestinationcontents/invalidation for a narrow bufferfamily. Sameowneracross-submissionrepeat is the mainlead; do not treat35%ofsample as35%ofglobaltraffic or safelysavable.",
+    "rollback": "UsualPlay VIctory Main FSR1440p; preservedc793e15f/9060373B... and latest28savefiles.",
+    "build_script": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\build.ps1",
+    "launch_script": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\launch.ps1",
+    "restoration": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\quality-restoration.json"
   },
   "bottleneck_record": {
     "source": "docs/bottleneck-samples.json",
@@ -285,7 +289,7 @@
     "evidence": "E:\\GTA6-VIctory-Data\\reviews\\architecture-20261129\\review.json",
     "source_revision": "b48edae86bfd12dade087c7b0a0d63019aea727f",
     "updated_ist": "2026-11-29T11:20:55.19399+05:30",
-    "status": "snapshot_fusion_normal_speed_no_material_gain_unmerged",
+    "status": "copy_census_temporal_candidate_destination_proof_pending",
     "rt_status": "RT trial closed normally15:05:33IST. LaterAS growth640to2624MiB/10.6min confirmed; laterFPS4.7-5.8 with no pipeline compilation. No source/preset fix or relaunch performed.",
     "first_candidate": "A2",
     "proposal_ids": [
@@ -294,33 +298,33 @@
       "A3",
       "A4"
     ],
-    "next_step": "Park scheduling-only fusion. Next design must avoid actualwork/bytes on an evidencedcriticalpath, not repeat this same schedulingtest.",
+    "next_step": "Before copyelision, verifycurrentdestinationcontents/invalidation for a narrow bufferfamily. Sameowneracross-submissionrepeat is the mainlead; do not treat35%ofsample as35%ofglobaltraffic or safelysavable.",
     "experimental_branch": "codex/perf-snapshot-fusion-20261129",
     "preservation": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\preservation.json",
     "last_result": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-20261129\\result.json",
-    "normal_speed_result": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\comparison-result.json"
+    "normal_speed_result": "E:\\GTA6-VIctory-Data\\experiments\\snapshot-fusion-quality-20261129\\comparison-result.json",
+    "copy_census_result": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\result.json"
   },
   "active_diagnostic_session": {
-    "preset": "SnapshotFusionQuality-enabled",
-    "pid": 26440,
+    "preset": "CopyCensusQuality",
+    "pid": 26028,
     "running": false,
-    "source_revision": "d5aa61f298dfa6711e77f2b1c96cbe42c5ec62fa",
-    "executable": "D:\\GTA6-VIctory-Builds\\snapshot-fusion-quality-d5aa61f298df-20261129-181500\\victory.exe",
-    "executable_sha256": "BA92B6888D5FB5D509A0764780613606C9887F6B15F1B06B173EB0CF8A3C0B65",
-    "launch_manifest": "E:/GTA6-VIctory-Data/experiments/snapshot-fusion-quality-20261129/runtime-enabled/latest-launch.json",
-    "capture": "E:/GTA6-VIctory-Data/experiments/snapshot-fusion-quality-20261129/runtime-enabled/diagnostics/20261129-182258",
-    "recording_status": "Complete; interruptedcaptureexcluded, normal60sretryused. No usefulFPSgain or newgraphicalproblems. Gameclosednormally; recorderfinished."
+    "source_revision": "b3dd75a35da06f28301ad1493dc905c26c96f343",
+    "executable": "D:\\GTA6-VIctory-Builds\\copy-census-quality-b3dd75a35da0-20261129-185113\\victory.exe",
+    "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\runtime\\latest-launch.json",
+    "capture": "E:\\GTA6-VIctory-Data\\experiments\\copy-census-20261129\\runtime\\diagnostics\\20261129-185733",
+    "recording_status": "Censuscomplete,diagnosticclosednormally. Primary30sconfirmedbalcony; initialscenelimitedcapturepreserved. No recorder running."
   },
   "current_play_session": {
     "preset": "Quality1440pFullscreen",
-    "pid": 3000,
+    "pid": 8824,
     "running": true,
+    "source_revision": "c793e15fcac49e71cf6931051e470888f248642d",
     "executable": "D:\\GTA6-VIctory-Builds\\quality-1440p-fullscreen-c793e15fcac4-20261129-165412\\victory.exe",
     "executable_sha256": "9060373B3E6C247744D566B511749D70EAEE3F5B79380C7EECBE863676A6BAE0",
-    "source_revision": "c793e15fcac49e71cf6931051e470888f248642d",
-    "launch_manifest": "E:/GTA6-VIctory-Data/experiments/quality-1440p-fullscreen-20261129/runtime/latest-launch.json",
+    "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\runtime\\latest-launch.json",
     "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\data",
-    "recording_status": "Restored preservedQuality after no-gain snapshotfusioncomparison;28latest enabledsavefiles backedup/copied/hashverified. Fusion/FGoff; no comparisoncycling."
+    "recording_status": "NormalQualityrestored;28latestcensussavefiles verified/backedup/copied. Census/FGoff; no capture/cycling."
   },
   "best_current_candidate": {
     "name": "Original Main, chosen development base",
