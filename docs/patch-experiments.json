@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T17:41:30.348593+05:30",
+  "updated": "2026-11-29T18:06:57.4287492+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -965,14 +965,18 @@
       "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129",
       "report": "docs/quality-frame-generation.md",
       "preservation": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129\\preservation.json",
-      "what_did_not_work_or_remains": "Sky observed localPlayer(A)/AccountPicker(Y) screen, not gameplay. Two synthesizedEnter attempts did not advance it. Latest30SDK intervals are menu30rendered/30reportedpresents,0generation callbacks,0inputcopies; not a gameplayFPS result. ActualtitleFGprepare/generation, motion/HUD visuals, realFPS cost, physical refreshes, totalFGmemory/lifetime remain unverified. Worldcamera vectors remain unknown/zero; analytical interpolation quality needs assessment.",
-      "next_improvement": "One familiar scene including camera movement/HUD, separate real rendered and SDK present/callback counters, observe allocation plateau and artifacts. Keep normalQuality fallback; no long repeatedA/B until a useful hypothesis.",
-      "status": "experimental_waiting_for_player_gameplay_unverified",
-      "what_worked": "TwoFG tests/nativeRX7800XT analytical3.1.6 context create/destroy pass; GPU combined/scene/UI alpha readbacks, Clippy, build/import pass. SDKswapchain created and adapter offers3.1.6. All28latest saves isolated/hashverified; fallback preserved.",
+      "what_did_not_work_or_remains": "User: New artifacts or motion feels worse. Later: a few artifacts, counter18-20FPS, does not feel good; prefers normal12FPS. 60.048s free driving, exact route/camera/time/weather unpaired. User driving label recorded47.839s into capture; whole-window scene not independently verified. User visual/pacing regression, not a matched measured realFPS loss. SDK presents/requested outputs are not physical panel refreshes or responsiveness. Input copies126MiB stable for this minute, not proof of bounded totalFG/process memory or long-term lifetime. Logged0errors does not contradict visible artifacts. Zero/unknown worldcamera vectors and skippedFG eligibility are unresolved hypotheses, not confirmed artifact causes.",
+      "next_improvement": "Return to nonFGfullscreenQuality. Before another FGtrial, investigate missing/late frame inputs and camera/motion correctness; no repeat of unchanged preset. Resume base renderer frame-time work for realFPS.",
+      "status": "experimental_rejected_for_normal_play_visual_motion_regression",
+      "what_worked": "Native analytical3.1.6 FG context/PrepareV2/generation active on7800XT. Driving mean10.326renderedFPS,19.654SDKpresents/s;557successful callbacks/outputs for557of616hostpresents(90.422%). Input copies126MiB across window; no loggedrenderer/shader errors. This proves activity, not a realFPS gain or acceptable visuals.",
       "executable": "D:\\GTA6-VIctory-Builds\\quality-fg-1440p-af22bf8551ec-20261129-173643\\victory.exe",
       "executable_sha256": "99EB263A2ECE78F33AA688E64C58310685981614F6110C4F07F826E3899BE0F0",
       "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129\\runtime\\latest-launch.json",
-      "result": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129\\result.json"
+      "result": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129\\driving-result-20261129-180125.json",
+      "integration_validation_failures": "Fixed global providerquerypointer(code6), unsupportedpostdestroy-nullassertion and copiedlauncherFGoffguard beforegameplay. Nativechecks/buildthenpass. Original testlogs and report retained.",
+      "latest_gameplay_sample": "DRIVING-QUALITY-FG-20261129",
+      "restoration": "E:/GTA6-VIctory-Data/experiments/quality-fg-1440p-20261129/quality-restoration.json",
+      "restoration_note": "FG closednormally18:03:58IST; previousfullscreenQualityc793e15f/9060373B... relaunched18:06:09.28latestFGsavefiles backedup/copied/hashverified; originaltestfiles remain."
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"

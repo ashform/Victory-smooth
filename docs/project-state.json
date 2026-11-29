@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T17:41:30.348593+05:30",
+  "updated": "2026-11-29T18:06:57.4287492+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -200,7 +200,7 @@
     {
       "branch": "codex/fg-quality-fullscreen-20261129",
       "commit": "af22bf8551ec6d17dc1154d538b00d7e0b8e4b10",
-      "status": "experimental_waiting_for_player_gameplay_unverified",
+      "status": "experimental_rejected_for_normal_play_visual_motion_regression",
       "report": "docs/quality-frame-generation.md"
     }
   ],
@@ -209,19 +209,21 @@
   "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261129-165502-851-LatestBuild\\data",
   "recent_experiment": {
     "name": "Quality fullscreen1440p + analytical frame generation",
-    "status": "experimental_waiting_for_player_gameplay_unverified",
+    "status": "FGactive but rejectedfornormalplay; restored fullscreenQualityFGoff withlatestverifiedsaves.",
     "settings": "SeriesX; FSRQuality1706x960tofullscreen2560x1440,4KHUD; FGon, RToff; originalMainmemory/CPU.",
-    "comparison_limit": "Sky observed localPlayer(A)/AccountPicker(Y) screen, not gameplay. Two synthesizedEnter attempts did not advance it. Latest30SDK intervals are menu30rendered/30reportedpresents,0generation callbacks,0inputcopies; not a gameplayFPS result. ActualtitleFGprepare/generation, motion/HUD visuals, realFPS cost, physical refreshes, totalFGmemory/lifetime remain unverified. Worldcamera vectors remain unknown/zero; analytical interpolation quality needs assessment.",
+    "comparison_limit": "60.048s free driving, exact route/camera/time/weather unpaired. User driving label recorded47.839s into capture; whole-window scene not independently verified. User visual/pacing regression, not a matched measured realFPS loss. SDK presents/requested outputs are not physical panel refreshes or responsiveness. Input copies126MiB stable for this minute, not proof of bounded totalFG/process memory or long-term lifetime. Logged0errors does not contradict visible artifacts. Zero/unknown worldcamera vectors and skippedFG eligibility are unresolved hypotheses, not confirmed artifact causes.",
     "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129",
     "report": "docs/quality-frame-generation.md",
     "source_revision": "af22bf8551ec6d17dc1154d538b00d7e0b8e4b10",
     "launch_script": "E:/GTA6-VIctory-Data/launchers/Play-Main-FSR-1440p-FG.ps1",
     "desktop_launcher": "Play VIctory Quality 1440p FG.cmd",
     "rollback": "Play VIctory Main FSR 1440p.cmd; preserved fullscreenQuality sourcec793e15f/EXE9060373B..., FGoff.",
-    "next_step": "One familiar scene including camera movement/HUD, separate real rendered and SDK present/callback counters, observe allocation plateau and artifacts. Keep normalQuality fallback; no long repeatedA/B until a useful hypothesis.",
+    "next_step": "Return to nonFGfullscreenQuality. Before another FGtrial, investigate missing/late frame inputs and camera/motion correctness; no repeat of unchanged preset. Resume base renderer frame-time work for realFPS.",
     "executable": "D:\\GTA6-VIctory-Builds\\quality-fg-1440p-af22bf8551ec-20261129-173643\\victory.exe",
     "executable_sha256": "99EB263A2ECE78F33AA688E64C58310685981614F6110C4F07F826E3899BE0F0",
-    "result": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129\\result.json"
+    "result": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129\\driving-result-20261129-180125.json",
+    "visual_report": "User: New artifacts or motion feels worse. Later: a few artifacts, counter18-20FPS, does not feel good; prefers normal12FPS.",
+    "restoration": "E:/GTA6-VIctory-Data/experiments/quality-fg-1440p-20261129/quality-restoration.json"
   },
   "bottleneck_record": {
     "source": "docs/bottleneck-samples.json",
@@ -295,24 +297,24 @@
   "active_diagnostic_session": {
     "preset": "Quality1440pFullscreenFG",
     "pid": 9096,
-    "running": true,
+    "running": false,
     "executable": "D:\\GTA6-VIctory-Builds\\quality-fg-1440p-af22bf8551ec-20261129-173643\\victory.exe",
     "executable_sha256": "99EB263A2ECE78F33AA688E64C58310685981614F6110C4F07F826E3899BE0F0",
     "source_revision": "af22bf8551ec6d17dc1154d538b00d7e0b8e4b10",
     "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129\\runtime\\latest-launch.json",
     "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129\\data",
-    "recording_status": "SeparateFG build launched; waiting at localplayerselection. No generation or gameplay gain confirmed; usualQuality fallback unchanged."
+    "recording_status": "FG capture complete; game closed normally18:03:58IST. Rejected for normal play after userreported artifacts/worsemotion. No recorder running."
   },
   "current_play_session": {
-    "preset": "Quality1440pFullscreenFG",
-    "pid": 9096,
+    "preset": "Quality1440pFullscreen",
+    "pid": 17676,
     "running": true,
-    "executable": "D:\\GTA6-VIctory-Builds\\quality-fg-1440p-af22bf8551ec-20261129-173643\\victory.exe",
-    "executable_sha256": "99EB263A2ECE78F33AA688E64C58310685981614F6110C4F07F826E3899BE0F0",
-    "source_revision": "af22bf8551ec6d17dc1154d538b00d7e0b8e4b10",
-    "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129\\runtime\\latest-launch.json",
-    "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\quality-fg-1440p-20261129\\data",
-    "recording_status": "SeparateFG build launched; waiting at localplayerselection. No generation or gameplay gain confirmed; usualQuality fallback unchanged."
+    "executable": "D:\\GTA6-VIctory-Builds\\quality-1440p-fullscreen-c793e15fcac4-20261129-165412\\victory.exe",
+    "executable_sha256": "9060373B3E6C247744D566B511749D70EAEE3F5B79380C7EECBE863676A6BAE0",
+    "source_revision": "c793e15fcac49e71cf6931051e470888f248642d",
+    "launch_manifest": "E:/GTA6-VIctory-Data/experiments/quality-1440p-fullscreen-20261129/runtime/latest-launch.json",
+    "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\quality-1440p-fullscreen-20261129\\data",
+    "recording_status": "Restored nonFGQuality after FGvisual/motion regression; latest28test savefiles backedup/copied/hashverified. No comparison cycling."
   },
   "best_current_candidate": {
     "name": "Original Main, chosen development base",

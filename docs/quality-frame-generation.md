@@ -74,8 +74,8 @@ require FG on; the guard caught that before executing the game.
 Runtime source: `af22bf8551ec6d17dc1154d538b00d7e0b8e4b10`.
 Executable: `D:/GTA6-VIctory-Builds/quality-fg-1440p-af22bf8551ec-20261129-173643/victory.exe`.
 SHA256: `99EB263A2ECE78F33AA688E64C58310685981614F6110C4F07F826E3899BE0F0`.
-It launched separately at 17:37:25 IST. Gameplay, pacing and memory lifetime
-results remain pending. No FPS gain is established yet.
+It launched separately at 17:37:25 IST. The initial startup check below preceded
+the later driving trial. No real rendered FPS gain is established.
 
 Startup inspection found the local Player(A) / AccountPicker(Y) screen. Two
 synthetic Enter presses did not advance it. FG has not received title upscale
@@ -106,3 +106,39 @@ To return to the preserved setup after closing the test normally, use
 `Play VIctory Main FSR 1440p.cmd` on the desktop. It continues selecting Quality
 with FG off. Copy latest test saves only after normal exit, with backups and hash
 verification; never overwrite the original save snapshot to switch presets.
+
+## Driving trial: keep FG out of normal play
+
+On November 29, the 18:01:25-18:02:25 IST free-play capture recorded 57 SDK
+intervals and 12 process samples over 60.048 seconds. The user reported driving
+a car; the exact route and camera were not paired with a control.
+
+- Real rendered-frame counter: mean 10.326 FPS, range 8.3-11.6.
+- SDK-reported presents: mean 19.654/s, range 14.8-24.1. These include generated
+  frames and are not a measurement of physical panel refreshes or input response.
+- 557 successful generation callbacks/requested outputs; FG enabled for 557 of
+  616 host presents (90.422%). Not every presented frame had eligible FG inputs.
+- Depth/motion input copies stayed at 126 MiB during this minute. That excludes
+  the SDK, swapchain and UI allocations. Private commitment averaged 26.407 GiB;
+  there is no matched memory-saving or long-term lifetime result.
+- No renderer or shader errors were logged in the capture. The user nevertheless
+  reported a few artifacts and worse motion, saw about 18-20 FPS, and preferred
+  normal play at 12 FPS. Logged error counts do not establish visual correctness.
+
+Decision: keep the code and build experimental and unmerged. Restore the
+non-FG Quality preset. The higher presentation counter does not justify this
+visual/pacing regression. Missing/late frame inputs and unknown world-camera
+vectors are investigation leads, not confirmed causes; do not repeat the same
+preset without a changed hypothesis. Improving base renderer frame time remains
+the priority for real FPS and responsiveness.
+
+Evidence: `DRIVING-QUALITY-FG-20261129` in the bottleneck catalog,
+`driving-result-20261129-180125.json`, and the bounded capture under
+`runtime/diagnostics/20261129-180125` in the experiment folder. The older startup
+result is preserved separately as `startup-result.json`.
+
+The FG run closed normally at 18:03:58 IST. At 18:06:09, the preserved fullscreen
+Quality executable was relaunched with FG off. All 28 latest test save files were
+copied back and hash-verified after backing up both folders to
+`D:/GTA6-VIctory-Backups/saves/return-from-quality-fg-20261129-180608`.
+`quality-restoration.json` records exact executable identities and save hashes.
