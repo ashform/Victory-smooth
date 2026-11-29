@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T11:20:55.193990+05:30",
+  "updated": "2026-11-29T12:25:49.968626+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -547,6 +547,57 @@
         "A3",
         "A4"
       ]
+    },
+    {
+      "id": "write-footprint-census-20261129",
+      "origin": "local_A1_implementation",
+      "upstream": null,
+      "upstream_revision": null,
+      "our_branch": "codex/perf-write-footprints-20261129",
+      "our_base_revision": "4176dfbfb088ff8e59bd79401c8b3e7ee329da07",
+      "status": "initial_class_no_coverage_not_deployed",
+      "what_worked": "13 focused encoded/IR tests and Clippy passed. Read-only scan visited19102 records,2734 unique CS; exact hashes saved. Preserved executables/profile/saves unchanged.",
+      "what_did_not_work_or_remains": "Zero candidates for the first direct-root/raw-store class. All48 direct-root-UAV compute programs use excluded spilled parameters. Broader table/typed/global classes and active coverage unproven. No renderer consumer, gameplay or FPS result.",
+      "pc_adaptation": "7600/7800XT16/32: opt-in cached sidecar, bounded counters/output, original eager path and existing warmed D compiler. No view-size/quality changes.",
+      "next_improvement": "A2 shared submission metadata plan; no new game test for zero coverage.",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\write-footprints-20261129",
+      "preservation": "E:\\GTA6-VIctory-Data\\experiments\\write-footprints-20261129\\preservation.json",
+      "report": "docs/write-footprint-census.md",
+      "result": "E:\\GTA6-VIctory-Data\\experiments\\write-footprints-20261129\\result.json",
+      "our_revision": "9f2d53742cf5325788df97b06349038b85115f62"
+    },
+    {
+      "id": "sealed-effects-plan-20261129",
+      "origin": "local_A2_implementation",
+      "upstream": null,
+      "upstream_revision": null,
+      "our_branch": "codex/perf-effects-plan-20261129",
+      "our_base_revision": "4176dfbfb088ff8e59bd79401c8b3e7ee329da07",
+      "status": "unmerged_off_single_use_cost_gate_not_met",
+      "what_worked": "9focusedtests plus explicit CPU cost test and Clippy passed; mutation-safe scalar metadata and live-predicate behavior reviewed. Native executable unchanged.",
+      "what_did_not_work_or_remains": "Single-use synthetic construction+consumer498.451us vs legacy467.658us; off512.276us. Eight uses1398.858us vs2195.837uslegacy; actual reuse/critical-path benefit unmeasured. No fullgamebuild/gameplaygain.",
+      "pc_adaptation": "7600/7800XT16/32: bounded scalar-only metadata, no extra Shadow owners; same executor, locks, refresh checks and resource lifetimes. Default off and conservative fallback.",
+      "next_improvement": "Use new Main balcony handoff evidence; split preparation/landing/reset stages before a new architecture slice. Submit-local direct consumers may avoid first prototype construction/global-map duplication; no performance claim.",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\effects-plan-20261129",
+      "preservation": "E:\\GTA6-VIctory-Data\\experiments\\effects-plan-20261129\\preservation.json",
+      "report": "docs/effects-plan-experiment.md",
+      "result": "E:\\GTA6-VIctory-Data\\experiments\\effects-plan-20261129\\result.json",
+      "our_revision": "58f9a75ee07c967138991942d2ef5a3089fa1cd3"
+    },
+    {
+      "id": "normal-main-balcony-20261129",
+      "origin": "local_observation_existing_timeline",
+      "upstream": null,
+      "upstream_revision": null,
+      "our_branch": "main executable (experimental source not used)",
+      "our_revision": "9ff015f77dbe2be07443794e23a4cf6fbd9c3330",
+      "status": "captured_no_optimization_applied",
+      "what_worked": "60.097s user-confirmed balcony correct;0errors/shader/counterfailures. Normal scheduling queue clock identifies submitter-work gaps. Original Mainexe and canonical saves preserved.",
+      "what_did_not_work_or_remains": "No observer-overhead control, no exclusive bottleneck/FPSgain. Auto3frame traces happened before explicit scene confirmation; separate scope.",
+      "pc_adaptation": "7600/7800XT16/32: originalnative1440p/lightDRED preset, no per-drawGPUtiming,3framewindows,isolated27verifiedsavefiles.",
+      "next_improvement": "Split preparation/landing/reset stages before next bounded architecture slice; preserve existing relay/reaper, merging and list lifetime.",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\architecture-trace-20261129\\result.json",
+      "report": "docs/architecture-balcony-capture.md"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"

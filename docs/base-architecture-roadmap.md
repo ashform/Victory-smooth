@@ -40,6 +40,19 @@ are budgets, not predicted gains from any proposal below.
 
 ## Recommendation and order
 
+Implementation update, 29 November: the
+[first A1 coverage gate](write-footprint-census.md) found zero supported candidates
+among 2,734 cached compute programs. All 48 direct-root-UAV compute programs use
+the excluded spilled form. This does not disprove broader output contracts, but
+the small initial class is not a performance patch. **A2 is the next candidate**;
+the initial ranking below is retained as the design decision before that evidence.
+
+Next implementation update: [A2's first cost gate](effects-plan-experiment.md)
+passed focused correctness checks but established no single-use CPU gain; it stays
+unmerged/off. The [normal Main balcony capture](architecture-balcony-capture.md)
+measures queue gaps during submitter work and motivates decomposing actual
+preparation/landing/reset costs before the next architecture slice.
+
 | ID | Architecture | Intended result | Entry gate |
 | --- | --- | --- | --- |
 | A1 | Proven GPU write ranges | Reduce unnecessarily broad snapshots and GPU comparisons | Supported shaders cover meaningful oversized write domains |
@@ -47,7 +60,7 @@ are budgets, not predicted gains from any proposal below.
 | A3 | Separate payload lifetime from command-object grace | Reuse genuinely finished temporary storage sooner | Significant bytes are retained only by grace, not live consumers |
 | A4 | Physical backing versions and ownership | Avoid unnecessary round trips across compatible representations | Generation, alias and reader coverage can preserve all observations |
 
-**A1 is the first implementation candidate.** First establish its coverage and
+**A1 was the first implementation candidate.** First establish its coverage and
 normal scheduling relevance. A2 is the CPU alternative if the evidence instead
 shows preparation control work blocking the next batch. A3 follows a cheap
 lifetime census. A4 is the longer-term destination; a wholesale rewrite is not

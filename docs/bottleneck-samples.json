@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-29T11:20:55.193990+05:30",
+  "updated_ist": "2026-11-29T12:24:54.172423+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -21,15 +21,16 @@
     "driving": "DRIVE-EMPTY-GUARD-ON-20261129",
     "shop": "GUNSHOP-TOUR-1440",
     "outside-recovery": "OUTSIDE-CTRL-1440",
-    "balcony": "BALCONY-GPU-DIAG"
+    "balcony": "BALCONY-MAIN-NORMAL-20261129"
   },
   "normal_baseline_by_scene": {
     "stationary-street": "STREET-CTRL-1440",
     "house": "HOUSE-CTRL-1440",
-    "outside-recovery": "OUTSIDE-CTRL-1440"
+    "outside-recovery": "OUTSIDE-CTRL-1440",
+    "balcony": "BALCONY-MAIN-NORMAL-20261129"
   },
   "coverage_gaps": [
-    "Current Main lacks a dedicated normal-scheduling balcony baseline and a long driving/interior capture with descriptor batching. Request only if needed for a relevant change.",
+    "Normal Main balcony now captured with earlier short timeline hooks; still lacks a no-timeline observer control and a long driving/interior capture with descriptor batching. Request only for a relevant change.",
     "The longer shop/driving recording predates the HUD fix and contains location transitions; use for symptom/pressure context, not build ranking.",
     "Historical phone-call voice failure has no targeted audio capture."
   ],
@@ -37,17 +38,19 @@
     {
       "id": "cpu-prepare-record",
       "priority": "high",
-      "status": "normal cost measured; exclusive critical path unproven",
+      "status": "Normal balcony queue clock supports prep/landing handoff lead (~28.9ms idle while submitter working); exclusive cause and recoverable saving unproven.",
       "samples": [
         "STREET-CTRL-1440",
         "STREET-DESCRIPTOR-AB",
-        "DRIVE-EMPTY-GUARD-ON-20261129"
+        "DRIVE-EMPTY-GUARD-ON-20261129",
+        "BALCONY-MAIN-NORMAL-20261129"
       ],
       "fork_match": "Submission preparation, refresh planning, command recording, descriptor copies/locks. Avoid more tiny lookup changes without a larger measured mechanism.",
       "local_architecture_proposals": [
         "A2"
       ],
-      "local_design_report": "docs/base-architecture-roadmap.md"
+      "local_design_report": "docs/base-architecture-roadmap.md",
+      "local_design_result": "E:\\GTA6-VIctory-Data\\experiments\\effects-plan-20261129\\result.json"
     },
     {
       "id": "readback-snapshot",
@@ -55,7 +58,8 @@
       "status": "normal copy-back about 16 ms; avoidability/critical-path savings unproven",
       "samples": [
         "STREET-CTRL-1440",
-        "BALCONY-GPU-DIAG"
+        "BALCONY-GPU-DIAG",
+        "BALCONY-MAIN-NORMAL-20261129"
       ],
       "fork_match": "host landing, Shadow merges/snapshots, lazy CPU materialization, copy queues. Cover every alias/internal reader/fault/remap and queue lifetime; preserve eager fallback.",
       "local_architecture_proposals": [
@@ -74,7 +78,8 @@
         "DRIVE-TOUR-1440",
         "DRIVE-SECTION-USER",
         "STREET-REBAR-OFF-20261129",
-        "STREET-REBAR-ON-20261129"
+        "STREET-REBAR-ON-20261129",
+        "BALCONY-MAIN-NORMAL-20261129"
       ],
       "fork_match": "Allocation lifetimes, completed-list/pool reuse, unnecessary mirrors, remapping. Check allocation vs residency and fit 32 GiB RAM / 16 GiB AMD VRAM. Prefer evidence of lower retained local VRAM/resource lifetime overhead; bounded upload was refused at about 12,106/14,505 MB local budget usage.",
       "local_architecture_proposals": [
@@ -211,6 +216,50 @@
       "context": "Same-build scratch-only ReBAR on; normal scheduling, one Off-then-On pair.",
       "launch": "D:\\GTA6-VIctory-Data\\experiments\\rebar-upload-20261129\\On\\diagnostics\\20261129-010520\\launch.json",
       "settings_sha256": "8db325ae9a2bbdf406a63aba0363935b2de26e1068f10cf29e695e4e64e0b812"
+    },
+    {
+      "id": "main-balcony-normal-timeline-20261129",
+      "build": "E:/GTA6-VIctory-Data/build/descriptor-batch/diag/victory.exe",
+      "executable_sha256": "9CCEED71D11C89064069658E3916B6DEEBCE40C94840D0B6B3EE70F40CCA8029",
+      "source_revision": "9ff015f77dbe2be07443794e23a4cf6fbd9c3330",
+      "settings_source": "E:\\GTA6-VIctory-Data\\experiments\\architecture-trace-20261129\\runtime\\latest-launch.json",
+      "settings": {
+        "VICTORY_RELAY_COPY": "1",
+        "VICTORY_UI_PLANE": "1",
+        "VICTORY_UNDER_WIDE": "0",
+        "VICTORY_AMBIENT": "0.8",
+        "VICTORY_INDIRECT_WINDOW": "1",
+        "VICTORY_JOIN_COPIES": "1",
+        "VICTORY_RESIDENCY": "1",
+        "VICTORY_CARD_STEPS": "0",
+        "VICTORY_OUTPUT": "2560x1440",
+        "VICTORY_WIDE_BACK": "1",
+        "VICTORY_CARD_REHASH_RUNS": "1",
+        "VICTORY_D3D12_DRED": "light",
+        "VICTORY_CARD_AWAKE": "1",
+        "VICTORY_PLANES": "1",
+        "VICTORY_KBM_GTA": "1",
+        "VICTORY_LAND_ECHO": "0",
+        "VICTORY_INDIRECT_BATCH": "2",
+        "VICTORY_TITLE_PRIORITIES": "0",
+        "VICTORY_SHOW_AFTER": "1",
+        "VICTORY_RENDER_SCALE": "1.0",
+        "VICTORY_TEXTURE_NO_WAIT": "0",
+        "VICTORY_RELAY": "1",
+        "VICTORY_RESIDENCY_LIMITED": "1",
+        "VICTORY_MAP_THREADS": "1",
+        "VICTORY_PORT_CONSTANTS": "1",
+        "VICTORY_PORT_DESCRIPTORS": "1",
+        "VICTORY_TEXTURE_DEFER": "1",
+        "VICTORY_SECTION_MB": "2",
+        "VICTORY_SECTION_MIN_MB": "1024",
+        "VICTORY_LIST_RAW_TWINS": "1",
+        "VICTORY_TIMELINE": "60+120,3,E:\\GTA6-VIctory-Data\\experiments\\architecture-trace-20261129\\timeline.json",
+        "VICTORY_DESCRIPTOR_BATCH": "1"
+      },
+      "kind": "normal_scheduling_with_earlier_short_timeline_hooks",
+      "report": "docs/architecture-balcony-capture.md",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\architecture-trace-20261129\\result.json"
     }
   ],
   "samples": [
@@ -513,6 +562,35 @@
       "source_sha256": "9d3bce9aa4a7d1bfada20261faa0a84946785fbd03a1267c52d5d73b5ad461fb",
       "capture": "D:\\GTA6-VIctory-Data\\experiments\\rebar-upload-20261129\\On\\diagnostics\\20261129-010520",
       "limit": "No reverse order; changing population/time/lighting/streaming. GPU scratch 0 MiB in both bounded windows; cannot attribute small FPS delta to this feature."
+    },
+    {
+      "id": "BALCONY-MAIN-NORMAL-20261129",
+      "run": "main-balcony-normal-timeline-20261129",
+      "scene": "balcony",
+      "quality": "normal-scheduling-sample-earlier-timeline-hooks-observer-not-controlled",
+      "window": "60.097seconds12:18:38..12:19:38IST;12processsamples",
+      "metrics": {
+        "frame_ms": 105.342,
+        "fps_from_mean_interval_ms": 9.493,
+        "draws": 11267.75,
+        "prepare_ms": 56.408,
+        "relay_copyback_ms": 21.992,
+        "host_queue_idle_ms": 46.279,
+        "idle_while_submitter_worked_ms": 28.912,
+        "submitter_gpu_wait_ms": 36.782,
+        "find_watch_ranges_ms": 0.646,
+        "recording_all_threads_ms": 268.283,
+        "private_gib": 27.751,
+        "working_gib": 22.2,
+        "gpu_dedicated_gib": 11.72,
+        "gpu_shared_gib": 7.422
+      },
+      "visual": "User repeatedly confirmed balcony and correct graphics; stillness/visibility requested.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\architecture-trace-20261129\\result.json",
+      "capture": "E:\\GTA6-VIctory-Data\\experiments\\architecture-trace-20261129\\runtime\\diagnostics\\20261129-121838",
+      "source_sha256": "c70392c5ff237031ee97fbf232138d488a64ef77671bd783bf9bfc5f681d33d2",
+      "observation": "Queue clock measured~28.9ms/frame with our queue empty while submitter working; supports prep/landing handoff investigation, not all recoverable. No detected errors/compilation wait.",
+      "limit": "Not a matched prior balcony comparison; normal scheduling with earlier short trace hooks. Timings overlap. Earlier automatic traces predate explicit scene confirmation."
     }
   ],
   "decisions": [
@@ -594,6 +672,28 @@
         "STREET-REBAR-ON-20261129"
       ],
       "source": "E:\\GTA6-VIctory-Data\\reviews\\architecture-20261129\\review.json"
+    },
+    {
+      "patch_id": "write-footprint-census-20261129",
+      "verdict": "Initial A1 class0/2734 cachedCS, all48 direct-rootUAV CS spilled. No runtime change or game comparison. Does not disprove broader contracts. Continue A2 shared submission-plan foundation.",
+      "samples": [],
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\write-footprints-20261129\\result.json"
+    },
+    {
+      "patch_id": "sealed-effects-plan-20261129",
+      "verdict": "Do not deploy first per-recording index: correctness checks passed but no single-use syntheticCPU win; repeat-use advantage and off-path overhead recorded. Main remains runtime.",
+      "samples": [
+        "BALCONY-MAIN-NORMAL-20261129"
+      ],
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\effects-plan-20261129\\result.json"
+    },
+    {
+      "patch_id": "normal-main-balcony-20261129",
+      "verdict": "Confirmed60s normal-scheduling sample supports preparation/landing handoff lead; earlier3frame traces have unconfirmed scene and are kept separate. Split reset costs; do not infer recoverable29ms or sum nested timings.",
+      "samples": [
+        "BALCONY-MAIN-NORMAL-20261129"
+      ],
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\architecture-trace-20261129\\result.json"
     }
   ],
   "review_rule": "For each fork/PR: pin its revision, name a target ID and relevant sample IDs, state the exact mechanism and AMD/32 GiB adaptation, inspect the diff/dependencies, then choose the smallest useful check. A remote FPS/memory claim alone is not evidence for this PC.",
@@ -768,19 +868,20 @@
       ],
       "gate": "Eligible shaders must cover meaningful oversized domains; static conservative completeness and runtime-input validity, not changed-byte observations alone.",
       "reject_if": "Supported domains rarely shrink or analysis/normal frame cost outweighs eliminated byte work.",
-      "next": "Bounded coverage/classification first, then one supported buffer-store class in checking mode; no lazy CPU publication.",
-      "status": "design_only_not_implemented",
+      "next": "Retain read-only tool; broader classes later. Move to A2 first.",
+      "status": "initial_class_zero_compute_coverage_no_narrowing",
       "origin": "local_base_analysis",
       "report": "docs/base-architecture-roadmap.md",
       "source_revision": "b48edae86bfd12dade087c7b0a0d63019aea727f",
       "pc_adaptation": "Ryzen7600 six-core bounded workers; 7800XT16GiB/32GiB: bounded metadata/staging, explicit leases and original eager/direct fallback; no quality/RT/FSR changes.",
-      "measured_gain": null
+      "measured_gain": null,
+      "coverage_result": "E:\\GTA6-VIctory-Data\\experiments\\write-footprints-20261129\\result.json"
     },
     {
       "id": "A2",
       "name": "Shared ordered submission plan",
       "target": "cpu-prepare-record",
-      "priority": "cpu_alternative_and_shared_interface",
+      "priority": "next_after_A1_initial_coverage_gate",
       "samples": [
         "STREET-CTRL-1440",
         "STREET-DESCRIPTOR-AB"
@@ -794,13 +895,14 @@
       ],
       "gate": "Repeated analysis or preparation barrier tails must delay useful execution; already-existing parallel recording/work stealing/relay are not the new feature.",
       "reject_if": "Construction/retention outweighs removed scans or lower CPU totals leave frame critical path unchanged.",
-      "next": "Metadata-only projection equivalence with old executor and existing submission lock; no cross-submission mutable Shadow concurrency.",
-      "status": "design_only_not_implemented",
+      "next": "Use new Main balcony handoff evidence; split preparation/landing/reset stages before a new architecture slice. Submit-local direct consumers may avoid first prototype construction/global-map duplication; no performance claim.",
+      "status": "unmerged_off_single_use_cost_gate_not_met",
       "origin": "local_base_analysis",
       "report": "docs/base-architecture-roadmap.md",
       "source_revision": "b48edae86bfd12dade087c7b0a0d63019aea727f",
       "pc_adaptation": "Ryzen7600 six-core bounded workers; 7800XT16GiB/32GiB: bounded metadata/staging, explicit leases and original eager/direct fallback; no quality/RT/FSR changes.",
-      "measured_gain": null
+      "measured_gain": null,
+      "cost_result": "E:\\GTA6-VIctory-Data\\experiments\\effects-plan-20261129\\result.json"
     },
     {
       "id": "A3",

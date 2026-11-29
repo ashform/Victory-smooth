@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-29T11:20:55.193990+05:30",
+  "updated": "2026-11-29T12:26:25.713413+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -53,9 +53,10 @@
     "E: has about 29 GiB free after old compiler-cache cleanup. Keep using the warmed D: build cache and existing E: tools; older E: target helpers regenerate deleted intermediates."
   ],
   "promising": [
-    "Active architecture roadmap: D:/GTA6-xbox/docs/base-architecture-roadmap.md. Original local designs and three-agent peer review; no implementation or new FPS claim. RT deferred. Reuse existing short normal timeline first.",
-    "A1 first candidate: prove conservative GPU write footprints; narrow snapshot/compare domains only for Complete cases, keep reads/views/eager landing unchanged. Coverage and critical-path benefit unmeasured; Unknown uses original path.",
-    "A2 CPU alternative: share static ordered effect metadata across submission preparation consumers; revalidate dynamic mappings/descriptors/dirty data at execution. Preserve lock and executor first; scheduler only if normal barrier tails matter.",
+    "Active architecture evidence: docs/base-architecture-roadmap.md. A1 initial class has zero compute coverage; A2 initial index has no single-use CPU win. Both remain unmerged. The new confirmed Main balcony capture supports investigating preparation/result handoff; no FPS gain claimed.",
+    "A1 initial coverage gate: zero candidates among 2,734 cached compute shaders; all 48 direct-root-UAV programs use spilled parameters. Retain the read-only tool. Broader write classes remain future work; docs/write-footprint-census.md.",
+    "A2 first per-recording index stays unmerged/off: nine focused checks and Clippy pass; single-use CPU cost gate not met. Consider submission-local direct refresh consumers after critical-path evidence; preserve original loops when disabled.",
+    "Measured next lead: Main balcony queue empty 46.279 ms/frame, with 28.912 ms while the submitter worked. Timings overlap. Split reset payload destruction, pool returns, driver Reset, refresh, snapshots and landing before changing scheduling; docs/architecture-balcony-capture.md.",
     "A3 memory/lifetimes: census uniquely allocated bytes and holders; split eligible finished payload from allocator grace, preserving recording/CPU/descriptor/merge leases. Conditional bounded upload stages; no ReBAR guard relaxation.",
     "A4 longer term: physical generation + content-version ownership for compatible GPU projections, bounded metadata and eager publication first. Raw/internal/kernel CPU-reader coverage required before lazy readback."
   ],
@@ -139,18 +140,37 @@
       "branch": "codex/backup-before-rebar-scratch-20261129",
       "commit": "98d63d085c03f78af772899365d72d15c4e91046",
       "status": "Main source/records before bounded scratch experiment."
+    },
+    {
+      "branch": "codex/perf-write-footprints-20261129",
+      "commit": "9f2d53742cf5325788df97b06349038b85115f62",
+      "status": "Read-only A1 classifier; 13 focused tests/Clippy passed. Zero initial candidates among 2,734 compute shaders. No runtime consumer or game build; unmerged."
+    },
+    {
+      "branch": "codex/perf-effects-plan-20261129",
+      "commit": "58f9a75ee07c967138991942d2ef5a3089fa1cd3",
+      "status": "A2 metadata prototype; nine checks and explicit CPU benchmark/Clippy pass. No single-use cost win; repeated-use benefit is synthetic. No game build published; unmerged/off."
+    },
+    {
+      "branch": "codex/backup-before-write-footprints-20261129",
+      "commit": "4176dfbfb088ff8e59bd79401c8b3e7ee329da07",
+      "status": "Preserved Main before A1. Runtime is the unchanged confirmed descriptor-batch source."
+    },
+    {
+      "branch": "codex/backup-before-effects-plan-20261129",
+      "commit": "4176dfbfb088ff8e59bd79401c8b3e7ee329da07",
+      "status": "Preserved Main before A2. A1 was kept on its separate branch; no combined experimental runtime."
     }
   ],
   "evidence": "E:/GTA6-VIctory-Data/experiments",
   "reviews": "E:/GTA6-VIctory-Data/reviews/fork-survey-20261128",
   "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261129-010917-152-Main\\data",
   "recent_experiment": {
-    "name": "Bounded ReBAR command-list scratch uploads",
-    "status": "ReBAR pair complete: native support/readback passed, but the 80% VRAM gate forced ordinary scratch at the matched street. No confirmed FPS gain; patch off/unmerged. Main restored with latest saves.",
-    "settings": "Normal Main / Series X 1440p, light DRED and descriptor batching; ReBAR scratch absent. Experimental source/build and both save copies preserved.",
-    "comparison_limit": "Off 11.034 vs On 11.294 FPS; GPU scratch 0 MiB in both captured windows, draws -0.60%. This delta is not attributed to the patch.",
-    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\rebar-upload-20261129",
-    "report": "docs/rebar-scratch-experiment.md"
+    "name": "A1/A2 architecture gates and preserved Main balcony capture",
+    "status": "A1: initial class has zero coverage. A2: correctness checks pass, but single-use CPU gate not met. Both remain unmerged/off. Confirmed Main is running with isolated saves; user reports correct balcony graphics.",
+    "settings": "Series X, native 1440p, original windows, 2 MiB sections, light DRED; GPU_TIMING and architecture prototypes off. Both existing three-frame timeline windows have finished.",
+    "comparison_limit": "No FPS gain claimed. Main balcony: 105.342 ms, about 9.49 FPS. Queue handoff is a lead, not 29 ms of recoverable time. Earlier short traces have unconfirmed scene.",
+    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\architecture-trace-20261129\\result.json"
   },
   "bottleneck_record": {
     "source": "docs/bottleneck-samples.json",
@@ -186,15 +206,30 @@
     "evidence": "E:\\GTA6-VIctory-Data\\reviews\\architecture-20261129\\review.json",
     "source_revision": "b48edae86bfd12dade087c7b0a0d63019aea727f",
     "updated_ist": "2026-11-29T11:20:55.193990+05:30",
-    "status": "proposed_not_implemented",
+    "status": "A1_no_initial_coverage_A2_no_single_use_win_Main_handoff_sample_saved",
     "rt_status": "deferred_by_user",
-    "first_candidate": "A1",
+    "first_candidate": "A2",
     "proposal_ids": [
       "A1",
       "A2",
       "A3",
       "A4"
     ],
-    "next_step": "Existing short normal timeline plus bounded A1 contract-coverage/cost census. No full profiler recreation."
+    "next_step": "Decompose actual reset/preparation/landing costs; consider direct submission-local refresh consumers only if critical-path evidence justifies.",
+    "experimental_branch": "codex/perf-effects-plan-20261129",
+    "preservation": "E:\\GTA6-VIctory-Data\\experiments\\effects-plan-20261129\\preservation.json",
+    "last_result": "E:\\GTA6-VIctory-Data\\experiments\\architecture-trace-20261129\\result.json"
+  },
+  "active_diagnostic_session": {
+    "pid": 6912,
+    "executable": "E:/GTA6-VIctory-Data/build/descriptor-batch/diag/victory.exe",
+    "source_revision": "9ff015f77dbe2be07443794e23a4cf6fbd9c3330",
+    "state": "E:\\GTA6-VIctory-Data\\experiments\\architecture-trace-20261129\\state.json",
+    "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\architecture-trace-20261129\\runtime\\latest-launch.json",
+    "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\architecture-trace-20261129\\data",
+    "canonical_source": "E:\\GTA6-VIctory-Data\\experiments\\resolution-1440p\\data",
+    "save_promotion": "Isolated latest saves; preserve and carry over only after normal game close.",
+    "recording_status": "60s capture complete; both scheduled3framewindows complete; game left running",
+    "prototype_enabled": false
   }
 }
