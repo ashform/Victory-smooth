@@ -377,8 +377,8 @@
   },
   "recent_research": {
     "status": "Read-only research complete. A4 memory placement/budget/alias-coherence design documented; no runtime changes or new gains.",
-    "memory_budget_note": "12GBlocalsofttarget/8GBoptionalCPUcacheceilingareillustrativepolicies,notverifiedtotalmemoryrequirements. No caps installed.",
-    "recommendation": "Keep measured publication-sharing prototype first. Extend canonical backing/lifetime accounting for one compatible bufferfamily with eagerCPUpublication; dynamicbudgets andprovenreadonlyplacementlater. Full RHIrewrite stays research.",
+    "memory_budget_note": "12 GB of VRAM could be a soft total target; 8 GB could cap optional CPU caches. Neither is a verified total memory requirement. No caps are enabled.",
+    "recommendation": "Keep publication sharing as the next small prototype. For the larger design, first measure unique backing and duplicate mirrors in one buffer family, preserve eager CPU publication, then test placement within live memory budgets. The RHI rewrite remains research.",
     "report": "docs/pc-memory-architecture-research.md",
     "evidence": "E:\\GTA6-VIctory-Data\\reviews\\unified-memory-20261129",
     "source_revision": "8c2dee7f84bab093489edf6ac6a496edc39dc980"
