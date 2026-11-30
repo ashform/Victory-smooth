@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-30T23:38:15.669023+05:30",
+  "updated_ist": "2026-11-30T23:40:31.639069+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -44,7 +44,8 @@
     "native-foxhound-port": "OFFLINE-QUALITY-FOXHOUND-STACK-20261130",
     "startup-foxhound-port": "STARTUP-QUALITY-FOXHOUND-STACK-20261130",
     "graphics-foxhound-port": "GRAPHICS-QUALITY-FOXHOUND-FLASHING-20261130",
-    "graphics-foxhound-texture-control": "USER-QUALITY-FOXHOUND-CONSERVATIVE-PASS-20261130"
+    "graphics-foxhound-texture-control": "USER-QUALITY-FOXHOUND-CONSERVATIVE-PASS-20261130",
+    "startup-fsr-balanced": "STARTUP-QUALITY-FOXHOUND-BALANCED-1440P-20261130"
   },
   "normal_baseline_by_scene": {
     "stationary-street": "STREET-CTRL-1440",
@@ -308,7 +309,8 @@
         "STARTUP-QUALITY-FOXHOUND-STACK-20261130",
         "GRAPHICS-QUALITY-FOXHOUND-FLASHING-20261130",
         "STARTUP-QUALITY-FOXHOUND-TEXTURE-CONTROL-20261130",
-        "USER-QUALITY-FOXHOUND-CONSERVATIVE-PASS-20261130"
+        "USER-QUALITY-FOXHOUND-CONSERVATIVE-PASS-20261130",
+        "STARTUP-QUALITY-FOXHOUND-BALANCED-1440P-20261130"
       ],
       "fork_match": "Raw-view alignment, listed heap views, mip spans/layout, texture refresh. Match a reproducible artifact before porting; correct shops do not prove all scenes fixed.",
       "latest_quality_fullscreen_sample": "STREET-QUALITY-FULLSCREEN-20261129",
@@ -333,7 +335,8 @@
       "latest_foxhound_port": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json",
       "latest_port_graphics_review": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\graphics-flashing-review\\result.json",
       "next_port_control": "RetainworkingConservativeQuality;Balanced trial separate.",
-      "latest_port_texture_control": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json"
+      "latest_port_texture_control": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json",
+      "latest_balanced_trial": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\result.json"
     },
     {
       "id": "rt-builder-missing",
@@ -4522,6 +4525,23 @@
       "observation": "NoERROR/device-loss event orWARN event; texture queue11212slots,431due,5419waiting memory. Dropped draws persist despite user visual pass. Recent13.0-14.7FPS;userreportsabout2FPSadvantage.",
       "visual": "Seems to be working fine now; about2FPS more than original with good visuals maintained.",
       "limit": "Short visualpass anduser-estimated2FPS advantage only; location/route unknown; no per-mechanismFPS,longsession oruniversalgraphics guarantee."
+    },
+    {
+      "id": "STARTUP-QUALITY-FOXHOUND-BALANCED-1440P-20261130",
+      "scene": "startup; familiar street requested",
+      "run": "quality-foxhound-balanced-1440p-20261130",
+      "quality": "display_byte_checks_and_startup_not_gameplay_performance",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\result.json",
+      "build": {
+        "revision": "eabb7548a38555bf7ae975089bc81a4a5c9bd37f",
+        "exe_sha256": "6817ECE6191D64E7DD74232B8535BEB71FED45E64F024CBE884D13763F662B98",
+        "profile_sha256": "D52886FF92D55EAB28DC74271ECA63B2CB21299A3B921B929AE2B3C51986C1E6",
+        "preset": "Balanced 1440p, 4K HUD, Conservative texture policy, RT/FG off"
+      },
+      "method": "Four actual-image display checks; pinned release build; zero-missing import check; SDK/executable/save verification; bounded startup log.",
+      "observation": "Balanced mode 2 and expected 1505x847 -> 2560x1440 selected on RX 7800 XT. Fullscreen and 4K HUD retained; working Quality executable hash unchanged.",
+      "visual": "Pending player report.",
+      "limit": "No matched FPS or image-quality result. Expected render dimensions are the selected profile, not independent resource inspection."
     }
   ],
   "decisions": [
@@ -4864,6 +4884,14 @@
       "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\user-pass-review.json",
       "samples": [
         "USER-QUALITY-FOXHOUND-CONSERVATIVE-PASS-20261130"
+      ]
+    },
+    {
+      "patch_id": "quality-foxhound-balanced-1440p-20261130",
+      "verdict": "Separate Balanced trial running with Conservative policies. Preserve the successful Quality preset and wait for player visual/FPS report; no promotion or gain claim.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\result.json",
+      "samples": [
+        "STARTUP-QUALITY-FOXHOUND-BALANCED-1440P-20261130"
       ]
     }
   ],
@@ -5814,9 +5842,12 @@
     }
   },
   "active_fsr_balanced": {
-    "status": "display_checks_passed_build_pending",
+    "status": "Balanced_built_import_checked_and_running;player_result_pending",
     "branch": "codex/quality-foxhound-balanced-1440p-20261130",
     "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\result.json",
-    "quality_preserved": true
+    "quality_preserved": true,
+    "source_revision": "eabb7548a38555bf7ae975089bc81a4a5c9bd37f",
+    "executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-balanced-1440p-eabb7548a385-20261130-233823\\victory.exe",
+    "launch": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\latest-Balanced-launch.json"
   }
 }

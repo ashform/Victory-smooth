@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-30T23:38:15.669023+05:30",
+  "updated": "2026-11-30T23:40:31.639069+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -2107,14 +2107,16 @@
       "upstream": "https://github.com/readmet3xt-lab/foxhound",
       "upstream_revision": "7281175102a5c5347380e3fb550962dfe6b73986",
       "our_branch": "codex/quality-foxhound-balanced-1440p-20261130",
-      "our_revision": "pending implementation commit",
-      "our_revision_role": "Smallapplicationdisplay gate/test change over workingQualityport;GPUcrateunchanged.",
+      "our_revision": "eabb7548a38555bf7ae975089bc81a4a5c9bd37f",
+      "our_revision_role": "Exact source compiled into the separate Balanced executable; GPU crate unchanged from working Quality.",
       "mechanism": "Enable existingBalancedselector at1440p;sameConservativetexture/memory/scheduling stack. Matchrender-scale1/1.7,retain4KHUD,fullscreen1440p andRToff/FGoff.",
-      "what_worked": "WorkingQualityexe hashverified;latest30-filedata backedup andcopiedtoisolatedBalanceddata. All4display-profilechecks withrealimage andhelperparsing passed.",
-      "what_did_not_work_or_remains": "1440pBalancedwasintentionallydisabledpendingvalidation;gateenabledandexistinglayouttests extended. Newbuild/import/gameplay,visualquality andFPS pending.",
+      "what_worked": "Four actual-image display checks, helper parsing, release build and zero-missing import check passed. Startup confirms Balanced mode 2, expected 1505x847 to 1440p, separate 4K HUD and borderless fullscreen on RX 7800 XT. Latest 30-file save copy verified; working Quality executable reverified unchanged.",
+      "what_did_not_work_or_remains": "1440p Balanced had a validation gate; it is now enabled with scale/mode/UI byte checks. Player image quality, FPS and long-session results remain pending.",
       "pc_adaptation": "7800XT16/7600/32: preserveworkingmemory/scheduling/texturepolicies;onlyFSRmodeandmatching scalechange. Expect1505x847scene,1440poutput,4KHUD. NoFG/RT;separateimagecacheandbinary;reusewarmedDcompiler/shadercache.",
-      "next_improvement": "Build/importthenonefamiliararea visual/FPScheck;keepworkingConservativeQualityrollback.",
-      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\result.json"
+      "next_improvement": "Check one familiar street for image quality and approximate FPS; keep Quality for immediate rollback after normal close.",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\result.json",
+      "executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-balanced-1440p-eabb7548a385-20261130-233823\\victory.exe",
+      "executable_sha256": "6817ECE6191D64E7DD74232B8535BEB71FED45E64F024CBE884D13763F662B98"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"
