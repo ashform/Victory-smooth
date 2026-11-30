@@ -99,4 +99,4 @@ if ($Mode -eq 'Check') {
     $build.loader_check_passed=$true
     $build | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path $root 'build.json') -Encoding UTF8
 }
-$record | Select-Object mode,preset,source_revision,executable,pid,save_backup,exit_code,stderr | ConvertTo-Json
+[pscustomobject]$record | Select-Object mode,preset,source_revision,executable,pid,save_backup,exit_code,stderr | ConvertTo-Json

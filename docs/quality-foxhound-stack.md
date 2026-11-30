@@ -46,7 +46,7 @@ HUD, RT off and FG off. They use the same new executable and independent saves.
 
 | Preset | Purpose |
 | --- | --- |
-| Ported | New core stack plus the fork's 16 ms texture/8 ms early-pass ceilings, catch-up off and non-waiting texture reads. These policies may defer visible detail. |
+| Ported | New core stack plus a 16 ms texture ceiling per pass, catch-up off and non-waiting texture reads. These existing policies may defer visible detail. The fork's shared-frame 8 ms cap and larger texture scheduler were not imported. |
 | Conservative | Same core stack with our original Quality texture policy. Use if Ported shows late/soft texture detail. |
 | Control | Original recording/relay/texture policy, real copied views, System allocator and old upload packing. The executable is still the new release build, so it does not isolate build-feature differences from the old diagnostic executable. |
 

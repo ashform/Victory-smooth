@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-30T22:58:08.104217+05:30",
+  "updated": "2026-11-30T23:04:41.466712+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -243,8 +243,8 @@
     },
     {
       "branch": "codex/port-foxhound-performance-20261130",
-      "commit": "pending implementation commit",
-      "status": "Isolated combined port from preservedQualityc793. Offline checks passed; no gameplay result or promotion toMain."
+      "commit": "bc948f9bc8040f97d8a2eac4662688af18b948ce",
+      "status": "Isolated combined port;98 targeted+2 native GPU cases,Clippy,release/import passed;runningplayergatepending. Unmerged;noFPSgainclaim."
     }
   ],
   "evidence": "E:/GTA6-VIctory-Data/experiments",
@@ -263,11 +263,11 @@
     "id": "quality-foxhound-stack-20261130",
     "name": "Our Quality plus reviewed Foxhound mechanisms",
     "branch": "codex/port-foxhound-performance-20261130",
-    "source_revision": "pending implementation commit",
-    "executable": "pending pinned build",
-    "executable_sha256": "pending build",
-    "status": "Implementation/offline correctness passed; build/import/gameplay pending. Main unchanged.",
-    "settings": "SeriesX;fullscreen1440p;FSRQuality;4KHUD;RT/FGoff. Ported core + deferred texture preset; Conservative retains original texture policy; Control disables core mechanisms in same release binary.",
+    "source_revision": "bc948f9bc8040f97d8a2eac4662688af18b948ce",
+    "executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-stack-bc948f9bc804-20261130-230012\\victory.exe",
+    "executable_sha256": "491CF49D03E4CED78A3AF9A2560196485077E5DC7C2F55949E776C40A81BF96A",
+    "status": "Built/import checked and launched from isolated copies. Player visual/audio gate pending; no confirmed FPS gain. Main unchanged.",
+    "settings": "SeriesX;fullscreen1440p;FSRQuality1706x960to1440p;4KHUD;RT/FGoff. Ported stack uses16ms texture ceiling per pass;Conservative keeps original texture policy.",
     "comparison_limit": "No combined or individual FPS gain established; offline synthetic checks only.",
     "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json",
     "report": "docs/quality-foxhound-stack.md",
@@ -277,7 +277,7 @@
     "recovery_revision": "c793e15fcac49e71cf6931051e470888f248642d",
     "recovery_executable": "D:/GTA6-VIctory-Builds/quality-1440p-fullscreen-c793e15fcac4-20261129-165412/victory.exe",
     "recovery_launcher": "E:/GTA6-VIctory-Data/experiments/quality-1440p-fullscreen-20261129/launch.ps1",
-    "next_step": "Build/import then short familiar street drive for visual/audio/streaming correctness. Original Quality and repaired Foxhound preserved."
+    "next_step": "Check familiar street graphics and sound,then short movement. One unknown-scene14FPS counter is not a matched improvement."
   },
   "bottleneck_record": {
     "source": "docs/bottleneck-samples.json",
@@ -384,21 +384,20 @@
     "result": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\result.json"
   },
   "current_play_session": {
-    "preset": "FoxhoundVisualAudioDefaults",
-    "pid": 8748,
-    "running": false,
-    "source_revision": "72949020a91cf3b940d874f2e1a623ad92364ea5",
-    "executable": "D:\\GTA6-VIctory-Builds\\foxhound-sections-72949020a91c-20261130-193516\\victory.exe",
-    "executable_sha256": "118D3FEA2C99D27D07972A2C67C85C428C58067973F5BE9DE2DA4AC750CE0C16",
-    "profile": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-visual-audio-20261130\\profile.json",
-    "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-visual-audio-20261130\\data",
-    "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-visual-audio-20261130\\latest-launch.json",
-    "resume_launcher": "E:/GTA6-VIctory-Data/launchers/Play-Foxhound-Visual-Audio.ps1",
-    "recording_status": "No timed recorder active. Short audible/visual check passed; user can keep playing normally.",
-    "save_count_note": "30 latest closed visual-run files backed up/hash verified into separate audio-test data; new launch backup verified.",
-    "latest_restoration": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\quality-restoration.json",
-    "latest_diagnostic": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-visual-audio-20261130\\result.json",
-    "closed_observed_at": "2026-11-30T22:58:08.104217+05:30"
+    "preset": "QualityFoxhoundPorted",
+    "pid": 7136,
+    "running": true,
+    "source_revision": "bc948f9bc8040f97d8a2eac4662688af18b948ce",
+    "executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-stack-bc948f9bc804-20261130-230012\\victory.exe",
+    "executable_sha256": "491CF49D03E4CED78A3AF9A2560196485077E5DC7C2F55949E776C40A81BF96A",
+    "profile": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\profiles\\Ported.json",
+    "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\data",
+    "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\latest-Ported-launch.json",
+    "resume_launcher": "E:/GTA6-VIctory-Data/launchers/Play-Quality-Foxhound-Stack.ps1",
+    "recording_status": "No timed recorder or comparison cycling. Short visual/audio/streaming gate requested with spoken cue. Player report pending.",
+    "save_count_note": "30latestclosedFoxhound files copied and hash-verified;originalQuality46files andFoxhound30files preserved;new prelaunch verifiedbackup onD.",
+    "save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261130-230129-544-QualityFoxhound-Ported\\data",
+    "latest_diagnostic": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json"
   },
   "best_current_candidate": {
     "name": "Original Main, chosen development base",
@@ -595,11 +594,11 @@
     "branch": "codex/port-foxhound-performance-20261130",
     "quality_base": "c793e15fcac49e71cf6931051e470888f248642d",
     "source_checkpoint": "f7df9556",
-    "status": "implemented_offline_checks_passed_build_pending",
+    "status": "built_import_checked_running_player_gate_pending",
     "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json",
     "preservation": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\preservation.json",
     "report": "docs/quality-foxhound-stack.md",
-    "new_executable": "not built yet",
+    "new_executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-stack-bc948f9bc804-20261130-230012\\victory.exe",
     "checks": {
       "release_check": "passed",
       "diagnostics_check": "passed",
@@ -609,11 +608,16 @@
       "published_submissions_verified": 24,
       "clippy_warnings_denied": "passed",
       "powershell_helpers": "parse passed",
-      "build": "pending",
-      "loader_check": "pending",
-      "gameplay": "not tested",
+      "build": "passed",
+      "loader_check": "Ported passed,zero missing imports on7800XT",
+      "gameplay": "launched; player report pending",
       "fps_gain": "unproven"
     },
-    "performance": "No new gameplay result; original Quality and repaired Foxhound exes, profiles and saves are preserved."
+    "performance": "No new gameplay result; original Quality and repaired Foxhound exes, profiles and saves are preserved.",
+    "source_revision": "bc948f9bc8040f97d8a2eac4662688af18b948ce",
+    "executable_sha256": "491CF49D03E4CED78A3AF9A2560196485077E5DC7C2F55949E776C40A81BF96A",
+    "latest_launch": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\latest-Ported-launch.json",
+    "save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261130-230129-544-QualityFoxhound-Ported\\data",
+    "preset_adaptation": "Keep original texture scheduler: Ported uses existing16ms-per-pass/no-catchup/nonwaiting options. The unsupported shared8ms frame cap and the fork larger graphics scheduler remain reference-only; no dead flag retained."
   }
 }

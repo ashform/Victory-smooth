@@ -48,4 +48,4 @@ foreach ($file in Get-ChildItem -LiteralPath (Join-Path $root 'profiles') -Filte
     $profile | Add-Member -NotePropertyName executable_sha256 -NotePropertyValue $record.executable_sha256 -Force
     $profile | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath $file.FullName -Encoding UTF8
 }
-$record | Select-Object branch,source_revision,executable,executable_sha256,built_at,symbols_preserved | ConvertTo-Json
+[pscustomobject]$record | Select-Object branch,source_revision,executable,executable_sha256,built_at,symbols_preserved | ConvertTo-Json
