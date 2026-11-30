@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-30T23:19:03.487828+05:30",
+  "updated_ist": "2026-11-30T23:34:31.541122+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -44,7 +44,7 @@
     "native-foxhound-port": "OFFLINE-QUALITY-FOXHOUND-STACK-20261130",
     "startup-foxhound-port": "STARTUP-QUALITY-FOXHOUND-STACK-20261130",
     "graphics-foxhound-port": "GRAPHICS-QUALITY-FOXHOUND-FLASHING-20261130",
-    "graphics-foxhound-texture-control": "STARTUP-QUALITY-FOXHOUND-TEXTURE-CONTROL-20261130"
+    "graphics-foxhound-texture-control": "USER-QUALITY-FOXHOUND-CONSERVATIVE-PASS-20261130"
   },
   "normal_baseline_by_scene": {
     "stationary-street": "STREET-CTRL-1440",
@@ -286,7 +286,7 @@
     {
       "id": "graphics-views",
       "priority": "symptom-dependent",
-      "status": "Quality-port Ported user reports flashing/incorrect surfaces. Delayed textures and dropped draws observed; cause unproved. Foreign repaired short passes and old contradictions retained.",
+      "status": "ConservativeQuality shortuser visualpass after originaltexture-policy restoration. Ported flashing remains preserved; exactcause/per-switchattribution unproved.",
       "samples": [
         "JEWELLERY-TOUR-1440",
         "GUNSHOP-TOUR-1440",
@@ -307,7 +307,8 @@
         "OFFLINE-QUALITY-FOXHOUND-STACK-20261130",
         "STARTUP-QUALITY-FOXHOUND-STACK-20261130",
         "GRAPHICS-QUALITY-FOXHOUND-FLASHING-20261130",
-        "STARTUP-QUALITY-FOXHOUND-TEXTURE-CONTROL-20261130"
+        "STARTUP-QUALITY-FOXHOUND-TEXTURE-CONTROL-20261130",
+        "USER-QUALITY-FOXHOUND-CONSERVATIVE-PASS-20261130"
       ],
       "fork_match": "Raw-view alignment, listed heap views, mip spans/layout, texture refresh. Match a reproducible artifact before porting; correct shops do not prove all scenes fixed.",
       "latest_quality_fullscreen_sample": "STREET-QUALITY-FULLSCREEN-20261129",
@@ -331,7 +332,7 @@
       "latest_foxhound_performance_review": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-performance-compare-20261130\\result.json",
       "latest_foxhound_port": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json",
       "latest_port_graphics_review": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\graphics-flashing-review\\result.json",
-      "next_port_control": "Conservative launched;await short player affected-surface visual report. Portedregression remains unproved in cause.",
+      "next_port_control": "RetainworkingConservativeQuality;Balanced trial separate.",
       "latest_port_texture_control": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json"
     },
     {
@@ -4510,6 +4511,17 @@
       "observation": "Restored three original texture policy settings; latest30-file saves backed up andhash-verified into separate control copy; check passed with0missing imports; startup active.",
       "visual": "Pending player report; previousPorted flashing report retained.",
       "limit": "Unproven; no matched FPS claim or long-session pass. Three switches form a coarse policy-category control; cache warming/location confound FPS."
+    },
+    {
+      "id": "USER-QUALITY-FOXHOUND-CONSERVATIVE-PASS-20261130",
+      "scene": "gameplay-location-unspecified",
+      "run": "quality-foxhound-texture-policy-control-20261130",
+      "quality": "short_user_visual_pass_and_unmatched_log_reports",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\user-pass-review.json",
+      "method": "User report plus bounded196608byte normal-log read; no fixed view or paired FPS benchmark.",
+      "observation": "NoERROR/device-loss event orWARN event; texture queue11212slots,431due,5419waiting memory. Dropped draws persist despite user visual pass. Recent13.0-14.7FPS;userreportsabout2FPSadvantage.",
+      "visual": "Seems to be working fine now; about2FPS more than original with good visuals maintained.",
+      "limit": "Short visualpass anduser-estimated2FPS advantage only; location/route unknown; no per-mechanismFPS,longsession oruniversalgraphics guarantee."
     }
   ],
   "decisions": [
@@ -4844,6 +4856,14 @@
       "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json",
       "samples": [
         "STARTUP-QUALITY-FOXHOUND-TEXTURE-CONTROL-20261130"
+      ]
+    },
+    {
+      "patch_id": "quality-foxhound-texture-policy-control-20261130",
+      "verdict": "AcceptConservative as local default after shortuser visualpass andestimated2FPSgain;noMainmerge orcausalbenchmark. PreserveQualitycheckpoint beforeBalanced trial.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\user-pass-review.json",
+      "samples": [
+        "USER-QUALITY-FOXHOUND-CONSERVATIVE-PASS-20261130"
       ]
     }
   ],
@@ -5762,7 +5782,7 @@
     "branch": "codex/port-foxhound-performance-20261130",
     "quality_base": "c793e15fcac49e71cf6931051e470888f248642d",
     "source_checkpoint": "f7df9556",
-    "status": "running_Conservative_texture_policy_control_pending_visual",
+    "status": "Conservative_Quality_short_visual_pass_user_reported_gain",
     "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json",
     "preservation": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\preservation.json",
     "report": "docs/quality-foxhound-stack.md",
@@ -5778,8 +5798,8 @@
       "powershell_helpers": "parse passed",
       "build": "passed",
       "loader_check": "Ported passed,zero missing imports on7800XT",
-      "gameplay": "User reports flashing/incorrect textures; no full visual pass",
-      "fps_gain": "unproven"
+      "gameplay": "Short user visualpass;audio not newlyreported",
+      "fps_gain": "user_estimated_about2FPS;no_matched_AB"
     },
     "performance": "No new gameplay result; original Quality and repaired Foxhound exes, profiles and saves are preserved.",
     "source_revision": "bc948f9bc8040f97d8a2eac4662688af18b948ce",
@@ -5787,6 +5807,10 @@
     "latest_launch": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\latest-Conservative-launch.json",
     "save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261130-231704-541-QualityFoxhound-Conservative\\data",
     "preset_adaptation": "Keep original texture scheduler: Ported uses existing16ms-per-pass/no-catchup/nonwaiting options. The unsupported shared8ms frame cap and the fork larger graphics scheduler remain reference-only; no dead flag retained.",
-    "latest_texture_control": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json"
+    "latest_texture_control": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json",
+    "quality_checkpoint": {
+      "branch": "codex/checkpoint-quality-foxhound-conservative-20261130",
+      "revision": "448a3bb8b4162846798c751205bae1e465598ac7"
+    }
   }
 }

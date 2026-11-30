@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-30T23:19:03.487828+05:30",
+  "updated": "2026-11-30T23:34:31.541122+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -2042,7 +2042,7 @@
       "what_worked": "Release/diagnostic checks,98 targeted checks,2 native ordering cases (48/48 copies each;24/24 published sends),warnings-deniedClippy,build,7800XT import check (missing0),FSR provider verification and isolated launch passed. Logs confirm new active paths.",
       "what_did_not_work_or_remains": "Initial older-base API/test-module mismatches fixed. FSR adapter and deferred slots adapted. Four lint warnings corrected. Helper terminal summary needed PSCustomObject cast; JSON manifests were valid. Removed unsupported foreign8ms cap setting. Player visual/audio report,scene-labelled performance,memory savings and long-session stability pending. CurrentPorted user reports flashing/incorrect surfaces. Bounded23:07:59-23:10:53IST log confirms texture backlog/dropped draws and a null texture-write view warning; no device/compile failure text. Cause not isolated; originaltexture-policy control recommended,not yet run.",
       "pc_adaptation": "Retain Quality FSR/HUD/raw-twin foliage,2MiB section cap,CPU writeback and audio. Owned snapshots and real-copy-queue gate; UPQ fallback; copied views only with real-map fallback. Eight recording workers on6c/12t is unproven locally; texture-policy fallback provided.32GiB commitment requires observation. Tools/evidenceE,warmed compiler/snapshotsD.",
-      "next_improvement": "Short affected-area visual/audio check; if flashing remains,isolate one core mechanism at a time,without guessing from aggregate GPU/CPU timing.",
+      "next_improvement": "RetainConservativeQuality;separate1440pBalancedtrial requested.",
       "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json",
       "report": "docs/quality-foxhound-stack.md",
       "checks": {
@@ -2056,18 +2056,19 @@
         "powershell_helpers": "parse passed",
         "build": "passed",
         "loader_check": "Ported passed,zero missing imports on7800XT",
-        "gameplay": "Ported flashing;Conservative originaltexture-policy control running,visualreport pending",
-        "fps_gain": "unproven"
+        "gameplay": "Conservative shortuser visualpass;Ported flashing retained",
+        "fps_gain": "User-estimatedabout2FPS,no matchedAB"
       },
       "preset_adaptation": "Keep original texture scheduler: Ported uses existing16ms-per-pass/no-catchup/nonwaiting options. The unsupported shared8ms frame cap and the fork larger graphics scheduler remain reference-only; no dead flag retained.",
       "executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-stack-bc948f9bc804-20261130-230012\\victory.exe",
       "executable_sha256": "491CF49D03E4CED78A3AF9A2560196485077E5DC7C2F55949E776C40A81BF96A",
       "latest_visual_review": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\graphics-flashing-review\\result.json",
-      "latest_texture_policy_control": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json"
+      "latest_texture_policy_control": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json",
+      "latest_visual_pass": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\user-pass-review.json"
     },
     {
       "id": "quality-foxhound-texture-policy-control-20261130",
-      "status": "experimental",
+      "status": "accepted",
       "upstream": "https://github.com/readmet3xt-lab/foxhound",
       "upstream_revision": "7281175102a5c5347380e3fb550962dfe6b73986",
       "our_branch": "codex/port-foxhound-performance-20261130",
@@ -2091,12 +2092,14 @@
           "Conservative": "unset"
         }
       ],
-      "what_worked": "Game closed normally; latest30-file saves andoldcontrol verified inDbackup,oldcontrol alsoarchived onE; newcopy hashverified;sameexe/SDK identity andConservative imports missing0; launched.",
-      "what_did_not_work_or_remains": "Player visual/audio result,FPS andlong-session stability pending; no cause orfix established.",
+      "what_worked": "Game closed normally; latest30-file saves andoldcontrol verified inDbackup,oldcontrol alsoarchived onE; newcopy hashverified;sameexe/SDK identity andConservative imports missing0; launched. Usernowreportsworkingfine,goodvisuals andabout2FPSmore than original. Recentnormalreports13.0-14.7FPS.",
+      "what_did_not_work_or_remains": "No exactscene/per-switchcausality orpairedFPS,longsession/audio validation. Backlog/dropped-draw counterspersist,so their earliercausality isnotestablished.",
       "pc_adaptation": "7600/7800XT16/32: retain newCPU/mapping stack while restoring originaltexture visibility policy. Wait/catchup may change frame times; do not count lower backlog orworking set asFPS proof. Shared validshader/pipeline cache; tools/evidenceE,warmedcompiler/backupsD.",
       "why_combined": "One texture-readiness policy category restored to original baseline. Waiting,catchup andbudget interact; this is not a per-switch cause test.",
-      "next_improvement": "Short affected-area visual/audio check; if flashing remains,isolate one core mechanism at a time,without guessing from aggregate GPU/CPU timing.",
-      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json"
+      "next_improvement": "KeepQualityrollback andtryBalancedseparately atuserrequest.",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json",
+      "acceptance_scope": "Localdefaultpreset aftershortvisualpass;runtimeunmerged,performanceunpaired",
+      "user_pass": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\user-pass-review.json"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"
