@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-01T00:06:53.645551+05:30",
+  "updated": "2026-12-01T00:08:46.436359+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -263,12 +263,12 @@
     "id": "quality-foxhound-fsr1080p-20261201",
     "name": "Separate 1080p FSR Quality trial on the working memory stack",
     "branch": "codex/quality-foxhound-fsr1080p-20261201",
-    "source_revision": "pending implementation commit",
-    "executable": "pending build",
-    "executable_sha256": "pending build",
-    "status": "Five actual-image display checks passed; separate build pending. Both 1440p presets and latest saves preserved.",
+    "source_revision": "d22002438dabe23128005ea58db30efeeb6a817f",
+    "executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-fsr1080p-d22002438dab-20261201-000702\\victory.exe",
+    "executable_sha256": "5811DF6C62F3585BB369490D407B7A48924E94411BA8942FAD5981B5D8EF6EDA",
+    "status": "1080p FSR Quality built, import checked and launched in separate data. Both 1440p presets remain preserved; player HUD/visual/FPS report pending.",
     "settings": "Series X, 1080p FSR Quality (expected 1280x720 scene), 4K HUD, fullscreen, Conservative texture policy and working memory/scheduling; RT/FG off.",
-    "comparison_limit": "No gameplay image-quality or FPS result yet.",
+    "comparison_limit": "Not measured. Startup selects Quality mode 1, expected 1280x720 -> 1920x1080 and 4K interface. Fullscreen window may fill the native monitor resolution; this is the game output target.",
     "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\result.json",
     "report": "docs/quality-foxhound-stack.md",
     "launch_script": "E:/GTA6-VIctory-Data/launchers/Play-Quality-Foxhound-1080p.ps1",
@@ -277,7 +277,7 @@
     "recovery_revision": "448a3bb8b4162846798c751205bae1e465598ac7",
     "recovery_executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-stack-bc948f9bc804-20261130-230012\\victory.exe",
     "recovery_launcher": "E:/GTA6-VIctory-Data/launchers/Play-Quality-Foxhound-Stack.ps1",
-    "next_step": "Build/import and one familiar-scene visual/FPS check. Keep both 1440p presets for rollback."
+    "next_step": "One familiar-area check for HUD, texture appearance and approximate FPS; no repeat route or optimization patch without a new finding."
   },
   "bottleneck_record": {
     "source": "docs/bottleneck-samples.json",
@@ -384,21 +384,20 @@
     "result": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\result.json"
   },
   "current_play_session": {
-    "preset": "QualityFoxhoundBalanced1440p",
-    "pid": 30968,
-    "running": false,
-    "source_revision": "eabb7548a38555bf7ae975089bc81a4a5c9bd37f",
-    "executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-balanced-1440p-eabb7548a385-20261130-233823\\victory.exe",
-    "executable_sha256": "6817ECE6191D64E7DD74232B8535BEB71FED45E64F024CBE884D13763F662B98",
-    "profile": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\profiles\\Balanced.json",
-    "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\data",
-    "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\latest-Balanced-launch.json",
-    "resume_launcher": "E:/GTA6-VIctory-Data/launchers/Play-Quality-Foxhound-Balanced.ps1",
-    "recording_status": "Spoken cue delivered; one familiar street visual/FPS check requested. No intrusive recorder or forced comparison cycling.",
-    "save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261130-233852-066-QualityFoxhoundBalanced-Balanced\\data",
-    "save_count_note": "Latest 30 Quality files backed up and hash-verified into independent Balanced data. Working Quality data and executable untouched.",
-    "latest_fsr_trial": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\result.json",
-    "closed_for_1080p_at": "2026-12-01T00:06:53.645551+05:30"
+    "preset": "QualityFoxhoundFSR1080p",
+    "pid": 24256,
+    "running": true,
+    "source_revision": "d22002438dabe23128005ea58db30efeeb6a817f",
+    "executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-fsr1080p-d22002438dab-20261201-000702\\victory.exe",
+    "executable_sha256": "5811DF6C62F3585BB369490D407B7A48924E94411BA8942FAD5981B5D8EF6EDA",
+    "profile": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\profiles\\Quality1080p.json",
+    "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\data",
+    "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\latest-Quality1080p-launch.json",
+    "resume_launcher": "E:/GTA6-VIctory-Data/launchers/Play-Quality-Foxhound-1080p.ps1",
+    "recording_status": "Spoken cue delivered; one familiar-area HUD/visual/FPS check requested. No intrusive recorder or comparison cycling.",
+    "save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261201-000731-485-QualityFoxhound1080p-Quality1080p\\data",
+    "save_count_note": "Latest 30 closed Balanced files backed up and hash-verified into separate 1080p data. Both 1440p data folders and executables untouched.",
+    "latest_fsr_trial": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\result.json"
   },
   "best_current_candidate": {
     "name": "Original Main, chosen development base",
@@ -650,9 +649,12 @@
     "launch": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\latest-Balanced-launch.json"
   },
   "active_fsr_1080p": {
-    "status": "display_checks_passed_build_pending",
+    "status": "1080p_Quality_built_import_checked_and_running;player_result_pending",
     "branch": "codex/quality-foxhound-fsr1080p-20261201",
     "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\result.json",
-    "both_1440p_builds_preserved": true
+    "both_1440p_builds_preserved": true,
+    "source_revision": "d22002438dabe23128005ea58db30efeeb6a817f",
+    "executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-fsr1080p-d22002438dab-20261201-000702\\victory.exe",
+    "launch": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\latest-Quality1080p-launch.json"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-12-01T00:06:53.645551+05:30",
+  "updated_ist": "2026-12-01T00:08:46.436359+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -45,7 +45,8 @@
     "startup-foxhound-port": "STARTUP-QUALITY-FOXHOUND-STACK-20261130",
     "graphics-foxhound-port": "GRAPHICS-QUALITY-FOXHOUND-FLASHING-20261130",
     "graphics-foxhound-texture-control": "USER-QUALITY-FOXHOUND-CONSERVATIVE-PASS-20261130",
-    "startup-fsr-balanced": "STARTUP-QUALITY-FOXHOUND-BALANCED-1440P-20261130"
+    "startup-fsr-balanced": "STARTUP-QUALITY-FOXHOUND-BALANCED-1440P-20261130",
+    "startup-fsr1080p": "STARTUP-QUALITY-FOXHOUND-FSR1080P-20261201"
   },
   "normal_baseline_by_scene": {
     "stationary-street": "STREET-CTRL-1440",
@@ -310,7 +311,8 @@
         "GRAPHICS-QUALITY-FOXHOUND-FLASHING-20261130",
         "STARTUP-QUALITY-FOXHOUND-TEXTURE-CONTROL-20261130",
         "USER-QUALITY-FOXHOUND-CONSERVATIVE-PASS-20261130",
-        "STARTUP-QUALITY-FOXHOUND-BALANCED-1440P-20261130"
+        "STARTUP-QUALITY-FOXHOUND-BALANCED-1440P-20261130",
+        "STARTUP-QUALITY-FOXHOUND-FSR1080P-20261201"
       ],
       "fork_match": "Raw-view alignment, listed heap views, mip spans/layout, texture refresh. Match a reproducible artifact before porting; correct shops do not prove all scenes fixed.",
       "latest_quality_fullscreen_sample": "STREET-QUALITY-FULLSCREEN-20261129",
@@ -336,7 +338,8 @@
       "latest_port_graphics_review": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\graphics-flashing-review\\result.json",
       "next_port_control": "RetainworkingConservativeQuality;Balanced trial separate.",
       "latest_port_texture_control": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json",
-      "latest_balanced_trial": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\result.json"
+      "latest_balanced_trial": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\result.json",
+      "latest_fsr1080p_trial": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\result.json"
     },
     {
       "id": "rt-builder-missing",
@@ -4553,6 +4556,23 @@
       "observation": "17 FPS, 58.82 ms frame time; GPU 100%/149W/53C; CPU 100%/72.4C; system memory 29.2GB.",
       "visual": "Overlay does not show the game image; no whole-scene visual pass.",
       "limit": "No paired view, route, duration or per-feature attribution. Utilization does not establish a critical path."
+    },
+    {
+      "id": "STARTUP-QUALITY-FOXHOUND-FSR1080P-20261201",
+      "scene": "startup; familiar gameplay area requested",
+      "run": "quality-foxhound-fsr1080p-20261201",
+      "quality": "actual_image_checks_and_startup_not_gameplay_performance",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\result.json",
+      "build": {
+        "revision": "d22002438dabe23128005ea58db30efeeb6a817f",
+        "exe_sha256": "5811DF6C62F3585BB369490D407B7A48924E94411BA8942FAD5981B5D8EF6EDA",
+        "profile_sha256": "312221A6B55744564EA32E2DC4295417341A6AD6D22D2984CB47876E1AF01686",
+        "preset": "Series X; 1080p FSR Quality; 4K HUD; Conservative texture policy; RT/FG off"
+      },
+      "method": "Five actual-image display checks, pinned release build, zero-missing import check, save/SDK/executable verification and bounded startup log.",
+      "observation": "Quality mode 1 selects expected 1280x720 scene -> 1920x1080 game output, with 4K interface. Both 1440p executable hashes and original data preserved.",
+      "visual": "Pending player report.",
+      "limit": "No gameplay FPS or image-quality result. Fullscreen window size can reflect the native monitor rather than the game output target."
     }
   ],
   "decisions": [
@@ -4903,6 +4923,14 @@
       "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\result.json",
       "samples": [
         "STARTUP-QUALITY-FOXHOUND-BALANCED-1440P-20261130"
+      ]
+    },
+    {
+      "patch_id": "quality-foxhound-fsr1080p-20261201",
+      "verdict": "Separate 1080p Quality trial running with working texture/memory policies. Keep both 1440p presets; no visual or FPS verdict yet.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\result.json",
+      "samples": [
+        "STARTUP-QUALITY-FOXHOUND-FSR1080P-20261201"
       ]
     }
   ],
@@ -5862,9 +5890,12 @@
     "launch": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\latest-Balanced-launch.json"
   },
   "active_fsr_1080p": {
-    "status": "display_checks_passed_build_pending",
+    "status": "1080p_Quality_built_import_checked_and_running;player_result_pending",
     "branch": "codex/quality-foxhound-fsr1080p-20261201",
     "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\result.json",
-    "both_1440p_builds_preserved": true
+    "both_1440p_builds_preserved": true,
+    "source_revision": "d22002438dabe23128005ea58db30efeeb6a817f",
+    "executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-fsr1080p-d22002438dab-20261201-000702\\victory.exe",
+    "launch": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\latest-Quality1080p-launch.json"
   }
 }
