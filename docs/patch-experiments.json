@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-30T23:34:31.541122+05:30",
+  "updated": "2026-11-30T23:38:15.669023+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -2100,6 +2100,21 @@
       "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json",
       "acceptance_scope": "Localdefaultpreset aftershortvisualpass;runtimeunmerged,performanceunpaired",
       "user_pass": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\user-pass-review.json"
+    },
+    {
+      "id": "quality-foxhound-balanced-1440p-20261130",
+      "status": "experimental",
+      "upstream": "https://github.com/readmet3xt-lab/foxhound",
+      "upstream_revision": "7281175102a5c5347380e3fb550962dfe6b73986",
+      "our_branch": "codex/quality-foxhound-balanced-1440p-20261130",
+      "our_revision": "pending implementation commit",
+      "our_revision_role": "Smallapplicationdisplay gate/test change over workingQualityport;GPUcrateunchanged.",
+      "mechanism": "Enable existingBalancedselector at1440p;sameConservativetexture/memory/scheduling stack. Matchrender-scale1/1.7,retain4KHUD,fullscreen1440p andRToff/FGoff.",
+      "what_worked": "WorkingQualityexe hashverified;latest30-filedata backedup andcopiedtoisolatedBalanceddata. All4display-profilechecks withrealimage andhelperparsing passed.",
+      "what_did_not_work_or_remains": "1440pBalancedwasintentionallydisabledpendingvalidation;gateenabledandexistinglayouttests extended. Newbuild/import/gameplay,visualquality andFPS pending.",
+      "pc_adaptation": "7800XT16/7600/32: preserveworkingmemory/scheduling/texturepolicies;onlyFSRmodeandmatching scalechange. Expect1505x847scene,1440poutput,4KHUD. NoFG/RT;separateimagecacheandbinary;reusewarmedDcompiler/shadercache.",
+      "next_improvement": "Build/importthenonefamiliararea visual/FPScheck;keepworkingConservativeQualityrollback.",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\result.json"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"

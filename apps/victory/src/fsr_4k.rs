@@ -79,10 +79,6 @@ impl FsrProfile {
             "2560x1440" => [2560, 1440],
             other => anyhow::bail!("VICTORY_FSR_OUTPUT={other}: expected 2560x1440 or 3840x2160"),
         };
-        ensure!(
-            output == [3840, 2160] || matches!(preset, FsrPreset::Quality | FsrPreset::Performance),
-            "1440p FSR currently supports Quality or Performance; Balanced needs separate validation"
-        );
         Ok(Self { preset, output })
     }
 
@@ -266,7 +262,11 @@ mod tests {
         let perf = FsrProfile::from_output(FsrPreset::Performance, Some("2560x1440")).unwrap();
         assert_eq!(perf.preset.render_size(perf.output), [1280, 720]);
         assert_ne!(perf.cache_subdir(), qhd.cache_subdir());
-        assert!(FsrProfile::from_output(FsrPreset::Balanced, Some("2560x1440")).is_err());
+        let balanced = FsrProfile::from_output(FsrPreset::Balanced, Some("2560x1440")).unwrap();
+        assert_eq!(balanced.preset.mode(), 2);
+        assert_eq!(balanced.preset.render_size(balanced.output), [1505, 847]);
+        assert_ne!(balanced.cache_subdir(), qhd.cache_subdir());
+        assert_ne!(balanced.cache_subdir(), perf.cache_subdir());
     }
 
     #[test]
@@ -275,7 +275,7 @@ mod tests {
             return;
         };
         let bytes = std::fs::read(path).unwrap();
-        for preset in [FsrPreset::Quality, FsrPreset::Performance] {
+        for preset in [FsrPreset::Quality, FsrPreset::Balanced, FsrPreset::Performance] {
             let mut image = victory_loader::prepare(&bytes).unwrap();
             let output = victory_loader::resolution::OUTPUT;
             let original_tail = field::<61>(&mut image, output.at as u32).unwrap()[35..].to_vec();

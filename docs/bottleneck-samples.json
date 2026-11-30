@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-30T23:34:31.541122+05:30",
+  "updated_ist": "2026-11-30T23:38:15.669023+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -5812,5 +5812,11 @@
       "branch": "codex/checkpoint-quality-foxhound-conservative-20261130",
       "revision": "448a3bb8b4162846798c751205bae1e465598ac7"
     }
+  },
+  "active_fsr_balanced": {
+    "status": "display_checks_passed_build_pending",
+    "branch": "codex/quality-foxhound-balanced-1440p-20261130",
+    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\result.json",
+    "quality_preserved": true
   }
 }

@@ -54,8 +54,9 @@ Ported produced a user report of flashing/incorrect surfaces. A bounded log
 review found delayed textures, dropped draws and a null texture-write view, but
 did not prove which caused the visible problem. The launcher now defaults to
 Conservative, which restores the original texture policy and retains the new
-memory/scheduling stack. Its visual comparison result is recorded separately;
-launching it does not establish that the regression is fixed. Ported remains an
+memory/scheduling stack. The user subsequently reports good visuals and roughly
+2 FPS more than the original build. That is a short visual pass and user estimate,
+not a matched performance benchmark or proof of every scene. Ported remains an
 explicit `-Preset Ported` experiment.
 
 The Ryzen 5 7600 has six physical cores and twelve threads. Eight eligible
@@ -116,3 +117,25 @@ or `E:/GTA6-VIctory-Data/launchers/Play-Foxhound-Visual-Audio.ps1` for the repai
 foreign candidate. Their exact source commits and executable hashes are retained
 in `preservation.json`. Trial progress remains separate until explicitly copied
 and verified; never overwrite the original saves to switch builds.
+
+## Separate 1440p Balanced trial
+
+`codex/quality-foxhound-balanced-1440p-20261130` enables the existing Balanced
+selector for 1440p output. The focused display checks include its mode, scale,
+separate image-cache namespace, 4K HUD and preservation of original display calls
+against the local game image. Expected scene size is 1505x847 reconstructed to
+2560x1440. The working Conservative texture and memory/scheduling policies stay
+the same; RT and FG stay off. Actual gameplay quality and speed need observation.
+
+The working Quality executable remains `bc948f9b`, SHA256
+`491CF49D03E4CED78A3AF9A2560196485077E5DC7C2F55949E776C40A81BF96A`.
+Its source/helper checkpoint is
+`codex/checkpoint-quality-foxhound-conservative-20261130` at `448a3bb8`.
+Balanced uses its own executable, profile and verified save copy under
+`E:/GTA6-VIctory-Data/experiments/quality-foxhound-balanced-1440p-20261130`.
+
+After a normal close, use the preserved `Play-Quality-Foxhound-Balanced.ps1`
+launcher for this trial or `Play-Quality-Foxhound-Stack.ps1` for working Quality.
+Both are in `E:/GTA6-VIctory-Data/launchers`. The separate Balanced build helper is
+`Build-Quality-Foxhound-Balanced.ps1`; it requires the Balanced branch and reuses
+the warmed D: compiler cache.

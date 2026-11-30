@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-30T23:34:31.541122+05:30",
+  "updated": "2026-11-30T23:38:15.669023+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -260,24 +260,24 @@
   ],
   "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261130-211804-349-FoxhoundVisualAudio\\data",
   "recent_experiment": {
-    "id": "quality-foxhound-stack-20261130",
-    "name": "Our Quality plus reviewed Foxhound mechanisms",
-    "branch": "codex/port-foxhound-performance-20261130",
-    "source_revision": "bc948f9bc8040f97d8a2eac4662688af18b948ce",
-    "executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-stack-bc948f9bc804-20261130-230012\\victory.exe",
-    "executable_sha256": "491CF49D03E4CED78A3AF9A2560196485077E5DC7C2F55949E776C40A81BF96A",
-    "status": "ConservativeQuality short visualpass;userreportsabout2FPSimprovement. PreservedbeforeseparateBalancedtrial;Mainunchanged.",
-    "settings": "SeriesX;fullscreen1440pFSRQuality;4KHUD;RT/FGoff;Conservative originaltexture waiting/catchup/budget. New memory/scheduling stack retained. Local launcher nowdefaultsConservative.",
-    "comparison_limit": "Short visualpass anduser-estimated2FPS advantage only; location/route unknown; no per-mechanismFPS,longsession oruniversalgraphics guarantee.",
-    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json",
+    "id": "quality-foxhound-balanced-1440p-20261130",
+    "name": "OurworkingQualityport:separate1440pBalancedtrial",
+    "branch": "codex/quality-foxhound-balanced-1440p-20261130",
+    "source_revision": "pending implementation commit",
+    "executable": "pendingbuild",
+    "executable_sha256": "pendingbuild",
+    "status": "4actual-image displaychecks passed;buildingseparateBalanced;Qualitypreserved.",
+    "settings": "SeriesX;FSRBalanced1505x847expectedto1440p;4KHUD;fullscreen;Conservativetexturepolicy;newmemory/scheduling;RT/FGoff.",
+    "comparison_limit": "Unproven. Lowerpixelwork doesnotguaranteeFPS ifCPU/preparationlimits remain.",
+    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\result.json",
     "report": "docs/quality-foxhound-stack.md",
-    "launch_script": "E:/GTA6-VIctory-Data/launchers/Play-Quality-Foxhound-Stack.ps1",
-    "build_script": "E:/GTA6-VIctory-Data/launchers/Build-Quality-Foxhound-Stack.ps1",
-    "recovery_branch": "codex/quality-1440p-fullscreen-20261129",
-    "recovery_revision": "c793e15fcac49e71cf6931051e470888f248642d",
-    "recovery_executable": "D:/GTA6-VIctory-Builds/quality-1440p-fullscreen-c793e15fcac4-20261129-165412/victory.exe",
-    "recovery_launcher": "E:/GTA6-VIctory-Data/experiments/quality-1440p-fullscreen-20261129/launch.ps1",
-    "next_step": "Userrequested1440pBalanced;keepQualityasrollback."
+    "launch_script": "E:/GTA6-VIctory-Data/launchers/Play-Quality-Foxhound-Balanced.ps1",
+    "build_script": "E:/GTA6-VIctory-Data/launchers/Build-Quality-Foxhound-Balanced.ps1",
+    "recovery_branch": "codex/checkpoint-quality-foxhound-conservative-20261130",
+    "recovery_revision": "448a3bb8b4162846798c751205bae1e465598ac7",
+    "recovery_executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-stack-bc948f9bc804-20261130-230012\\victory.exe",
+    "recovery_launcher": "E:/GTA6-VIctory-Data/launchers/Play-Quality-Foxhound-Stack.ps1",
+    "next_step": "Pinnedbuild/importthenfamiliarstreetvisualcheck. NoFPSclaim."
   },
   "bottleneck_record": {
     "source": "docs/bottleneck-samples.json",
@@ -386,7 +386,7 @@
   "current_play_session": {
     "preset": "QualityFoxhoundConservative",
     "pid": 22824,
-    "running": true,
+    "running": false,
     "source_revision": "bc948f9bc8040f97d8a2eac4662688af18b948ce",
     "executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-stack-bc948f9bc804-20261130-230012\\victory.exe",
     "executable_sha256": "491CF49D03E4CED78A3AF9A2560196485077E5DC7C2F55949E776C40A81BF96A",
@@ -398,7 +398,8 @@
     "save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261130-231704-541-QualityFoxhound-Conservative\\data",
     "save_count_note": "Latest30-filePorteddata backed up,hashverified andcopied toConservative;oldcontrol archived;originalQuality/Foxhound saves untouched.",
     "latest_graphics_review": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\graphics-flashing-review\\result.json",
-    "latest_texture_control": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json"
+    "latest_texture_control": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json",
+    "closed_for_balanced_at": "2026-11-30T23:38:15.669023+05:30"
   },
   "best_current_candidate": {
     "name": "Original Main, chosen development base",
@@ -626,5 +627,24 @@
       "revision": "448a3bb8b4162846798c751205bae1e465598ac7"
     }
   },
-  "latest_quality_port_visual_pass": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\user-pass-review.json"
+  "latest_quality_port_visual_pass": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\user-pass-review.json",
+  "working_quality_port": {
+    "status": "Shortuser visualpass;about2FPSgainreported,notpairedbenchmark",
+    "source_revision": "bc948f9bc8040f97d8a2eac4662688af18b948ce",
+    "source_checkpoint": "448a3bb8b4162846798c751205bae1e465598ac7",
+    "checkpoint_branch": "codex/checkpoint-quality-foxhound-conservative-20261130",
+    "executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-stack-bc948f9bc804-20261130-230012\\victory.exe",
+    "executable_sha256": "491CF49D03E4CED78A3AF9A2560196485077E5DC7C2F55949E776C40A81BF96A",
+    "profile": "E:/GTA6-VIctory-Data/experiments/quality-foxhound-stack-20261130/profiles/Conservative.json",
+    "launch_script": "E:/GTA6-VIctory-Data/launchers/Play-Quality-Foxhound-Stack.ps1",
+    "latest_closed_data": "D:\\GTA6-VIctory-Backups\\saves\\20261130-233632-576852-BeforeQualityPortBalanced\\data",
+    "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\conservative-data",
+    "evidence": "E:/GTA6-VIctory-Data/experiments/quality-foxhound-stack-20261130/texture-policy-control/user-pass-review.json"
+  },
+  "active_fsr_balanced": {
+    "status": "display_checks_passed_build_pending",
+    "branch": "codex/quality-foxhound-balanced-1440p-20261130",
+    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\result.json",
+    "quality_preserved": true
+  }
 }
