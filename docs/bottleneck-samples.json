@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-30T23:04:41.466712+05:30",
+  "updated_ist": "2026-11-30T23:13:42.941428+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -42,7 +42,8 @@
     "foreign-audio-gameplay": "AUDIO-FOXHOUND-HELPER-DEFAULTS-20261130",
     "foreign-source-performance-review": "REVIEW-FOXHOUND-PERFORMANCE-20261130",
     "native-foxhound-port": "OFFLINE-QUALITY-FOXHOUND-STACK-20261130",
-    "startup-foxhound-port": "STARTUP-QUALITY-FOXHOUND-STACK-20261130"
+    "startup-foxhound-port": "STARTUP-QUALITY-FOXHOUND-STACK-20261130",
+    "graphics-foxhound-port": "GRAPHICS-QUALITY-FOXHOUND-FLASHING-20261130"
   },
   "normal_baseline_by_scene": {
     "stationary-street": "STREET-CTRL-1440",
@@ -284,7 +285,7 @@
     {
       "id": "graphics-views",
       "priority": "symptom-dependent",
-      "status": "Main tree/HUD fixes accepted; Foxhound short user visuals pass with UI/foliage and normal writeback restored. Older contradictory drive failures retained.",
+      "status": "Quality-port Ported user reports flashing/incorrect surfaces. Delayed textures and dropped draws observed; cause unproved. Foreign repaired short passes and old contradictions retained.",
       "samples": [
         "JEWELLERY-TOUR-1440",
         "GUNSHOP-TOUR-1440",
@@ -303,7 +304,8 @@
         "VISUAL-FOXHOUND-WRITEBACK-RESTORED-20261130",
         "REVIEW-FOXHOUND-PERFORMANCE-20261130",
         "OFFLINE-QUALITY-FOXHOUND-STACK-20261130",
-        "STARTUP-QUALITY-FOXHOUND-STACK-20261130"
+        "STARTUP-QUALITY-FOXHOUND-STACK-20261130",
+        "GRAPHICS-QUALITY-FOXHOUND-FLASHING-20261130"
       ],
       "fork_match": "Raw-view alignment, listed heap views, mip spans/layout, texture refresh. Match a reproducible artifact before porting; correct shops do not prove all scenes fixed.",
       "latest_quality_fullscreen_sample": "STREET-QUALITY-FULLSCREEN-20261129",
@@ -325,7 +327,9 @@
       "latest_foxhound_writeback_result": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-visual-writeback-20261130\\visual-check-result.json",
       "foxhound_writeback_verdict": "Short user affected-object pass after WB suppression disabled; counters confirm bypass0. No matched FPS/whole-scene proof.",
       "latest_foxhound_performance_review": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-performance-compare-20261130\\result.json",
-      "latest_foxhound_port": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json"
+      "latest_foxhound_port": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json",
+      "latest_port_graphics_review": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\graphics-flashing-review\\result.json",
+      "next_port_control": "Same release binary and core stack with originalQuality texture policy via existingConservative preset. Three switches form the texture-readiness policy unit; this is a coarse category control,not per-switch causality. Preserve latest test saves after normal close; no forced exit."
     },
     {
       "id": "rt-builder-missing",
@@ -4465,6 +4469,27 @@
       "observation": "Local7800XT,Quality1706x960to1440p,borderless,soft copied views,parallel Thin,split sender and GPU fills confirmed active. Window counter14FPS/74ms at an unlabelled scene; no paired comparison.",
       "visual": "Player visual/audio report pending.",
       "limit": "No FPS/memory saving or long-session stability claim. Original shader code/writeback/HUD/foliage/audio retained;16ms-per-pass texture policy can affect readiness."
+    },
+    {
+      "id": "GRAPHICS-QUALITY-FOXHOUND-FLASHING-20261130",
+      "scene": "Unspecified current gameplay; no stationary or repeatable-view request.",
+      "run": "quality-foxhound-stack-20261130",
+      "quality": "user_visual_failure_plus_bounded_runtime_log_not_causal_test",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\graphics-flashing-review\\result.json",
+      "build": {
+        "revision": "bc948f9bc8040f97d8a2eac4662688af18b948ce",
+        "exe_sha256": "491CF49D03E4CED78A3AF9A2560196485077E5DC7C2F55949E776C40A81BF96A",
+        "profile_sha256": "D41E3F3618B0E0A320440726F45E9E244C6D342D9B87B724E71B37BC6B920747",
+        "preset": "Ported;Quality1440pfullscreen,RT/FGoff"
+      },
+      "window": [
+        "2026-11-30 23:07:59",
+        "2026-11-30 23:10:53"
+      ],
+      "method": "Read-only bounded2MiB tail at report; whole8.7MiB log searched only for shader/device failure literals. No recorder/profiling settings,code or launch changed.",
+      "observation": "Last queue12075/2448due/2998waiting memory;285-300dropped draws with0pipeline builds ongoing;null unordered texture-write view warning. Last3FPS13.6-15.8 at unknown scene. No device loss/compile error text found.",
+      "visual": "Flashing or incorrect surfaces/textures; not reported as horizontal display tear.",
+      "limit": "No affected-resource correlation or proof of cause/newness. No source/preset switched; native checks alone insufficient. First coarse control is originaltexturepolicy with samecorestack."
     }
   ],
   "decisions": [
@@ -4783,6 +4808,14 @@
       "samples": [
         "OFFLINE-QUALITY-FOXHOUND-STACK-20261130",
         "STARTUP-QUALITY-FOXHOUND-STACK-20261130"
+      ]
+    },
+    {
+      "patch_id": "quality-foxhound-stack-20261130",
+      "verdict": "Do not promotePorted: user visual regression. Keep samecode baseline; recommend originaltexture-policy control before blaming CPU/memory mechanisms. No switch applied.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\graphics-flashing-review\\result.json",
+      "samples": [
+        "GRAPHICS-QUALITY-FOXHOUND-FLASHING-20261130"
       ]
     }
   ],
@@ -5701,7 +5734,7 @@
     "branch": "codex/port-foxhound-performance-20261130",
     "quality_base": "c793e15fcac49e71cf6931051e470888f248642d",
     "source_checkpoint": "f7df9556",
-    "status": "built_import_checked_running_player_gate_pending",
+    "status": "running_Ported_visual_regression_reported",
     "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json",
     "preservation": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\preservation.json",
     "report": "docs/quality-foxhound-stack.md",
@@ -5717,7 +5750,7 @@
       "powershell_helpers": "parse passed",
       "build": "passed",
       "loader_check": "Ported passed,zero missing imports on7800XT",
-      "gameplay": "launched; player report pending",
+      "gameplay": "User reports flashing/incorrect textures; no full visual pass",
       "fps_gain": "unproven"
     },
     "performance": "No new gameplay result; original Quality and repaired Foxhound exes, profiles and saves are preserved.",
