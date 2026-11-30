@@ -361,7 +361,7 @@ pub(crate) fn range(src: usize, len: usize, us: u64, kind: u32) {
 /// Our own allocations alive now, by size of block (under 4 KiB, to 64 KiB,
 /// to 1 MiB, larger): bytes, then blocks. "Our own" is the Rust code of
 /// every crate in the process: in diagnostics builds [`Counting`] stands in
-/// front of the system's heap. The memory map's "process heap segments"
+/// front of our selected Rust heap. The memory map's "process heap segments"
 /// hold the blocks under about half a megabyte of ours, of the graphics
 /// runtime and of the driver alike (3.5 GB in run 60's gameplay, growing by
 /// some 2 MB a frame, and nothing said whose): this says which part is
@@ -440,22 +440,33 @@ fn big(at: *mut u8, size: usize, made: bool) {
 
 /// The sizes of our own big blocks alive, largest first, in MB.
 fn big_blocks() -> String {
-    let mut sizes: Vec<u64> = BIG_BYTES.iter().map(|b| b.load(Relaxed)).filter(|&b| b != 0).collect();
+    let mut sizes: Vec<u64> = BIG_BYTES
+        .iter()
+        .map(|b| b.load(Relaxed))
+        .filter(|&b| b != 0)
+        .collect();
     sizes.sort_unstable_by(|a, b| b.cmp(a));
-    let text: Vec<String> = sizes.iter().map(|b| format!("{:.2}", *b as f64 / (1 << 20) as f64)).collect();
-    if text.is_empty() { "none".into() } else { text.join(", ") }
+    let text: Vec<String> = sizes
+        .iter()
+        .map(|b| format!("{:.2}", *b as f64 / (1 << 20) as f64))
+        .collect();
+    if text.is_empty() {
+        "none".into()
+    } else {
+        text.join(", ")
+    }
 }
 
 /// The system's allocator with every block counted in [`OWN`] (two atomic
 /// additions per allocation and per release: diagnostics builds only).
 struct Counting;
 
-// SAFETY: every call goes to the system's allocator unchanged; only
+// SAFETY: every call goes to the selected allocator unchanged; only
 // counters are kept beside it.
 unsafe impl std::alloc::GlobalAlloc for Counting {
     unsafe fn alloc(&self, layout: std::alloc::Layout) -> *mut u8 {
         // SAFETY: the caller's contract, passed on.
-        let at = unsafe { std::alloc::System.alloc(layout) };
+        let at = unsafe { crate::heap::Heap.alloc(layout) };
         if !at.is_null() {
             own(layout.size(), true);
             big(at, layout.size(), true);
@@ -465,7 +476,7 @@ unsafe impl std::alloc::GlobalAlloc for Counting {
 
     unsafe fn alloc_zeroed(&self, layout: std::alloc::Layout) -> *mut u8 {
         // SAFETY: the caller's contract, passed on.
-        let at = unsafe { std::alloc::System.alloc_zeroed(layout) };
+        let at = unsafe { crate::heap::Heap.alloc_zeroed(layout) };
         if !at.is_null() {
             own(layout.size(), true);
             big(at, layout.size(), true);
@@ -477,12 +488,12 @@ unsafe impl std::alloc::GlobalAlloc for Counting {
         own(layout.size(), false);
         big(at, layout.size(), false);
         // SAFETY: the caller's contract, passed on.
-        unsafe { std::alloc::System.dealloc(at, layout) };
+        unsafe { crate::heap::Heap.dealloc(at, layout) };
     }
 
     unsafe fn realloc(&self, at: *mut u8, layout: std::alloc::Layout, size: usize) -> *mut u8 {
         // SAFETY: the caller's contract, passed on.
-        let moved = unsafe { std::alloc::System.realloc(at, layout, size) };
+        let moved = unsafe { crate::heap::Heap.realloc(at, layout, size) };
         if !moved.is_null() {
             own(layout.size(), false);
             own(size, true);
@@ -550,7 +561,9 @@ mod own_tests {
             super::BIG_AT
                 .iter()
                 .zip(&super::BIG_BYTES)
-                .any(|(place, bytes)| place.load(Relaxed) == at && bytes.load(Relaxed) == size as u64)
+                .any(|(place, bytes)| {
+                    place.load(Relaxed) == at && bytes.load(Relaxed) == size as u64
+                })
         };
         let block = vec![0u8; size];
         let at = block.as_ptr() as usize;
@@ -633,7 +646,11 @@ fn in_memory(asked: &mut Vec<[usize; 2]>, stands: &mut Vec<(usize, u64)>, presen
     // SAFETY: our own process; `asked` holds that many entries of two
     // words each, as the call fills them in.
     let ok = unsafe {
-        K32QueryWorkingSetEx(GetCurrentProcess(), asked.as_mut_ptr().cast(), (asked.len() * 16) as u32)
+        K32QueryWorkingSetEx(
+            GetCurrentProcess(),
+            asked.as_mut_ptr().cast(),
+            (asked.len() * 16) as u32,
+        )
     } != 0;
     if ok {
         for (a, &(kind, bytes)) in asked.iter().zip(stands.iter()) {
@@ -762,7 +779,14 @@ fn log_memory_map() {
     }
     let text: Vec<String> = (0..KINDS.len())
         .filter(|&k| committed[k] > 0)
-        .map(|k| format!("{} {} MB ({} MB in memory)", KINDS[k], committed[k] >> 20, present[k] >> 20))
+        .map(|k| {
+            format!(
+                "{} {} MB ({} MB in memory)",
+                KINDS[k],
+                committed[k] >> 20,
+                present[k] >> 20
+            )
+        })
         .collect();
     tracing::info!(
         "memory map ({} regions, {} ms): {}",
@@ -1123,10 +1147,21 @@ fn micros(t: windows_sys::Win32::Foundation::FILETIME) -> u64 {
 fn thread_times() -> (u64, u64) {
     use windows_sys::Win32::Foundation::FILETIME;
     use windows_sys::Win32::System::Threading::{GetCurrentThread, GetThreadTimes};
-    let zero = FILETIME { dwLowDateTime: 0, dwHighDateTime: 0 };
+    let zero = FILETIME {
+        dwLowDateTime: 0,
+        dwHighDateTime: 0,
+    };
     let (mut created, mut exited, mut kernel, mut user) = (zero, zero, zero, zero);
     // SAFETY: our own thread and four valid out pointers.
-    unsafe { GetThreadTimes(GetCurrentThread(), &mut created, &mut exited, &mut kernel, &mut user) };
+    unsafe {
+        GetThreadTimes(
+            GetCurrentThread(),
+            &mut created,
+            &mut exited,
+            &mut kernel,
+            &mut user,
+        )
+    };
     (micros(user), micros(kernel))
 }
 
@@ -1134,10 +1169,21 @@ fn thread_times() -> (u64, u64) {
 fn process_times() -> (u64, u64) {
     use windows_sys::Win32::Foundation::FILETIME;
     use windows_sys::Win32::System::Threading::{GetCurrentProcess, GetProcessTimes};
-    let zero = FILETIME { dwLowDateTime: 0, dwHighDateTime: 0 };
+    let zero = FILETIME {
+        dwLowDateTime: 0,
+        dwHighDateTime: 0,
+    };
     let (mut created, mut exited, mut kernel, mut user) = (zero, zero, zero, zero);
     // SAFETY: our own process and four valid out pointers.
-    unsafe { GetProcessTimes(GetCurrentProcess(), &mut created, &mut exited, &mut kernel, &mut user) };
+    unsafe {
+        GetProcessTimes(
+            GetCurrentProcess(),
+            &mut created,
+            &mut exited,
+            &mut kernel,
+            &mut user,
+        )
+    };
     (micros(user), micros(kernel))
 }
 
@@ -1161,7 +1207,10 @@ pub(crate) fn recorded(started: std::time::Instant) {
     add(C::RecordNs, ns);
     if !RECORDED_SINCE.load(Relaxed) && !RECORDED_SINCE.swap(true, Relaxed) {
         let began = now_us().saturating_sub(ns / 1000);
-        add(C::UntilRecordUs, began.saturating_sub(PRESENTED_AT.load(Relaxed)));
+        add(
+            C::UntilRecordUs,
+            began.saturating_sub(PRESENTED_AT.load(Relaxed)),
+        );
     }
     OURS.with(|o| o.set(o.get() + ns));
     let (unsent, calls) = UNSENT.with(|u| u.get());
@@ -1186,7 +1235,10 @@ pub(crate) fn submission_begins() {
     let now = now_us();
     INSIDE.fetch_add(1, Relaxed);
     if !SUBMITTED_SINCE.load(Relaxed) && !SUBMITTED_SINCE.swap(true, Relaxed) {
-        add(C::UntilSubmitUs, now.saturating_sub(PRESENTED_AT.load(Relaxed)));
+        add(
+            C::UntilSubmitUs,
+            now.saturating_sub(PRESENTED_AT.load(Relaxed)),
+        );
     }
     let (user, kernel) = thread_times();
     ENTERED.with(|e| e.set((user, kernel)));
@@ -1237,7 +1289,10 @@ pub(crate) fn phase() -> u32 {
 
 /// The title calls its present (before our own copy to the window runs).
 pub(crate) fn present_begins() {
-    add(C::TailUs, now_us().saturating_sub(SUBMITTED_AT.load(Relaxed)));
+    add(
+        C::TailUs,
+        now_us().saturating_sub(SUBMITTED_AT.load(Relaxed)),
+    );
 }
 
 /// A frame was presented.
@@ -1353,8 +1408,18 @@ pub(crate) fn log(frames: f64) {
         "waits for the write trackers' locks per frame, all threads (number, time): {}",
         crate::watch::lock_waits(frames)
     );
-    let [copies, blocks, opened, stores, unknown, full, stayed, copied_same, records] =
-        [0, 1, 2, 3, 4, 5, 6, 7, 8].map(|n| crate::titlewrite::DONE[n].load(std::sync::atomic::Ordering::Relaxed));
+    let [
+        copies,
+        blocks,
+        opened,
+        stores,
+        unknown,
+        full,
+        stayed,
+        copied_same,
+        records,
+    ] = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+        .map(|n| crate::titlewrite::DONE[n].load(std::sync::atomic::Ordering::Relaxed));
     tracing::info!(
         "the title's writes beside the guards, since the start: {copies} copies (VICTORY_COPY_BESIDE=1), {blocks} blocks, {opened} opened; \
          {stores} stores (VICTORY_STORE_BESIDE=1), {unknown} not understood, {full} blocks opened for too many; left out for changing nothing: {stayed} stores, {copied_same} parts of copies, {records} copies of descriptors; \
@@ -1451,7 +1516,10 @@ pub(crate) fn log(frames: f64) {
     }
     // The lists of a timing run by kind: the title's, what of their time
     // their commands account for, and ours.
-    let (timed, least) = std::mem::replace(&mut *LISTS_TIMED.lock().unwrap_or_else(|e| e.into_inner()), ([[0; 3]; 5], u64::MAX));
+    let (timed, least) = std::mem::replace(
+        &mut *LISTS_TIMED.lock().unwrap_or_else(|e| e.into_inner()),
+        ([[0; 3]; 5], u64::MAX),
+    );
     if timed.iter().any(|t| t[0] > 0) {
         let per = |us: u64| us as f64 / 1e3 / frames;
         let n = |c: u64| c as f64 / frames;
@@ -1500,8 +1568,16 @@ pub(crate) fn log(frames: f64) {
         }
         kinds.sort_by_key(|k| std::cmp::Reverse(k.2));
         let all: u64 = kinds.iter().map(|k| k.2).sum();
-        let text: Vec<String> =
-            kinds.iter().map(|(word, n, us)| format!("{word} {:.1} ms in {:.0}", *us as f64 / 1e3 / frames, *n as f64 / frames)).collect();
+        let text: Vec<String> = kinds
+            .iter()
+            .map(|(word, n, us)| {
+                format!(
+                    "{word} {:.1} ms in {:.0}",
+                    *us as f64 / 1e3 / frames,
+                    *n as f64 / frames
+                )
+            })
+            .collect();
         tracing::info!(
             "  the card's time by command (timing run), all {} kinds together: {:.1} ms a frame; by first word: {}",
             by.len(),
@@ -1563,9 +1639,20 @@ pub(crate) fn log(frames: f64) {
     let busiest: Vec<String> = recorders
         .iter()
         .take(6)
-        .map(|r| format!("thread {} {:.0} ms in {:.0} calls", r.0, r.1 as f64 / 1e6 / frames, r.2 as f64 / frames))
+        .map(|r| {
+            format!(
+                "thread {} {:.0} ms in {:.0} calls",
+                r.0,
+                r.1 as f64 / 1e6 / frames,
+                r.2 as f64 / frames
+            )
+        })
         .collect();
-    tracing::info!("  list calls by thread: {} threads; {}", recorders.len(), busiest.join(", "));
+    tracing::info!(
+        "  list calls by thread: {} threads; {}",
+        recorders.len(),
+        busiest.join(", ")
+    );
     log_memory();
     #[cfg(feature = "diagnostics")]
     crate::watch::alone_line(frames);

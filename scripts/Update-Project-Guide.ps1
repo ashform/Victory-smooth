@@ -11,7 +11,7 @@ $launchers = $state.launcher_folder
 New-Item -ItemType Directory -Force -Path $launchers | Out-Null
 # Preserve runnable helpers outside the checkout, so source rollback cannot
 # remove the confirmed launcher or the build/guide instructions.
-foreach ($name in @('Play-Local.ps1','Build-Local.ps1','Update-Project-Guide.ps1','Start-Quality-Diagnostics.ps1','Record-Gameplay.ps1','Mark-Gameplay.ps1','Analyze-Gameplay.py','Play-Foxhound-Trial.ps1','Play-Foxhound-Graphics.ps1','Play-Foxhound-Sections.ps1','Play-Foxhound-Visuals.ps1','Play-Foxhound-Visual-Audio.ps1')) {
+foreach ($name in @('Play-Local.ps1','Build-Local.ps1','Update-Project-Guide.ps1','Start-Quality-Diagnostics.ps1','Record-Gameplay.ps1','Mark-Gameplay.ps1','Analyze-Gameplay.py','Play-Foxhound-Trial.ps1','Play-Foxhound-Graphics.ps1','Play-Foxhound-Sections.ps1','Play-Foxhound-Visuals.ps1','Play-Foxhound-Visual-Audio.ps1','Build-Quality-Foxhound-Stack.ps1','Play-Quality-Foxhound-Stack.ps1')) {
     $from = Join-Path $PSScriptRoot $name
     $to = Join-Path $launchers $name
     if ([IO.Path]::GetFullPath($from) -ne [IO.Path]::GetFullPath($to)) { Copy-Item -LiteralPath $from -Destination $to }

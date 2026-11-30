@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-30T21:39:36.132797+05:30",
+  "updated_ist": "2026-11-30T22:58:08.104217+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -40,7 +40,8 @@
     "foreign-section-moving": "MOVING-FOXHOUND-SECTIONS-120S-20261130-194343",
     "foreign-writeback-visual": "VISUAL-FOXHOUND-WRITEBACK-RESTORED-20261130",
     "foreign-audio-gameplay": "AUDIO-FOXHOUND-HELPER-DEFAULTS-20261130",
-    "foreign-source-performance-review": "REVIEW-FOXHOUND-PERFORMANCE-20261130"
+    "foreign-source-performance-review": "REVIEW-FOXHOUND-PERFORMANCE-20261130",
+    "native-foxhound-port": "OFFLINE-QUALITY-FOXHOUND-STACK-20261130"
   },
   "normal_baseline_by_scene": {
     "stationary-street": "STREET-CTRL-1440",
@@ -82,7 +83,8 @@
         "HOUSE-QUALITY-DISCOVERY-20261130",
         "TRACE-COVERAGE-QUALITY-DISCOVERY-20261130",
         "REVIEW-FOXHOUND-VISUAL-CORRECTNESS-20261130",
-        "REVIEW-FOXHOUND-PERFORMANCE-20261130"
+        "REVIEW-FOXHOUND-PERFORMANCE-20261130",
+        "OFFLINE-QUALITY-FOXHOUND-STACK-20261130"
       ],
       "fork_match": "Submission preparation, refresh planning, command recording, descriptor copies/locks. Avoid more tiny lookup changes without a larger measured mechanism.",
       "local_architecture_proposals": [
@@ -125,7 +127,8 @@
       "latest_discovery_capture": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\result.json",
       "profiler_repair": "Microsoftdecoder1.12.10now parsesCPUactivities;rawQPCsuffix2.784s and0GPUpackets expose retainedcoverage gaps. Syntheticcalibration/correctedcapture stillrequired. No FPSbottleneck verdict.",
       "latest_foxhound_visual_comparison": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-visual-compare-20261130\\result.json",
-      "latest_foxhound_performance_review": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-performance-compare-20261130\\result.json"
+      "latest_foxhound_performance_review": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-performance-compare-20261130\\result.json",
+      "latest_foxhound_port": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json"
     },
     {
       "id": "readback-snapshot",
@@ -231,7 +234,8 @@
         "MOVING-FOXHOUND-SECTIONS-30S-20261130-194037",
         "MOVING-FOXHOUND-SECTIONS-120S-20261130-194343",
         "GRAPHICS-FOXHOUND-DRIVE-ISSUES-20261130",
-        "REVIEW-FOXHOUND-PERFORMANCE-20261130"
+        "REVIEW-FOXHOUND-PERFORMANCE-20261130",
+        "OFFLINE-QUALITY-FOXHOUND-STACK-20261130"
       ],
       "fork_match": "Allocation lifetimes, completed-list/pool reuse, unnecessary mirrors, remapping. Check allocation vs residency and fit 32 GiB RAM / 16 GiB AMD VRAM. Prefer evidence of lower retained local VRAM/resource lifetime overhead; bounded upload was refused at about 12,106/14,505 MB local budget usage.",
       "local_architecture_proposals": [
@@ -271,7 +275,8 @@
       "foxhound_section_cap_review": "Our accepted 2 MiB section cap is absent. XMemAllocatePhysicalPages still creates one section per whole request. Cached section windows are a different mechanism. No Foxhound remapping bottleneck or benefit from a port established.",
       "latest_foxhound_section_port": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-sections-20261130\\result.json",
       "foxhound_section_port_status": "Ported at 7294902; correctness passed and game activation confirmed. Synthetic no gain/slight regression; actual benefit unproved.",
-      "latest_foxhound_performance_review": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-performance-compare-20261130\\result.json"
+      "latest_foxhound_performance_review": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-performance-compare-20261130\\result.json",
+      "latest_foxhound_port": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json"
     },
     {
       "id": "graphics-views",
@@ -293,7 +298,8 @@
         "GRAPHICS-FOXHOUND-DRIVE-ISSUES-20261130",
         "REVIEW-FOXHOUND-VISUAL-CORRECTNESS-20261130",
         "VISUAL-FOXHOUND-WRITEBACK-RESTORED-20261130",
-        "REVIEW-FOXHOUND-PERFORMANCE-20261130"
+        "REVIEW-FOXHOUND-PERFORMANCE-20261130",
+        "OFFLINE-QUALITY-FOXHOUND-STACK-20261130"
       ],
       "fork_match": "Raw-view alignment, listed heap views, mip spans/layout, texture refresh. Match a reproducible artifact before porting; correct shops do not prove all scenes fixed.",
       "latest_quality_fullscreen_sample": "STREET-QUALITY-FULLSCREEN-20261129",
@@ -314,7 +320,8 @@
       "latest_foxhound_writeback_control": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-visual-writeback-20261130\\result.json",
       "latest_foxhound_writeback_result": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-visual-writeback-20261130\\visual-check-result.json",
       "foxhound_writeback_verdict": "Short user affected-object pass after WB suppression disabled; counters confirm bypass0. No matched FPS/whole-scene proof.",
-      "latest_foxhound_performance_review": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-performance-compare-20261130\\result.json"
+      "latest_foxhound_performance_review": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-performance-compare-20261130\\result.json",
+      "latest_foxhound_port": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json"
     },
     {
       "id": "rt-builder-missing",
@@ -340,12 +347,14 @@
       "samples": [
         "BALCONY-GPU-DIAG",
         "TRACE-COVERAGE-QUALITY-DISCOVERY-20261130",
-        "STREET-QUALITY-DISCOVERY-20261130"
+        "STREET-QUALITY-DISCOVERY-20261130",
+        "OFFLINE-QUALITY-FOXHOUND-STACK-20261130"
       ],
       "fork_match": "Asynchronous aggregate timing or diagnostic gating; cannot claim an FPS fix from disabling a deliberately intrusive profiler.",
       "next_diagnostic_plan": "E:\\GTA6-VIctory-Data\\reviews\\diagnosis-first-plan-20261130\\result.json",
       "latest_discovery_capture": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\result.json",
-      "profiler_repair": "Microsoftdecoder1.12.10now parsesCPUactivities;rawQPCsuffix2.784s and0GPUpackets expose retainedcoverage gaps. Syntheticcalibration/correctedcapture stillrequired. No FPSbottleneck verdict."
+      "profiler_repair": "Microsoftdecoder1.12.10now parsesCPUactivities;rawQPCsuffix2.784s and0GPUpackets expose retainedcoverage gaps. Syntheticcalibration/correctedcapture stillrequired. No FPSbottleneck verdict.",
+      "latest_foxhound_port": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json"
     },
     {
       "id": "phone-voice",
@@ -4423,6 +4432,17 @@
       "observation": "Concrete active pipeline/mapping/allocator differences plus preset/fidelity tradeoffs explain plausible speed mechanisms; individual causal FPS remains unmeasured.",
       "visual": "No new visual test. Earlier short repaired visual/audio passes and conflicting earlier broken drive preserved.",
       "limit": "Different resolutions,settings,scenes,build features and fidelity policies. Counters show activity/avoided mappings, not CPU critical-path savings,allocation reductions,PCIe saturation or per-feature FPS."
+    },
+    {
+      "id": "OFFLINE-QUALITY-FOXHOUND-STACK-20261130",
+      "scene": "offline changed-path and native D3D12 correctness",
+      "run": "quality-foxhound-stack-20261130",
+      "quality": "native_correctness_not_gameplay_FPS",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json",
+      "method": "98 focused tests; native dependent copies with original and published sending; exact-byte comparisons; non-diagnostic release and diagnostic compile checks; warnings-denied Clippy; helpers and save/cache preparation.",
+      "observation": "Both native cases ran48/48 copies on card; published path verified24/24 delivered submissions. Copied-view materialization and alias tracking tests passed.",
+      "visual": "No game visual/audio test yet. Native byte correctness does not establish full scene correctness.",
+      "limit": "No per-feature or combined FPS/commit saving established. Deferred textures may affect detail. Eight workers share six physical cores. Profiler critical-path repair remains separate."
     }
   ],
   "decisions": [
@@ -4732,6 +4752,14 @@
       "source": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-performance-compare-20261130\\result.json",
       "samples": [
         "REVIEW-FOXHOUND-PERFORMANCE-20261130"
+      ]
+    },
+    {
+      "patch_id": "quality-foxhound-stack-20261130",
+      "verdict": "Combined isolated port authorized by user. Runtime and native correctness checks pass; build/import/gameplay pending. Main unchanged. No FPS gain assigned.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json",
+      "samples": [
+        "OFFLINE-QUALITY-FOXHOUND-STACK-20261130"
       ]
     }
   ],
@@ -5645,5 +5673,30 @@
     "latest_audio_control": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-visual-audio-20261130\\result.json",
     "performance_review": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-performance-compare-20261130\\result.json",
     "performance_report": "docs/foxhound-performance-comparison.md"
+  },
+  "active_foxhound_port": {
+    "branch": "codex/port-foxhound-performance-20261130",
+    "quality_base": "c793e15fcac49e71cf6931051e470888f248642d",
+    "source_checkpoint": "f7df9556",
+    "status": "implemented_offline_checks_passed_build_pending",
+    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json",
+    "preservation": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\preservation.json",
+    "report": "docs/quality-foxhound-stack.md",
+    "new_executable": "not built yet",
+    "checks": {
+      "release_check": "passed",
+      "diagnostics_check": "passed",
+      "targeted_checks": 98,
+      "native_ordering_cases": 2,
+      "native_card_copies_per_case": 48,
+      "published_submissions_verified": 24,
+      "clippy_warnings_denied": "passed",
+      "powershell_helpers": "parse passed",
+      "build": "pending",
+      "loader_check": "pending",
+      "gameplay": "not tested",
+      "fps_gain": "unproven"
+    },
+    "performance": "No new gameplay result; original Quality and repaired Foxhound exes, profiles and saves are preserved."
   }
 }

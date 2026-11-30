@@ -1,0 +1,110 @@
+# Foxhound mechanisms on our Quality base
+
+This is an isolated port on `codex/port-foxhound-performance-20261130`, starting
+from Quality `c793e15fcac49e71cf6931051e470888f248642d`. Main is unchanged.
+Source reference: [Foxhound](https://github.com/readmet3xt-lab/foxhound) at
+`7281175102a5c5347380e3fb550962dfe6b73986`. The repaired foreign executable is
+from `72949020a91cf3b940d874f2e1a623ad92364ea5`; it remains preserved separately.
+
+## What was adapted
+
+* Rust allocations use mimalloc, with `VICTORY_ALLOCATOR=system` as a launch-time
+  control. Diagnostic builds retain their allocation counters around the same
+  selected allocator. This changes our Rust heap, not the game's allocator or
+  the driver's allocations. The new release build omits intrusive diagnostics.
+* Upload copies can use packed 128 KiB tasks from a 256 KiB threshold under the
+  upstream conditions. Our old copy path remains available with
+  `VICTORY_PACKED_UPLOADS=0`. It already parallelizes sufficiently large copies.
+* Submission preparation can publish immutable upload snapshots and owned D3D12
+  command-list references to a FIFO sender. Descriptor rounds and dependent GPU
+  fills remain ordered. The split requires the real copy queue and owned staging;
+  it falls back when the old optional upload queue is enabled. Production
+  borrowed present lists retain their original sender path.
+* Parallel Thin recording gains the ordered bake exception. Grouped preparation,
+  stage-two GPU fills and range-dependent relay waits are enabled together in the
+  new preset. Our synchronous FSR adapter waits for recording completion before
+  borrowing its result; it was not replaced by the fork's different FSR API.
+* Copied physical-page views can remain metadata until CPU access needs a real
+  Windows mapping. HLE mapping/query/protection and GPU read, sparse read, guard,
+  texture and fault paths were adapted together. Only copied views use this
+  policy. CPU access still materializes mappings; alias writes remain visible.
+
+The sender and its deferred slots depend on owned staging and descriptor
+coordination. Soft views require both HLE and GPU hooks. Those pieces are one
+correctness unit, rather than independent toggles to cherry-pick blindly. The
+user requested a combined port; individual gameplay attribution remains future
+work if the bundle is useful.
+
+Our writeback behavior, 2 MiB section cap, raw twins/foliage repair, HUD sizing,
+FSR Quality output and audio implementation are retained. No shader blacklist,
+WC writeback suppression, global helper priority promotion, RT or FG was added.
+
+## Presets and this PC
+
+All presets use Series X, fullscreen 2560x1440 output, FSR Quality, separate 4K
+HUD, RT off and FG off. They use the same new executable and independent saves.
+
+| Preset | Purpose |
+| --- | --- |
+| Ported | New core stack plus the fork's 16 ms texture/8 ms early-pass ceilings, catch-up off and non-waiting texture reads. These policies may defer visible detail. |
+| Conservative | Same core stack with our original Quality texture policy. Use if Ported shows late/soft texture detail. |
+| Control | Original recording/relay/texture policy, real copied views, System allocator and old upload packing. The executable is still the new release build, so it does not isolate build-feature differences from the old diagnostic executable. |
+
+The Ryzen 5 7600 has six physical cores and twelve threads. Eight eligible
+recording workers mirror the reference, but their scheduling and audio impact
+must be observed locally. No global helper priority promotion is applied. On the
+7800 XT/32 GiB machine, keeping mapping/transfer correctness and memory headroom
+matters more than copying another GPU's claimed FPS or memory figures.
+
+## Validation and limits
+
+The implementation passed release and diagnostics checks, 98 targeted native
+checks, and release Clippy with warnings denied. Two separate native D3D12 cases
+checked mixed CPU/GPU writes, dependent copies and deferred fills against exact
+bytes: all 48 copies ran on the card in each case; the published case also
+verified all 24 submissions reached the FIFO sender. Synthetic correctness and
+worker counters do not establish gameplay speed or long-session stability.
+
+The final build/import/gameplay status and executable SHA are recorded in
+`docs/project-state.json` and the external `build.json`/`result.json`. Do not
+describe this port as an FPS gain until the actual gameplay result supports it.
+
+An initial compile caught upstream/older-base interface differences: our
+`writes` API, duplicate imported test modules, deferred-slot propagation and the
+FSR recorder completion protocol. These were adapted and rechecked. An early
+Clippy pass found four small cleanup warnings; the final warnings-denied pass
+is clean. The native test explicitly verifies copy/sender activity, preventing a
+missing-device early return from being counted as a hardware pass.
+
+## Build, play and recover
+
+The E: launchers survive a source rollback. Close the game normally first.
+
+```powershell
+# Build this branch from committed source. Tools remain on E:; the warmed compiler cache stays on D:.
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File E:/GTA6-VIctory-Data/launchers/Build-Quality-Foxhound-Stack.ps1
+# Start the built experiment. A verified save backup is made before launch.
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File E:/GTA6-VIctory-Data/launchers/Play-Quality-Foxhound-Stack.ps1
+# Same core stack with our original texture policy:
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File E:/GTA6-VIctory-Data/launchers/Play-Quality-Foxhound-Stack.ps1 -Preset Conservative
+```
+
+The new executable translates and runs the Xbox title; it does not contain the
+game's assets. The launcher selects the game file, render settings and isolated
+saves, then records the build identity and logs. First image preparation uses a
+fresh namespace. Compatible shader/pipeline caches link to the warmed Quality
+cache; original image caches and saves are untouched.
+
+Evidence root:
+`E:/GTA6-VIctory-Data/experiments/quality-foxhound-stack-20261130`.
+Preservation manifest: `preservation.json`; profiles: `profiles/`; logs:
+`runtime/`. Before-port saves were hash-verified under
+`D:/GTA6-VIctory-Backups/saves/20261130-215322-956604-BeforeQualityFoxhoundPort`.
+
+Rollback needs no rebuild: close this game normally and use the preserved Quality
+launcher at
+`E:/GTA6-VIctory-Data/experiments/quality-1440p-fullscreen-20261129/launch.ps1`,
+or `E:/GTA6-VIctory-Data/launchers/Play-Foxhound-Visual-Audio.ps1` for the repaired
+foreign candidate. Their exact source commits and executable hashes are retained
+in `preservation.json`. Trial progress remains separate until explicitly copied
+and verified; never overwrite the original saves to switch builds.
