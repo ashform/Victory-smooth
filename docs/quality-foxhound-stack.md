@@ -139,3 +139,21 @@ launcher for this trial or `Play-Quality-Foxhound-Stack.ps1` for working Quality
 Both are in `E:/GTA6-VIctory-Data/launchers`. The separate Balanced build helper is
 `Build-Quality-Foxhound-Balanced.ps1`; it requires the Balanced branch and reuses
 the warmed D: compiler cache.
+
+## Separate 1080p Quality trial
+
+`codex/quality-foxhound-fsr1080p-20261201` adds FSR Quality at 1920x1080 output,
+with an expected 1280x720 scene and the existing 4K interface plane. It retains
+Series X, the working Conservative texture policy, memory/scheduling stack and
+fullscreen window. RT and FG remain off. Both 1440p executables and their data
+remain preserved; this trial has separate saves and an image-cache namespace.
+
+The focused actual-image checks cover the 82 MiB display pool, packed 1080p
+scene size, doubled HUD dimensions, untouched display-call tail, renderer 7,
+Quality mode 1 and 1280x720 scale. Other 1080p FSR modes remain disabled pending
+validation. Pixel-work reduction does not establish a gameplay FPS gain.
+
+Preserved helpers are `Build-Quality-Foxhound-1080p.ps1` and
+`Play-Quality-Foxhound-1080p.ps1` under `E:/GTA6-VIctory-Data/launchers`. Evidence,
+profile and isolated data are under
+`E:/GTA6-VIctory-Data/experiments/quality-foxhound-fsr1080p-20261201`.

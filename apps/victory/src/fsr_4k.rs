@@ -77,8 +77,10 @@ impl FsrProfile {
         let output = match output.unwrap_or("3840x2160") {
             "3840x2160" => [3840, 2160],
             "2560x1440" => [2560, 1440],
-            other => anyhow::bail!("VICTORY_FSR_OUTPUT={other}: expected 2560x1440 or 3840x2160"),
+            "1920x1080" => [1920, 1080],
+            other => anyhow::bail!("VICTORY_FSR_OUTPUT={other}: expected 1920x1080, 2560x1440 or 3840x2160"),
         };
+        ensure!(output != [1920, 1080] || preset == FsrPreset::Quality, "1080p FSR currently supports Quality");
         Ok(Self { preset, output })
     }
 
@@ -88,30 +90,32 @@ impl FsrProfile {
         };
         let output = std::env::var("VICTORY_FSR_OUTPUT").ok();
         let profile = Self::from_output(preset, output.as_deref())?;
-        if profile.output == [2560, 1440] {
+        if profile.output != [3840, 2160] {
             ensure!(
                 std::env::var("VICTORY_UI_PLANE").as_deref() == Ok("1")
                     && std::env::var("VICTORY_PLANES").as_deref() != Ok("0"),
-                "1440p FSR requires VICTORY_UI_PLANE=1 and the plane compositor"
+                "FSR below 4K requires VICTORY_UI_PLANE=1 and the plane compositor"
             );
             ensure!(
-                std::env::var("VICTORY_OUTPUT").as_deref() == Ok("2560x1440"),
-                "1440p FSR requires VICTORY_OUTPUT=2560x1440 to match presentation"
+                std::env::var("VICTORY_OUTPUT").as_deref() == Ok(profile.output_mode()),
+                "FSR requires VICTORY_OUTPUT={} to match presentation", profile.output_mode()
             );
         }
         Ok(Some(profile))
     }
 
     pub(super) fn output_mode(self) -> &'static str {
-        if self.output == [2560, 1440] {
-            "2560x1440"
-        } else {
-            "3840x2160"
+        match self.output {
+            [1920, 1080] => "1920x1080",
+            [2560, 1440] => "2560x1440",
+            _ => "3840x2160",
         }
     }
 
     pub(super) fn cache_subdir(self) -> String {
-        if self.output == [2560, 1440] {
+        if self.output == [1920, 1080] {
+            format!("images/fsr-{}-1080p-ui-sdr", self.preset.name())
+        } else if self.output == [2560, 1440] {
             format!("images/fsr-{}-1440p-ui-sdr", self.preset.name())
         } else {
             format!("images/fsr-{}-4k-sdr", self.preset.name())
@@ -153,10 +157,10 @@ pub(super) fn prepare_fsr(image: &mut PreparedImage, profile: FsrProfile) -> Res
                 == [0xc5, 0xfa, 0x10, 0x05, 0xa2, 0xe2, 0x86, 0x03],
         "Unexpected Series X FSR scale instructions"
     );
-    if output == [2560, 1440] {
-        // Apply the normal 1440p scene / 4K HUD layout before mapping.
+    if output != [3840, 2160] {
+        // Apply the supported scene size / 4K HUD layout before mapping.
         // Its settings feed the title's FSR context, resources and dispatch.
-        victory_loader::resolution::prepare_separate_ui(image, (2560, 1440))?;
+        victory_loader::resolution::prepare_separate_ui(image, (output[0], output[1]))?;
     }
     // The original selector has already run its capability check. An
     // explicit FSR session uses renderer 7 every time it queries this.
@@ -258,7 +262,15 @@ mod tests {
         assert_eq!(old.output, [3840, 2160]);
         assert_eq!(qhd.preset.render_size(qhd.output), [1706, 960]);
         assert_ne!(old.cache_subdir(), qhd.cache_subdir());
-        assert!(FsrProfile::from_output(FsrPreset::Quality, Some("1920x1080")).is_err());
+        assert!(FsrProfile::from_output(FsrPreset::Quality, Some("1280x720")).is_err());
+        let fhd = FsrProfile::from_output(FsrPreset::Quality, Some("1920x1080")).unwrap();
+        assert_eq!(fhd.preset.render_size(fhd.output), [1280, 720]);
+        assert_eq!(fhd.output_mode(), "1920x1080");
+        assert_eq!(fhd.cache_subdir(), "images/fsr-quality-1080p-ui-sdr");
+        assert_ne!(fhd.cache_subdir(), qhd.cache_subdir());
+        assert_ne!(fhd.cache_subdir(), old.cache_subdir());
+        assert!(FsrProfile::from_output(FsrPreset::Balanced, Some("1920x1080")).is_err());
+        assert!(FsrProfile::from_output(FsrPreset::Performance, Some("1920x1080")).is_err());
         let perf = FsrProfile::from_output(FsrPreset::Performance, Some("2560x1440")).unwrap();
         assert_eq!(perf.preset.render_size(perf.output), [1280, 720]);
         assert_ne!(perf.cache_subdir(), qhd.cache_subdir());
@@ -309,6 +321,33 @@ mod tests {
                 preset.render_size(profile.output)
             );
         }
+    }
+
+    #[test]
+    fn fhd_quality_keeps_the_4k_interface_and_original_display_calls() {
+        let Some(path) = std::env::var_os("VICTORY_DISPLAY_PROFILE_TEST_IMAGE") else {
+            return;
+        };
+        let bytes = std::fs::read(path).unwrap();
+        let mut image = victory_loader::prepare(&bytes).unwrap();
+        let output = victory_loader::resolution::OUTPUT;
+        let original_tail = field::<61>(&mut image, output.at as u32).unwrap()[35..].to_vec();
+        let profile = FsrProfile::from_output(FsrPreset::Quality, Some("1920x1080")).unwrap();
+        prepare_fsr(&mut image, profile).unwrap();
+        assert_eq!(*field::<16>(&mut image, SDR_MODE).unwrap(), STOCK_SDR_MODE);
+        assert_eq!(u32::from_le_bytes(*field::<4>(&mut image, 0x247ad4b).unwrap()), 82 << 20);
+        let code = *field::<61>(&mut image, output.at as u32).unwrap();
+        assert_eq!(&code[9..13], &1920u32.to_le_bytes());
+        assert_eq!(&code[13..17], &1080u32.to_le_bytes());
+        assert_eq!(code[21..25], [0x48, 0x8d, 0x14, 0x00]); // double scene dimensions for the 4K HUD
+        assert_eq!(code[29..32], [0xc6, 0x01, 0x01]);
+        assert_eq!(&code[35..], original_tail);
+        assert_eq!(*field::<4>(&mut image, 0x007e_9422).unwrap(), 7u32.to_le_bytes());
+        assert_eq!(*field::<4>(&mut image, 0x028e_f69b).unwrap(), 1u32.to_le_bytes());
+        let displacement = i32::from_le_bytes(*field::<4>(&mut image, 0x028e_f6b6).unwrap());
+        let reference = 0x028e_f6ba_u32.wrapping_add_signed(displacement);
+        let scale = f32::from_le_bytes(*field::<4>(&mut image, reference).unwrap());
+        assert_eq!(profile.output.map(|size| (size as f32 * scale) as u32), [1280, 720]);
     }
 
     #[test]
