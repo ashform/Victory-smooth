@@ -191,6 +191,13 @@ separately; lower working set alone is insufficient.
 
 ## A4: physical backing versions and ownership
 
+Later November 29 research expands this proposal into
+[PC placement tiers and budget/coherence rules](pc-memory-architecture-research.md),
+with official AMD/Microsoft references and a pinned partial RHI-rewrite review.
+It clarifies why a 12 GB VRAM / 8 GB CPU-cache policy is not a demonstrated
+12/8 total-memory requirement. Current guarded-view measurements remain the
+nearer implementation target; the original A4 design below is retained.
+
 Give compatible bytes a canonical backing identity, allocation generation and
 content versions. A Shadow becomes a projection of those bytes. Per-flight
 records identify input/output versions, covered spans, merge baseline, producer
@@ -244,3 +251,18 @@ settings and saves. The first implementation should be opt-in and isolated.
 
 The roadmap is a proposed program of work. No new FPS, memory-saving, graphical
 fix or stable architecture has been claimed or merged by writing it.
+
+## Latest gate after scheduling-only fusion
+
+Normal-speed fusion did not improve frame time (87.4 versus 87.3 ms) and stays
+parked. The [buffer-copy census](copy-census.md) now measures about 63.15 MiB/frame
+in its scoped refresh family. About 1.21 of 3.50 MiB/frame sampled matched earlier
+hashes, mainly across submissions in the same owner. This is a temporal reuse
+lead, not 35% global savings or proven safe elision. Geometry, remap and sampling
+limits are recorded with the sample; no FPS or memory-saving gain is claimed.
+
+Before a reuse implementation, verify that the current destination is still
+equal/current and cover every invalidating CPU/GPU write and baseline obligation
+for one narrow family. Keep eager CPU publication and all existing barriers.
+Do not repeat scheduling-only fusion or promote a global memcpy cache from
+content hashes alone. The current Quality executable and saves remain preserved.

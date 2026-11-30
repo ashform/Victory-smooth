@@ -80,3 +80,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "E:/GTA6-VIctory-Data/ex
 The subsequent [Performance experiment](fsr-1440p-performance.md) adds a
 separate 1280x720-to-1440p preset. This Quality executable and its saves/preset
 remain preserved; the newer source supports both modes independently.
+
+The user subsequently selected [Quality in fullscreen](quality-1440p-fullscreen.md).
+The desktop Quality-1440p helper now selects that preset. The original windowed
+Quality executable/profile and its direct experiment `launch.ps1` are preserved.

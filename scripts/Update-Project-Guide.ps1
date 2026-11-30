@@ -11,7 +11,7 @@ $launchers = $state.launcher_folder
 New-Item -ItemType Directory -Force -Path $launchers | Out-Null
 # Preserve runnable helpers outside the checkout, so source rollback cannot
 # remove the confirmed launcher or the build/guide instructions.
-foreach ($name in @('Play-Local.ps1','Build-Local.ps1','Update-Project-Guide.ps1')) {
+foreach ($name in @('Play-Local.ps1','Build-Local.ps1','Update-Project-Guide.ps1','Start-Quality-Diagnostics.ps1','Record-Gameplay.ps1','Mark-Gameplay.ps1','Analyze-Gameplay.py','Play-Foxhound-Trial.ps1','Play-Foxhound-Graphics.ps1','Play-Foxhound-Sections.ps1','Play-Foxhound-Visuals.ps1','Play-Foxhound-Visual-Audio.ps1')) {
     $from = Join-Path $PSScriptRoot $name
     $to = Join-Path $launchers $name
     if ([IO.Path]::GetFullPath($from) -ne [IO.Path]::GetFullPath($to)) { Copy-Item -LiteralPath $from -Destination $to }
@@ -106,6 +106,7 @@ Line "Source: $($state.repo_path)"
 Line "Private repository: $($state.private_repo)"
 Line "Current main commit: $main"
 Line "Checkout inspected for this update: $RepoPath ($current)"
+Line ('Checkout HEAD: ' + (Git-Text @('rev-parse','HEAD')))
 if ($state.PSObject.Properties.Name -contains 'recent_experiment') {
     Heading 'LATEST EXPERIMENT'
     Line $state.recent_experiment.name
@@ -113,7 +114,53 @@ if ($state.PSObject.Properties.Name -contains 'recent_experiment') {
     Line $state.recent_experiment.settings
     Line $state.recent_experiment.comparison_limit
     Line ("Evidence: " + $state.recent_experiment.evidence)
+    if ($state.recent_experiment.PSObject.Properties.Name -contains 'source_revision') {
+        Line ('Experiment source commit: ' + $state.recent_experiment.source_revision)
+    }
+    if ($state.recent_experiment.PSObject.Properties.Name -contains 'launch_script') {
+        Line ('Run this trial after closing the game normally: powershell -ExecutionPolicy Bypass -File "' + $state.recent_experiment.launch_script + '"')
+        Line ('Build this pinned trial: powershell -ExecutionPolicy Bypass -File "' + $state.recent_experiment.build_script + '"')
+        Line ('Trial executable: ' + $state.recent_experiment.executable)
+        Line ('Trial saves are separate. Latest test saves stay there until a verified return to another preset.')
+    }
+    if ($state.recent_experiment.PSObject.Properties.Name -contains 'recovery_revision') {
+        Line ('Previous source branch: ' + $state.recent_experiment.recovery_branch)
+        Line ('Previous source recovery commit: ' + $state.recent_experiment.recovery_revision)
+    }
+    if ($state.recent_experiment.PSObject.Properties.Name -contains 'recovery_launcher') {
+        Line ('Previous Foxhound preset after normal closure: powershell -ExecutionPolicy Bypass -File "' + $state.recent_experiment.recovery_launcher + '"')
+        Line ('Previous executable: ' + $state.recent_experiment.recovery_executable)
+    }
     Line 'Main/Confirmed desktop launchers retain the recorded default settings unless explicitly changed below.'
+}
+if ($state.PSObject.Properties.Name -contains 'tiered_memory') {
+    Heading 'EXPERIMENTAL TIERED MEMORY MANAGER'
+    Line $state.tiered_memory.status
+    Line ('Branch: ' + $state.tiered_memory.branch)
+    Line $state.tiered_memory.stage
+    Line ('Test launcher: ' + $state.tiered_memory.test_launcher)
+    Line ('Normal Quality rollback: ' + $state.tiered_memory.rollback_launcher)
+    Line ('Test saves (separate): ' + $state.tiered_memory.test_saves)
+    Line ('Main recovery: ' + $state.tiered_memory.rollback_main)
+    Line ('Quality recovery: ' + $state.tiered_memory.rollback_quality)
+    Line ('Report: ' + $state.tiered_memory.report)
+    Line ('Evidence and preservation: ' + $state.tiered_memory.evidence)
+}
+if ($state.PSObject.Properties.Name -contains 'recent_research') {
+    Heading 'PC MEMORY ARCHITECTURE RESEARCH'
+    Line $state.recent_research.status
+    Line $state.recent_research.memory_budget_note
+    Line $state.recent_research.recommendation
+    Line ('Report: ' + $state.recent_research.report)
+    Line ('Evidence: ' + $state.recent_research.evidence)
+}
+if ($state.PSObject.Properties.Name -contains 'team_review') {
+    Heading 'LATEST TEAM REVIEW AND NEXT WORK'
+    Line $state.team_review.status
+    foreach ($item in $state.team_review.ranking) { Line ('* ' + $item) }
+    Line ('Report: ' + $state.team_review.report)
+    Line ('Evidence: ' + $state.team_review.evidence)
+    Line $state.team_review.limits
 }
 if ($state.PSObject.Properties.Name -contains 'best_current_candidate') {
     $candidate = $state.best_current_candidate
@@ -271,6 +318,9 @@ if (Test-Path -LiteralPath (Join-Path $launchers 'Play-Main-FSR-1440p.ps1')) {
 }
 if (Test-Path -LiteralPath (Join-Path $launchers 'Play-Main-FSR-1440p-Performance.ps1')) {
     $commands += @{Name='Play VIctory Main FSR Performance.cmd'; Script='Play-Main-FSR-1440p-Performance.ps1'; Args=''; Pause=$false}
+}
+if (Test-Path -LiteralPath (Join-Path $launchers 'Play-Main-FSR-1440p-FG.ps1')) {
+    $commands += @{Name='Play VIctory Quality 1440p FG.cmd'; Script='Play-Main-FSR-1440p-FG.ps1'; Args=''; Pause=$false}
 }
 foreach ($command in $commands) {
     $path = Join-Path $desktop $command.Name

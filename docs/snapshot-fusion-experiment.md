@@ -78,3 +78,78 @@ The experiment stays unmerged and preserved at source
 `14CA3F14BD6B93044CF6542D9AFB9B480007E49B65907AA00C1BF9543EDA65A6`.
 Capture: `runtime/diagnostics/20261129-133946`; summary and next steps are saved
 in `result.json`. Do not repeat the byte gate by default when resuming.
+
+## Normal-speed comparison on fullscreen Quality
+
+Resumed at the user's request on
+`codex/perf-snapshot-fusion-quality-20261129`, based on fullscreen Quality
+`c793e15fcac49e71cf6931051e470888f248642d`. A Git comparison confirms that
+Quality's GPU base matches the original prototype's base exactly. The complete
+GPU subtree after integration matches `90e352ab375588a138af3fac995f13522278d379`.
+The twelve earlier native checks and byte gate therefore apply to the unchanged
+GPU implementation; they are reused evidence, not newly executed tests. Fresh
+application Clippy passes with warnings denied; build/import checks follow.
+The synthetic benchmark and intrusive byte check are not repeated.
+
+Use one executable and two isolated save copies from the same starting snapshot.
+The control has `VICTORY_SNAPSHOT_FUSION=0`; the enabled run uses `1`, never
+`check`. FSR Quality, fullscreen 2560 x 1440, separate 4K HUD, RT/FG off and
+all other CPU/memory settings stay equal. Capture one short repeatable stationary
+view per run; scene, camera and visuals require user confirmation. No long route
+or repeated small-difference test is planned without a new reason.
+
+Evidence and helpers are in
+`E:/GTA6-VIctory-Data/experiments/snapshot-fusion-quality-20261129`.
+The current Quality executable/profile and all 28 latest save files were
+preserved; a D: backup and independent off/enabled copies were hash-verified.
+Main and the usual desktop Quality launcher remain the fallback. Normal-speed
+results below establish activity but no useful FPS gain. The existing synthetic
+result was not faster either; keep the prototype unmerged.
+
+The Quality integration's runtime source is
+`d5aa61f298dfa6711e77f2b1c96cbe42c5ec62fa`. Fresh Clippy, build and import
+checks pass. Its executable SHA256 is
+`BA92B6888D5FB5D509A0764780613606C9887F6B15F1B06B173EB0CF8A3C0B65`;
+snapshot: `D:/GTA6-VIctory-Builds/snapshot-fusion-quality-d5aa61f298df-20261129-181500/victory.exe`.
+`comparison-contract.json` verifies both variants use this same executable and
+only the fusion setting changes. The off control launched at 18:15:20 IST;
+the later confirmed-view captures and restoration are recorded below.
+
+## Normal-speed result: no useful gain
+
+Same-build balcony captures, ten reported intervals each after excluding the first
+ten seconds:
+
+| Variant | Mean FPS | Mean frame time | Median frame time |
+| --- | ---: | ---: | ---: |
+| Off | 11.45 | 87.4 ms | 86.7 ms |
+| Enabled | 11.47 | 87.3 ms | 87.05 ms |
+
+Fusion was active at about 89.43 MiB/frame with byte checking off. The separately
+reported snapshot phase fell from 7.9813 to 1.7298 ms, while the refresh phase
+grew from 15.125 to 21.2468 ms. These overlapping measures show changed scheduling,
+not eliminated copies or additive FPS savings. Whole-frame time did not improve
+usefully. No renderer or shader errors were logged; the user initially confirmed
+correct graphics in both runs. No allocation or memory-saving gain is established.
+
+The first enabled capture was interrupted when the user jumped away from the
+view. It is retained with an invalid-for-comparison marker and entirely excluded.
+Only the fresh 18:22:58-18:23:58 capture is compared to the 18:17:18 control.
+The user returned to the balcony; exact camera/visibility is not independently
+verified. Mean draws differ by about 0.83%, and scene/run-order effects remain.
+This is one short stationary pair, not route or lifetime coverage.
+
+Keep the prototype unmerged and off. Restore the preserved Quality executable
+with verified latest saves after normal exit. Do not repeat this scheduling-only
+experiment without a new hypothesis. The next design should target avoidable
+work or bytes on an evidenced critical path. Exact results and source offsets
+are in `comparison-result.json` and the two `result-off/enabled.json` files in
+the Quality experiment folder. No additional native/byte/CPU benchmark rerun was
+needed because the GPU implementation remained identical to the prior gate.
+
+After the comparison, the user reported no new graphical problems. The enabled
+game closed normally at 18:26:43 IST. The original fullscreen Quality executable
+was relaunched at 18:27:27 with fusion and FG off. All 28 latest enabled-run save
+files were copied back and hash-verified after backing up both folders to
+`D:/GTA6-VIctory-Backups/saves/return-from-snapshot-fusion-quality-20261129-182725`.
+Exact save hashes and executable identities are in `quality-restoration.json`.
