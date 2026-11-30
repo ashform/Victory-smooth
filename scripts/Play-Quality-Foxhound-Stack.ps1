@@ -1,6 +1,6 @@
 param(
     [ValidateSet('Check','Launch','Plan')][string]$Mode='Launch',
-    [ValidateSet('Ported','Conservative','Control')][string]$Preset='Ported'
+    [ValidateSet('Ported','Conservative','Control')][string]$Preset='Conservative'
 )
 $ErrorActionPreference='Stop'
 $root='E:/GTA6-VIctory-Data/experiments/quality-foxhound-stack-20261130'

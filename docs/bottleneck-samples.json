@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-30T23:13:42.941428+05:30",
+  "updated_ist": "2026-11-30T23:19:03.487828+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -43,7 +43,8 @@
     "foreign-source-performance-review": "REVIEW-FOXHOUND-PERFORMANCE-20261130",
     "native-foxhound-port": "OFFLINE-QUALITY-FOXHOUND-STACK-20261130",
     "startup-foxhound-port": "STARTUP-QUALITY-FOXHOUND-STACK-20261130",
-    "graphics-foxhound-port": "GRAPHICS-QUALITY-FOXHOUND-FLASHING-20261130"
+    "graphics-foxhound-port": "GRAPHICS-QUALITY-FOXHOUND-FLASHING-20261130",
+    "graphics-foxhound-texture-control": "STARTUP-QUALITY-FOXHOUND-TEXTURE-CONTROL-20261130"
   },
   "normal_baseline_by_scene": {
     "stationary-street": "STREET-CTRL-1440",
@@ -305,7 +306,8 @@
         "REVIEW-FOXHOUND-PERFORMANCE-20261130",
         "OFFLINE-QUALITY-FOXHOUND-STACK-20261130",
         "STARTUP-QUALITY-FOXHOUND-STACK-20261130",
-        "GRAPHICS-QUALITY-FOXHOUND-FLASHING-20261130"
+        "GRAPHICS-QUALITY-FOXHOUND-FLASHING-20261130",
+        "STARTUP-QUALITY-FOXHOUND-TEXTURE-CONTROL-20261130"
       ],
       "fork_match": "Raw-view alignment, listed heap views, mip spans/layout, texture refresh. Match a reproducible artifact before porting; correct shops do not prove all scenes fixed.",
       "latest_quality_fullscreen_sample": "STREET-QUALITY-FULLSCREEN-20261129",
@@ -329,7 +331,8 @@
       "latest_foxhound_performance_review": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-performance-compare-20261130\\result.json",
       "latest_foxhound_port": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json",
       "latest_port_graphics_review": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\graphics-flashing-review\\result.json",
-      "next_port_control": "Same release binary and core stack with originalQuality texture policy via existingConservative preset. Three switches form the texture-readiness policy unit; this is a coarse category control,not per-switch causality. Preserve latest test saves after normal close; no forced exit."
+      "next_port_control": "Conservative launched;await short player affected-surface visual report. Portedregression remains unproved in cause.",
+      "latest_port_texture_control": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json"
     },
     {
       "id": "rt-builder-missing",
@@ -4490,6 +4493,23 @@
       "observation": "Last queue12075/2448due/2998waiting memory;285-300dropped draws with0pipeline builds ongoing;null unordered texture-write view warning. Last3FPS13.6-15.8 at unknown scene. No device loss/compile error text found.",
       "visual": "Flashing or incorrect surfaces/textures; not reported as horizontal display tear.",
       "limit": "No affected-resource correlation or proof of cause/newness. No source/preset switched; native checks alone insufficient. First coarse control is originaltexturepolicy with samecorestack."
+    },
+    {
+      "id": "STARTUP-QUALITY-FOXHOUND-TEXTURE-CONTROL-20261130",
+      "scene": "startup; affected scene pending",
+      "run": "quality-foxhound-texture-policy-control-20261130",
+      "quality": "same_binary_texture_policy_control_pending_visual_result",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json",
+      "build": {
+        "revision": "bc948f9bc8040f97d8a2eac4662688af18b948ce",
+        "exe_sha256": "491CF49D03E4CED78A3AF9A2560196485077E5DC7C2F55949E776C40A81BF96A",
+        "profile_sha256": "39705CA9E1F91DBBBD576E05D29ABFE51A6D97756E00B6CB1530ED79F7848041",
+        "preset": "Conservative;Quality1440p/4KHUD;RT/FGoff"
+      },
+      "method": "Same-binary preset control; hash-verified isolated latest saves,archived previous control copy,SDK hashes and zero-missing-import check; startup activation only. No intrusive capture or new runtime build.",
+      "observation": "Restored three original texture policy settings; latest30-file saves backed up andhash-verified into separate control copy; check passed with0missing imports; startup active.",
+      "visual": "Pending player report; previousPorted flashing report retained.",
+      "limit": "Unproven; no matched FPS claim or long-session pass. Three switches form a coarse policy-category control; cache warming/location confound FPS."
     }
   ],
   "decisions": [
@@ -4816,6 +4836,14 @@
       "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\graphics-flashing-review\\result.json",
       "samples": [
         "GRAPHICS-QUALITY-FOXHOUND-FLASHING-20261130"
+      ]
+    },
+    {
+      "patch_id": "quality-foxhound-texture-policy-control-20261130",
+      "verdict": "Originaltexture-policy control launched. PreferConservative as local launcher default afterPorted visual regression; no fixed/gain claim until player report. Runtime code unchanged.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json",
+      "samples": [
+        "STARTUP-QUALITY-FOXHOUND-TEXTURE-CONTROL-20261130"
       ]
     }
   ],
@@ -5734,7 +5762,7 @@
     "branch": "codex/port-foxhound-performance-20261130",
     "quality_base": "c793e15fcac49e71cf6931051e470888f248642d",
     "source_checkpoint": "f7df9556",
-    "status": "running_Ported_visual_regression_reported",
+    "status": "running_Conservative_texture_policy_control_pending_visual",
     "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json",
     "preservation": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\preservation.json",
     "report": "docs/quality-foxhound-stack.md",
@@ -5756,8 +5784,9 @@
     "performance": "No new gameplay result; original Quality and repaired Foxhound exes, profiles and saves are preserved.",
     "source_revision": "bc948f9bc8040f97d8a2eac4662688af18b948ce",
     "executable_sha256": "491CF49D03E4CED78A3AF9A2560196485077E5DC7C2F55949E776C40A81BF96A",
-    "latest_launch": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\latest-Ported-launch.json",
-    "save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261130-230129-544-QualityFoxhound-Ported\\data",
-    "preset_adaptation": "Keep original texture scheduler: Ported uses existing16ms-per-pass/no-catchup/nonwaiting options. The unsupported shared8ms frame cap and the fork larger graphics scheduler remain reference-only; no dead flag retained."
+    "latest_launch": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\latest-Conservative-launch.json",
+    "save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261130-231704-541-QualityFoxhound-Conservative\\data",
+    "preset_adaptation": "Keep original texture scheduler: Ported uses existing16ms-per-pass/no-catchup/nonwaiting options. The unsupported shared8ms frame cap and the fork larger graphics scheduler remain reference-only; no dead flag retained.",
+    "latest_texture_control": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json"
   }
 }

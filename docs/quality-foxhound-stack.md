@@ -50,6 +50,14 @@ HUD, RT off and FG off. They use the same new executable and independent saves.
 | Conservative | Same core stack with our original Quality texture policy. Use if Ported shows late/soft texture detail. |
 | Control | Original recording/relay/texture policy, real copied views, System allocator and old upload packing. The executable is still the new release build, so it does not isolate build-feature differences from the old diagnostic executable. |
 
+Ported produced a user report of flashing/incorrect surfaces. A bounded log
+review found delayed textures, dropped draws and a null texture-write view, but
+did not prove which caused the visible problem. The launcher now defaults to
+Conservative, which restores the original texture policy and retains the new
+memory/scheduling stack. Its visual comparison result is recorded separately;
+launching it does not establish that the regression is fixed. Ported remains an
+explicit `-Preset Ported` experiment.
+
 The Ryzen 5 7600 has six physical cores and twelve threads. Eight eligible
 recording workers mirror the reference, but their scheduling and audio impact
 must be observed locally. No global helper priority promotion is applied. On the
@@ -83,9 +91,9 @@ The E: launchers survive a source rollback. Close the game normally first.
 ```powershell
 # Build this branch from committed source. Tools remain on E:; the warmed compiler cache stays on D:.
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File E:/GTA6-VIctory-Data/launchers/Build-Quality-Foxhound-Stack.ps1
-# Start the built experiment. A verified save backup is made before launch.
+# Start Conservative (original texture policy). A verified save backup is made before launch.
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File E:/GTA6-VIctory-Data/launchers/Play-Quality-Foxhound-Stack.ps1
-# Same core stack with our original texture policy:
+# Explicitly select the same original texture policy:
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File E:/GTA6-VIctory-Data/launchers/Play-Quality-Foxhound-Stack.ps1 -Preset Conservative
 ```
 

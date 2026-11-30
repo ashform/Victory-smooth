@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-30T23:13:42.941428+05:30",
+  "updated": "2026-11-30T23:19:03.487828+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -2042,7 +2042,7 @@
       "what_worked": "Release/diagnostic checks,98 targeted checks,2 native ordering cases (48/48 copies each;24/24 published sends),warnings-deniedClippy,build,7800XT import check (missing0),FSR provider verification and isolated launch passed. Logs confirm new active paths.",
       "what_did_not_work_or_remains": "Initial older-base API/test-module mismatches fixed. FSR adapter and deferred slots adapted. Four lint warnings corrected. Helper terminal summary needed PSCustomObject cast; JSON manifests were valid. Removed unsupported foreign8ms cap setting. Player visual/audio report,scene-labelled performance,memory savings and long-session stability pending. CurrentPorted user reports flashing/incorrect surfaces. Bounded23:07:59-23:10:53IST log confirms texture backlog/dropped draws and a null texture-write view warning; no device/compile failure text. Cause not isolated; originaltexture-policy control recommended,not yet run.",
       "pc_adaptation": "Retain Quality FSR/HUD/raw-twin foliage,2MiB section cap,CPU writeback and audio. Owned snapshots and real-copy-queue gate; UPQ fallback; copied views only with real-map fallback. Eight recording workers on6c/12t is unproven locally; texture-policy fallback provided.32GiB commitment requires observation. Tools/evidenceE,warmed compiler/snapshotsD.",
-      "next_improvement": "Same release binary and core stack with originalQuality texture policy via existingConservative preset. Three switches form the texture-readiness policy unit; this is a coarse category control,not per-switch causality. Preserve latest test saves after normal close; no forced exit.",
+      "next_improvement": "Short affected-area visual/audio check; if flashing remains,isolate one core mechanism at a time,without guessing from aggregate GPU/CPU timing.",
       "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json",
       "report": "docs/quality-foxhound-stack.md",
       "checks": {
@@ -2056,13 +2056,47 @@
         "powershell_helpers": "parse passed",
         "build": "passed",
         "loader_check": "Ported passed,zero missing imports on7800XT",
-        "gameplay": "User flashing/incorrect-texture report; no full visual pass",
+        "gameplay": "Ported flashing;Conservative originaltexture-policy control running,visualreport pending",
         "fps_gain": "unproven"
       },
       "preset_adaptation": "Keep original texture scheduler: Ported uses existing16ms-per-pass/no-catchup/nonwaiting options. The unsupported shared8ms frame cap and the fork larger graphics scheduler remain reference-only; no dead flag retained.",
       "executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-stack-bc948f9bc804-20261130-230012\\victory.exe",
       "executable_sha256": "491CF49D03E4CED78A3AF9A2560196485077E5DC7C2F55949E776C40A81BF96A",
-      "latest_visual_review": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\graphics-flashing-review\\result.json"
+      "latest_visual_review": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\graphics-flashing-review\\result.json",
+      "latest_texture_policy_control": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json"
+    },
+    {
+      "id": "quality-foxhound-texture-policy-control-20261130",
+      "status": "experimental",
+      "upstream": "https://github.com/readmet3xt-lab/foxhound",
+      "upstream_revision": "7281175102a5c5347380e3fb550962dfe6b73986",
+      "our_branch": "codex/port-foxhound-performance-20261130",
+      "our_revision": "bc948f9bc8040f97d8a2eac4662688af18b948ce",
+      "our_revision_role": "Exact same compiled runtime; only launch-time texture policy changed. Helper default and evidence recorded in later commit.",
+      "mechanism": "Restore originalQuality waiting reads,catchup enabled anddefault250ms-per-pass ceiling instead ofPorted NO_WAIT1/CATCHUP0/STAGE16.",
+      "settings_diff": [
+        {
+          "key": "VICTORY_TEXTURE_CATCHUP",
+          "Ported": "0",
+          "Conservative": "unset"
+        },
+        {
+          "key": "VICTORY_TEXTURE_NO_WAIT",
+          "Ported": "1",
+          "Conservative": "0"
+        },
+        {
+          "key": "VICTORY_TEXTURE_STAGE_MS",
+          "Ported": "16",
+          "Conservative": "unset"
+        }
+      ],
+      "what_worked": "Game closed normally; latest30-file saves andoldcontrol verified inDbackup,oldcontrol alsoarchived onE; newcopy hashverified;sameexe/SDK identity andConservative imports missing0; launched.",
+      "what_did_not_work_or_remains": "Player visual/audio result,FPS andlong-session stability pending; no cause orfix established.",
+      "pc_adaptation": "7600/7800XT16/32: retain newCPU/mapping stack while restoring originaltexture visibility policy. Wait/catchup may change frame times; do not count lower backlog orworking set asFPS proof. Shared validshader/pipeline cache; tools/evidenceE,warmedcompiler/backupsD.",
+      "why_combined": "One texture-readiness policy category restored to original baseline. Waiting,catchup andbudget interact; this is not a per-switch cause test.",
+      "next_improvement": "Short affected-area visual/audio check; if flashing remains,isolate one core mechanism at a time,without guessing from aggregate GPU/CPU timing.",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"
