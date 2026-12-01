@@ -10,7 +10,6 @@ if (-not $StatePath) {
     if (-not (Test-Path -LiteralPath $StatePath)) { $StatePath = Join-Path (Split-Path -Parent $PSScriptRoot) 'docs/project-state.json' }
 }
 $state = Get-Content -LiteralPath $StatePath -Raw | ConvertFrom-Json
-$profile = Get-Content -LiteralPath $state.runtime_profile -Raw | ConvertFrom-Json
 $selected = if ($Build -eq 'Confirmed') { $state.builds.confirmed } else { $state.builds.main }
 if ($Build -eq 'LatestBuild') {
     $manualManifest = if ($BuildManifest) { $BuildManifest } else { $state.latest_manual_build }
@@ -18,6 +17,12 @@ if ($Build -eq 'LatestBuild') {
     $selected = Get-Content -LiteralPath $manualManifest -Raw | ConvertFrom-Json
     if ($Mode -eq 'Launch' -and -not $selected.loader_check_passed) { throw 'The latest build did not pass its import check.' }
 }
+# Main can use its promoted profile/data while Confirmed keeps its original settings.
+$profilePath = if ($selected.runtime_profile) { $selected.runtime_profile } else { $state.runtime_profile }
+$profile = Get-Content -LiteralPath $profilePath -Raw | ConvertFrom-Json
+$expectedSaves = if ($selected.data_dir) { $selected.data_dir } else { $state.canonical_saves }
+$runtimeRoot = if ($selected.local_runtime) { $selected.local_runtime } else { $state.local_runtime }
+$runtimeTemp = if ($selected.runtime_temp) { $selected.runtime_temp } else { $state.runtime_temp }
 if ($Build -eq 'Main') {
     $runtimeTree = (& git -C $state.repo_path rev-parse main:crates).Trim()
     $appsTree = (& git -C $state.repo_path rev-parse main:apps).Trim()
@@ -33,15 +38,22 @@ $manifest = [ordered]@{
     preset=$Build; mode=$Mode; executable=$selected.executable; executable_sha256=$selected.executable_sha256
     source_revision=$selected.source_revision; settings=$settings; console=$profile.console
     game_executable=$profile.game_executable; data_dir=$profile.data_dir; cache_dir=$profile.cache_dir
-    runtime_root=$state.local_runtime; backup_root=$state.save_backups
+    runtime_root=$runtimeRoot; runtime_temp=$runtimeTemp; backup_root=$state.save_backups
+    runtime_profile=$profilePath; runtime_profile_sha256=(Get-FileHash -LiteralPath $profilePath -Algorithm SHA256).Hash
 }
 if ($Mode -eq 'Plan') { $manifest | ConvertTo-Json -Depth 8; return }
 if ((Get-FileHash -LiteralPath $selected.executable -Algorithm SHA256).Hash -ne $selected.executable_sha256) { throw 'The executable changed; rebuild or restore its recorded copy.' }
 if ($Mode -eq 'Launch' -and @(Get-Process victory -ErrorAction SilentlyContinue).Count) { throw 'Close the game normally before starting another copy.' }
-if ([IO.Path]::GetFullPath($profile.data_dir) -ne [IO.Path]::GetFullPath($state.canonical_saves)) { throw 'The save directory differs from the recorded project saves.' }
+if ([IO.Path]::GetFullPath($profile.data_dir) -ne [IO.Path]::GetFullPath($expectedSaves)) { throw 'The save directory differs from the recorded project saves.' }
 if ($settings.VICTORY_OUTPUT -ne '2560x1440' -or $settings.VICTORY_LIST_RAW_TWINS -ne '1' -or $settings.VICTORY_UI_PLANE -ne '1') { throw 'The recorded 1440p graphics settings have changed. Update the guide/profile before launching.' }
+if ($selected.requires_fsr_quality -and ($settings.VICTORY_FSR_4K -ne 'quality' -or $settings.VICTORY_FSR_OUTPUT -ne '2560x1440' -or $settings.VICTORY_FRAMEGEN -ne '0' -or $settings.VICTORY_NATIVE_RT -ne '0' -or $settings.VICTORY_TEXTURE_NO_WAIT -ne '0')) { throw 'Main requires the working 1440p FSR Quality and original texture policy.' }
+if ($selected.provider_verification) {
+    foreach ($file in (Get-Content -LiteralPath $selected.provider_verification -Raw | ConvertFrom-Json).files) {
+        if ((Get-FileHash -LiteralPath $file.file -Algorithm SHA256).Hash.ToLowerInvariant() -ne $file.sha256.ToLowerInvariant()) { throw 'The preserved FSR provider identity changed.' }
+    }
+}
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss-fff'
-New-Item -ItemType Directory -Force -Path $state.local_runtime,$state.runtime_temp | Out-Null
+New-Item -ItemType Directory -Force -Path $runtimeRoot,$runtimeTemp | Out-Null
 if ($Mode -eq 'Launch') {
     # One complete, verified backup before execution; never delete older saves.
     $backup = Join-Path $state.save_backups ($stamp + '-' + $Build)
@@ -50,7 +62,8 @@ if ($Mode -eq 'Launch') {
     New-Item -ItemType Directory -Force -Path $backup | Out-Null
     $copy = Join-Path $backup 'data'
     Copy-Item -LiteralPath $profile.data_dir -Destination $copy -Recurse
-    $prefix = (Resolve-Path -LiteralPath $profile.data_dir).Path.TrimEnd('\') + '\'
+    $separator = [IO.Path]::DirectorySeparatorChar
+    $prefix = (Resolve-Path -LiteralPath $profile.data_dir).Path.TrimEnd([char[]]@($separator,[IO.Path]::AltDirectorySeparatorChar)) + $separator
     $files = @(Get-ChildItem -LiteralPath $profile.data_dir -Recurse -File | Sort-Object FullName | ForEach-Object {
         $relative = $_.FullName.Substring($prefix.Length)
         $hash = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash
@@ -66,22 +79,38 @@ foreach ($key in $settings.Keys) { Set-Item -LiteralPath "Env:$key" -Value $sett
 $env:VICTORY_GAME_DIR = Split-Path -Parent $profile.game_executable
 $env:VICTORY_DATA_DIR = $profile.data_dir
 $env:VICTORY_CACHE_DIR = $profile.cache_dir
-$env:TEMP = $state.runtime_temp
+$env:TEMP = $runtimeTemp
 $env:TMP = $env:TEMP
 $env:RUST_LOG = 'info'
-$log = Join-Path $state.local_runtime ($stamp + '-' + $Build + '-' + $Mode)
+if ($selected.config_path) { $env:VICTORY_CONFIG = $selected.config_path }
+if ($selected.local_appdata) { $env:LOCALAPPDATA = $selected.local_appdata; New-Item -ItemType Directory -Force -Path $env:LOCALAPPDATA | Out-Null }
+$log = Join-Path $runtimeRoot ($stamp + '-' + $Build + '-' + $Mode)
 $arguments = @('run',('"' + $profile.game_executable + '"'),'--console',$profile.console)
 if ($Mode -eq 'Launch') { $arguments += '--execute' }
-$start = @{FilePath=$selected.executable; ArgumentList=$arguments; WorkingDirectory=$env:VICTORY_GAME_DIR; RedirectStandardOutput="$log.stdout.log"; RedirectStandardError="$log.stderr.log"; PassThru=$true; WindowStyle=$(if ($Mode -eq 'Launch') {'Normal'} else {'Hidden'})}
-if ($Mode -eq 'Check') { $start.Wait = $true }
-$game = Start-Process @start
+if ($Mode -eq 'Launch') {
+    $game = Start-Process -FilePath $selected.executable -ArgumentList $arguments -WorkingDirectory $env:VICTORY_GAME_DIR -RedirectStandardOutput "$log.stdout.log" -RedirectStandardError "$log.stderr.log" -PassThru -WindowStyle Normal
+    $null = $game.Handle
+} else {
+    $info = [Diagnostics.ProcessStartInfo]::new()
+    $info.FileName = $selected.executable; $info.Arguments = $arguments -join ' '; $info.WorkingDirectory = $env:VICTORY_GAME_DIR
+    $info.UseShellExecute = $false; $info.CreateNoWindow = $true
+    $info.RedirectStandardOutput = $true; $info.RedirectStandardError = $true
+    $game = [Diagnostics.Process]::new(); $game.StartInfo = $info
+    [void]$game.Start()
+    $outFile = [IO.File]::Open("$log.stdout.log",[IO.FileMode]::Create,[IO.FileAccess]::Write,[IO.FileShare]::Read)
+    $errFile = [IO.File]::Open("$log.stderr.log",[IO.FileMode]::Create,[IO.FileAccess]::Write,[IO.FileShare]::Read)
+    $out = $game.StandardOutput.BaseStream.CopyToAsync($outFile)
+    $err = $game.StandardError.BaseStream.CopyToAsync($errFile)
+    try { $game.WaitForExit(); $out.GetAwaiter().GetResult() | Out-Null; $err.GetAwaiter().GetResult() | Out-Null }
+    finally { $outFile.Dispose(); $errFile.Dispose() }
+}
 $manifest.pid = $game.Id
 $manifest.started_at = (Get-Date).ToString('o')
 $manifest.stdout = "$log.stdout.log"
 $manifest.stderr = "$log.stderr.log"
-if ($Mode -eq 'Check') { $game.Refresh(); $manifest.exit_code = $game.ExitCode }
+if ($Mode -eq 'Check') { $manifest.exit_code = $game.ExitCode }
 $manifest | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath "$log.json" -Encoding UTF8
-$manifest | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $state.local_runtime ('latest-' + $Mode.ToLowerInvariant() + '.json')) -Encoding UTF8
+$manifest | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $runtimeRoot ('latest-' + $Mode.ToLowerInvariant() + '.json')) -Encoding UTF8
 if ($Mode -eq 'Launch') { Write-Host "Started $Build. Save backup: $($manifest.save_backup)"; Write-Host "Logs: $log.stderr.log" }
 else { $manifest | ConvertTo-Json -Depth 8 }
 if ($Mode -eq 'Check' -and $game.ExitCode -ne 0) { throw "Import check failed: $($game.ExitCode). Read $log.stderr.log" }

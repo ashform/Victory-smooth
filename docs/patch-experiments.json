@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-01T09:15:43.852034+05:30",
+  "updated": "2026-12-01T09:31:32.154814+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -2032,7 +2032,7 @@
     },
     {
       "id": "quality-foxhound-stack-20261130",
-      "status": "experimental",
+      "status": "accepted",
       "upstream": "https://github.com/readmet3xt-lab/foxhound",
       "upstream_revision": "7281175102a5c5347380e3fb550962dfe6b73986",
       "our_branch": "codex/port-foxhound-performance-20261130",
@@ -2040,9 +2040,9 @@
       "our_revision_role": "Exact implementation commit compiled into the pinned release executable; later helper/record changes do not alter runtime tree.",
       "mechanism": "mimalloc with diagnostic allocator delegation and non-diagnostic release preset; packed upload tasks retaining our optional copy-queue API; split submission publication/sender with dependencies; metadata-only copied views plus fault/read/guard/query paths; parallel/grouped/range-dependent GPUfill preset",
       "what_worked": "Release/diagnostic checks,98 targeted checks,2 native ordering cases (48/48 copies each;24/24 published sends),warnings-deniedClippy,build,7800XT import check (missing0),FSR provider verification and isolated launch passed. Logs confirm new active paths.",
-      "what_did_not_work_or_remains": "Initial older-base API/test-module mismatches fixed. FSR adapter and deferred slots adapted. Four lint warnings corrected. Helper terminal summary needed PSCustomObject cast; JSON manifests were valid. Removed unsupported foreign8ms cap setting. Player visual/audio report,scene-labelled performance,memory savings and long-session stability pending. CurrentPorted user reports flashing/incorrect surfaces. Bounded23:07:59-23:10:53IST log confirms texture backlog/dropped draws and a null texture-write view warning; no device/compile failure text. Cause not isolated; originaltexture-policy control recommended,not yet run.",
+      "what_did_not_work_or_remains": "Aggressive Ported texture policy caused flashing; original texture policy restored and user reported good visuals with about2FPS improvement. Exact per-feature gain, long-session stability and all scenes remain unproven. Source/API adaptation and failed first checks are retained in experiment evidence.",
       "pc_adaptation": "Retain Quality FSR/HUD/raw-twin foliage,2MiB section cap,CPU writeback and audio. Owned snapshots and real-copy-queue gate; UPQ fallback; copied views only with real-map fallback. Eight recording workers on6c/12t is unproven locally; texture-policy fallback provided.32GiB commitment requires observation. Tools/evidenceE,warmed compiler/snapshotsD.",
-      "next_improvement": "RetainConservativeQuality;separate1440pBalancedtrial requested.",
+      "next_improvement": "Keep Main Conservative; calibrate profiler before the proposed worker-budget or physical-sharing work.",
       "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json",
       "report": "docs/quality-foxhound-stack.md",
       "checks": {
@@ -2064,7 +2064,9 @@
       "executable_sha256": "491CF49D03E4CED78A3AF9A2560196485077E5DC7C2F55949E776C40A81BF96A",
       "latest_visual_review": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\graphics-flashing-review\\result.json",
       "latest_texture_policy_control": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json",
-      "latest_visual_pass": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\user-pass-review.json"
+      "latest_visual_pass": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\user-pass-review.json",
+      "acceptance_scope": "Merged into Main at user request with Conservative texture policy; per-feature FPS and broad stability remain unproven.",
+      "main_merge_commit": "a3477b33cdb79fb4223e9c6a12fb854959e3fe94"
     },
     {
       "id": "quality-foxhound-texture-policy-control-20261130",
@@ -2116,7 +2118,9 @@
       "next_improvement": "Check one familiar street for image quality and approximate FPS; keep Quality for immediate rollback after normal close.",
       "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\result.json",
       "executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-balanced-1440p-eabb7548a385-20261130-233823\\victory.exe",
-      "executable_sha256": "6817ECE6191D64E7DD74232B8535BEB71FED45E64F024CBE884D13763F662B98"
+      "executable_sha256": "6817ECE6191D64E7DD74232B8535BEB71FED45E64F024CBE884D13763F662B98",
+      "availability": "Display support merged into Main; preset remains optional/experimental with existing evidence limits.",
+      "main_merge_commit": "a3477b33cdb79fb4223e9c6a12fb854959e3fe94"
     },
     {
       "id": "quality-foxhound-fsr1080p-20261201",
@@ -2133,7 +2137,9 @@
       "next_improvement": "One familiar-area check for HUD, texture appearance and approximate FPS; no repeat route or optimization patch without a new finding.",
       "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\result.json",
       "executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-fsr1080p-d22002438dab-20261201-000702\\victory.exe",
-      "executable_sha256": "5811DF6C62F3585BB369490D407B7A48924E94411BA8942FAD5981B5D8EF6EDA"
+      "executable_sha256": "5811DF6C62F3585BB369490D407B7A48924E94411BA8942FAD5981B5D8EF6EDA",
+      "availability": "Display support merged into Main; preset remains optional/experimental with existing evidence limits.",
+      "main_merge_commit": "a3477b33cdb79fb4223e9c6a12fb854959e3fe94"
     },
     {
       "id": "post-port-next-steps-20261201",
@@ -2149,6 +2155,24 @@
       "pc_adaptation": "Ryzen7600 homogeneous6cores/12threads;16GiB7800XT;32GiBRAM. More software workers or retained copies are not automatically faster. Preserve Conservative textures and original executables/data.",
       "next_improvement": "Calibrate existing profiler, then one small worker-budget comparison; only pursue physical sharing if coverage/cost justify it.",
       "evidence": "E:\\GTA6-VIctory-Data\\reviews\\post-port-next-steps-20261201\\result.json"
+    },
+    {
+      "id": "main-foxhound-merge-20261201",
+      "status": "accepted",
+      "upstream": "https://github.com/readmet3xt-lab/foxhound",
+      "upstream_revision": "7281175102a5c5347380e3fb550962dfe6b73986",
+      "our_branch": "main",
+      "our_revision": "a3477b33cdb79fb4223e9c6a12fb854959e3fe94",
+      "our_revision_role": "Runtime merge; later helper/promotion records preserve the same crates/apps trees.",
+      "mechanism": "Promote the reviewed performance stack and FSR display support; Main default is Conservative1440pQuality with normal writeback and texture waiting/catchup.",
+      "what_worked": "Runtime merge exactly matches the candidate; old Main history retained; all35oldsampleIDs/47oldexperimentIDs present in newer records. Five executable identities verified; legacy27-file andthree30-file save backups verified. Fresh30-file Main copy prepared.",
+      "what_did_not_work_or_remains": "Five documentation conflicts resolved with newer complete records and preserved Main history. Main build/import/helper validation pending; no new gameplay test or controlled FPS attribution. Aggressive textures excluded from defaults.",
+      "pc_adaptation": "7600/7800XT16/32: preserve working memory/scheduling policies, non-diagnostic release and warmed D cache. Main has isolated current saves; Confirmed retains original executable/profile/data. Tools and evidence remain on E.",
+      "next_improvement": "Build pinned Main release, verify launcher/profile invariants and imports; preserve user-reported gain limits.",
+      "evidence": "E:\\GTA6-VIctory-Data\\reviews\\main-foxhound-merge-20261201\\result.json",
+      "preservation": "E:\\GTA6-VIctory-Data\\reviews\\main-foxhound-merge-20261201\\preservation.json",
+      "rollback_branch": "codex/backup-main-before-foxhound-merge-20261201",
+      "rollback_revision": "c4620b48b75e4e5f288837a6896534c956f68b11"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"

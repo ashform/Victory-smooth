@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-12-01T09:15:43.852034+05:30",
+  "updated_ist": "2026-12-01T09:31:32.154814+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -4957,6 +4957,15 @@
       "samples": [
         "REVIEW-POST-PORT-NEXT-STEPS-20261201"
       ]
+    },
+    {
+      "patch_id": "main-foxhound-merge-20261201",
+      "verdict": "User requested Main adoption; preserve original texture policy and all evidence limits. Runtime trees match the validated candidate; no new optimization or FPS claim.",
+      "source": "E:\\GTA6-VIctory-Data\\reviews\\main-foxhound-merge-20261201\\result.json",
+      "samples": [
+        "OFFLINE-QUALITY-FOXHOUND-STACK-20261130",
+        "USER-QUALITY-FOXHOUND-CONSERVATIVE-PASS-20261130"
+      ]
     }
   ],
   "review_rule": "For each fork/PR: pin its revision, name a target ID and relevant sample IDs, state the exact mechanism and AMD/32 GiB adaptation, inspect the diff/dependencies, then choose the smallest useful check. A remote FPS/memory claim alone is not evidence for this PC.",
@@ -5922,5 +5931,12 @@
     "source_revision": "d22002438dabe23128005ea58db30efeeb6a817f",
     "executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-fsr1080p-d22002438dab-20261201-000702\\victory.exe",
     "launch": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\latest-Quality1080p-launch.json"
+  },
+  "main_promotion": {
+    "status": "merged; build/import pending",
+    "merge_commit": "a3477b33cdb79fb4223e9c6a12fb854959e3fe94",
+    "preset": "Conservative1440pQuality",
+    "evidence": "E:\\GTA6-VIctory-Data\\reviews\\main-foxhound-merge-20261201\\result.json",
+    "preservation": "E:\\GTA6-VIctory-Data\\reviews\\main-foxhound-merge-20261201\\preservation.json"
   }
 }

@@ -265,8 +265,15 @@ if ($state.PSObject.Properties.Name -contains 'storage_maintenance') {
     Line 'Old E: compiler intermediates can be regenerated. Published runtime executables and the warmed D: compiler cache remain available.'
     Line ''
 }
-Line "Runtime profile: $($state.runtime_profile)"
-Line "Current saves: $($state.canonical_saves)"
+if ($state.builds.main.runtime_profile) {
+    Line "Main runtime profile: $($state.builds.main.runtime_profile)"
+    Line "Main saves: $($state.builds.main.data_dir)"
+    Line "Confirmed legacy profile: $($state.runtime_profile)"
+    Line "Confirmed legacy saves: $($state.canonical_saves)"
+} else {
+    Line "Runtime profile: $($state.runtime_profile)"
+    Line "Current saves: $($state.canonical_saves)"
+}
 Line "New launcher save backups: $($state.save_backups)"
 Line "Last experiment's original-save backup: $($state.last_save_backup)"
 Line "New launch logs: $($state.local_runtime)"

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-01T09:15:43.852034+05:30",
+  "updated": "2026-12-01T09:29:28.289435+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -12,14 +12,15 @@
   "save_backups": "D:/GTA6-VIctory-Backups/saves",
   "latest_manual_build": "D:/GTA6-VIctory-Builds/latest-build.json",
   "machine": "Ryzen 5 7600, Radeon RX 7800 XT 16 GB, 32 GB RAM",
-  "current_settings": "Series X; native 2560 x 1440; render scale 1.0; separate 3840 x 2160 HUD; 2 MiB physical sections; original 4 MiB buffer windows; light DRED; no comparison cycling or forced frame generation.",
+  "current_settings": "Main: Series X, fullscreen 1440p FSR Quality (expected 1706x960 scene), separate 4K HUD, original texture waiting/catch-up; new scheduling/mapping/allocator/upload stack. RT/FG off. Balanced and1080p launchers remain optional; Confirmed retains its legacy preset.",
   "merge": {
-    "commit": "e659d7aec69be1dd05f4aeee558de7475b8060de",
-    "patch": "Cached descriptor-copy batching, with small-table fallback and existing resource retirement.",
-    "status": "Merged after completed native and stationary checks at user request; no extra driving/interior test was performed.",
-    "code_default": "Opt-in switch retained; the Main and LatestBuild launchers enable it. Confirmed uses the previous executable without it.",
-    "rollback_branch": "codex/backup-main-before-descriptor-merge-20261128",
-    "rollback_commit": "08648095c24354a42943afe045f338ab97322647"
+    "commit": "a3477b33cdb79fb4223e9c6a12fb854959e3fe94",
+    "patch": "Reviewed scheduling/mapping/allocator/upload stack plus FSR display profiles.",
+    "status": "Merged at user request; promoting the working Conservative 1440p Quality preset. Main build/import validation pending.",
+    "code_default": "Main launcher uses Conservative 1440p Quality. Aggressive Ported texture settings are excluded from Main defaults. Balanced/1080p remain optional.",
+    "rollback_branch": "codex/backup-main-before-foxhound-merge-20261201",
+    "rollback_commit": "c4620b48b75e4e5f288837a6896534c956f68b11",
+    "preservation": "E:\\GTA6-VIctory-Data\\reviews\\main-foxhound-merge-20261201\\preservation.json"
   },
   "builds": {
     "main": {
@@ -28,7 +29,15 @@
       "source_revision": "9ff015f77dbe2be07443794e23a4cf6fbd9c3330",
       "runtime_tree": "33d85449c1a40b0212fb03e8c1a93ac1d02ef905",
       "apps_tree": "78909b229d4e12a72be07d32d1978e91335a06fd",
-      "coverage": "464 renderer tests in each mode, AMD/WARP real GPU reads, unaligned raw twins, Clippy, imports, and one three-minute stationary street A/B. No new graphics problems reported; no long driving/interior test of this patch."
+      "coverage": "464 renderer tests in each mode, AMD/WARP real GPU reads, unaligned raw twins, Clippy, imports, and one three-minute stationary street A/B. No new graphics problems reported; no long driving/interior test of this patch.",
+      "runtime_profile": "E:\\GTA6-VIctory-Data\\main\\foxhound-20261201\\profile.json",
+      "data_dir": "E:\\GTA6-VIctory-Data\\main\\foxhound-20261201\\data",
+      "local_runtime": "E:\\GTA6-VIctory-Data\\main\\foxhound-20261201\\runtime",
+      "runtime_temp": "D:/GTA6-VIctory-Temp/main-quality-runtime",
+      "local_appdata": "E:\\GTA6-VIctory-Data\\main\\foxhound-20261201\\local-appdata",
+      "provider_verification": "E:\\GTA6-VIctory-Data\\main\\foxhound-20261201\\provider-verification.json",
+      "config_path": "E:\\GTA6-VIctory-Data\\main\\foxhound-20261201\\config.toml",
+      "requires_fsr_quality": true
     },
     "confirmed": {
       "executable": "E:/GTA6-VIctory-Data/build/ui-1440p/diag/victory.exe",
@@ -258,7 +267,7 @@
     "E:\\GTA6-VIctory-Data\\reviews\\foxhound-visual-compare-20261130",
     "E:\\GTA6-VIctory-Data\\reviews\\foxhound-performance-compare-20261130"
   ],
-  "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261130-211804-349-FoxhoundVisualAudio\\data",
+  "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261201-092506-362213-BeforeMainFoxhoundMerge\\Quality1080p\\data",
   "recent_experiment": {
     "id": "quality-foxhound-fsr1080p-20261201",
     "name": "Separate 1080p FSR Quality trial on the working memory stack",
@@ -665,5 +674,24 @@
     "report": "docs/base-architecture-roadmap.md",
     "next": "Calibrate profiler; test8versus6recordingworkers at one crowded view; gate A4 physical alias sharing on measured coverage/cost.",
     "gain_scope": "User-estimated about2FPS; no per-feature attribution."
+  },
+  "merge_history": [
+    {
+      "commit": "e659d7aec69be1dd05f4aeee558de7475b8060de",
+      "patch": "Cached descriptor-copy batching, with small-table fallback and existing resource retirement.",
+      "status": "Merged after completed native and stationary checks at user request; no extra driving/interior test was performed.",
+      "code_default": "Opt-in switch retained; the Main and LatestBuild launchers enable it. Confirmed uses the previous executable without it.",
+      "rollback_branch": "codex/backup-main-before-descriptor-merge-20261128",
+      "rollback_commit": "08648095c24354a42943afe045f338ab97322647"
+    }
+  ],
+  "main_promotion": {
+    "status": "build pending",
+    "runtime_root": "E:\\GTA6-VIctory-Data\\main\\foxhound-20261201",
+    "source_merge": "a3477b33cdb79fb4223e9c6a12fb854959e3fe94",
+    "merged_candidate": "c67cfbc3e0b8ba5c32233644eee55d316417aa8f",
+    "source_runtime_matches_candidate": true,
+    "evidence": "E:\\GTA6-VIctory-Data\\reviews\\main-foxhound-merge-20261201\\result.json",
+    "preservation": "E:\\GTA6-VIctory-Data\\reviews\\main-foxhound-merge-20261201\\preservation.json"
   }
 }

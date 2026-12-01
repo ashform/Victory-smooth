@@ -1,10 +1,38 @@
 # Foxhound mechanisms on our Quality base
 
-This is an isolated port on `codex/port-foxhound-performance-20261130`, starting
-from Quality `c793e15fcac49e71cf6931051e470888f248642d`. Main is unchanged.
+This port started on `codex/port-foxhound-performance-20261130` from Quality
+`c793e15fcac49e71cf6931051e470888f248642d`. It was merged into Main at the user's
+request on 2026-12-01, merge commit `a3477b33cdb79fb4223e9c6a12fb854959e3fe94`.
 Source reference: [Foxhound](https://github.com/readmet3xt-lab/foxhound) at
 `7281175102a5c5347380e3fb550962dfe6b73986`. The repaired foreign executable is
 from `72949020a91cf3b940d874f2e1a623ad92364ea5`; it remains preserved separately.
+
+## Main after promotion
+
+Main uses the Conservative 1440p FSR Quality policy: original texture waiting,
+catch-up and refresh budget, with the new memory/scheduling/allocator/upload
+stack. The aggressive Ported texture policy remains an explicit experiment.
+Balanced and 1080p support are available, with their earlier evidence limits.
+
+`Play VIctory Main.cmd` selects the new Main release build and a verified copy
+of the latest trial saves. Main's profile and data are under
+`E:/GTA6-VIctory-Data/main/foxhound-20261201`. Confirmed keeps its original
+executable, native 1440p settings and legacy save folder. None of the original
+data folders or executable snapshots were replaced. New Main progress remains
+in its own data folder; carry it through a verified copy when reverting presets.
+
+Source rollback before this merge:
+`codex/backup-main-before-foxhound-merge-20261201` at
+`c4620b48b75e4e5f288837a6896534c956f68b11`. Executable/profile/save identities and
+backups are recorded under
+`E:/GTA6-VIctory-Data/reviews/main-foxhound-merge-20261201`.
+
+The generic `Build-Local.ps1` now defaults to the non-diagnostic release profile
+used by the working port and retains `-Profile Diagnostics` for investigations.
+It keeps tools on E:, the warmed compiler cache and snapshots on D:, preserves
+symbols, checks imports and publishes `LatestBuild`. Build the selected committed
+branch with the desktop build helper, then use `Play VIctory Latest Build.cmd`.
+The Main button remains pinned to the recorded Main executable.
 
 ## What was adapted
 
