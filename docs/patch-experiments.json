@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-01T13:35:24.372197+05:30",
+  "updated": "2026-12-01T14:46:37.134800+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -2251,6 +2251,21 @@
       ],
       "candidate_status": "prepared_only_not_launched",
       "analysis_revision": "21ed2cc88526ce826fc9bea784631f1bec70996e"
+    },
+    {
+      "id": "public-source-packaging-20261201",
+      "origin": "local_publication_packaging",
+      "upstream": null,
+      "upstream_revision": null,
+      "our_branch": "main (separate public publication copy)",
+      "source_base_revision": "c221901b2973fe78f61952e48f7a81fb3ee5e61d",
+      "status": "accepted_packaging_only",
+      "what_worked": "Six asset-policy tests passed. All2713reachable history blobs audited without high-confidence credential matches or unexpected binaries. Original authorship/license/format-table exception retained.",
+      "what_failed_or_remains": "No game optimization or gameplay rerun. Publication does not prove a new FPS gain or that every setting works on other hardware. Machine-local experiment paths remain historical references.",
+      "pc_adaptation": "Source reflects7600/7800XT16GB/32GB work; local confirmed binary, preset and saves are untouched. Tools/publication onE; warmed compiler cache reused onD.",
+      "next_improvement": "Continue labelled same-view worker-budget comparison separately from publication.",
+      "public_repository": "https://github.com/ashform/Victory-smooth",
+      "evidence": "E:/GTA6-VIctory-Data/publication/history-source-audit.json"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"

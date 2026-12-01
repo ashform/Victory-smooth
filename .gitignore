@@ -76,3 +76,16 @@
 *.swp
 Thumbs.db
 .DS_Store
+
+# Local credentials and diagnostic captures
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.dmp
+*.etl
+/.aws/
+/.ssh/

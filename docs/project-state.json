@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-01T13:35:24.372197+05:30",
+  "updated": "2026-12-01T14:46:37.134800+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -966,5 +966,19 @@
       "restoration": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\quality-restoration.json",
       "result": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\result.json"
     }
-  ]
+  ],
+  "public_source": {
+    "url": "https://github.com/ashform/Victory-smooth",
+    "visibility": "public",
+    "default_branch": "main",
+    "source_base": "c221901b2973fe78f61952e48f7a81fb3ee5e61d",
+    "scope": "Latest source with preserved reachable Git history, F3 menu and profiler. Local confirmed executable, runtime profile and saves are unchanged.",
+    "preparation": "Separate E: publication copy; no game binaries/assets, SDK packages, caches, saves or build output in Git.",
+    "checks": "2713 reachable history blobs scanned, no high-confidence credential or unexpected-binary findings; six asset-policy checks passed. Existing BCPack table exception retained.",
+    "source_only_changes": [
+      "Public README and retained historical AMD README",
+      "Ignore credentials and diagnostic captures",
+      "Permit authored Python/C#/C++ profiling source through the existing text/binary policy"
+    ]
+  }
 }
