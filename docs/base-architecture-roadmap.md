@@ -266,3 +266,37 @@ equal/current and cover every invalidating CPU/GPU write and baseline obligation
 for one narrow family. Keep eager CPU publication and all existing barriers.
 Do not repeat scheduling-only fusion or promote a global memcpy cache from
 content hashes alone. The current Quality executable and saves remain preserved.
+
+## Next leads after the Foxhound port (2026-12-01)
+
+Conservative Quality has a short user visual pass and an estimated 2 FPS gain.
+Parallel recording, split preparation/sending, metadata-only copied views,
+packed uploads, mimalloc and a release build are concrete mechanisms that can
+reduce serialization and host overhead. Individual FPS contributions remain
+unmeasured. Original texture waiting/catch-up was restored after Ported flashed;
+keep that policy, CPU visibility and required writeback.
+
+The first small candidate is a machine-specific recording-worker budget.
+`VICTORY_THIN_THREADS` defaults to 8; the upload, descriptor and landing pools,
+title, driver and audio also need CPU time on the 6-core/12-thread Ryzen 7600.
+Eight workers are not automatically optimal. After calibrating the prepared
+profiler, use one crowded view and change only recording workers, 8 versus 6.
+Keep the result only if whole-frame behavior and visuals/audio support it;
+do not change other pools simultaneously or assume fewer threads are faster.
+
+The larger A4 candidate is one shared GPU backing for compatible physical buffer
+aliases, with tracked writes/remaps invalidating reuse. This extends physical
+sharing beyond the existing per-resource caches; it is not a hash-only copy
+cache. Start with one eligible input-buffer family and retain eager CPU
+publication, producer fences, alias identity and legacy fallback. First census
+eligible duplicate projections/bytes and their current cost. The older small
+same-submission overlap and failed scheduling-only fusion do not justify a new
+claim of large avoidable copies. Required readbacks stay intact.
+
+A bounded latest 1080p excerpt still reports substantial preparation and copies:
+one buffer family reports about 20.6 MiB sent and 12 MiB fetched per frame.
+Its scene is unknown; timings from different workers/intervals overlap and are
+not additive savings. A Quality tail at 30 FPS/72 draws is menu-like and is
+excluded from any speed comparison. The profiler still needs calibration before
+exclusive CPU/GPU/queue attribution. No new runtime patch or preset was applied
+for this review. Evidence: `E:/GTA6-VIctory-Data/reviews/post-port-next-steps-20261201`.

@@ -82,7 +82,12 @@ struct Pass {
 fn pass(host: &Host) -> Option<&'static Pass> {
     static PASS: OnceLock<Option<Pass>> = OnceLock::new();
     PASS.get_or_init(|| {
-        let code = compile(SCATTER, windows::core::s!("main"), windows::core::s!("cs_5_1")).ok()?;
+        let code = compile(
+            SCATTER,
+            windows::core::s!("main"),
+            windows::core::s!("cs_5_1"),
+        )
+        .ok()?;
         // SAFETY: the code lives through the calls; the root signature is
         // inside it.
         unsafe {
@@ -191,8 +196,54 @@ pub(super) struct Own {
 /// Runs whose pairs are one piece of work.
 const RUNS_AT_A_TIME: usize = 4096;
 
+/// From Foxhound@7281175102a5; actual default-WC task packing.
+const COPY_TASK_BYTES: usize = 128 << 10;
+const PARALLEL_COPY_MIN_BYTES: u64 = 256 << 10;
+fn pack_copy_tasks(
+    moves: &[(usize, usize, usize)],
+) -> (Vec<(usize, usize, usize)>, Vec<(usize, usize)>) {
+    let mut pieces = Vec::with_capacity(moves.len());
+    let mut tasks = Vec::new();
+    let mut task_start = 0usize;
+    let mut task_bytes = 0usize;
+    for &(mut from, mut to, mut len) in moves {
+        while len > COPY_TASK_BYTES {
+            if task_bytes > 0 {
+                tasks.push((task_start, pieces.len()));
+                task_start = pieces.len();
+                task_bytes = 0;
+            }
+            pieces.push((from, to, COPY_TASK_BYTES));
+            tasks.push((task_start, pieces.len()));
+            task_start = pieces.len();
+            from += COPY_TASK_BYTES;
+            to += COPY_TASK_BYTES;
+            len -= COPY_TASK_BYTES;
+        }
+        if len > 0 {
+            if task_bytes > 0 && task_bytes + len > COPY_TASK_BYTES {
+                tasks.push((task_start, pieces.len()));
+                task_start = pieces.len();
+                task_bytes = 0;
+            }
+            pieces.push((from, to, len));
+            task_bytes += len;
+        }
+    }
+    if task_start < pieces.len() {
+        tasks.push((task_start, pieces.len()));
+    }
+    (pieces, tasks)
+}
+
 /// Takes what `dirty` sends up out of the CPU sides.
-pub(super) fn take(host: &Host, dirty: &[(std::sync::Arc<Shadow>, Vec<(usize, usize)>)]) -> Option<Own> {
+pub(super) fn take(
+    host: &Host,
+    dirty: &[(std::sync::Arc<Shadow>, Vec<(usize, usize)>)],
+) -> Option<Own> {
+    if !crate::asked_for!("VICTORY_PACKED_UPLOADS") {
+        return take_legacy(host, dirty);
+    }
     let began = std::time::Instant::now();
     pass(host)?;
     // Runs of whole words of the copy: only those are pairs. (A byte beside
@@ -200,36 +251,60 @@ pub(super) fn take(host: &Host, dirty: &[(std::sync::Arc<Shadow>, Vec<(usize, us
     let short = |&(a, b): &(usize, usize)| short(a, b - a);
     let mut at = 0u64;
     let mut copies = Vec::with_capacity(dirty.len());
+    let mut total_run_bytes = 0u64;
+    let mut total_pair_words = 0u64;
     for (_, ranges) in dirty {
         let mut runs = Vec::new();
-        for &(a, b) in ranges.iter().filter(|r| !short(r)) {
-            runs.push((a, at, b - a));
-            at += ((b - a) as u64).next_multiple_of(16);
+        let mut words = 0usize;
+        for &(a, b) in ranges {
+            let len = b - a;
+            if short(&(a, b)) {
+                words += len / 4;
+            } else {
+                runs.push((a, at, len));
+                total_run_bytes += len as u64;
+                at += (len as u64).next_multiple_of(32);
+            }
         }
-        let words: usize = ranges.iter().filter(|r| short(r)).map(|r| (r.1 - r.0) / 4).sum();
-        copies.push(Copy { runs, pairs: (at, words as u32) });
+        total_pair_words += words as u64;
+        copies.push(Copy {
+            runs,
+            pairs: (at, words as u32),
+        });
         at += (words as u64 * 8).next_multiple_of(16);
     }
     if at == 0 {
         return None;
     }
     let memory = memory(host, at)?;
-    let mut moves: Vec<(usize, usize, usize)> = Vec::new();
+    let total_runs: usize = copies.iter().map(|c| c.runs.len()).sum();
+    let mut moves: Vec<(usize, usize, usize)> = Vec::with_capacity(total_runs);
     let mut work: Vec<(usize, &[(usize, usize)], usize)> = Vec::new();
     for ((shadow, ranges), copy) in dirty.iter().zip(&copies) {
         let from = shadow.card_data() as usize;
-        moves.extend(copy.runs.iter().map(|&(a, to, n)| (from + a, memory.data + to as usize, n)));
+        moves.extend(
+            copy.runs
+                .iter()
+                .map(|&(a, to, n)| (from + a, memory.data + to as usize, n)),
+        );
+        if copy.pairs.1 == 0 {
+            continue;
+        }
         // (80,000 runs of some words a frame: in pieces of work.)
         let mut to = memory.data + copy.pairs.0 as usize;
         for ranges in ranges.chunks(RUNS_AT_A_TIME) {
-            let words: usize = ranges.iter().filter(|r| short(r)).map(|r| (r.1 - r.0) / 4).sum();
+            let words: usize = ranges
+                .iter()
+                .filter(|r| short(r))
+                .map(|r| (r.1 - r.0) / 4)
+                .sum();
             if words > 0 {
                 work.push((from, ranges, to));
                 to += words * 8;
             }
         }
     }
-    let one = |i: usize| {
+    let run_scatter = |i: usize| {
         let (from, ranges, to) = work[i];
         let mut to = to as *mut [u32; 2];
         for &(a, b) in ranges.iter().filter(|r| short(r)) {
@@ -246,13 +321,51 @@ pub(super) fn take(host: &Host, dirty: &[(std::sync::Arc<Shadow>, Vec<(usize, us
             }
         }
     };
-    crate::land::each_under(work.len(), &one);
-    STATS[0].fetch_add(moves.iter().map(|m| m.2 as u64).sum(), Ordering::Relaxed);
+    let parallelize_copies =
+        !moves.is_empty() && (!work.is_empty() || total_run_bytes >= PARALLEL_COPY_MIN_BYTES);
+    if parallelize_copies {
+        let (copy_pieces, copy_tasks) = pack_copy_tasks(&moves);
+        let n_scatter = work.len();
+        let total_tasks = n_scatter + copy_tasks.len();
+        let one = |i: usize| {
+            if i < n_scatter {
+                run_scatter(i);
+            } else {
+                let (lo, hi) = copy_tasks[i - n_scatter];
+                for &(from, to, len) in &copy_pieces[lo..hi] {
+                    // SAFETY: disjoint non-overlapping destination slices in
+                    // `memory.data` and read-only CPU-side source mappings.
+                    unsafe { std::ptr::copy_nonoverlapping(from as *const u8, to as *mut u8, len) };
+                }
+            }
+        };
+        if total_tasks > 1 {
+            crate::land::each_under(total_tasks, &one);
+        } else if total_tasks == 1 {
+            one(0);
+        }
+    } else {
+        if !work.is_empty() {
+            if work.len() > 1 {
+                crate::land::each_under(work.len(), &run_scatter);
+            } else {
+                run_scatter(0);
+            }
+        }
+        for &(from, to, len) in &moves {
+            // SAFETY: inside the CPU-side mapping and `memory.data`.
+            unsafe { std::ptr::copy_nonoverlapping(from as *const u8, to as *mut u8, len) };
+        }
+    }
+    STATS[0].fetch_add(total_run_bytes, Ordering::Relaxed);
     STATS[1].fetch_add(moves.len() as u64, Ordering::Relaxed);
-    STATS[2].fetch_add(copies.iter().map(|c| u64::from(c.pairs.1)).sum(), Ordering::Relaxed);
-    crate::shadow::copy_all(moves);
+    STATS[2].fetch_add(total_pair_words, Ordering::Relaxed);
     STATS[3].fetch_add(began.elapsed().as_micros() as u64, Ordering::Relaxed);
-    Some(Own { memory, copies, used: at })
+    Some(Own {
+        memory,
+        copies,
+        used: at,
+    })
 }
 
 impl Own {
@@ -336,4 +449,140 @@ impl Own {
     pub(super) fn memory(self) -> Memory {
         self.memory
     }
+}
+
+#[cfg(test)]
+mod packed_copy_tests {
+    use super::{COPY_TASK_BYTES, pack_copy_tasks};
+    #[test]
+    fn pack_copy_tasks_splits_large_and_groups_small() {
+        let moves = vec![
+            (0x1000, 0x2000, 4096),
+            (0x3000, 0x4000, 8192),
+            (0x10_0000, 0x20_0000, COPY_TASK_BYTES * 2 + 5000),
+            (0x90_0000, 0xa0_0000, 1024),
+        ];
+        let (pieces, tasks) = pack_copy_tasks(&moves);
+        assert!(tasks.len() >= 3);
+        let mut covered = 0usize;
+        let mut reconstructed = Vec::new();
+        for &(lo, hi) in &tasks {
+            assert!(lo < hi);
+            assert_eq!(lo, covered);
+            covered = hi;
+            for &p in &pieces[lo..hi] {
+                reconstructed.push(p);
+            }
+        }
+        assert_eq!(covered, pieces.len());
+        let expected_bytes: usize = moves.iter().map(|m| m.2).sum();
+        let actual_bytes: usize = reconstructed.iter().map(|m| m.2).sum();
+        assert_eq!(actual_bytes, expected_bytes);
+        // Verify contiguous reconstruction of the large split move
+        assert_eq!(reconstructed[2], (0x10_0000, 0x20_0000, COPY_TASK_BYTES));
+        assert_eq!(
+            reconstructed[3],
+            (
+                0x10_0000 + COPY_TASK_BYTES,
+                0x20_0000 + COPY_TASK_BYTES,
+                COPY_TASK_BYTES
+            )
+        );
+        assert_eq!(
+            reconstructed[4],
+            (
+                0x10_0000 + COPY_TASK_BYTES * 2,
+                0x20_0000 + COPY_TASK_BYTES * 2,
+                5000
+            )
+        );
+    }
+}
+
+fn take_legacy(
+    host: &Host,
+    dirty: &[(std::sync::Arc<Shadow>, Vec<(usize, usize)>)],
+) -> Option<Own> {
+    let began = std::time::Instant::now();
+    pass(host)?;
+    // Runs of whole words of the copy: only those are pairs. (A byte beside
+    // them in a word may be the card's.)
+    let short = |&(a, b): &(usize, usize)| short(a, b - a);
+    let mut at = 0u64;
+    let mut copies = Vec::with_capacity(dirty.len());
+    for (_, ranges) in dirty {
+        let mut runs = Vec::new();
+        for &(a, b) in ranges.iter().filter(|r| !short(r)) {
+            runs.push((a, at, b - a));
+            at += ((b - a) as u64).next_multiple_of(16);
+        }
+        let words: usize = ranges
+            .iter()
+            .filter(|r| short(r))
+            .map(|r| (r.1 - r.0) / 4)
+            .sum();
+        copies.push(Copy {
+            runs,
+            pairs: (at, words as u32),
+        });
+        at += (words as u64 * 8).next_multiple_of(16);
+    }
+    if at == 0 {
+        return None;
+    }
+    let memory = memory(host, at)?;
+    let mut moves: Vec<(usize, usize, usize)> = Vec::new();
+    let mut work: Vec<(usize, &[(usize, usize)], usize)> = Vec::new();
+    for ((shadow, ranges), copy) in dirty.iter().zip(&copies) {
+        let from = shadow.card_data() as usize;
+        moves.extend(
+            copy.runs
+                .iter()
+                .map(|&(a, to, n)| (from + a, memory.data + to as usize, n)),
+        );
+        // (80,000 runs of some words a frame: in pieces of work.)
+        let mut to = memory.data + copy.pairs.0 as usize;
+        for ranges in ranges.chunks(RUNS_AT_A_TIME) {
+            let words: usize = ranges
+                .iter()
+                .filter(|r| short(r))
+                .map(|r| (r.1 - r.0) / 4)
+                .sum();
+            if words > 0 {
+                work.push((from, ranges, to));
+                to += words * 8;
+            }
+        }
+    }
+    let one = |i: usize| {
+        let (from, ranges, to) = work[i];
+        let mut to = to as *mut [u32; 2];
+        for &(a, b) in ranges.iter().filter(|r| short(r)) {
+            for offset in (a..b).step_by(4) {
+                // SAFETY: inside the copy's mapping (its CPU side, which
+                // the thread that asked, and waits, alone writes in these
+                // ranges) and inside the memory, which has room for every
+                // pair, a piece of work's behind the last one's.
+                unsafe {
+                    let word = ((from + offset) as *const u32).read_unaligned();
+                    to.write([offset as u32, word]);
+                    to = to.add(1);
+                }
+            }
+        }
+    };
+    crate::land::each_under(work.len(), &one);
+    STATS[0].fetch_add(moves.iter().map(|m| m.2 as u64).sum(), Ordering::Relaxed);
+    STATS[1].fetch_add(moves.len() as u64, Ordering::Relaxed);
+    STATS[2].fetch_add(
+        copies.iter().map(|c| u64::from(c.pairs.1)).sum(),
+        Ordering::Relaxed,
+    );
+    crate::shadow::copy_all(moves);
+    STATS[3].fetch_add(began.elapsed().as_micros() as u64, Ordering::Relaxed);
+    Some(Own {
+        memory,
+        copies,
+        used: at,
+    })
 }

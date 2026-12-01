@@ -36,7 +36,7 @@ use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
 
 /// Whether the switch is on (`crate::watch::port_journal`).
 pub(crate) fn on() -> bool {
-    crate::watch::port_journal()
+    crate::watch::port_journal() || crate::asked_for!("VICTORY_HEAP_SYNC_AT_SUBMIT")
 }
 
 // ---------------------------------------------------------------------------

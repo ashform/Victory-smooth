@@ -110,7 +110,7 @@ pub extern "system" fn CreateWindowExW(
     instance: HINSTANCE,
     param: *const c_void,
 ) -> HWND {
-    let (x, y, width, height) = fit(parent, x, y, width, height);
+    let (style, x, y, width, height) = window_layout(parent, style, x, y, width, height);
     // SAFETY: the title's own arguments, forwarded (the size fitted).
     let hwnd = unsafe {
         wm::CreateWindowExW(
@@ -136,7 +136,7 @@ pub extern "system" fn CreateWindowExA(
     instance: HINSTANCE,
     param: *const c_void,
 ) -> HWND {
-    let (x, y, width, height) = fit(parent, x, y, width, height);
+    let (style, x, y, width, height) = window_layout(parent, style, x, y, width, height);
     // SAFETY: the title's own arguments, forwarded (the size fitted).
     let hwnd = unsafe {
         wm::CreateWindowExA(
@@ -145,6 +145,28 @@ pub extern "system" fn CreateWindowExA(
     };
     hook(hwnd);
     hwnd
+}
+
+/// Borderless fullscreen is opt-in and applies only to large, top-level
+/// captioned title windows. Choose its style/size before creation on the UI
+/// thread, rather than sending synchronous resize messages from a GPU thread.
+fn window_layout(parent: HWND, style: u32, x: i32, y: i32, width: i32, height: i32) -> (u32, i32, i32, i32, i32) {
+    static BORDERLESS: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    let borderless = *BORDERLESS.get_or_init(|| std::env::var("VICTORY_BORDERLESS").as_deref() == Ok("1"));
+    if borderless && parent.is_null() && style & wm::WS_CHILD == 0
+        && style & wm::WS_CAPTION == wm::WS_CAPTION && width >= 640 && height >= 360
+    {
+        // SAFETY: read the primary screen dimensions in this window thread's
+        // coordinate space; no system display mode or DPI setting is changed.
+        let (w, h) = unsafe { (wm::GetSystemMetrics(wm::SM_CXSCREEN), wm::GetSystemMetrics(wm::SM_CYSCREEN)) };
+        if w > 0 && h > 0 {
+            let style = (style & !(wm::WS_OVERLAPPEDWINDOW | wm::WS_MINIMIZE | wm::WS_MAXIMIZE)) | wm::WS_POPUP;
+            tracing::info!(width=w, height=h, "title window: borderless fullscreen");
+            return (style, 0, 0, w, h);
+        }
+    }
+    let (x, y, width, height) = fit(parent, x, y, width, height);
+    (style, x, y, width, height)
 }
 
 /// A console title sizes its window to its render target (

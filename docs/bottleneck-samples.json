@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-11-29T20:27:43.309702+05:30",
+  "updated_ist": "2026-12-01T09:15:43.852034+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -16,8 +16,8 @@
     "No exclusive normal-play bottleneck or 15-FPS solution is confirmed. Preserve original samples and record contradictory results."
   ],
   "latest_by_scene": {
-    "stationary-street": "STREET-REBAR-ON-20261129",
-    "house": "HOUSE-CTRL-1440",
+    "stationary-street": "STREET-QUALITY-DISCOVERY-20261130",
+    "house": "HOUSE-QUALITY-DISCOVERY-20261130",
     "driving": "DRIVE-EMPTY-GUARD-ON-20261129",
     "shop": "GUNSHOP-TOUR-1440",
     "outside-recovery": "OUTSIDE-CTRL-1440",
@@ -26,7 +26,27 @@
     "loading": "LOADING-METRALHAS-RT-FSR-20261129",
     "gameplay-location-unspecified": "PLAY-METRALHAS-RT-MEMORY-GROWTH-20261129",
     "offline-import": "MAIN-FSR-IMPORT-20261129",
-    "startup": "MAIN-QUALITY1440P-FULLSCREEN-20261129"
+    "startup": "MAIN-QUALITY1440P-FULLSCREEN-20261129",
+    "tiered_observe_balcony": "BALCONY-TIERED-OBSERVE-20261129",
+    "tiered_ranges_balcony": "BALCONY-TIERED-RANGES-20261129",
+    "tiered_demand_street": "STREET-TIERED-DEMAND-RETRY-20261129",
+    "tiered_copy_evidence_street": "STREET-TIERED-COPY-EVIDENCE-20261129",
+    "stationary-street-tiered-provenance": "STREET-TIERED-PROVENANCE-20261129",
+    "stationary-street-tiered-range-epochs": "STREET-TIERED-RANGE-EPOCHS-20261129",
+    "offline-cpu-benchmark": "NATIVE-WB-STORE-FILTER-20261130",
+    "street-copy-shapes": "STREET-WB-COPY-SHAPES-20261130",
+    "foreign-native-street": "STREET-FOXHOUND-NATIVE-20261130",
+    "foreign-graphics-visual": "VISUAL-FOXHOUND-UI-FOLIAGE-20261130",
+    "foreign-section-moving": "MOVING-FOXHOUND-SECTIONS-120S-20261130-194343",
+    "foreign-writeback-visual": "VISUAL-FOXHOUND-WRITEBACK-RESTORED-20261130",
+    "foreign-audio-gameplay": "AUDIO-FOXHOUND-HELPER-DEFAULTS-20261130",
+    "foreign-source-performance-review": "REVIEW-FOXHOUND-PERFORMANCE-20261130",
+    "native-foxhound-port": "OFFLINE-QUALITY-FOXHOUND-STACK-20261130",
+    "startup-foxhound-port": "STARTUP-QUALITY-FOXHOUND-STACK-20261130",
+    "graphics-foxhound-port": "GRAPHICS-QUALITY-FOXHOUND-FLASHING-20261130",
+    "graphics-foxhound-texture-control": "USER-QUALITY-FOXHOUND-CONSERVATIVE-PASS-20261130",
+    "startup-fsr-balanced": "STARTUP-QUALITY-FOXHOUND-BALANCED-1440P-20261130",
+    "startup-fsr1080p": "STARTUP-QUALITY-FOXHOUND-FSR1080P-20261201"
   },
   "normal_baseline_by_scene": {
     "stationary-street": "STREET-CTRL-1440",
@@ -37,7 +57,9 @@
   "coverage_gaps": [
     "Normal Main balcony now captured with earlier short timeline hooks; still lacks a no-timeline observer control and a long driving/interior capture with descriptor batching. Request only for a relevant change.",
     "The longer shop/driving recording predates the HUD fix and contains location transitions; use for symptom/pressure context, not build ranking.",
-    "Historical phone-call voice failure has no targeted audio capture."
+    "Historical phone-call voice failure has no targeted audio capture.",
+    "Current Quality lacks a fresh labelled multi-scene discovery route with verified raw presentation timing and a trace-off/on overhead control; campaign planned, not captured.",
+    "PCIe saturation and complete CPU/GPU/copy critical-path attribution remain unestablished; new logging must preserve clock/coverage/observer limits."
   ],
   "targets": [
     {
@@ -59,7 +81,17 @@
         "BALCONY-COPY-CENSUS-20261129",
         "BALCONY-COPY-COST-20261129",
         "BALCONY-WATCH-COST-20261129",
-        "LEGACY-BALCONY-P6-GUARD-AB-20261127"
+        "LEGACY-BALCONY-P6-GUARD-AB-20261127",
+        "NATIVE-WB-STORE-FILTER-20261130",
+        "STREET-WB-COPY-SHAPES-20261130",
+        "STREET-QUALITY-DISCOVERY-20261130",
+        "HOUSE-QUALITY-DISCOVERY-20261130",
+        "TRACE-COVERAGE-QUALITY-DISCOVERY-20261130",
+        "REVIEW-FOXHOUND-VISUAL-CORRECTNESS-20261130",
+        "REVIEW-FOXHOUND-PERFORMANCE-20261130",
+        "OFFLINE-QUALITY-FOXHOUND-STACK-20261130",
+        "STARTUP-QUALITY-FOXHOUND-STACK-20261130",
+        "REVIEW-POST-PORT-NEXT-STEPS-20261201"
       ],
       "fork_match": "Submission preparation, refresh planning, command recording, descriptor copies/locks. Avoid more tiny lookup changes without a larger measured mechanism.",
       "local_architecture_proposals": [
@@ -77,11 +109,34 @@
       "latest_team_review": "E:\\GTA6-VIctory-Data\\reviews\\team-copy-architecture-20261129\\result.json",
       "latest_copy_cost": "E:\\GTA6-VIctory-Data\\experiments\\copy-cost-20261129\\result.json",
       "copy_cost_status": "Balcony scopedcopy10.150ms workerelapsed/frame; watch25.672ms is stronger refinement lead. No exclusive bottleneck/avoidability proof.",
-      "next_local_gate": "Prepare an independent default-off publication-only shared-GUARDS plus existing ordered Claims path; keep legacy guard/fault/protection, planning and hot-rest unchanged. Native alias/BESIDE/remap/mixed-mode/progress gates before one short normal comparison. Full P6 already had no credible gain; do not repeat its global toggle.",
+      "next_local_gate": "Validate a scheduling/queue decoder against the saved traces first. If missing provider coverage prevents reconstruction, validate a corrected bounded profile with a short tool test, then one short normal-Quality scene with audible cues and light-only observer comparison. Do not select an optimization from utilization or zero-filled GPU timings.",
       "latest_watch_cost": "E:\\GTA6-VIctory-Data\\experiments\\watch-cost-20261129\\result.json",
       "watch_cost_status": "Reject missing before-write kernel batching for this workload. Dominant scoped flush work is guarded-view refresh/synchronization; no exclusive frame bottleneck or recoverable time established.",
       "legacy_guard_P6_evidence": "E:\\GTA6-VIctory-Data\\experiments\\guard-locks\\evaluation.json",
-      "pc_memory_architecture_reference": "E:\\GTA6-VIctory-Data\\reviews\\unified-memory-20261129\\result.json"
+      "pc_memory_architecture_reference": "E:\\GTA6-VIctory-Data\\reviews\\unified-memory-20261129\\result.json",
+      "latest_wb_native_probe": "E:\\GTA6-VIctory-Data\\experiments\\wb-store-probe-20261130\\result.json",
+      "wb_store_filter_verdict": "Reject blanket store filtering; no gameplay integration/gain.",
+      "alignment_copy_next_gate": "Park selective-vector copying for the observed ordinary-WB route:zero shape coverage. Do not repeat an FPS A/B without changed traffic/mechanism. Return to the higher-cost refresh/watch synchronization/publication lead using the existing bounded proposal; cached source-read reuse remains unproved.",
+      "latest_wb_copy_shape_census": "E:\\GTA6-VIctory-Data\\experiments\\wb-copy-shapes-20261130\\result.json",
+      "alignment_copy_coverage_verdict": "Over25.952s between complete reports:444,501ordinary requests,17.132GiB logical bytes;4.753GiB supported WB/plain bytes,all congruent;0large-mismatch bytes and0exact benchmark-shape bytes. Excluded-role large mismatch ceiling0.469%of all ordinary bytes.",
+      "latest_reddit_primary_review": "E:\\GTA6-VIctory-Data\\reviews\\reddit-memory-claims-20261130\\result.json",
+      "upstream_batch_reference": "PR3585@af08b8b11f28adeb1e355620cfa7ea20751e8491;local poolbatchalreadyexists,targetremainingguardedviews.",
+      "hot_watch_reference_limit": "PR3615@3de7653 fixesolderraces butrequireseligibleprivateMEM_WRITE_WATCHtraffic;localguarded-viewmeasurementisnotthatpopulation.",
+      "latest_local_sdk_review": "E:\\GTA6-VIctory-Data\\reviews\\gdkx-local-docs-20261130\\result.json",
+      "gdkx_contract_constraints": [
+        "Completion and cache visibility differ; preserve D3D12 barriers/fences and CPU publication. An upload receipt alone is not a current-content certificate."
+      ],
+      "latest_xenia_reference": "E:\\GTA6-VIctory-Data\\reviews\\xenia-memory-reference-20261130\\result.json",
+      "xenia_reference_limit": "Demand validity/range batching resembles existing local watch/shadow paths. Wider invalidation needs fault evidence; retain publication-only next gate.",
+      "latest_lobomfz_xmem_reference": "E:\\GTA6-VIctory-Data\\reviews\\lobomfz-xmem-20261130\\result.json",
+      "deferred_optimization_candidate": "Independent default-off publication-only shared-GUARDS with existing ordered Claims; retain legacy fault/protection/planning and eager GPU uploads. Validate alias/remap/address reuse, overlapping holders and progress before one short normal-speed gameplay comparison. Do not rerun the old coupled P6 experiment.",
+      "next_diagnostic_plan": "E:\\GTA6-VIctory-Data\\reviews\\diagnosis-first-plan-20261130\\result.json",
+      "latest_discovery_capture": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\result.json",
+      "profiler_repair": "Microsoftdecoder1.12.10now parsesCPUactivities;rawQPCsuffix2.784s and0GPUpackets expose retainedcoverage gaps. Syntheticcalibration/correctedcapture stillrequired. No FPSbottleneck verdict.",
+      "latest_foxhound_visual_comparison": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-visual-compare-20261130\\result.json",
+      "latest_foxhound_performance_review": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-performance-compare-20261130\\result.json",
+      "latest_foxhound_port": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json",
+      "latest_post_port_review": "E:\\GTA6-VIctory-Data\\reviews\\post-port-next-steps-20261201\\result.json"
     },
     {
       "id": "readback-snapshot",
@@ -99,7 +154,16 @@
         "BALCONY-SNAPSHOT-FUSION-QUALITY-OFF-20261129",
         "BALCONY-SNAPSHOT-FUSION-QUALITY-ENABLED-20261129",
         "BALCONY-COPY-CENSUS-20261129",
-        "BALCONY-COPY-COST-20261129"
+        "BALCONY-COPY-COST-20261129",
+        "STREET-TIERED-PROVENANCE-20261129",
+        "STREET-TIERED-RANGE-EPOCHS-20261129",
+        "NATIVE-WB-STORE-FILTER-20261130",
+        "STREET-WB-COPY-SHAPES-20261130",
+        "TRACE-COVERAGE-QUALITY-DISCOVERY-20261130",
+        "REVIEW-FOXHOUND-VISUAL-CORRECTNESS-20261130",
+        "VISUAL-FOXHOUND-WRITEBACK-RESTORED-20261130",
+        "REVIEW-FOXHOUND-PERFORMANCE-20261130",
+        "REVIEW-POST-PORT-NEXT-STEPS-20261201"
       ],
       "fork_match": "host landing, Shadow merges/snapshots, lazy CPU materialization, copy queues. Cover every alias/internal reader/fault/remap and queue lifetime; preserve eager fallback.",
       "local_architecture_proposals": [
@@ -117,7 +181,44 @@
       "latest_team_review": "E:\\GTA6-VIctory-Data\\reviews\\team-copy-architecture-20261129\\result.json",
       "latest_copy_cost": "E:\\GTA6-VIctory-Data\\experiments\\copy-cost-20261129\\result.json",
       "copy_cost_status": "Balcony scopedcopy10.150ms workerelapsed/frame; watch25.672ms is stronger refinement lead. No exclusive bottleneck/avoidability proof.",
-      "pc_memory_architecture_reference": "E:\\GTA6-VIctory-Data\\reviews\\unified-memory-20261129\\result.json"
+      "pc_memory_architecture_reference": "E:\\GTA6-VIctory-Data\\reviews\\unified-memory-20261129\\result.json",
+      "tiered_manager_foundation": "E:\\GTA6-VIctory-Data\\experiments\\tiered-memory-20261129\\result.json",
+      "tiered_manager_status": "Range-epoch street sample validated; locality benefit/FPS gain not established. Normal Quality and28latest saves restored; game left closed at user request.",
+      "tiered_manager_latest_sample": "BALCONY-TIERED-OBSERVE-20261129",
+      "tiered_manager_next": "Prove one bounded exact-range guest-source/mapping and CPU-WB-staging certificate. Global mapping revisions can reject unrelated activity; replace that gate only with complete affected-range/lifetime coverage. CPU-only refresh reuse must retain every authoritative GPU upload and eager fallback.",
+      "tiered_manager_range_result": "E:\\GTA6-VIctory-Data\\experiments\\tiered-ranges-20261129\\result.json",
+      "tiered_manager_range_sample": "BALCONY-TIERED-RANGES-20261129",
+      "tiered_manager_demand_result": "E:\\GTA6-VIctory-Data\\experiments\\tiered-demand-20261129\\result.json",
+      "tiered_manager_demand_sample": "STREET-TIERED-DEMAND-RETRY-20261129",
+      "tiered_manager_evidence_result": "E:\\GTA6-VIctory-Data\\experiments\\tiered-evidence-20261129\\result.json",
+      "tiered_manager_evidence_sample": "STREET-TIERED-COPY-EVIDENCE-20261129",
+      "upload_source_cache_review": "E:\\GTA6-VIctory-Data\\reviews\\upload-source-cache-20261129\\result.json",
+      "upload_source_cache_decision": "Parked pending favorable exact-layout/content hit rate and comparison cost; small observed target phase.",
+      "tiered_manager_provenance_result": "E:\\GTA6-VIctory-Data\\experiments\\tiered-provenance-20261129\\result.json",
+      "tiered_manager_range_epoch_result": "E:\\GTA6-VIctory-Data\\experiments\\tiered-range-epochs-20261129\\result.json",
+      "cpu_wb_refresh_proof_review": "E:\\GTA6-VIctory-Data\\experiments\\tiered-range-epochs-20261129\\cpu-wb-refresh-review.json",
+      "gdkx_reference_review": "E:\\GTA6-VIctory-Data\\reviews\\gdkx-public-docs-20261130\\result.json",
+      "latest_wb_native_probe": "E:\\GTA6-VIctory-Data\\experiments\\wb-store-probe-20261130\\result.json",
+      "wb_store_filter_verdict": "Reject blanket store filtering; no gameplay integration/gain.",
+      "alignment_copy_next_gate": "Park selective-vector copying for the observed ordinary-WB route:zero shape coverage. Do not repeat an FPS A/B without changed traffic/mechanism. Return to the higher-cost refresh/watch synchronization/publication lead using the existing bounded proposal; cached source-read reuse remains unproved.",
+      "latest_wb_copy_shape_census": "E:\\GTA6-VIctory-Data\\experiments\\wb-copy-shapes-20261130\\result.json",
+      "alignment_copy_coverage_verdict": "Over25.952s between complete reports:444,501ordinary requests,17.132GiB logical bytes;4.753GiB supported WB/plain bytes,all congruent;0large-mismatch bytes and0exact benchmark-shape bytes. Excluded-role large mismatch ceiling0.469%of all ordinary bytes.",
+      "latest_reddit_primary_review": "E:\\GTA6-VIctory-Data\\reviews\\reddit-memory-claims-20261130\\result.json",
+      "latest_local_sdk_review": "E:\\GTA6-VIctory-Data\\reviews\\gdkx-local-docs-20261130\\result.json",
+      "gdkx_contract_constraints": [
+        "CPU/GPU access and cache policy are separate. Retain original guest metadata independently of normalized Windows protections; aliases and every writer still matter."
+      ],
+      "latest_xenia_reference": "E:\\GTA6-VIctory-Data\\reviews\\xenia-memory-reference-20261130\\result.json",
+      "xenia_readback_limit": "Two pinned D3D12 readback classes default off; opt-in paths wait for completion. Not a blanket CPU-visibility solution or permission to skip our readbacks.",
+      "latest_lobomfz_xmem_reference": "E:\\GTA6-VIctory-Data\\reviews\\lobomfz-xmem-20261130\\result.json",
+      "next_diagnostic_plan": "E:\\GTA6-VIctory-Data\\reviews\\diagnosis-first-plan-20261130\\result.json",
+      "latest_discovery_capture": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\result.json",
+      "latest_foxhound_visual_comparison": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-visual-compare-20261130\\result.json",
+      "latest_foxhound_writeback_control": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-visual-writeback-20261130\\result.json",
+      "latest_foxhound_writeback_result": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-visual-writeback-20261130\\visual-check-result.json",
+      "foxhound_writeback_verdict": "Short user affected-object pass after WB suppression disabled; counters confirm bypass0. No matched FPS/whole-scene proof.",
+      "latest_foxhound_performance_review": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-performance-compare-20261130\\result.json",
+      "latest_post_port_review": "E:\\GTA6-VIctory-Data\\reviews\\post-port-next-steps-20261201\\result.json"
     },
     {
       "id": "memory-retention-streaming",
@@ -134,7 +235,19 @@
         "BALCONY-HANDOFF-PHASES-20261129",
         "GAMEPLAY-METRALHAS-MIXED-20261129",
         "STREET-METRALHAS-SECTIONS-20261129",
-        "PLAY-METRALHAS-RT-MEMORY-GROWTH-20261129"
+        "PLAY-METRALHAS-RT-MEMORY-GROWTH-20261129",
+        "STREET-TIERED-PROVENANCE-20261129",
+        "STREET-TIERED-RANGE-EPOCHS-20261129",
+        "MEMORY-QUALITY-DISCOVERY-20261130",
+        "REVIEW-FOXHOUND-SECTIONS-20261130",
+        "NATIVE-FOXHOUND-SECTION-REMAP-20261130",
+        "MOVING-FOXHOUND-SECTIONS-30S-20261130-194037",
+        "MOVING-FOXHOUND-SECTIONS-120S-20261130-194343",
+        "GRAPHICS-FOXHOUND-DRIVE-ISSUES-20261130",
+        "REVIEW-FOXHOUND-PERFORMANCE-20261130",
+        "OFFLINE-QUALITY-FOXHOUND-STACK-20261130",
+        "STARTUP-QUALITY-FOXHOUND-STACK-20261130",
+        "REVIEW-POST-PORT-NEXT-STEPS-20261201"
       ],
       "fork_match": "Allocation lifetimes, completed-list/pool reuse, unnecessary mirrors, remapping. Check allocation vs residency and fit 32 GiB RAM / 16 GiB AMD VRAM. Prefer evidence of lower retained local VRAM/resource lifetime overhead; bounded upload was refused at about 12,106/14,505 MB local budget usage.",
       "local_architecture_proposals": [
@@ -145,21 +258,94 @@
       "latest_rt_memory_review": "E:\\GTA6-VIctory-Data\\experiments\\metralhas-rt-fsr-20261129\\memory-growth-review.json",
       "rt_trial_status": "RTfork1382e916: allocatedAS640to2624MiB/637s; noAS-map eviction/backing release. Retention mechanism confirmed; total RAM trend, stale-entry fraction and FPS causality unproved.",
       "latest_team_review": "E:\\GTA6-VIctory-Data\\reviews\\team-copy-architecture-20261129\\result.json",
-      "pc_memory_architecture_reference": "E:\\GTA6-VIctory-Data\\reviews\\unified-memory-20261129\\result.json"
+      "pc_memory_architecture_reference": "E:\\GTA6-VIctory-Data\\reviews\\unified-memory-20261129\\result.json",
+      "tiered_manager_foundation": "E:\\GTA6-VIctory-Data\\experiments\\tiered-memory-20261129\\result.json",
+      "tiered_manager_status": "Range-epoch street sample validated; locality benefit/FPS gain not established. Normal Quality and28latest saves restored; game left closed at user request.",
+      "tiered_manager_latest_sample": "BALCONY-TIERED-OBSERVE-20261129",
+      "tiered_manager_next": "Prove one bounded exact-range guest-source/mapping and CPU-WB-staging certificate. Global mapping revisions can reject unrelated activity; replace that gate only with complete affected-range/lifetime coverage. CPU-only refresh reuse must retain every authoritative GPU upload and eager fallback.",
+      "tiered_manager_range_result": "E:\\GTA6-VIctory-Data\\experiments\\tiered-ranges-20261129\\result.json",
+      "tiered_manager_range_sample": "BALCONY-TIERED-RANGES-20261129",
+      "tiered_manager_demand_result": "E:\\GTA6-VIctory-Data\\experiments\\tiered-demand-20261129\\result.json",
+      "tiered_manager_demand_sample": "STREET-TIERED-DEMAND-RETRY-20261129",
+      "tiered_manager_evidence_result": "E:\\GTA6-VIctory-Data\\experiments\\tiered-evidence-20261129\\result.json",
+      "tiered_manager_evidence_sample": "STREET-TIERED-COPY-EVIDENCE-20261129",
+      "tiered_manager_provenance_result": "E:\\GTA6-VIctory-Data\\experiments\\tiered-provenance-20261129\\result.json",
+      "tiered_manager_range_epoch_result": "E:\\GTA6-VIctory-Data\\experiments\\tiered-range-epochs-20261129\\result.json",
+      "gdkx_reference_review": "E:\\GTA6-VIctory-Data\\reviews\\gdkx-public-docs-20261130\\result.json",
+      "latest_reddit_primary_review": "E:\\GTA6-VIctory-Data\\reviews\\reddit-memory-claims-20261130\\result.json",
+      "latest_local_sdk_review": "E:\\GTA6-VIctory-Data\\reviews\\gdkx-local-docs-20261130\\result.json",
+      "gdkx_contract_constraints": [
+        "Current query reports GRAPHICS/tag0 and host fields. A future overlay needs lifetime/protection/remap tracking and guest region splits; host watch guards are not guest permissions.",
+        "2 MiB guest cluster-first mapping/count and reservation semantics exceed current n*64KiB paths. Existing accepted 2 MiB host section cap is different. Actual title exposure is unproven.",
+        "XMemAlloc callbacks must not call D3D12 or final Release. Defer migration/resource retirement outside allocator/fault/lock-critical paths."
+      ],
+      "latest_xenia_reference": "E:\\GTA6-VIctory-Data\\reviews\\xenia-memory-reference-20261130\\result.json",
+      "latest_lobomfz_xmem_reference": "E:\\GTA6-VIctory-Data\\reviews\\lobomfz-xmem-20261130\\result.json",
+      "next_diagnostic_plan": "E:\\GTA6-VIctory-Data\\reviews\\diagnosis-first-plan-20261130\\result.json",
+      "latest_discovery_capture": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\result.json",
+      "latest_discovery_status": "Private24.716to29.054GiB;dedicated9.647to13.134GiB across route. Observed growth, not a leak or exclusiveFPS cause. Separate cache/scene/trace effects before a lifetime fix.",
+      "foxhound_section_cap_review": "Our accepted 2 MiB section cap is absent. XMemAllocatePhysicalPages still creates one section per whole request. Cached section windows are a different mechanism. No Foxhound remapping bottleneck or benefit from a port established.",
+      "latest_foxhound_section_port": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-sections-20261130\\result.json",
+      "foxhound_section_port_status": "Ported at 7294902; correctness passed and game activation confirmed. Synthetic no gain/slight regression; actual benefit unproved.",
+      "latest_foxhound_performance_review": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-performance-compare-20261130\\result.json",
+      "latest_foxhound_port": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json",
+      "latest_post_port_review": "E:\\GTA6-VIctory-Data\\reviews\\post-port-next-steps-20261201\\result.json"
     },
     {
       "id": "graphics-views",
       "priority": "symptom-dependent",
-      "status": "tree/HUD improvements accepted; older interior/cutscene artifacts intermittent",
+      "status": "ConservativeQuality shortuser visualpass after originaltexture-policy restoration. Ported flashing remains preserved; exactcause/per-switchattribution unproved.",
       "samples": [
         "JEWELLERY-TOUR-1440",
         "GUNSHOP-TOUR-1440",
         "GAMEPLAY-METRALHAS-MIXED-20261129",
         "STREET-METRALHAS-SECTIONS-20261129",
-        "STREET-QUALITY-FULLSCREEN-20261129"
+        "STREET-QUALITY-FULLSCREEN-20261129",
+        "HOUSE-QUALITY-DISCOVERY-20261130",
+        "STARTUP-FOXHOUND-FSR-REJECTED-20261130",
+        "STREET-FOXHOUND-NATIVE-20261130",
+        "MENU-FOXHOUND-OVERLAP-20261130",
+        "VISUAL-FOXHOUND-UI-FOLIAGE-20261130",
+        "MOVING-FOXHOUND-SECTIONS-30S-20261130-194037",
+        "MOVING-FOXHOUND-SECTIONS-120S-20261130-194343",
+        "GRAPHICS-FOXHOUND-DRIVE-ISSUES-20261130",
+        "REVIEW-FOXHOUND-VISUAL-CORRECTNESS-20261130",
+        "VISUAL-FOXHOUND-WRITEBACK-RESTORED-20261130",
+        "REVIEW-FOXHOUND-PERFORMANCE-20261130",
+        "OFFLINE-QUALITY-FOXHOUND-STACK-20261130",
+        "STARTUP-QUALITY-FOXHOUND-STACK-20261130",
+        "GRAPHICS-QUALITY-FOXHOUND-FLASHING-20261130",
+        "STARTUP-QUALITY-FOXHOUND-TEXTURE-CONTROL-20261130",
+        "USER-QUALITY-FOXHOUND-CONSERVATIVE-PASS-20261130",
+        "STARTUP-QUALITY-FOXHOUND-BALANCED-1440P-20261130",
+        "STARTUP-QUALITY-FOXHOUND-FSR1080P-20261201"
       ],
       "fork_match": "Raw-view alignment, listed heap views, mip spans/layout, texture refresh. Match a reproducible artifact before porting; correct shops do not prove all scenes fixed.",
-      "latest_quality_fullscreen_sample": "STREET-QUALITY-FULLSCREEN-20261129"
+      "latest_quality_fullscreen_sample": "STREET-QUALITY-FULLSCREEN-20261129",
+      "latest_reddit_primary_review": "E:\\GTA6-VIctory-Data\\reviews\\reddit-memory-claims-20261130\\result.json",
+      "latest_local_sdk_review": "E:\\GTA6-VIctory-Data\\reviews\\gdkx-local-docs-20261130\\result.json",
+      "gdkx_contract_constraints": [
+        "Series X|S texture plane/mip layout and DirectStorage destination contracts are useful targeted follow-up references. No matching local defect or I/O bottleneck established."
+      ],
+      "latest_xenia_reference": "E:\\GTA6-VIctory-Data\\reviews\\xenia-memory-reference-20261130\\result.json",
+      "latest_lobomfz_xmem_reference": "E:\\GTA6-VIctory-Data\\reviews\\lobomfz-xmem-20261130\\result.json",
+      "next_diagnostic_plan": "E:\\GTA6-VIctory-Data\\reviews\\diagnosis-first-plan-20261130\\result.json",
+      "latest_discovery_capture": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\result.json",
+      "latest_foxhound_graphics": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-amd-graphics-20261130\\result.json",
+      "foxhound_status": "Short initial visual pass followed by intermittent green cars, soft roads and black buildings during driving. Refresh limits/update notifications and omitted shaders are leads; section-cap causality unproved.",
+      "latest_foxhound_texture_review": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-sections-20261130\\two-minute-texture-review.json",
+      "latest_foxhound_visual_comparison": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-visual-compare-20261130\\result.json",
+      "next_foxhound_correctness_control": "Only WC_NO_BACK=0 on same binary; highest-risk active difference from our conservative Quality. Specific cause still unproved; no new optimization.",
+      "latest_foxhound_writeback_control": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-visual-writeback-20261130\\result.json",
+      "latest_foxhound_writeback_result": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-visual-writeback-20261130\\visual-check-result.json",
+      "foxhound_writeback_verdict": "Short user affected-object pass after WB suppression disabled; counters confirm bypass0. No matched FPS/whole-scene proof.",
+      "latest_foxhound_performance_review": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-performance-compare-20261130\\result.json",
+      "latest_foxhound_port": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json",
+      "latest_port_graphics_review": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\graphics-flashing-review\\result.json",
+      "next_port_control": "RetainworkingConservativeQuality;Balanced trial separate.",
+      "latest_port_texture_control": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json",
+      "latest_balanced_trial": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\result.json",
+      "latest_fsr1080p_trial": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\result.json"
     },
     {
       "id": "rt-builder-missing",
@@ -183,16 +369,25 @@
       "priority": "keep-off-for-normal-play",
       "status": "full markers and serial timing are expensive; normal preset already avoids them",
       "samples": [
-        "BALCONY-GPU-DIAG"
+        "BALCONY-GPU-DIAG",
+        "TRACE-COVERAGE-QUALITY-DISCOVERY-20261130",
+        "STREET-QUALITY-DISCOVERY-20261130",
+        "OFFLINE-QUALITY-FOXHOUND-STACK-20261130",
+        "STARTUP-QUALITY-FOXHOUND-STACK-20261130"
       ],
-      "fork_match": "Asynchronous aggregate timing or diagnostic gating; cannot claim an FPS fix from disabling a deliberately intrusive profiler."
+      "fork_match": "Asynchronous aggregate timing or diagnostic gating; cannot claim an FPS fix from disabling a deliberately intrusive profiler.",
+      "next_diagnostic_plan": "E:\\GTA6-VIctory-Data\\reviews\\diagnosis-first-plan-20261130\\result.json",
+      "latest_discovery_capture": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\result.json",
+      "profiler_repair": "Microsoftdecoder1.12.10now parsesCPUactivities;rawQPCsuffix2.784s and0GPUpackets expose retainedcoverage gaps. Syntheticcalibration/correctedcapture stillrequired. No FPSbottleneck verdict.",
+      "latest_foxhound_port": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json"
     },
     {
       "id": "phone-voice",
       "priority": "audio-symptom-dependent",
       "status": "historical user report, not profiled",
       "samples": [],
-      "fork_match": "Phone speaker routing / DSP convolution. Reproduce and inspect the affected audio path; no FPS conclusion."
+      "fork_match": "Phone speaker routing / DSP convolution. Reproduce and inspect the affected audio path; no FPS conclusion.",
+      "next_diagnostic_plan": "E:\\GTA6-VIctory-Data\\reviews\\diagnosis-first-plan-20261130\\result.json"
     },
     {
       "id": "frame-generation-presentation",
@@ -203,6 +398,18 @@
         "QUALITY-FG-STARTUP-20261129",
         "DRIVING-QUALITY-FG-20261129"
       ]
+    },
+    {
+      "id": "audio-streaming-stutter",
+      "priority": "audible regression; symptom-dependent",
+      "status": "Foxhound crackling/gaps/repeats improved in short helper-default control; sole cause and long-session stability unproved.",
+      "samples": [
+        "AUDIO-FOXHOUND-STUTTER-20261130",
+        "AUDIO-FOXHOUND-HELPER-DEFAULTS-20261130"
+      ],
+      "fork_match": "Audio refill/decode scheduling, worker priority contention and buffer deadlines; separate from missing phone DSP/routing. Preserve visuals; no FPS claim.",
+      "latest_local_experiment": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-visual-audio-20261130\\result.json",
+      "next_gate": "Keep current short-pass preset. If recurrence, capture bounded buffer-deadline/refill evidence before a decoder change; no repeated broad benchmarking."
     }
   ],
   "runs": [
@@ -592,6 +799,171 @@
       "build": "E:\\GTA6-VIctory-Data\\build\\reviewed-parent-prs\\diag\\victory.exe",
       "executable_sha256": "47F03ECA760E74B30D9E3ADDD683777EC45B678D41AE54A23C7193CEB98F503E",
       "launch": "E:\\GTA6-VIctory-Data\\experiments\\guard-locks\\latest-launch.json"
+    },
+    {
+      "id": "tiered-memory-foundation-20261129",
+      "branch": "codex/tiered-memory-manager-20261129",
+      "runtime_commit": "ee9128d562678d682c766e3e4e1515501245bd72",
+      "console": "series-x",
+      "output": "Quality1706x960to2560x1440fullscreen/4KHUD",
+      "dred": "light",
+      "gpu_timing": "off",
+      "context": "Observe-mode smoke sample saved; findings and restoration are recorded separately.",
+      "build": "D:\\GTA6-VIctory-Builds\\tiered-memory-quality-ee9128d56267-20261129-205628\\victory.exe",
+      "executable_sha256": "C0C61AB000A3A1A7075A542955791610C84BFF94BDAEC33B3F3FC8BFB18A984E",
+      "launch": "E:\\GTA6-VIctory-Data\\experiments\\tiered-memory-20261129\\runtime\\latest-launch.json"
+    },
+    {
+      "id": "tiered-memory-ranges-20261129",
+      "branch": "codex/tiered-memory-manager-20261129",
+      "runtime_commit": "486cfe537db43d39e9fe35a4abc560226c3b62b7",
+      "console": "series-x",
+      "output": "Quality1706x960to2560x1440fullscreen/4KHUD",
+      "dred": "light",
+      "gpu_timing": "off",
+      "context": "Balcony range-observe smoke complete; correct visual report and partial source coverage validated. Test remains running.",
+      "build": "D:\\GTA6-VIctory-Builds\\tiered-ranges-quality-486cfe537db4-20261129-213431\\victory.exe",
+      "executable_sha256": "79B58202CA6FD79265ED265524E5FC8C566CB06EAD5B1C094C030D9FBD0339BC",
+      "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\tiered-ranges-20261129\\runtime\\latest-launch.json"
+    },
+    {
+      "id": "tiered-memory-demand-20261129",
+      "branch": "codex/tiered-memory-manager-20261129",
+      "runtime_commit": "93fb630f89b6db0b6b3a2e1ae67b1d3822f8e409",
+      "console": "series-x",
+      "output": "Quality1706x960to2560x1440fullscreen/4KHUD",
+      "dred": "light",
+      "gpu_timing": "off",
+      "context": "Fresh street demand-observe sample saved; targeted source coverage validated. No copying/placement change or gain established.",
+      "build": "D:\\GTA6-VIctory-Builds\\tiered-demand-quality-93fb630f89b6-20261129-220425\\victory.exe",
+      "executable_sha256": "D8218FB64552F42E09357D12982319296B836D301495852A603B2E98CBE9B6F9"
+    },
+    {
+      "id": "tiered-memory-evidence-20261129",
+      "branch": "codex/tiered-memory-manager-20261129",
+      "runtime_commit": "f9f9aa9283b95684b70cb57598a9672f4a21e111",
+      "console": "series-x",
+      "output": "Quality1706x960to2560x1440fullscreen/4KHUD",
+      "dred": "light",
+      "gpu_timing": "off",
+      "context": "Street copy-evidence sample validated; copy outcomes/roles measured; content, writer-completeness and fence/reuse proof remain Unproven.",
+      "build": "D:\\GTA6-VIctory-Builds\\tiered-evidence-quality-f9f9aa9283b9-20261129-224326\\victory.exe",
+      "executable_sha256": "7710046CE1A1BC4976095B762DC2F2C500446EF11E86671E97CA7E70E8D07A50"
+    },
+    {
+      "id": "tiered-memory-provenance-20261129",
+      "branch": "codex/tiered-memory-manager-20261129",
+      "runtime_commit": "3338eea370c23266293245a58fd7050bc7e56505",
+      "console": "series-x",
+      "output": "Quality1706x960to2560x1440fullscreen/4KHUD",
+      "dred": "light",
+      "gpu_timing": "off",
+      "context": "Upload-provenance observer launched with verified isolated saves. Existing transfers, dirty tracking and landing remain eager.",
+      "build": "D:\\GTA6-VIctory-Builds\\tiered-provenance-quality-3338eea370c2-20261129-231934\\victory.exe",
+      "executable_sha256": "181FFA6E87A00CD6B302917421A9A538626DED00714E6B88F72C63BA9702EDF7"
+    },
+    {
+      "id": "tiered-memory-range-epochs-20261129",
+      "branch": "codex/tiered-memory-manager-20261129",
+      "runtime_commit": "ac67f9b9cd56f6b8b39cd3b61d0c0cd49e4e2dd5",
+      "console": "series-x",
+      "output": "Quality1706x960to2560x1440fullscreen/4KHUD",
+      "dred": "light",
+      "gpu_timing": "off",
+      "context": "Range-epoch observer launched with verified isolated saves; all actual copy/upload/landing behavior stays eager.",
+      "build": "D:\\GTA6-VIctory-Builds\\tiered-range-epochs-quality-ac67f9b9cd56-20261129-235127\\victory.exe",
+      "executable_sha256": "D30273B2B43695B6AA053A671467B652226C7A1A99FFC13800DEFB37D0B55B1E"
+    },
+    {
+      "id": "wb-store-filter-native-20261130",
+      "branch": "codex/wb-store-probe-20261130",
+      "runtime_commit": "98952d3d02770de9dc6be94a5704dee4ca39e93e",
+      "console": "not_applicable",
+      "output": "nativeCPUtest",
+      "dred": "not_applicable",
+      "gpu_timing": false,
+      "context": "Test-only CPU copy controls; no game launched. Exact source hashes/logs in result.",
+      "launch": "E:\\GTA6-VIctory-Data\\experiments\\wb-store-probe-20261130\\result.json"
+    },
+    {
+      "id": "wb-copy-shapes-20261130",
+      "branch": "codex/wb-copy-shapes-20261130",
+      "runtime_commit": "4fb7546cd0d4476d3f46a1b97dac8274b1c91989",
+      "console": "series-x",
+      "output": "fullscreen1440p FSRQuality1706x960",
+      "dred": "light",
+      "gpu_timing": false,
+      "context": "Original copy paths;only copy-shape counters enabled. Heavy tiered observers,RT/FG off;verified isolated saves.",
+      "launch": "E:\\GTA6-VIctory-Data\\experiments\\wb-copy-shapes-20261130\\runtime\\latest-launch.json"
+    },
+    {
+      "id": "diagnosis-first-20261130-101608",
+      "branch": "codex/quality-1440p-fullscreen-20261129",
+      "runtime_commit": "c793e15fcac49e71cf6931051e470888f248642d",
+      "build": "D:\\GTA6-VIctory-Builds\\quality-1440p-fullscreen-c793e15fcac4-20261129-165412\\victory.exe",
+      "exe_sha256": "9060373B3E6C247744D566B511749D70EAEE3F5B79380C7EECBE863676A6BAE0",
+      "console": "series-x",
+      "output": "Quality1706x960to1440p fullscreen/4KHUD",
+      "dred": "light",
+      "gpu_timing": false,
+      "context": "Exact normal Quality executable/preset;isolated saves;external PresentMon/process observers and separately marked boundedWPR bursts. Not an optimization A/B.",
+      "launch": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\launch.json",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\setup.json"
+    },
+    {
+      "id": "foxhound-native-20261130",
+      "branch": "upstream main pinned",
+      "runtime_commit": "7281175102a5c5347380e3fb550962dfe6b73986",
+      "build": "D:\\GTA6-VIctory-Builds\\foxhound-7281175102a5-20261130-180520\\victory.exe",
+      "exe_sha256": "39928D8BD1B4802F84D4ADE17CEEAECF00178AA17B419E8BAA00DC3AFC9761D6",
+      "console": "series-x",
+      "output": "Native 2560x1440; RT/DLSS/FSR/FG off",
+      "context": "User-requested whole-fork trial; passive native street count, visual regressions and same-preset restart. Not matched to Quality.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-20261130\\build.json"
+    },
+    {
+      "id": "foxhound-amd-graphics-20261130",
+      "branch": "codex/foxhound-amd-graphics-20261130",
+      "runtime_commit": "9fedc3feb6b9c0d84d2721f4a49f77dd0e090c27",
+      "build": "D:\\GTA6-VIctory-Builds\\foxhound-graphics-9fedc3feb6b9-20261130-191022\\victory.exe",
+      "exe_sha256": "A6D40F0B36CBB390E3B80C4FC4FFA4A0946ED8A0DA410C06990850ED255F9839",
+      "console": "series-x",
+      "output": "Native 2560x1440 plus separate 3840x2160 UI; RT/DLSS/FSR/FG off",
+      "context": "Two independently switchable requested graphics corrections, one short combined user visual check; no FPS comparison.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-amd-graphics-20261130\\result.json"
+    },
+    {
+      "id": "foxhound-sections-20261130",
+      "branch": "codex/foxhound-sections-20261130",
+      "runtime_commit": "72949020a91cf3b940d874f2e1a623ad92364ea5",
+      "build": "D:\\GTA6-VIctory-Builds\\foxhound-sections-72949020a91c-20261130-193516\\victory.exe",
+      "exe_sha256": "118D3FEA2C99D27D07972A2C67C85C428C58067973F5BE9DE2DA4AC750CE0C16",
+      "console": "series-x",
+      "output": "Native 2560x1440 + separate 4K UI; RT/FSR/FG off",
+      "context": "Requested section-policy experiment from graphics parent 9fedc3f; only section cap and its coupled registry support change. Separate saves/cache.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-sections-20261130\\result.json"
+    },
+    {
+      "id": "foxhound-visual-writeback-20261130",
+      "branch": "codex/foxhound-visual-fix-20261130",
+      "runtime_commit": "72949020a91cf3b940d874f2e1a623ad92364ea5",
+      "build": "D:\\GTA6-VIctory-Builds\\foxhound-sections-72949020a91c-20261130-193516\\victory.exe",
+      "exe_sha256": "118D3FEA2C99D27D07972A2C67C85C428C58067973F5BE9DE2DA4AC750CE0C16",
+      "console": "series-x",
+      "output": "Native1440p +4KUI; RT/FSR/FG off",
+      "context": "Single setting WC_NO_BACK1to0, same binary/cache; isolated saves. User short visual pass; later audio stutter report.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-visual-writeback-20261130\\result.json"
+    },
+    {
+      "id": "foxhound-visual-audio-20261130",
+      "branch": "codex/foxhound-visual-fix-20261130",
+      "runtime_commit": "72949020a91cf3b940d874f2e1a623ad92364ea5",
+      "build": "D:\\GTA6-VIctory-Builds\\foxhound-sections-72949020a91c-20261130-193516\\victory.exe",
+      "exe_sha256": "118D3FEA2C99D27D07972A2C67C85C428C58067973F5BE9DE2DA4AC750CE0C16",
+      "console": "series-x",
+      "output": "Native2560x1440 with4KUI; RT/FSR/FG off",
+      "context": "Only helper-priority1 removed relative to WB-restored visual run. WB0 retained; same executable/cache, latest closed saves copied separately. Short user audio/visual pass.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-visual-audio-20261130\\result.json"
     }
   ],
   "samples": [
@@ -2842,6 +3214,1382 @@
       "observation": "Notpromoted. Trial included fullguard switch plusplanning;negativeprior,not proofforpublication-only subset.",
       "source": "E:\\GTA6-VIctory-Data\\experiments\\guard-locks\\ab-result.json",
       "evaluation": "E:\\GTA6-VIctory-Data\\experiments\\guard-locks\\evaluation.json"
+    },
+    {
+      "id": "BALCONY-TIERED-OBSERVE-20261129",
+      "run": "tiered-memory-foundation-20261129",
+      "scene": "balcony",
+      "quality": "observe_accounting_smoke_not_performance_comparison",
+      "window_seconds": 30.5022454,
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\tiered-memory-20261129\\runtime\\diagnostics\\20261129-210941",
+      "evaluation": "E:\\GTA6-VIctory-Data\\experiments\\tiered-memory-20261129\\balcony-evaluation.json",
+      "metrics": {
+        "projections": {
+          "min": 49,
+          "max": 49
+        },
+        "backings": {
+          "min": 0,
+          "max": 0
+        },
+        "current_source_projections": {
+          "min": 0,
+          "max": 0
+        },
+        "stale_source_projections": {
+          "min": 0,
+          "max": 0
+        },
+        "unknown_source_projections": {
+          "min": 49,
+          "max": 49
+        },
+        "known_cpu_bytes": {
+          "min": 705495040,
+          "max": 705495040
+        },
+        "known_gpu_bytes": {
+          "min": 705495040,
+          "max": 705495040
+        },
+        "projection_cap_rejections": {
+          "min": 0,
+          "max": 0
+        },
+        "source_identity_fallbacks": {
+          "min": 50,
+          "max": 50
+        },
+        "dxgi_available_bytes": {
+          "min": 2824134656,
+          "max": 3221778432
+        },
+        "copy_request_bytes_per_frame": {
+          "min": 21565110.69090909,
+          "max": 22117031.563636363
+        },
+        "metadata_blocks": 6
+      },
+      "visual": "User: At the balcony; graphics look correct.",
+      "observation": "All captured snapshots have49 tracked projections,705495040 nominal bytes on each CPU-staging/primary side, zero known backing identities and49 Unknown sources. Projection-ledger cap rejections are zero; that does not prove the separate section/map sidecars avoided their caps. No transfer or placement changes.",
+      "limitations": [
+        "One short balcony observe smoke; no control or FPS-gain claim.",
+        "Visual correctness is user-reported. Stillness/visibility requested at capture start, not independently verified.",
+        "Nominal widths are not resident/allocated/reclaimed bytes. Only the first buffer family is covered.",
+        "Five-second asynchronous rates do not expose their raw frame denominator; range summaries are not weighted frame averages.",
+        "Whole-buffer resolver requires a continuous single registered section. The preset splits physical allocations of at least1024MiB into2MiB sections. This is a confirmed compatibility limitation, not a classification of the49 actual failures.",
+        "Exact failure reasons are not exposed by this build. Unknown does not mean no aliases or no reusable data."
+      ]
+    },
+    {
+      "id": "BALCONY-TIERED-RANGES-20261129",
+      "run": "tiered-memory-ranges-20261129",
+      "scene": "balcony",
+      "quality": "bounded_range_observation_smoke_not_performance_comparison",
+      "window_seconds": 30.4914834,
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\tiered-ranges-20261129\\runtime\\diagnostics\\20261129-213730",
+      "evaluation": "E:\\GTA6-VIctory-Data\\experiments\\tiered-ranges-20261129\\runtime\\diagnostics\\20261129-213730\\balcony-evaluation.json",
+      "metrics": {
+        "projections": {
+          "min": 47,
+          "max": 47
+        },
+        "fully_resolved_source_projections": {
+          "min": 5,
+          "max": 6
+        },
+        "partially_resolved_source_projections": {
+          "min": 1,
+          "max": 1
+        },
+        "unknown_source_projections": {
+          "min": 40,
+          "max": 41
+        },
+        "known_cpu_bytes": {
+          "min": 705363968,
+          "max": 705363968
+        },
+        "known_gpu_bytes": {
+          "min": 705363968,
+          "max": 705363968
+        },
+        "resolved_logical_source_bytes": {
+          "min": 66553974,
+          "max": 66816118
+        },
+        "unknown_logical_source_bytes": {
+          "min": 638012508,
+          "max": 638274652
+        },
+        "current_source_union_bytes": {
+          "min": 60622244,
+          "max": 60884388
+        },
+        "current_logical_overlap_bytes": {
+          "min": 5931730,
+          "max": 5931730
+        },
+        "source_fragments": {
+          "min": 26,
+          "max": 26
+        },
+        "observed_spans": {
+          "min": 1024,
+          "max": 1024
+        },
+        "effective_mapping_epoch": {
+          "min": 1141766,
+          "max": 1237152
+        },
+        "legacy_section_records": {
+          "min": 3120,
+          "max": 3120
+        },
+        "legacy_view_records": {
+          "min": 119465,
+          "max": 120114
+        },
+        "metadata_blocks": 6,
+        "backings": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "reason_byte_ranges": {
+        "batch_span_limit": {
+          "min": 501868956,
+          "max": 619785308
+        },
+        "hole": {
+          "min": 18227200,
+          "max": 136405696
+        }
+      },
+      "visual": "User: im at the balcony now, holding still. graphics look correct.",
+      "observation": "Six snapshots:47 projection hints,5-6 fully resolved plus1 partial,40-41 Unknown; 66,553,974-66,816,118 logical source bytes identified,5,931,730 overlap bytes in each snapshot. All snapshots reached the1024-span observation limit; most Unknown bytes were unvisited due to that cap.",
+      "limitations": [
+        "One30.49s balcony observe smoke, no control, FPS gain or memory saving established. No allocation/placement/transfer changes.",
+        "Graphics and stillness are user-reported; visibility requested, not independently verified.",
+        "Coverage definition changed from whole-buffer creation-time identity to bounded periodic fragments.47 current projections versus49 earlier; this is not a paired FPS comparison.",
+        "Do not add interval source unions or overlap bytes. Rotation and mapping epochs change each report; counts only describe one bounded request-set snapshot.",
+        "Hole means no covering trusted view record was inspected; it can include private memory or missing notifications, not proven unmapped Windows memory.",
+        "Unknown reasons partition bytes exactly in all six captured blocks. Span-limited bytes were not inspected; no absence of aliases or reusable content is established.",
+        "Nominal staging/primary widths are not physical allocations, residency or reclaimable memory. Content ownership remains Unknown.",
+        "Only one backing identity was resolved per captured snapshot. Multi-section behavior passed focused tests but was not demonstrated across multiple backing IDs in this gameplay window."
+      ]
+    },
+    {
+      "id": "STREET-TIERED-DEMAND-MOVED-20261129",
+      "run": "tiered-memory-demand-20261129",
+      "scene": "street; movement reported, timing unconfirmed",
+      "quality": "raw_capture_retry_requested_excluded_from_still_headline",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\tiered-demand-20261129\\runtime\\diagnostics\\20261129-220724",
+      "annotation": "E:\\GTA6-VIctory-Data\\experiments\\tiered-demand-20261129\\runtime\\diagnostics\\20261129-220724\\movement-retry.json",
+      "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\tiered-demand-20261129\\runtime\\diagnostics\\20261129-220724\\launch.json",
+      "window_seconds": 30.5379457,
+      "observation": "User requested re-recording after moving. Original raw capture retained; no stationary/FPS conclusion drawn."
+    },
+    {
+      "id": "STREET-TIERED-DEMAND-RETRY-20261129",
+      "run": "tiered-memory-demand-20261129",
+      "scene": "street",
+      "quality": "requested_still_retry_demand_observation_not_performance_comparison",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\tiered-demand-20261129\\runtime\\diagnostics\\20261129-220821",
+      "evaluation": "E:\\GTA6-VIctory-Data\\experiments\\tiered-demand-20261129\\runtime\\diagnostics\\20261129-220821\\street-evaluation.json",
+      "window_seconds": 30.4857568,
+      "metrics": {
+        "projections": {
+          "min": 49,
+          "max": 49
+        },
+        "source_requests": {
+          "min": 50,
+          "max": 61
+        },
+        "fully_resolved_source_requests": {
+          "min": 38,
+          "max": 44
+        },
+        "partially_resolved_source_requests": {
+          "min": 0,
+          "max": 0
+        },
+        "unknown_source_requests": {
+          "min": 11,
+          "max": 17
+        },
+        "resolved_logical_source_bytes": {
+          "min": 2490368,
+          "max": 2883584
+        },
+        "unknown_logical_source_bytes": {
+          "min": 532672,
+          "max": 917248
+        },
+        "current_source_union_bytes": {
+          "min": 2228224,
+          "max": 2555904
+        },
+        "current_logical_overlap_bytes": {
+          "min": 262144,
+          "max": 524288
+        },
+        "known_cpu_bytes": {
+          "min": 705495040,
+          "max": 705495040
+        },
+        "known_gpu_bytes": {
+          "min": 705495040,
+          "max": 705495040
+        },
+        "backings": {
+          "min": 1,
+          "max": 1
+        },
+        "source_fragments": {
+          "min": 38,
+          "max": 44
+        },
+        "observed_spans": {
+          "min": 50,
+          "max": 61
+        },
+        "effective_mapping_epoch": {
+          "min": 1429424,
+          "max": 1466470
+        },
+        "projection_cap_rejections": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "mailbox_metrics": {
+        "sampled_publisher_attempts": {
+          "min": 103,
+          "max": 118
+        },
+        "producer_busy_drops": {
+          "min": 0,
+          "max": 0
+        },
+        "published_overwrites": {
+          "min": 39,
+          "max": 53
+        },
+        "expired_samples": {
+          "min": 0,
+          "max": 0
+        },
+        "future_samples_kept": {
+          "min": 0,
+          "max": 0
+        },
+        "inflight_slots": {
+          "min": 0,
+          "max": 0
+        },
+        "samples_drained": {
+          "min": 64,
+          "max": 65
+        },
+        "stale_owner_nonce": {
+          "min": 0,
+          "max": 0
+        },
+        "invalid_bounds": {
+          "min": 0,
+          "max": 0
+        },
+        "duplicate_probes": {
+          "min": 4,
+          "max": 14
+        },
+        "selection_limit_omissions": {
+          "min": 0,
+          "max": 0
+        },
+        "selected_probes": {
+          "min": 50,
+          "max": 61
+        },
+        "selected_owners": {
+          "min": 11,
+          "max": 18
+        },
+        "original_request_bytes_for_selected_samples": {
+          "min": 7929856,
+          "max": 11861760
+        }
+      },
+      "headline_report_windows": 5,
+      "first_boundary_block_excluded": true,
+      "visual": "User: Graphics look correct. This preceded the retry in the same run; no independent visual inspection.",
+      "observation": "Five complete report windows after excluding first boundary:50-61 selected probes from11-18 owners; 38-44 fully mapped,11-17 without tracked covering views.2,490,368-2,883,584 logical bytes identified using50-61 of1024 permitted mapping steps. No selection or resolver cap hit.39-53 published samples overwritten per report; no busy drops,expired samples,stale owners or invalid bounds observed.",
+      "limitations": [
+        "Fresh30.49s street retry; first of6 metadata blocks excluded because its request window can precede the new hold. Five later report windows form the headline.",
+        "User reported street and correct graphics earlier in this same run, then movement and requested retry. Stillness/visibility requested again, not independently verified.",
+        "Systematic1/64 call samples and16-slot bank overwrites bias toward recent/frequent calls. No complete,byte-weighted or statistical traffic coverage; never multiply sampled bytes by64.",
+        "Source identities are current mappings of recently requested VAs, not physical identity/content at copy time. Requests can fail/fallback. One backing resolved per report; no content ownership proof.",
+        "Selected windows can overlap within one owner.0.25-0.5MiB overlap is not demonstrated cross-owner mirror duplication or avoided traffic.",
+        "Scope/scene changed from schema2 whole-buffer balcony census; no paired FPS/observer-speed benchmark or memory saving established.",
+        "Hole means absent trusted covering view metadata; private allocations/missing notifications remain possible. Native unmapped memory is not proven."
+      ]
+    },
+    {
+      "id": "STREET-TIERED-COPY-EVIDENCE-20261129",
+      "run": "tiered-memory-evidence-20261129",
+      "scene": "street",
+      "quality": "requested_still_copy_outcome_role_observation_not_fps_comparison",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\tiered-evidence-20261129\\runtime\\diagnostics\\20261129-224656",
+      "evaluation": "E:\\GTA6-VIctory-Data\\experiments\\tiered-evidence-20261129\\runtime\\diagnostics\\20261129-224656\\street-evaluation.json",
+      "window_seconds": 30.466495,
+      "headline_report_windows": 5,
+      "metrics": {
+        "projections": {
+          "min": 48,
+          "max": 48
+        },
+        "source_requests": {
+          "min": 50,
+          "max": 55
+        },
+        "fully_resolved_source_requests": {
+          "min": 41,
+          "max": 47
+        },
+        "partially_resolved_source_requests": {
+          "min": 0,
+          "max": 0
+        },
+        "unknown_source_requests": {
+          "min": 8,
+          "max": 10
+        },
+        "resolved_logical_source_bytes": {
+          "min": 2686976,
+          "max": 3080192
+        },
+        "unknown_logical_source_bytes": {
+          "min": 307904,
+          "max": 528128
+        },
+        "current_source_union_bytes": {
+          "min": 2162688,
+          "max": 2555904
+        },
+        "current_logical_overlap_bytes": {
+          "min": 458752,
+          "max": 655360
+        },
+        "known_cpu_bytes": {
+          "min": 705429504,
+          "max": 705429504
+        },
+        "known_gpu_bytes": {
+          "min": 705429504,
+          "max": 705429504
+        },
+        "backings": {
+          "min": 1,
+          "max": 1
+        },
+        "source_fragments": {
+          "min": 41,
+          "max": 47
+        },
+        "observed_spans": {
+          "min": 50,
+          "max": 55
+        },
+        "effective_mapping_epoch": {
+          "min": 1092912,
+          "max": 1139604
+        },
+        "projection_cap_rejections": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "mailbox_metrics": {
+        "sampled_publisher_attempts": {
+          "min": 102,
+          "max": 110
+        },
+        "producer_busy_drops": {
+          "min": 0,
+          "max": 0
+        },
+        "published_overwrites": {
+          "min": 37,
+          "max": 45
+        },
+        "expired_samples": {
+          "min": 0,
+          "max": 0
+        },
+        "future_samples_kept": {
+          "min": 0,
+          "max": 0
+        },
+        "inflight_slots": {
+          "min": 0,
+          "max": 0
+        },
+        "samples_drained": {
+          "min": 64,
+          "max": 65
+        },
+        "stale_owner_nonce": {
+          "min": 0,
+          "max": 0
+        },
+        "invalid_bounds": {
+          "min": 0,
+          "max": 0
+        },
+        "duplicate_probes": {
+          "min": 10,
+          "max": 15
+        },
+        "selection_limit_omissions": {
+          "min": 0,
+          "max": 0
+        },
+        "selected_probes": {
+          "min": 50,
+          "max": 55
+        },
+        "selected_owners": {
+          "min": 16,
+          "max": 18
+        },
+        "original_request_bytes_for_selected_samples": {
+          "min": 7712512,
+          "max": 9224192
+        }
+      },
+      "role_metrics": {
+        "selected_probes": {
+          "min": 50,
+          "max": 55
+        },
+        "explicit_buffer_probes": {
+          "min": 50,
+          "max": 55
+        },
+        "window_probes": {
+          "min": 0,
+          "max": 0
+        },
+        "declared_gpu_write_seen": {
+          "min": 50,
+          "max": 55
+        },
+        "unsized_ask_seen": {
+          "min": 0,
+          "max": 0
+        },
+        "changes_only_hint": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "outcome_ranges": {
+        "whole_read": {
+          "min": 50,
+          "max": 55
+        }
+      },
+      "visual": "User: On the street; holding still; graphics look correct.",
+      "observation": "Five complete report windows:50-55 selected probes from16-18 owners, all WholeRead and all explicit-buffer probes with declared GPU-write history. 41-47 mapping identities resolved;8-10 current holes despite whole earlier reads. Whole-buffer write history does not identify which sampled subranges were written.",
+      "limitations": [
+        "30.47s requested-still street capture; first of6 reports excluded because its attempt window can precede the hold. Five later reports are the headline.",
+        "User confirmed street, holding still and correct graphics. Visibility requested, no independent image inspection or driving/house/cutscene stress.",
+        "Systematic1/64 finished-attempt samples,37-45 overwrites/report and exact-key dedup bias the sample. Not representative traffic or complete writer coverage; no×64 extrapolation.",
+        "WholeRead reports a completed normal fault-safe read, not an atomic source/content version, immutable upload or GPU completion. Current mappings may differ from attempt time.",
+        "Declared-write history is coarse per whole buffer and sticky. It does not prove an active writer now, a write into every probe, or absence of read-only subranges.",
+        "Every permission gate remains Unproven. Different-window/same-owner overlap is possible; no avoided transfers, memory savings or gameplay FPS gain established."
+      ]
+    },
+    {
+      "id": "DERIVED-BALCONY-SEND-CAPTURE-20261129",
+      "run": "snapshot-fusion-quality-off-20261129",
+      "scene": "balcony",
+      "quality": "historical_rounded_cpu_interval_counter_derivation_not_new_capture",
+      "source": "E:/GTA6-VIctory-Data/experiments/snapshot-fusion-quality-20261129/runtime-off/diagnostics/20261129-181718/renderer.stderr.log",
+      "evaluation": "E:\\GTA6-VIctory-Data\\reviews\\upload-source-cache-20261129\\result.json",
+      "metrics": {
+        "source": "E:/GTA6-VIctory-Data/experiments/snapshot-fusion-quality-20261129/runtime-off/diagnostics/20261129-181718/renderer.stderr.log",
+        "revision": "d5aa61f298dfa6711e77f2b1c96cbe42c5ec62fa",
+        "executable": "D:/GTA6-VIctory-Builds/snapshot-fusion-quality-d5aa61f298df-20261129-181500/victory.exe",
+        "sha256": "BA92B6888D5FB5D509A0764780613606C9887F6B15F1B06B173EB0CF8A3C0B65",
+        "preset": "LatestBuild; fusion off; fullscreen Quality; user-confirmed still balcony",
+        "started_at": "2026-11-29T18:17:18.7687895+05:30",
+        "elapsed_filter_seconds": [
+          10,
+          60
+        ],
+        "accepted_rows": 48,
+        "first_utc": "2026-11-29T12:47:29.670030Z",
+        "last_utc": "2026-11-29T12:48:18.674564Z",
+        "method": "Only anchored send::STATS lines; arithmetic mean of rounded per-frame interval counters, not frame weighted. send.rs unchanged versus current HEAD. No new capture/benchmark.",
+        "mean_mib_per_frame": 20.620833,
+        "mean_runs_per_frame": 84.8125,
+        "mean_scatter_words_per_frame": 183.6667,
+        "mean_capture_ms_per_frame": 1.198958,
+        "min_capture_ms_per_frame": 1.05,
+        "max_capture_ms_per_frame": 1.63,
+        "limit": "Whole send::take elapsed includes packing/pool/worker joining. Not exclusive critical-path savings, universal upper bound or the separate baseline-snapshot phase.",
+        "superseded_estimate_ms": 1.2077,
+        "superseded_reason": "Initial date coercion lost fractional start seconds; replaced by exact literal timestamp and re-filtered rows."
+      },
+      "observation": "About1.20ms/frame for entire immutable upload capture in this anchored sample; only a small part might be avoided after new comparison/cache costs. No FPS savings proven."
+    },
+    {
+      "id": "OFFLINE-TIERED-PROVENANCE-CHECKS-20261129",
+      "run": "tiered-memory-provenance-20261129",
+      "scene": "offline",
+      "quality": "focused_model_correctness_not_gameplay",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\tiered-provenance-20261129\\validation.json",
+      "observation": "Focused provenance/registry lifecycle checks passed with the feature on and off; Clippy and non-diagnostic compilation passed. Separate build pending.",
+      "limitations": [
+        "Synthetic lifecycle/model and compilation checks only; no gameplay FPS, memory saving or exhaustive CPU/GPU writer proof."
+      ]
+    },
+    {
+      "id": "STREET-TIERED-PROVENANCE-20261129",
+      "run": "tiered-memory-provenance-20261129",
+      "scene": "street",
+      "quality": "bounded_upload_delivery_observation_not_fps_comparison",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\tiered-provenance-20261129\\runtime\\diagnostics\\20261129-232132",
+      "evaluation": "E:\\GTA6-VIctory-Data\\experiments\\tiered-provenance-20261129\\runtime\\diagnostics\\20261129-232132\\evaluation.json",
+      "window_seconds": 30.516306,
+      "metrics": {
+        "watched": {
+          "min": 16,
+          "max": 16
+        },
+        "captures": {
+          "min": 1358,
+          "max": 1928
+        },
+        "published": {
+          "min": 1358,
+          "max": 1928
+        },
+        "delivered": {
+          "min": 1358,
+          "max": 1928
+        },
+        "superseded": {
+          "min": 459,
+          "max": 515
+        },
+        "signal_failed": {
+          "min": 0,
+          "max": 0
+        },
+        "pending_observations": {
+          "min": 0,
+          "max": 0
+        },
+        "device_unknown": {
+          "min": 0,
+          "max": 0
+        },
+        "unsupported": {
+          "min": 0,
+          "max": 0
+        },
+        "tainted": {
+          "min": 211,
+          "max": 232
+        },
+        "interest_rejected": {
+          "min": 170,
+          "max": 230
+        },
+        "unknown": {
+          "min": 495,
+          "max": 551
+        }
+      },
+      "event_deltas": {
+        "captures": 570,
+        "published": 570,
+        "delivered": 570,
+        "superseded": 56,
+        "signal_failed": 0,
+        "pending_observations": 0,
+        "device_unknown": 0,
+        "unsupported": 0,
+        "tainted": 21,
+        "interest_rejected": 60,
+        "unknown": 56
+      },
+      "event_delta_window": {
+        "from": "2026-11-29T17:51:40.031009Z",
+        "to": "2026-11-29T17:52:00.580304Z"
+      },
+      "scope_statuses": [
+        "observation_limit",
+        "unknown_notifications_changed"
+      ],
+      "visual": "On the street; holding still; graphics look correct",
+      "observation": "Watched 16-16 bounded windows; report-to-report event deltas: 570 captured, 570 published, 570 historically delivered, 56 superseded/stale at completion. These overlapping events do not establish current GPU content or permit skipping copies.",
+      "limitations": [
+        "Cumulative overlapping receipt events; deltas cover only the stated report-to-report window.",
+        "Historical delivered packets may already be superseded, tainted or mutated. Not current GPU content.",
+        "Bounded biased scope and incomplete source/writer observations; no copies skipped or memory/FPS savings.",
+        "User-reported scene/stillness/visuals; no independent image inspection or FPS A/B. First boundary reports excluded.",
+        "No driving/interior/lifetime stress or memory-saving claim; opt-in metadata work can affect performance.",
+        "Observed whole-owner epochs and same-flight writer taints are conservative and incomplete; scope freshness is not coherence proof.",
+        "UP_QUEUE off, fullscreen1440p Quality, RT/FG off, existing streaming and upload behavior retained."
+      ],
+      "visual_followup": "User closed normally; no new graphical problems.",
+      "restoration": "E:\\GTA6-VIctory-Data\\experiments\\tiered-provenance-20261129\\quality-restoration.json",
+      "coverage_finding": "All16current watched windows were Unknown at report points: changed observed notifications or dirty-scan observation limit. Historical delivery never made them reusable."
+    },
+    {
+      "id": "OFFLINE-TIERED-RANGE-EPOCH-CHECKS-20261129",
+      "run": "tiered-memory-range-epochs-20261129",
+      "scene": "offline",
+      "quality": "focused_model_correctness_not_gameplay",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\tiered-range-epochs-20261129\\validation.json",
+      "observation": "Focused range/lifecycle checks passed with observer on and off; Clippy and non-diagnostic compilation passed. Separate build pending.",
+      "limitations": [
+        "Synthetic lifecycle/model and compilation checks only; no gameplay FPS, memory saving or exhaustive CPU/GPU writer proof."
+      ]
+    },
+    {
+      "id": "STREET-TIERED-RANGE-EPOCHS-20261129",
+      "run": "tiered-memory-range-epochs-20261129",
+      "scene": "street",
+      "quality": "bounded_upload_delivery_observation_not_fps_comparison",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\tiered-range-epochs-20261129\\runtime\\diagnostics\\20261129-235330",
+      "evaluation": "E:\\GTA6-VIctory-Data\\experiments\\tiered-range-epochs-20261129\\runtime\\diagnostics\\20261129-235330\\evaluation.json",
+      "window_seconds": 30.5216159,
+      "metrics": {
+        "captures": {
+          "min": 831,
+          "max": 1356
+        },
+        "published": {
+          "min": 831,
+          "max": 1356
+        },
+        "delivered": {
+          "min": 829,
+          "max": 1354
+        },
+        "superseded": {
+          "min": 289,
+          "max": 344
+        },
+        "signal_failed": {
+          "min": 0,
+          "max": 0
+        },
+        "pending_observations": {
+          "min": 0,
+          "max": 0
+        },
+        "device_unknown": {
+          "min": 0,
+          "max": 0
+        },
+        "unsupported": {
+          "min": 0,
+          "max": 0
+        },
+        "tainted": {
+          "min": 186,
+          "max": 197
+        },
+        "interest_rejected": {
+          "min": 140,
+          "max": 203
+        },
+        "unknown": {
+          "min": 321,
+          "max": 377
+        }
+      },
+      "point_metrics": {
+        "watched": {
+          "min": 16,
+          "max": 16
+        },
+        "ranged_stable_scopes": {
+          "min": 0,
+          "max": 2
+        },
+        "whole_owner_changed_range_stable": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "reason_event_deltas": {
+        "capture_remap": 0,
+        "cpu_epoch": 0,
+        "fence_pending": 0,
+        "later_remap": 35,
+        "odd_mapping": 5,
+        "partial_layout": 0,
+        "retired": 0,
+        "same_flight_writer": 33,
+        "scan_cap": 0,
+        "unpublished": 0,
+        "writer_epoch": 14
+      },
+      "scope_rows_by_reason": {
+        "capture_remap": 0,
+        "cpu_epoch": 0,
+        "fence_pending": 6,
+        "later_remap": 19,
+        "odd_mapping": 0,
+        "partial_layout": 0,
+        "retired": 0,
+        "same_flight_writer": 10,
+        "scan_cap": 10,
+        "unpublished": 65,
+        "writer_epoch": 19
+      },
+      "event_deltas": {
+        "captures": 525,
+        "published": 525,
+        "delivered": 525,
+        "superseded": 55,
+        "signal_failed": 0,
+        "pending_observations": 0,
+        "device_unknown": 0,
+        "unsupported": 0,
+        "tainted": 11,
+        "interest_rejected": 63,
+        "unknown": 56
+      },
+      "event_delta_window": {
+        "from": "2026-11-29T18:23:38.701578Z",
+        "to": "2026-11-29T18:23:59.435433Z"
+      },
+      "scope_statuses": [
+        "published",
+        "unknown_notifications_changed",
+        "unobserved_layout",
+        "watching"
+      ],
+      "visual": "On the street; holding still; graphics look correct",
+      "observation": "Watched 16-16 bounded windows; report-to-report event deltas: 525 captured, 525 published, 525 historically delivered, 55 superseded/stale at completion. Local range notifications stable in 6/80 report-point scope rows; whole-owner changes coexisted with local stability in 0 rows. These observations never prove byte equality, current GPU content or permission to skip copies.",
+      "limitations": [
+        "Cumulative overlapping receipt events; deltas cover only the stated report-to-report window.",
+        "Historical delivered packets may already be superseded, tainted or mutated. Not current GPU content.",
+        "Bounded biased scope and incomplete source/writer observations; no copies skipped or memory/FPS savings.",
+        "Scope rows repeat report points, not unique resources/changed bytes.",
+        "Local stability ignores disjoint completed notifications, but active writers/remapping/other gates can still reject.",
+        "Notification stability never proves delivery or current content; reason counters overlap and do not count saved work.",
+        "Opt-in observer adds atomic/scan work; no overhead-free or FPS claim.",
+        "User-reported scene/stillness/visuals; no independent image inspection or FPS A/B. First boundary reports excluded.",
+        "No driving/interior/lifetime stress or memory-saving claim; opt-in metadata work can affect performance.",
+        "Range epochs and same-flight writer taints are conservative and incomplete; local notification stability is not byte equality or coherence proof.",
+        "UP_QUEUE off, fullscreen1440p Quality, RT/FG off, existing streaming and upload behavior retained."
+      ],
+      "restoration": "E:\\GTA6-VIctory-Data\\experiments\\tiered-range-epochs-20261129\\quality-restoration.json",
+      "coverage_finding": "Local notifications stable6/80 repeated scope rows; whole-owner changed/local stable0. Main measured rejection events:later remap35,odd mapping5,same-flight writer33,writer epoch14. Not FPS bottlenecks or avoidable copies.",
+      "visual_followup": "No additional post-capture visual assessment; initial correct-graphics street report retained."
+    },
+    {
+      "id": "NATIVE-WB-STORE-FILTER-20261130",
+      "run": "wb-store-filter-native-20261130",
+      "scene": "offline-cpu-benchmark",
+      "quality": "synthetic_native_not_gameplay",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\wb-store-probe-20261130",
+      "evaluation": "E:\\GTA6-VIctory-Data\\experiments\\wb-store-probe-20261130\\result.json",
+      "window_seconds": null,
+      "metrics": {
+        "native_checks_passed": 5,
+        "controlled_cases": 36,
+        "filter_rep_64k_warm_congruent": 1.8367,
+        "filter_rep_64k_streaming_congruent": 1.5961,
+        "vector_rep_64k_streaming_mismatch": 0.2923
+      },
+      "visual": "Not applicable; no game launched.",
+      "observation": "Reject blanket store filtering. Mismatch-only plain-vector throughput lead has unknown real traffic share.",
+      "limit": "Synthetic primitive throughput,not FPS;3rounds;live alignment/cache prevalence unmeasured.",
+      "limitations": [
+        "Native CPU throughput, not gameplay FPS, allocation savings or avoided GPU transfers/source reads.",
+        "Primitive lower bound omits admission/lease/production counter overhead. Positive cases do not establish complete-helper improvement.",
+        "Synthetic warm single-piece and64MiB-per-buffer streaming extremes; actual cache residency and traffic-weighted pointer congruence unmeasured.",
+        "Alternating sources preserve mixed equality; actual randomized invariant32B fraction logged. Prior34.7%hash repetition is not a store-filter hit rate.",
+        "Three rotating-order rounds>=40ms per path; medians are throughput summaries, not frame percentiles/confidence intervals. Small differences inconclusive.",
+        "First native and preliminary controls used unclassified Vec addresses. Raw logs/source snapshots retained; alignment attribution uses only the final explicit64B-base controls.",
+        "Fault safety is not an atomic/coherent source-version certificate.",
+        "No game/preset/save writes; normal executable and24save-folder files hash-verified before/after."
+      ],
+      "preliminary_sources": [
+        "E:\\GTA6-VIctory-Data\\experiments\\wb-store-probe-20261130\\native-checks.txt",
+        "E:\\GTA6-VIctory-Data\\experiments\\wb-store-probe-20261130\\native-benchmark.txt",
+        "E:\\GTA6-VIctory-Data\\experiments\\wb-store-probe-20261130\\control-unclassified-addresses.txt"
+      ],
+      "save_count_note": "24 files currently under save folders were hash-verified. The earlier28-file restoration count included auxiliary runtime data; restoration also retained older destination saves. Historical manifests are preserved."
+    },
+    {
+      "id": "STREET-WB-COPY-SHAPES-20261130",
+      "run": "wb-copy-shapes-20261130",
+      "scene": "street;movement_requested",
+      "quality": "logical_copy_counter_capture_not_fps_comparison",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\wb-copy-shapes-20261130\\runtime\\diagnostics\\20261130-090823",
+      "evaluation": "E:\\GTA6-VIctory-Data\\experiments\\wb-copy-shapes-20261130\\runtime\\diagnostics\\20261130-090823\\evaluation.json",
+      "window_seconds": 25.952335,
+      "capture_seconds": 30.4449686,
+      "method": "Delta of first/last complete cumulative report inside user-confirmed scene capture. Bin sums cross-checked against summary. Logical requests,not physical DRAM/GPU traffic.",
+      "metrics": {
+        "ordinary_requests": 444501,
+        "ordinary_request_bytes": 18394890954,
+        "supported_wb_whole_bytes": 5103251392,
+        "supported_wb_large_mismatch_bytes": 0,
+        "exact_benchmark_shape_bytes": 0,
+        "candidate_percent_supported": 0.0,
+        "excluded_role_large_mismatch_percent_all_ordinary": 0.46878570911695766
+      },
+      "observation": "Over25.952s between complete reports:444,501ordinary requests,17.132GiB logical bytes;4.753GiB supported WB/plain bytes,all congruent;0large-mismatch bytes and0exact benchmark-shape bytes. Excluded-role large mismatch ceiling0.469%of all ordinary bytes.",
+      "visual": "On the street; ready to move; graphics look correct",
+      "limit": "One user-labelled street scene;movement requested. Logical request bytes,not all game copying or physical traffic. No FPS/allocations claim.",
+      "limitations": [
+        "Ordinary Shadow::copy scope,not all game or GPU copying.",
+        "Role/size/alignment upper bounds,not actual fast-path usage or speed.",
+        "Cache residency and physical DRAM traffic unmeasured.",
+        "Counter atomics add overhead; no FPS comparison.",
+        "Includes first-use/direct ordinary refreshes; not the earlier known=true fused store-filter admission.",
+        "The exact pair/size total still has unmeasured cache residency and does not establish faster game copies.",
+        "One user-labelled scene; report endpoints omit capture boundaries. No paired gameplay FPS or allocation-saving result.",
+        "Scene labelled street-moving because movement was requested; user confirmed street readiness and correct graphics. Actual movement/cache state were not independently verified.",
+        "Every observed supported-WB byte was congruent modulo64. Narrower source/staging proof and initialized-filter admission are not established or needed for this plain-copy census.",
+        "Excluded roles contained86232620large-mismatch logical bytes (0.468786%of all ordinary-copy request bytes). They are not admitted candidates; this is a broader shape ceiling only.",
+        "Other copy families,locations and longer streaming/lifetime behavior remain outside this sample. No gameplay FPS gain,physical traffic saving or allocation saving established."
+      ],
+      "normal_restoration": "E:\\GTA6-VIctory-Data\\experiments\\wb-copy-shapes-20261130\\quality-restoration.json"
+    },
+    {
+      "id": "STREET-QUALITY-DISCOVERY-20261130",
+      "run": "diagnosis-first-20261130-101608",
+      "scene": "stationary-street",
+      "quality": "discovery_presentation_and_resource_capture_not_optimization_AB",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608",
+      "evaluation": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\analysis.json",
+      "window_seconds": 203.7699955,
+      "selected_interval_seconds": 162.6590571,
+      "method": "Raw PresentMon QPC intervals; one PID/swapchain,monotonic timestamps and reported interval cross-check. Exclude trace start/stop plus5s and scene-boundary padding. Short resource counter queries.",
+      "metrics": {
+        "effective_present_fps": 13.174796646475826,
+        "frame_ms": {
+          "n": 2143,
+          "mean": 75.90249981334578,
+          "min": 1.1273,
+          "median": 74.6539,
+          "p95": 96.38223999999998,
+          "p99": 110.07056999999995,
+          "max": 4315.9027
+        },
+        "resource_samples": 26,
+        "cpu_machine_percent_mean": 57.879875888080235,
+        "compute_percent_mean": 89.67621887419374
+      },
+      "observation": "Discovery baseline, not an FPS improvement. Street label includes low-draw/unlabelled phases and a4.316s gap after tracing.",
+      "visual": "User reports graphics look correct.",
+      "limitations": [
+        "Single discovery run, not an optimization A/B or overhead calibration.",
+        "Presentation cadence is not simulation FPS; FG is disabled.",
+        "Markers timestamp assistant processing of user reports; actual transitions may precede them.",
+        "Requested driving/travel phases are unconfirmed, not verified scene samples.",
+        "Five-second resource rates are short counter queries, not continuous traffic totals.",
+        "Actual sample spacing is reported separately; this first recorder waited five seconds after each query, yielding about six-second spacing.",
+        "Low-draw phases occur in user-labelled windows; menus/loading/focus were not independently labelled. Do not treat whole windows as verified still-camera gameplay benchmarks.",
+        "Excluded trace start/stop windows plus 5s padding and scene-boundary padding.",
+        "PresentMon CPU busy includes work and waits outside Present; it is not scheduler CPU time.",
+        "GPU engines overlap; copy utilization does not measure PCIe saturation.",
+        "Private bytes, working set, dedicated usage and shared usage are different accounting categories; do not add them.",
+        "System page-ins include mapped files and other processes; they do not identify game pagefile reads.",
+        "ETL critical-path/queue and event-loss analysis is separate; successful capture is not complete attribution."
+      ],
+      "normal_restoration": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\quality-restoration.json"
+    },
+    {
+      "id": "HOUSE-QUALITY-DISCOVERY-20261130",
+      "run": "diagnosis-first-20261130-101608",
+      "scene": "house-still",
+      "quality": "discovery_presentation_and_resource_capture_not_optimization_AB",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608",
+      "evaluation": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\analysis.json",
+      "window_seconds": 63.7859414,
+      "selected_interval_seconds": 20.066529900000003,
+      "method": "Raw PresentMon QPC intervals; one PID/swapchain,monotonic timestamps and reported interval cross-check. Exclude trace start/stop plus5s and scene-boundary padding. Short resource counter queries.",
+      "metrics": {
+        "effective_present_fps": 12.807396260376835,
+        "frame_ms": {
+          "n": 257,
+          "mean": 78.07988287937744,
+          "min": 68.6782,
+          "median": 77.0859,
+          "p95": 85.79718,
+          "p99": 95.308188,
+          "max": 119.5281
+        },
+        "resource_samples": 3,
+        "cpu_machine_percent_mean": 60.946112852407964,
+        "compute_percent_mean": 94.4081048191497
+      },
+      "observation": "Discovery baseline, not an FPS improvement. User-confirmed house correct; only20.07s of selected light intervals and3 resource samples.",
+      "visual": "User reports graphics look correct.",
+      "limitations": [
+        "Single discovery run, not an optimization A/B or overhead calibration.",
+        "Presentation cadence is not simulation FPS; FG is disabled.",
+        "Markers timestamp assistant processing of user reports; actual transitions may precede them.",
+        "Requested driving/travel phases are unconfirmed, not verified scene samples.",
+        "Five-second resource rates are short counter queries, not continuous traffic totals.",
+        "Actual sample spacing is reported separately; this first recorder waited five seconds after each query, yielding about six-second spacing.",
+        "Low-draw phases occur in user-labelled windows; menus/loading/focus were not independently labelled. Do not treat whole windows as verified still-camera gameplay benchmarks.",
+        "Excluded trace start/stop windows plus 5s padding and scene-boundary padding.",
+        "PresentMon CPU busy includes work and waits outside Present; it is not scheduler CPU time.",
+        "GPU engines overlap; copy utilization does not measure PCIe saturation.",
+        "Private bytes, working set, dedicated usage and shared usage are different accounting categories; do not add them.",
+        "System page-ins include mapped files and other processes; they do not identify game pagefile reads.",
+        "ETL critical-path/queue and event-loss analysis is separate; successful capture is not complete attribution."
+      ],
+      "normal_restoration": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\quality-restoration.json"
+    },
+    {
+      "id": "MEMORY-QUALITY-DISCOVERY-20261130",
+      "run": "diagnosis-first-20261130-101608",
+      "scene": "mixed discovery route",
+      "quality": "accounting_trend_not_leak_or_fps_proof",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\samples.jsonl",
+      "evaluation": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\result.json",
+      "window_seconds": 591.2024187,
+      "method": "First/last sampled process private commitment and per-process GPU accounting; short rate queries between samples.",
+      "metrics": {
+        "id": "memory-growth",
+        "classification": "observed",
+        "finding": "Game private commitment and dedicated GPU usage grew across this discovery route; cache warm-up, exploration and trace effects are not separated from retention/leaks.",
+        "private_gib_first": 24.715988159179688,
+        "private_gib_last": 29.05425262451172,
+        "dedicated_gib_first": 9.646648406982422,
+        "dedicated_gib_last": 13.13369369506836,
+        "available_ram_mib_min": 731
+      },
+      "observation": "Game private commitment and dedicated GPU usage grew across this discovery route; cache warm-up, exploration and trace effects are not separated from retention/leaks.",
+      "visual": "Correct street/house; outside no new problems reported.",
+      "limit": "Different scenes,caches and uncalibrated observer effects. Working set,private commit andGPU usage must not be added;no leak,PCIe saturation or allocation reduction established."
+    },
+    {
+      "id": "TRACE-COVERAGE-QUALITY-DISCOVERY-20261130",
+      "run": "diagnosis-first-20261130-101608",
+      "scene": "street and house ETW bursts",
+      "quality": "intrusive_trace_coverage_validation",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608",
+      "evaluation": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\analysis.json",
+      "window_seconds": 22,
+      "method": "Two approximately11s bounded ETLs; start/stop/merge windows wider and excluded. tracerpt summaries plus offline PresentMon decoding.",
+      "metrics": {
+        "traces": [
+          {
+            "trace": "burst-1.etl",
+            "summary": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\burst-1-summary.txt",
+            "reported_events": 727457,
+            "reported_lost_events": 0,
+            "offline_csv": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\burst-1-gpu.csv",
+            "rows": 4,
+            "nonzero_gpu_busy_rows": 0,
+            "swapchains_reconstructed": false,
+            "gpu_duration_validated": false,
+            "interpretation": "Per-frame GPU execution not validated. Unknown app/zero swapchain and all-zero GPU timings cannot establish GPU idle or eliminate a GPU bottleneck."
+          },
+          {
+            "trace": "burst-2.etl",
+            "summary": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\burst-2-summary.txt",
+            "reported_events": 700720,
+            "reported_lost_events": 0,
+            "offline_csv": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\burst-2-gpu.csv",
+            "rows": 2,
+            "nonzero_gpu_busy_rows": 0,
+            "swapchains_reconstructed": false,
+            "gpu_duration_validated": false,
+            "interpretation": "Per-frame GPU execution not validated. Unknown app/zero swapchain and all-zero GPU timings cannot establish GPU idle or eliminate a GPU bottleneck."
+          }
+        ]
+      },
+      "observation": "Both ETLs report zero lost events in tracerpt, but schema decoding is partial. Offline PresentMon recovered only4/2 unknown-app,zero-swapchain rows with all-zero GPU durations; invalid for queue/critical-path attribution.",
+      "limit": "Zero reported event loss does not prove provider/decoder coverage. No reliable per-frame GPU execution,queue gaps or per-thread critical path yet. No normal FPS saving inferred."
+    },
+    {
+      "id": "STARTUP-FOXHOUND-FSR-REJECTED-20261130",
+      "run": "foxhound-20261130",
+      "scene": "startup/loading",
+      "quality": "confirmed_configuration_crash_not_performance_result",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-20261130\\data\\7952987A\\temp\\victory-20261130-181233-15876.crash.log",
+      "evaluation": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-20261130\\first-run-failure.json",
+      "method": "Fork-generated crashlog/minidump and process exit;user reports stillloading/crashed.",
+      "metrics": {
+        "exception": "0xc0000094",
+        "upscaler_required": "1920x1080",
+        "upscaler_requested": "2560x1440"
+      },
+      "observation": "Gameupscaler explicitly rejects maxUpscaleSize;native1440p retry dropsVICTORY_FSR_PATH.",
+      "visual": "No confirmed gameplay scene before crash.",
+      "limit": "This included upscaler/configuration,not generalAMD/FSRcapability or FPS wall."
+    },
+    {
+      "id": "STREET-FOXHOUND-NATIVE-20261130",
+      "run": "foxhound-native-20261130",
+      "scene": "stationary-street",
+      "quality": "passive_reported_FPS_not_matched_to_base",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-20261130\\native-street-result.json",
+      "method": "499 frames / 29.981275 seconds between complete fork reporting windows; first partial window discarded. Not PresentMon or raw global frame percentiles.",
+      "metrics": {
+        "frames": 499,
+        "seconds": 29.981275,
+        "reported_fps": 16.6437217897,
+        "process_cpu_mean_percent_12_logical_cpus": 77.9703,
+        "private_gib_start": 30.9496,
+        "private_gib_end": 31.1887
+      },
+      "visual": "Initial user correct report followed by missing Jason head and disappearing trees; user estimates +5 FPS over our build.",
+      "limit": "Different native/full-fork configuration from normal Quality; no per-patch FPS gain, leak, PCIe saturation or critical-path verdict."
+    },
+    {
+      "id": "MENU-FOXHOUND-OVERLAP-20261130",
+      "run": "foxhound-native-20261130",
+      "scene": "pause/load-menu",
+      "quality": "direct_UI_observation",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-amd-graphics-20261130\\ui-observation.json",
+      "method": "Sky screenshot inspection of second native run; no saved screenshot artifact.",
+      "observation": "Selected row crosses preview/title; description crosses bottom action buttons. No confirmation restart fixed head/trees.",
+      "visual": "Menu overlap directly observed; prior contradictory visual reports retained.",
+      "limit": "Not a performance sample."
+    },
+    {
+      "id": "VISUAL-FOXHOUND-UI-FOLIAGE-20261130",
+      "run": "foxhound-amd-graphics-20261130",
+      "scene": "user gameplay location unspecified",
+      "quality": "short_user_visual_pass_with_offline_changed_path_checks",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-amd-graphics-20261130\\result.json",
+      "method": "Normal non-timed gameplay; user selected Menus and graphics look correct after sizing/head/tree question. Offline descriptor and real-image checks separate from gameplay.",
+      "visual": "User selected: Menus and graphics look correct, in response to menus/HUD sizing, Jason head and nearby trees.",
+      "observation": "Native 1440p scene and separate 4K UI confirmed in runtime startup; scoped descriptor fix enabled.",
+      "limit": "Short user report does not prove all foliage/head/interior artifacts fixed, long-term stability or any FPS gain. UI and foliage repairs have independent switches but were played together to address distinct requested symptoms.",
+      "session_end": {
+        "method": "Normal window-close and title-suspended lifecycle messages; no new crash log for this launch. Process no longer running.",
+        "ended_at": "2026-11-30T19:21:14.834329+05:30",
+        "source": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-amd-graphics-20261130\\runtime\\20261130-191141-395-Launch.stderr.log",
+        "last_pid": 11996,
+        "verified_closed_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261130-192305-FoxhoundGraphics-closed\\data",
+        "files_verified": 30
+      }
+    },
+    {
+      "id": "REVIEW-FOXHOUND-SECTIONS-20261130",
+      "run": "foxhound-amd-graphics-20261130",
+      "scene": "static code review",
+      "quality": "static_mechanism_gap_no_runtime_attribution",
+      "source": "E:/GTA6-VIctory-Repos/foxhound-20261130/crates/victory-hle/src/modules/xmem.rs",
+      "method": "Compare exact current source allocator and preset with accepted local section-policy commit 69543cd1.",
+      "observation": "Our accepted 2 MiB section cap is absent. XMemAllocatePhysicalPages still creates one section per whole request. Cached section windows are a different mechanism. No Foxhound remapping bottleneck or benefit from a port established.",
+      "visual": "Not applicable",
+      "limit": "No port, dip attribution or FPS test."
+    },
+    {
+      "id": "NATIVE-FOXHOUND-SECTION-REMAP-20261130",
+      "run": "foxhound-sections-20261130",
+      "scene": "offline native remapping benchmark",
+      "quality": "native_correctness_and_synthetic_latency_not_gameplay",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-sections-20261130\\native-result.json",
+      "method": "Two alternating one-second rounds per cap, 512 and 4096 MiB pools, 128 MiB background pressure; game closed.",
+      "observation": "Five targeted native correctness cases pass: registry replacement/retirement, constants preservation, policy rules, split writes/aliases and compressed DirectStorage boundary output. Release build and all five import modules pass; runtime splits 6236 MiB into 3118 x 2 MiB sections. No latency gain in 512 MiB synthetic benchmark. In 4 GiB benchmark cap 2 p99 is 104.9-112.5 us versus 92.7-100.9 us for cap 0; median also slightly worse. No multi-millisecond stall reproduced. Keep this negative evidence.",
+      "visual": "Not applicable",
+      "limit": "No overall FPS or streaming-stall attribution. Preserve no-gain/regressed synthetic results; do not convert microseconds into FPS savings."
+    },
+    {
+      "id": "MOVING-FOXHOUND-SECTIONS-30S-20261130-194037",
+      "run": "foxhound-sections-20261130",
+      "scene": "driving",
+      "quality": "short_passive_fork_reports_no_matched_control",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-sections-20261130\\moving-20261130-194037.json",
+      "method": "Passive tail of existing fork frame summaries and one-second process counters. Discard first partial reporting window. No new game instrumentation, PresentMon or WPR.",
+      "metrics": {
+        "complete_reports": 28,
+        "seconds": 28.972306,
+        "frames": 461.0,
+        "reported_fps": 15.911746893740526,
+        "longest_reported_frame_ms": 127.6,
+        "reported_frames_over100ms": 4.0
+      },
+      "visual": "User reports green cars, soft/unloaded roads and black buildings; later confirms affected objects stay wrong. Initial car/ready report was graphics correct. Exact affected frames/objects unconfirmed.",
+      "observation": "2026-11-30T14:07:37.440302Z  INFO victory_hle::modules::xmem: large physical allocation uses smaller backing sections (VICTORY_SECTION_MB) allocation_mib=6236 sections=3118 section_mib=2 minimum_mib=1024",
+      "limit": "Moving scene without matched control; not raw presentation timestamps, a global percentile, observer validation or proof of an FPS gain. Native percentile reports retained individually.",
+      "window": {
+        "requested_seconds": 30,
+        "actual_seconds": 30.337161,
+        "start_utc": "2026-11-30T14:10:37.9869496+00:00",
+        "end_utc": "2026-11-30T14:11:08.1939377+00:00"
+      }
+    },
+    {
+      "id": "MOVING-FOXHOUND-SECTIONS-120S-20261130-194343",
+      "run": "foxhound-sections-20261130",
+      "scene": "driving",
+      "quality": "short_passive_fork_reports_no_matched_control",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-sections-20261130\\moving-20261130-194343.json",
+      "method": "Passive tail of existing fork frame summaries and one-second process counters. Discard first partial reporting window. No new game instrumentation, PresentMon or WPR.",
+      "metrics": {
+        "complete_reports": 114,
+        "seconds": 119,
+        "frames": 1688.0,
+        "reported_fps": 14.184873949579831,
+        "longest_reported_frame_ms": 523.6,
+        "reported_frames_over100ms": 185.0
+      },
+      "visual": "User reports green cars, soft/unloaded roads and black buildings; later confirms affected objects stay wrong. Initial car/ready report was graphics correct. Exact affected frames/objects unconfirmed.",
+      "observation": "2026-11-30T14:07:37.440302Z  INFO victory_hle::modules::xmem: large physical allocation uses smaller backing sections (VICTORY_SECTION_MB) allocation_mib=6236 sections=3118 section_mib=2 minimum_mib=1024",
+      "limit": "Moving scene without matched control; not raw presentation timestamps, a global percentile, observer validation or proof of an FPS gain. Native percentile reports retained individually.",
+      "window": {
+        "requested_seconds": 120,
+        "actual_seconds": 120.4017937,
+        "start_utc": "2026-11-30T14:13:43.0517831+00:00",
+        "end_utc": "2026-11-30T14:15:43.1240466+00:00"
+      }
+    },
+    {
+      "id": "GRAPHICS-FOXHOUND-DRIVE-ISSUES-20261130",
+      "run": "foxhound-sections-20261130",
+      "scene": "driving",
+      "quality": "user_visual_failure_report_and_bounded_log_review",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-sections-20261130\\two-minute-texture-review.json",
+      "method": "Exact saved 120-second segment; source checks at runtime revision. Initial ready/graphics-correct report retained; no bad-object screenshot or matched baseline.",
+      "metrics": {
+        "complete_reports": 114,
+        "seconds": 119,
+        "frames": 1688.0,
+        "reported_fps": 14.184873949579831,
+        "longest_reported_frame_ms": 523.6,
+        "reported_frames_over100ms": 185.0,
+        "process_cpu_percent_12_logical": 81.57410666762061,
+        "private_gib_min": 30.849857330322266,
+        "private_gib_max": 32.11331558227539,
+        "texture_room_snapshots": {
+          "room": 23
+        }
+      },
+      "observation": "Texture refresh time limits repeatedly reached, queue due73-10190; five late-update warning lines (logging is rate limited, not a total detection count). All23 periodic texture-admission snapshots said room; no logged device/shader/pipeline error in this segment. Preset disables catchup and omits two named shaders.",
+      "visual": "User reports green cars, soft/unloaded roads and black buildings; later confirms affected objects stay wrong. Initial car/ready report was graphics correct. Exact affected frames/objects unconfirmed.",
+      "limit": "Counters identify streaming/refresh leads, not a specific material or proof the section cap caused artifacts. Queue includes non-visible slots; high due/age counts alone do not quantify visible upload delay. Timing counters overlap. Reported frame metrics have no independently validated presentation timing or matched control."
+    },
+    {
+      "id": "REVIEW-FOXHOUND-VISUAL-CORRECTNESS-20261130",
+      "scene": "static code and preset review with saved runtime evidence",
+      "run": "foxhound-sections-20261130",
+      "quality": "reference_only_confirmed_mechanisms_unproven_artifact_causality",
+      "source": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-visual-compare-20261130\\result.json",
+      "method": "Pinned Qualityc793 versus Fox729; defaults/call paths and saved120s WC counters.14 source snapshots/hashes/diffs retained. No new gameplay.",
+      "observation": "Confirmed WC writeback bypass active in115 captured reports; coarse self.len gate and documented stale CPU/mixed-page/texture-alias risks. Two deliberately omitted shaders; tighter texture budgets/catchup off/non-waiting reads. Also identified newer prelude uploads, early depth, bounded water-XOR layout and producer preparation. Existing UI/foliage and identical section registry retained.",
+      "visual": "Earlier initial pass and later persistent green cars/soft roads/black buildings preserved; current review has no new visual test.",
+      "limit": "No bad material/resource mapped to these flags; no control or runtime change. QualityFSR versus nativeFoxhound are different workloads; no per-feature FPS gain/cost or blanket renderer ranking. Source comments/test fixtures do not establish7800XT gameplay gains."
+    },
+    {
+      "id": "VISUAL-FOXHOUND-WRITEBACK-RESTORED-20261130",
+      "run": "foxhound-visual-writeback-20261130",
+      "scene": "gameplay; affected vehicles/buildings/roads, exact location unconfirmed",
+      "quality": "short_user_visual_pass_and_normal_log_capture",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-visual-writeback-20261130\\visual-check-result.json",
+      "method": "Only WC_NO_BACK1to0, same pinned executable/cache. User affected-object report plus20-second actual-gameplay log window.",
+      "metrics": {
+        "complete_reports": 19,
+        "seconds": 19.857582,
+        "frames": 267.0,
+        "reported_fps": 13.445745811348027,
+        "longest_reported_frame_ms": 194.6,
+        "reported_frames_over100ms": 33.0,
+        "wc_skip_reports": 20,
+        "declared_wc_skipped_mb_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "observation": "Normal hash/compare work active, zero skipped declared WC ranges in20reports; no device error in sampled lines.",
+      "visual": "User: Affected objects now look correct.",
+      "limit": "Same binary and translation flags, one preset change, but warm-up/route/time may differ. No matched FPS improvement or universal visual-fix claim. Declared WC write ranges are not transfer bytes."
+    },
+    {
+      "id": "AUDIO-FOXHOUND-STUTTER-20261130",
+      "run": "foxhound-visual-writeback-20261130",
+      "scene": "gameplay; location unspecified",
+      "quality": "user_audio_regression_report_with_live_priority_snapshot",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-visual-writeback-20261130\\audio-thread-priorities.json",
+      "method": "User symptom classification and read-only native thread priorities; no audio recording or underrun/deadline trace.",
+      "observation": "Decoder relative0/base8; relay and five records workers relative1/base9. Audio pump parks2ms in pinned source. Scheduling contention is a hypothesis.",
+      "visual": "Affected visuals were reported corrected; sound crackles, gaps or repeats/stutters; user says Quality did not have this symptom.",
+      "limit": "No proof of missed audio deadlines or exact cause. Separate from historical missing phone-speaker voice. No FPS attribution."
+    },
+    {
+      "id": "AUDIO-FOXHOUND-HELPER-DEFAULTS-20261130",
+      "run": "foxhound-visual-audio-20261130",
+      "scene": "gameplay; location unspecified",
+      "quality": "short_user_audio_visual_pass_with_verified_policy_change",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-visual-audio-20261130\\result.json",
+      "method": "User audible/visual report after a single-setting same-executable restart, plus read-only native priority snapshot. No captured audio, underrun counter, matched driving route or scheduling trace.",
+      "observation": "Relay and five recording workers relative1to0; submission remains1, XMA decoder remains0.",
+      "metrics": {
+        "observed_threads": 136,
+        "relay_and_recording_relative_priority_before": 1,
+        "relay_and_recording_relative_priority_after": 0,
+        "decoder_relative_priority_before_and_after": 0,
+        "submission_relative_priority_before_and_after": 1
+      },
+      "visual": "User: Audio smoother; visuals still correct.",
+      "limit": "Keep as current Foxhound play preset; short pass only. No FPS gain/cost or universal sound/visual repair claim; Main/Quality unchanged. User audible/visual report after a single-setting same-executable restart, plus read-only native priority snapshot. No captured audio, underrun counter, matched driving route or scheduling trace."
+    },
+    {
+      "id": "REVIEW-FOXHOUND-PERFORMANCE-20261130",
+      "scene": "read-only pinned source/preset review plus existing unknown-scene runtime excerpt",
+      "run": "foxhound-visual-audio-20261130",
+      "quality": "reference_only_mechanisms_and_activation_not_causal_FPS",
+      "source": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-performance-compare-20261130\\result.json",
+      "method": "Source tree inventory,targeted hot-path/shader diffs,build/profile pinning,startup events and bounded1MiB existing log excerpt; no restart or new recorder.",
+      "observation": "Concrete active pipeline/mapping/allocator differences plus preset/fidelity tradeoffs explain plausible speed mechanisms; individual causal FPS remains unmeasured.",
+      "visual": "No new visual test. Earlier short repaired visual/audio passes and conflicting earlier broken drive preserved.",
+      "limit": "Different resolutions,settings,scenes,build features and fidelity policies. Counters show activity/avoided mappings, not CPU critical-path savings,allocation reductions,PCIe saturation or per-feature FPS."
+    },
+    {
+      "id": "OFFLINE-QUALITY-FOXHOUND-STACK-20261130",
+      "scene": "offline changed-path and native D3D12 correctness",
+      "run": "quality-foxhound-stack-20261130",
+      "quality": "native_correctness_not_gameplay_FPS",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json",
+      "method": "98 focused tests; native dependent copies with original and published sending; exact-byte comparisons; non-diagnostic release and diagnostic compile checks; warnings-denied Clippy; helpers and save/cache preparation.",
+      "observation": "Both native cases ran48/48 copies on card; published path verified24/24 delivered submissions. Copied-view materialization and alias tracking tests passed.",
+      "visual": "No game visual/audio test yet. Native byte correctness does not establish full scene correctness.",
+      "limit": "No per-feature or combined FPS/commit saving established. Deferred textures may affect detail. Eight workers share six physical cores. Profiler critical-path repair remains separate."
+    },
+    {
+      "id": "STARTUP-QUALITY-FOXHOUND-STACK-20261130",
+      "scene": "startup/initial gameplay; player location not yet supplied",
+      "run": "quality-foxhound-stack-20261130",
+      "quality": "startup_activation_and_unmatched_counter_not_performance_proof",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json",
+      "build": {
+        "branch": "codex/port-foxhound-performance-20261130",
+        "revision": "bc948f9bc8040f97d8a2eac4662688af18b948ce",
+        "exe_sha256": "491CF49D03E4CED78A3AF9A2560196485077E5DC7C2F55949E776C40A81BF96A",
+        "preset": "Ported;FSRQualityfullscreen1440p;4KHUD;RT/FGoff;no diagnostic feature"
+      },
+      "method": "Offline run/import check exit0 and zero missing bindings; original executable hashes pinned,SDK hashes verified,30-file trial starting saves verified; bounded startup/activity log and window-title read.",
+      "observation": "Local7800XT,Quality1706x960to1440p,borderless,soft copied views,parallel Thin,split sender and GPU fills confirmed active. Window counter14FPS/74ms at an unlabelled scene; no paired comparison.",
+      "visual": "Player visual/audio report pending.",
+      "limit": "No FPS/memory saving or long-session stability claim. Original shader code/writeback/HUD/foliage/audio retained;16ms-per-pass texture policy can affect readiness."
+    },
+    {
+      "id": "GRAPHICS-QUALITY-FOXHOUND-FLASHING-20261130",
+      "scene": "Unspecified current gameplay; no stationary or repeatable-view request.",
+      "run": "quality-foxhound-stack-20261130",
+      "quality": "user_visual_failure_plus_bounded_runtime_log_not_causal_test",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\graphics-flashing-review\\result.json",
+      "build": {
+        "revision": "bc948f9bc8040f97d8a2eac4662688af18b948ce",
+        "exe_sha256": "491CF49D03E4CED78A3AF9A2560196485077E5DC7C2F55949E776C40A81BF96A",
+        "profile_sha256": "D41E3F3618B0E0A320440726F45E9E244C6D342D9B87B724E71B37BC6B920747",
+        "preset": "Ported;Quality1440pfullscreen,RT/FGoff"
+      },
+      "window": [
+        "2026-11-30 23:07:59",
+        "2026-11-30 23:10:53"
+      ],
+      "method": "Read-only bounded2MiB tail at report; whole8.7MiB log searched only for shader/device failure literals. No recorder/profiling settings,code or launch changed.",
+      "observation": "Last queue12075/2448due/2998waiting memory;285-300dropped draws with0pipeline builds ongoing;null unordered texture-write view warning. Last3FPS13.6-15.8 at unknown scene. No device loss/compile error text found.",
+      "visual": "Flashing or incorrect surfaces/textures; not reported as horizontal display tear.",
+      "limit": "No affected-resource correlation or proof of cause/newness. No source/preset switched; native checks alone insufficient. First coarse control is originaltexturepolicy with samecorestack."
+    },
+    {
+      "id": "STARTUP-QUALITY-FOXHOUND-TEXTURE-CONTROL-20261130",
+      "scene": "startup; affected scene pending",
+      "run": "quality-foxhound-texture-policy-control-20261130",
+      "quality": "same_binary_texture_policy_control_pending_visual_result",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json",
+      "build": {
+        "revision": "bc948f9bc8040f97d8a2eac4662688af18b948ce",
+        "exe_sha256": "491CF49D03E4CED78A3AF9A2560196485077E5DC7C2F55949E776C40A81BF96A",
+        "profile_sha256": "39705CA9E1F91DBBBD576E05D29ABFE51A6D97756E00B6CB1530ED79F7848041",
+        "preset": "Conservative;Quality1440p/4KHUD;RT/FGoff"
+      },
+      "method": "Same-binary preset control; hash-verified isolated latest saves,archived previous control copy,SDK hashes and zero-missing-import check; startup activation only. No intrusive capture or new runtime build.",
+      "observation": "Restored three original texture policy settings; latest30-file saves backed up andhash-verified into separate control copy; check passed with0missing imports; startup active.",
+      "visual": "Pending player report; previousPorted flashing report retained.",
+      "limit": "Unproven; no matched FPS claim or long-session pass. Three switches form a coarse policy-category control; cache warming/location confound FPS."
+    },
+    {
+      "id": "USER-QUALITY-FOXHOUND-CONSERVATIVE-PASS-20261130",
+      "scene": "gameplay-location-unspecified",
+      "run": "quality-foxhound-texture-policy-control-20261130",
+      "quality": "short_user_visual_pass_and_unmatched_log_reports",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\user-pass-review.json",
+      "method": "User report plus bounded196608byte normal-log read; no fixed view or paired FPS benchmark.",
+      "observation": "NoERROR/device-loss event orWARN event; texture queue11212slots,431due,5419waiting memory. Dropped draws persist despite user visual pass. Recent13.0-14.7FPS;userreportsabout2FPSadvantage.",
+      "visual": "Seems to be working fine now; about2FPS more than original with good visuals maintained.",
+      "limit": "Short visualpass anduser-estimated2FPS advantage only; location/route unknown; no per-mechanismFPS,longsession oruniversalgraphics guarantee."
+    },
+    {
+      "id": "STARTUP-QUALITY-FOXHOUND-BALANCED-1440P-20261130",
+      "scene": "startup; familiar street requested",
+      "run": "quality-foxhound-balanced-1440p-20261130",
+      "quality": "display_byte_checks_and_startup_not_gameplay_performance",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\result.json",
+      "build": {
+        "revision": "eabb7548a38555bf7ae975089bc81a4a5c9bd37f",
+        "exe_sha256": "6817ECE6191D64E7DD74232B8535BEB71FED45E64F024CBE884D13763F662B98",
+        "profile_sha256": "D52886FF92D55EAB28DC74271ECA63B2CB21299A3B921B929AE2B3C51986C1E6",
+        "preset": "Balanced 1440p, 4K HUD, Conservative texture policy, RT/FG off"
+      },
+      "method": "Four actual-image display checks; pinned release build; zero-missing import check; SDK/executable/save verification; bounded startup log.",
+      "observation": "Balanced mode 2 and expected 1505x847 -> 2560x1440 selected on RX 7800 XT. Fullscreen and 4K HUD retained; working Quality executable hash unchanged.",
+      "visual": "Pending player report.",
+      "limit": "No matched FPS or image-quality result. Expected render dimensions are the selected profile, not independent resource inspection."
+    },
+    {
+      "id": "USER-BALANCED-1440P-OVERLAY-20261201",
+      "scene": "unspecified gameplay in prior user attachment",
+      "run": "quality-foxhound-balanced-1440p-20261130",
+      "quality": "user_overlay_single_frame_not_matched_benchmark",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\preserved-1440p\\Balanced-user-overlay.png",
+      "method": "Prior user-provided performance overlay, recorded before changing preset.",
+      "observation": "17 FPS, 58.82 ms frame time; GPU 100%/149W/53C; CPU 100%/72.4C; system memory 29.2GB.",
+      "visual": "Overlay does not show the game image; no whole-scene visual pass.",
+      "limit": "No paired view, route, duration or per-feature attribution. Utilization does not establish a critical path."
+    },
+    {
+      "id": "STARTUP-QUALITY-FOXHOUND-FSR1080P-20261201",
+      "scene": "startup; familiar gameplay area requested",
+      "run": "quality-foxhound-fsr1080p-20261201",
+      "quality": "actual_image_checks_and_startup_not_gameplay_performance",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\result.json",
+      "build": {
+        "revision": "d22002438dabe23128005ea58db30efeeb6a817f",
+        "exe_sha256": "5811DF6C62F3585BB369490D407B7A48924E94411BA8942FAD5981B5D8EF6EDA",
+        "profile_sha256": "312221A6B55744564EA32E2DC4295417341A6AD6D22D2984CB47876E1AF01686",
+        "preset": "Series X; 1080p FSR Quality; 4K HUD; Conservative texture policy; RT/FG off"
+      },
+      "method": "Five actual-image display checks, pinned release build, zero-missing import check, save/SDK/executable verification and bounded startup log.",
+      "observation": "Quality mode 1 selects expected 1280x720 scene -> 1920x1080 game output, with 4K interface. Both 1440p executable hashes and original data preserved.",
+      "visual": "Pending player report.",
+      "limit": "No gameplay FPS or image-quality result. Fullscreen window size can reflect the native monitor rather than the game output target."
+    },
+    {
+      "id": "REVIEW-POST-PORT-NEXT-STEPS-20261201",
+      "scene": "source/evidence review; unknown-scene1080p tail; Quality menu-like tail excluded",
+      "run": "post-port-next-steps-20261201",
+      "quality": "reference_only_no_new_experiment",
+      "source": "E:\\GTA6-VIctory-Data\\reviews\\post-port-next-steps-20261201\\result.json",
+      "method": "Reuse catalog/ledger, pinned review and short user pass; source checks for worker defaults; two bounded196608byte tails. No new game run, recorder or runtime change.",
+      "observation": "Bundle has plausible concurrency/mapping/allocation mechanisms and user-estimated2FPS visual-preserving gain. Source defaults8Thinworkers; new candidates are measured worker-budget tuning and gated A4 physical alias sharing.",
+      "visual": "No new visual test; earlier Conservative user pass retained.",
+      "limit": "No per-feature FPS, exclusive bottleneck, PCIe saturation or new memory savings proven. This review applies no optimization."
     }
   ],
   "decisions": [
@@ -3004,6 +4752,211 @@
     {
       "patch_id": "watch-cost-quality-20261129",
       "verdict": "Reject missing before-write kernel batching for this workload. Dominant scoped flush work is guarded-view refresh/synchronization; no exclusive frame bottleneck or recoverable time established. Prepare an independent default-off publication-only shared-GUARDS plus existing ordered Claims path; keep legacy guard/fault/protection, planning and hot-rest unchanged. Native alias/BESIDE/remap/mixed-mode/progress gates before one short normal comparison. Full P6 already had no credible gain; do not repeat its global toggle."
+    },
+    {
+      "patch_id": "tiered-memory-foundation-20261129",
+      "verdict": "Balcony observe smoke captured; visual report correct; source recognition incomplete. Test remains running. All captured snapshots have49 tracked projections,705495040 nominal bytes on each CPU-staging/primary side, zero known backing identities and49 Unknown sources. Projection-ledger cap rejections are zero; that does not prove the separate section/map sidecars avoided their caps. No transfer or placement changes. No memory/FPS improvement established."
+    },
+    {
+      "patch_id": "tiered-memory-ranges-20261129",
+      "verdict": "Balcony range-observe smoke complete; correct visual report and partial source coverage validated. Test remains running. Six snapshots:47 projection hints,5-6 fully resolved plus1 partial,40-41 Unknown; 66,553,974-66,816,118 logical source bytes identified,5,931,730 overlap bytes in each snapshot. All snapshots reached the1024-span observation limit; most Unknown bytes were unvisited due to that cap. No memory/FPS-gain claim; keep experimental."
+    },
+    {
+      "patch_id": "tiered-memory-demand-20261129",
+      "verdict": "Fresh street demand-observe sample saved; targeted source coverage validated. No copying/placement change or gain established. Five complete report windows after excluding first boundary:50-61 selected probes from11-18 owners; 38-44 fully mapped,11-17 without tracked covering views.2,490,368-2,883,584 logical bytes identified using50-61 of1024 permitted mapping steps. No selection or resolver cap hit.39-53 published samples overwritten per report; no busy drops,expired samples,stale owners or invalid bounds observed. Keep experimental."
+    },
+    {
+      "patch_id": "tiered-memory-evidence-20261129",
+      "verdict": "Street copy-evidence sample validated; copy outcomes/roles measured; content, writer-completeness and fence/reuse proof remain Unproven. Five complete report windows:50-55 selected probes from16-18 owners, all WholeRead and all explicit-buffer probes with declared GPU-write history. 41-47 mapping identities resolved;8-10 current holes despite whole earlier reads. Whole-buffer write history does not identify which sampled subranges were written. Keep experimental."
+    },
+    {
+      "patch_id": "immutable-upload-source-cache-review-20261129",
+      "verdict": "Parked pending favorable exact-layout/content hit rate and comparison cost; small observed target phase. No implementation or gain; preserve all GPU transfers."
+    },
+    {
+      "patch_id": "tiered-memory-provenance-20261129",
+      "verdict": "Watched 16-16 bounded windows; report-to-report event deltas: 570 captured, 570 published, 570 historically delivered, 56 superseded/stale at completion. These overlapping events do not establish current GPU content or permit skipping copies. No reuse admission or FPS/memory claim.",
+      "normal_quality_restored": true,
+      "next_step": "Separate invalidation reasons and scope observed mutations to overlapping watched ranges; bound dirty scanning to relevant owners. Preserve eager fallback: finer notifications alone cannot prove complete source/writer coverage or authorize transfer elision."
+    },
+    {
+      "patch_id": "cpu-wb-refresh-proof-review-20261129",
+      "verdict": "Go on narrow proof hypothesis; no-go on current read/copy elision. No extra gameplay test for this review.",
+      "result": "E:\\GTA6-VIctory-Data\\experiments\\tiered-range-epochs-20261129\\cpu-wb-refresh-review.json"
+    },
+    {
+      "patch_id": "tiered-memory-range-epochs-20261129",
+      "verdict": "Watched 16-16 bounded windows; report-to-report event deltas: 525 captured, 525 published, 525 historically delivered, 55 superseded/stale at completion. Local range notifications stable in 6/80 report-point scope rows; whole-owner changes coexisted with local stability in 0 rows. These observations never prove byte equality, current GPU content or permission to skip copies. No reuse admission or FPS/memory claim.",
+      "normal_quality_restored": true,
+      "game_left_closed": true,
+      "next_step": "Prove one bounded exact-range guest-source/mapping and CPU-WB-staging certificate. Global mapping revisions can reject unrelated activity; replace that gate only with complete affected-range/lifetime coverage. CPU-only refresh reuse must retain every authoritative GPU upload and eager fallback."
+    },
+    {
+      "patch_id": "gdkx-public-reference-review-20261130",
+      "verdict": "Reference-only: relevant API contracts/samples, partial access, no runtime change or gain. Use available version-matched contracts to audit allocation attributes, physical-page alias/mapping lifetime and synchronization around one exact-range source/CPU-WB certificate. Retain every authoritative GPU upload and fallback; keep full cache/coherency contracts Unknown until verified.",
+      "result": "E:\\GTA6-VIctory-Data\\reviews\\gdkx-public-docs-20261130\\result.json"
+    },
+    {
+      "patch_id": "cpu-wb-store-filter-native-20261130",
+      "verdict": "Rejected at native gate:congruent mixed copies slower. Test-only; no gameplay rerun.",
+      "result": "E:\\GTA6-VIctory-Data\\experiments\\wb-store-probe-20261130\\result.json"
+    },
+    {
+      "patch_id": "cpu-wb-alignment-vector-control-20261130",
+      "verdict": "Reference-only mismatch-selective vector lead. Actual-byte prevalence unknown; common paths likely congruent. No blanket replacement/FPS claim.",
+      "result": "E:\\GTA6-VIctory-Data\\experiments\\wb-store-probe-20261130\\result.json"
+    },
+    {
+      "patch_id": "cpu-wb-copy-shapes-20261130",
+      "verdict": "Park selective vector path for sampled ordinary-WB route:0%large-mismatch coverage. Even excluded-role shape ceiling is0.469%of ordinary bytes;not admitted candidates. No further FPS A/B without changed hypothesis.",
+      "result": "E:\\GTA6-VIctory-Data\\experiments\\wb-copy-shapes-20261130\\runtime\\diagnostics\\20261130-090823\\evaluation.json"
+    },
+    {
+      "patch_id": "reddit-memory-claims-review-20261130",
+      "verdict": "Keep the independent default-off publication-only shared-GUARDS plus existing ordered Claims proposal first. Use PR3585 batching/overlapping-holder ideas against remaining guarded-view journal work; retain legacy fault/protection/planning and eager GPU uploads. No old coupled P6 rerun. Private-pool hot tracking requires separate local eligibility evidence. RedditFPS/RAMforecastnotestablished;currentrelay/cardpathsandpoolbatchingalreadyexist.",
+      "result": "E:\\GTA6-VIctory-Data\\reviews\\reddit-memory-claims-20261130\\result.json"
+    },
+    {
+      "patch_id": "gdkx-local-docs-reference-review-20261130",
+      "verdict": "Reference-only; guest flags/cache intent cannot authorize ownership/readback elision. Defer GPU work outside allocator hooks. Query metadata and 2 MiB guest cluster gaps need title-use/version evidence. Independent default-off publication-only shared-GUARDS with existing ordered Claims; retain legacy fault/protection/planning and eager GPU uploads. Validate alias/remap/address reuse, overlapping holders and progress before one short normal-speed gameplay comparison. Do not rerun the old coupled P6 experiment."
+    },
+    {
+      "patch_id": "xenia-memory-reference-review-20261130",
+      "verdict": "Retain independent default-off publication-only guard sharing with ordered Claims and existing fault/protection/planning/eager uploads. Use Xenia validity/GPU-authority invariants as references. Gate wider invalidation on fault-cost/coverage and GPU texture conversion on measured detile/staging cost; do not disable readbacks wholesale.",
+      "result": "E:\\GTA6-VIctory-Data\\reviews\\xenia-memory-reference-20261130\\result.json"
+    },
+    {
+      "patch_id": "lobomfz-xmem-reference-review-20261130",
+      "verdict": "Keep Windows Main/Quality. Retain the existing publication-only measured target. Consider an isolated small-texture-readback pool first among portable imports, then bounded shared scratch; native byte-validate packed-format direct copy separately. Full shared backing needs a separate Linux/RADV trial or independently supported native backend.",
+      "result": "E:\\GTA6-VIctory-Data\\reviews\\lobomfz-xmem-20261130\\result.json"
+    },
+    {
+      "patch_id": "diagnosis-first-plan-20261130",
+      "verdict": "Diagnosis first at user request: prepare one reproducible baseline with exact Quality exe/profile and isolated saves, scene/symptom markers and raw presentation timing where available. Correlate CPU work/waits, GPU queue/completion and copy/landing clocks in short bounded bursts; quantify observer overhead with a trace-off/on control. Support a problem before selecting an optimization.",
+      "source": "E:\\GTA6-VIctory-Data\\reviews\\diagnosis-first-plan-20261130\\result.json"
+    },
+    {
+      "patch_id": "diagnosis-first-20261130-101608",
+      "verdict": "Accept reusable recorder/tooling; no runtime optimization or gain. Preserve full600s baseline, user visual reports and accounting trends. Critical-path/observer/scene coverage still incomplete.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\result.json",
+      "samples": [
+        "STREET-QUALITY-DISCOVERY-20261130",
+        "HOUSE-QUALITY-DISCOVERY-20261130",
+        "MEMORY-QUALITY-DISCOVERY-20261130",
+        "TRACE-COVERAGE-QUALITY-DISCOVERY-20261130"
+      ]
+    },
+    {
+      "patch_id": "foxhound-amd-graphics-20261130",
+      "verdict": "Keep isolated playable graphics candidate after changed-path checks and short user visual pass. Main/Quality unchanged; no FPS claim. Record section-cap gap without applying another optimization.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-amd-graphics-20261130\\result.json",
+      "samples": [
+        "STREET-FOXHOUND-NATIVE-20261130",
+        "MENU-FOXHOUND-OVERLAP-20261130",
+        "VISUAL-FOXHOUND-UI-FOLIAGE-20261130",
+        "REVIEW-FOXHOUND-SECTIONS-20261130"
+      ]
+    },
+    {
+      "patch_id": "foxhound-section-port-20261130",
+      "verdict": "Keep isolated requested experiment; no promotion or confirmed FPS/dip improvement. Driving shows reported stutters and user visual failures; cause not isolated. Original graphics build retained; negative native evidence preserved.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-sections-20261130\\result.json",
+      "samples": [
+        "NATIVE-FOXHOUND-SECTION-REMAP-20261130",
+        "MOVING-FOXHOUND-SECTIONS-30S-20261130-194037",
+        "MOVING-FOXHOUND-SECTIONS-120S-20261130-194343",
+        "GRAPHICS-FOXHOUND-DRIVE-ISSUES-20261130"
+      ]
+    },
+    {
+      "patch_id": "foxhound-visual-comparison-20261130",
+      "verdict": "CurrentQuality is more conservative/complete in confirmed active paths; Fox also has newer graphics capabilities. Prioritize WC writeback-on correctness control; no runtime changes or imported code.",
+      "source": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-visual-compare-20261130\\result.json",
+      "samples": [
+        "REVIEW-FOXHOUND-VISUAL-CORRECTNESS-20261130"
+      ]
+    },
+    {
+      "patch_id": "foxhound-visual-writeback-20261130",
+      "verdict": "Retain isolated WB0 visual fix: affected objects reported corrected, normal writeback activity verified. Not universal visual/FPS proof; later audio issue gets separate control.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-visual-writeback-20261130\\result.json",
+      "samples": [
+        "VISUAL-FOXHOUND-WRITEBACK-RESTORED-20261130",
+        "AUDIO-FOXHOUND-STUTTER-20261130"
+      ]
+    },
+    {
+      "patch_id": "foxhound-audio-helper-defaults-20261130",
+      "verdict": "Keep as current Foxhound play preset after short user audio/visual pass; helper policy activation verified. Main/Quality unchanged; no FPS or sole-cause claim.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-visual-audio-20261130\\result.json",
+      "samples": [
+        "AUDIO-FOXHOUND-HELPER-DEFAULTS-20261130"
+      ]
+    },
+    {
+      "patch_id": "foxhound-performance-attribution-20261130",
+      "verdict": "Reference-only: prioritize split-sender attribution and soft copy-view streaming mechanism; allocator/build and active preset differences are separate controls. No optimization imported,game interrupted or per-feature FPS assigned.",
+      "source": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-performance-compare-20261130\\result.json",
+      "samples": [
+        "REVIEW-FOXHOUND-PERFORMANCE-20261130"
+      ]
+    },
+    {
+      "patch_id": "quality-foxhound-stack-20261130",
+      "verdict": "Combined isolated port built and import checked; new core paths active. Player gate pending; Main unchanged. No matched FPS result.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json",
+      "samples": [
+        "OFFLINE-QUALITY-FOXHOUND-STACK-20261130",
+        "STARTUP-QUALITY-FOXHOUND-STACK-20261130"
+      ]
+    },
+    {
+      "patch_id": "quality-foxhound-stack-20261130",
+      "verdict": "Do not promotePorted: user visual regression. Keep samecode baseline; recommend originaltexture-policy control before blaming CPU/memory mechanisms. No switch applied.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\graphics-flashing-review\\result.json",
+      "samples": [
+        "GRAPHICS-QUALITY-FOXHOUND-FLASHING-20261130"
+      ]
+    },
+    {
+      "patch_id": "quality-foxhound-texture-policy-control-20261130",
+      "verdict": "Originaltexture-policy control launched. PreferConservative as local launcher default afterPorted visual regression; no fixed/gain claim until player report. Runtime code unchanged.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json",
+      "samples": [
+        "STARTUP-QUALITY-FOXHOUND-TEXTURE-CONTROL-20261130"
+      ]
+    },
+    {
+      "patch_id": "quality-foxhound-texture-policy-control-20261130",
+      "verdict": "AcceptConservative as local default after shortuser visualpass andestimated2FPSgain;noMainmerge orcausalbenchmark. PreserveQualitycheckpoint beforeBalanced trial.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\user-pass-review.json",
+      "samples": [
+        "USER-QUALITY-FOXHOUND-CONSERVATIVE-PASS-20261130"
+      ]
+    },
+    {
+      "patch_id": "quality-foxhound-balanced-1440p-20261130",
+      "verdict": "Separate Balanced trial running with Conservative policies. Preserve the successful Quality preset and wait for player visual/FPS report; no promotion or gain claim.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\result.json",
+      "samples": [
+        "STARTUP-QUALITY-FOXHOUND-BALANCED-1440P-20261130"
+      ]
+    },
+    {
+      "patch_id": "quality-foxhound-fsr1080p-20261201",
+      "verdict": "Separate 1080p Quality trial running with working texture/memory policies. Keep both 1440p presets; no visual or FPS verdict yet.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\result.json",
+      "samples": [
+        "STARTUP-QUALITY-FOXHOUND-FSR1080P-20261201"
+      ]
+    },
+    {
+      "patch_id": "post-port-next-steps-20261201",
+      "verdict": "Prioritize profiler calibration, then one8/6worker preset test if appropriate; gate larger physical-buffer-sharing architecture on compatible coverage/cost. Do not repeat no-gain fusion or suppress writeback.",
+      "source": "E:\\GTA6-VIctory-Data\\reviews\\post-port-next-steps-20261201\\result.json",
+      "samples": [
+        "REVIEW-POST-PORT-NEXT-STEPS-20261201"
+      ]
     }
   ],
   "review_rule": "For each fork/PR: pin its revision, name a target ID and relevant sample IDs, state the exact mechanism and AMD/32 GiB adaptation, inspect the diff/dependencies, then choose the smallest useful check. A remote FPS/memory claim alone is not evidence for this PC.",
@@ -3200,12 +5153,129 @@
       "verdict": "PartialRHIwithunreadytracker;ownedplacementremainsplanned. No12/8orlocalFPSproof.",
       "report": "docs/pc-memory-architecture-research.md",
       "evidence": "E:\\GTA6-VIctory-Data\\reviews\\unified-memory-20261129\\rhi-review.md"
+    },
+    {
+      "id": "reddit-pr3615-reference-20261130",
+      "priority": "conditional_reference",
+      "target": "cpu-prepare-record",
+      "upstream": "https://github.com/Marvisak/VIctory/pull/3615",
+      "upstream_revision": "3de765353ca1432513698df784ef7bbbd57bf371",
+      "status": "reference_only_not_imported",
+      "verdict": "Latest3de7653 fixes earlier arm/promotion and cooldown reports;retain those regressions. Local private-pool queries already batch and the measured guarded-view route is outside promotion eligibility. No immediate local import.",
+      "report": "docs/reddit-memory-claims-review.md",
+      "evidence": "E:\\GTA6-VIctory-Data\\reviews\\reddit-memory-claims-20261130\\result.json"
+    },
+    {
+      "id": "reddit-pr3585-reference-20261130",
+      "priority": "high_reference_only",
+      "target": "cpu-prepare-record",
+      "upstream": "https://github.com/Marvisak/VIctory/pull/3585",
+      "upstream_revision": "af08b8b11f28adeb1e355620cfa7ea20751e8491",
+      "status": "reference_only_not_imported",
+      "verdict": "Relevant batch-boundary invariant;local pool ask_ahead and worker refresh already exist. Adapt only remaining guarded-view synchronization to current journal path;no mechanical cherry-pick.",
+      "report": "docs/reddit-memory-claims-review.md",
+      "evidence": "E:\\GTA6-VIctory-Data\\reviews\\reddit-memory-claims-20261130\\result.json"
+    },
+    {
+      "id": "reddit-pr3312-reference-20261130",
+      "priority": "partial_overlap_reference",
+      "target": "memory-retention-streaming",
+      "upstream": "https://github.com/Marvisak/VIctory/pull/3312",
+      "upstream_revision": "576188a19138f080571975c5f56063460528e11a",
+      "status": "reference_only_not_imported",
+      "verdict": "Local carded-buffer placement and late/relay already exist;review only measured missing paths instead of duplicating stack.",
+      "report": "docs/reddit-memory-claims-review.md",
+      "evidence": "E:\\GTA6-VIctory-Data\\reviews\\reddit-memory-claims-20261130\\result.json"
+    },
+    {
+      "id": "reddit-pr2389-reference-20261130",
+      "priority": "existing_code_budget_candidate",
+      "target": "memory-retention-streaming",
+      "upstream": "https://github.com/Marvisak/VIctory/pull/2389",
+      "upstream_revision": "6b91df4a749da833855518ea01f9aab2a5173807",
+      "status": "reference_only_not_imported",
+      "verdict": "Related local tiles.rs implementation exists and is default-off. Separate memory-budget candidate,not a fresh feature import or FPS proof.",
+      "report": "docs/reddit-memory-claims-review.md",
+      "evidence": "E:\\GTA6-VIctory-Data\\reviews\\reddit-memory-claims-20261130\\result.json"
+    },
+    {
+      "id": "reddit-pr2398-reference-20261130",
+      "priority": "symptom_gated_reference",
+      "target": "graphics-views",
+      "upstream": "https://github.com/Marvisak/VIctory/pull/2398",
+      "upstream_revision": "13ac07b570b806fbe77434a6240b6f6d190b063e",
+      "status": "reference_only_not_imported",
+      "verdict": "Specific graphics lead;local count tightening exists but translate_linked/lower_pruned/KeptOutputs absent. First require a matching over-budget pipeline refusal.",
+      "report": "docs/reddit-memory-claims-review.md",
+      "evidence": "E:\\GTA6-VIctory-Data\\reviews\\reddit-memory-claims-20261130\\result.json"
+    },
+    {
+      "id": "xenia-validity-authority-reference-20261130",
+      "priority": "invariants_reference_existing_local_overlap",
+      "target": "readback-snapshot",
+      "upstream": "https://github.com/xenia-project/xenia",
+      "upstream_revision": "95a5c3ee250f80c3b9d139658649d9ffb6db3eec",
+      "status": "reference_only_not_imported",
+      "verdict": "Use physical-page validity and GPU-write preservation as tiered-manager references. CPU-reader/alias/lifetime proof remains required; no blanket readback disable or resident whole-game mirror.",
+      "result": "E:\\GTA6-VIctory-Data\\reviews\\xenia-memory-reference-20261130\\result.json"
+    },
+    {
+      "id": "xenia-gpu-texture-conversion-reference-20261130",
+      "priority": "cost_and_layout_coverage_gated",
+      "target": "cpu-prepare-record",
+      "upstream": "https://github.com/xenia-project/xenia",
+      "upstream_revision": "95a5c3ee250f80c3b9d139658649d9ffb6db3eec",
+      "status": "reference_only_not_imported",
+      "verdict": "GPU-side texture conversion is a separately gated architecture lead versus local CPU detile staging. Attribute actual phase cost and select bounded Series X|S layout/format coverage first; conversion kernels not inspected/imported.",
+      "result": "E:\\GTA6-VIctory-Data\\reviews\\xenia-memory-reference-20261130\\result.json"
+    },
+    {
+      "id": "lobomfz-shared-backing-20261130",
+      "priority": "platform_gated_major_architecture",
+      "target": "readback-snapshot",
+      "upstream": "https://github.com/lobomfz/VIctory-xmem",
+      "upstream_revision": "cd811c1b5ce8ddc9854230e293e9d9d2df73b44c",
+      "status": "reference_only_not_imported",
+      "verdict": "Substantial copy/merge removal mechanism for admitted shared BO backing. Private RADV ABI; separate Linux experiment,not native Windows cherry-pick.",
+      "result": "E:\\GTA6-VIctory-Data\\reviews\\lobomfz-xmem-20261130\\result.json"
+    },
+    {
+      "id": "lobomfz-texture-readback-pool-20261130",
+      "priority": "contained_allocation_candidate",
+      "target": "memory-retention-streaming",
+      "upstream": "https://github.com/lobomfz/VIctory-xmem",
+      "upstream_revision": "cd811c1b5ce8ddc9854230e293e9d9d2df73b44c",
+      "status": "reference_only_not_imported",
+      "verdict": "<=1MiB resource recycling with32MiB idle cap; adapt pool only after local completion/ticket/CPU-consumer lifetime. No measured gain.",
+      "result": "E:\\GTA6-VIctory-Data\\reviews\\lobomfz-xmem-20261130\\result.json"
+    },
+    {
+      "id": "lobomfz-texture-scratch-pool-20261130",
+      "priority": "bounded_retention_candidate",
+      "target": "memory-retention-streaming",
+      "upstream": "https://github.com/lobomfz/VIctory-xmem",
+      "upstream_revision": "cd811c1b5ce8ddc9854230e293e9d9d2df73b44c",
+      "status": "reference_only_not_imported",
+      "verdict": "Replace per-thread large scratch retention with shared bounded bins plus smallTLS; active/large costs and native performance unmeasured.",
+      "result": "E:\\GTA6-VIctory-Data\\reviews\\lobomfz-xmem-20261130\\result.json"
+    },
+    {
+      "id": "lobomfz-packed-texture-copy-20261130",
+      "priority": "format_and_state_validation_candidate",
+      "target": "graphics-views",
+      "upstream": "https://github.com/lobomfz/VIctory-xmem",
+      "upstream_revision": "cd811c1b5ce8ddc9854230e293e9d9d2df73b44c",
+      "status": "reference_only_not_imported",
+      "verdict": "Narrow direct packed-format copy avoids existing GPU buffer bridge; native byte/state validation and relevant usage needed. Not GPU detiling.",
+      "result": "E:\\GTA6-VIctory-Data\\reviews\\lobomfz-xmem-20261130\\result.json"
     }
   ],
   "latest_fork_review": {
-    "report": "docs/rt-research-20261129.md",
-    "evidence": "E:\\GTA6-VIctory-Data\\reviews\\ray-tracing-20261129\\review.json",
-    "updated_ist": "2026-11-29T01:25:11.592884+05:30"
+    "id": "lobomfz-xmem-reference-review-20261130",
+    "report": "docs/lobomfz-xmem-review.md",
+    "result": "E:\\GTA6-VIctory-Data\\reviews\\lobomfz-xmem-20261130\\result.json",
+    "updated_ist": "2026-11-30T14:40:54.909740+05:30",
+    "scope": "README then pinned shared-memory/driver/setup and portable pooling/copy inspection; no execution or import."
   },
   "review_history": [
     {
@@ -3454,6 +5524,102 @@
         "GPU-uploadcapabilitypassedlocallybutpriorboundedtesthadzeroactualGPUbytesduebudgetguard;no gaininferred.",
         "Remoteauthortrackerchecks/whiteframereportsandotherGPUmetricsarenotlocalvalidation. Scopedsourceinspectionisnotwholereposecurityaudit."
       ]
+    },
+    {
+      "id": "reddit-memory-claims-review-20261130",
+      "updated_ist": "2026-11-30T12:01:31.813028+05:30",
+      "kind": "discussion_and_pinned_primary_code_review",
+      "review_base": "a5ecf429d7127bf4baf8cbffd7f855ca0fa1495a",
+      "report": "docs/reddit-memory-claims-review.md",
+      "result": "E:\\GTA6-VIctory-Data\\reviews\\reddit-memory-claims-20261130\\result.json",
+      "upstream": "https://github.com/Marvisak/VIctory/issues/3703",
+      "upstream_revision": null,
+      "upstream_snapshot_sha256": "0060767b3b41ecb235b9ef8944b33d736f2c235147fd40cf891c7f89967a7e65",
+      "verdict": "Keep the independent default-off publication-only shared-GUARDS plus existing ordered Claims proposal first. Use PR3585 batching/overlapping-holder ideas against remaining guarded-view journal work; retain legacy fault/protection/planning and eager GPU uploads. No old coupled P6 rerun. Private-pool hot tracking requires separate local eligibility evidence.",
+      "limits": [
+        "Reference-only:no runtime code/preset changed,no game launch,build or new gameplay sample.",
+        "Primary code snapshots pinned;PR status,comments and issue narratives are review-time observations,not certified measurements.",
+        "Targeted changed-path inspection finds GPU/shader source changes,no installer/process-launch additions. This is not a complete security audit;downloaded text was not executed.",
+        "0.3%is an externally reported sampled-access figure from aLinux/Wine experimental configuration with visual regressions,not exhaustive read coverage or safe omission proof.",
+        "GPU-only22ms timing and future/public-build separation do not establish whole-frame7800XT speed.",
+        "Remote throughput/FPS/memory figures cannot be added to local overlapping worker timings or transferred between presets/hardware.",
+        "Local0%copy-shape result applies to an alignment CPU-copy niche,not avoidable GPUreadback or all memory architecture.",
+        "Earlier3615 race reports are superseded at inspected3de7653;composition risk with3585 remains. No stale-defect claim against latesthead.",
+        "Same64KiBsize does not establish texture-layout/packed-mip/alias equivalence;complete observer/lifetime contracts still required."
+      ]
+    },
+    {
+      "id": "gdkx-local-docs-reference-review-20261130",
+      "updated_ist": "2026-11-30T13:53:37.699433+05:30",
+      "kind": "local_sdk_contract_review",
+      "review_base": "39062897ed0b98805a2fcfed58fa2f04fbfcb0b2",
+      "report": "docs/gdkx-local-reading.md",
+      "result": "E:\\GTA6-VIctory-Data\\reviews\\gdkx-local-docs-20261130\\result.json",
+      "upstream": null,
+      "upstream_local_path": "D:\\JDdownloader\\Xbox-DEV-2026-10-Microsoft-GDKX-10.0.26100.9661\\Files",
+      "upstream_revision": "2026.10 Microsoft GDKX 10.0.26100.9661 (user-provided folder label,not publisher-authenticated)",
+      "upstream_snapshot_sha256": "936efc221cd41844ab78f6723843b3053349f79346e0643c1aa828ce2473ef70",
+      "verdict": "Independent default-off publication-only shared-GUARDS with existing ordered Claims; retain legacy fault/protection/planning and eager GPU uploads. Validate alias/remap/address reuse, overlapping holders and progress before one short normal-speed gameplay comparison. Do not rerun the old coupled P6 experiment.",
+      "limits": [
+        "Reference-only local documentation review plus a misleading source-comment correction; no runtime behavior, preset, save or executable changes.",
+        "No new CPU benchmark, memory counter/saving, visual result or measured gameplay FPS. No build/gameplay rerun needed for these edits.",
+        "Twenty CRC/hash-verified local snapshots; eighteen targeted section reviews and two cached follow-up references. Not the full SDK.",
+        "User-provided package label is not publisher authentication. Exact game SDK/GameOS version remains unknown.",
+        "Partial build-systems ZIP and all installers/binaries/scripts were left unexecuted. No SDK installation.",
+        "Documented query and 2 MiB guest mapping gaps do not establish title exposure, a current visual cause or FPS causality.",
+        "Console allocation/cache hints do not prove CPU read absence, immutable bytes, GPU ownership or safe readback omission."
+      ]
+    },
+    {
+      "id": "xenia-memory-reference-review-20261130",
+      "updated_ist": "2026-11-30T14:22:46.800864+05:30",
+      "kind": "pinned_external_emulator_source_review",
+      "review_base": "d0add3891297423224cb53d57d40b85d3e64c053",
+      "report": "docs/xenia-memory-reference.md",
+      "result": "E:\\GTA6-VIctory-Data\\reviews\\xenia-memory-reference-20261130\\result.json",
+      "upstream": "https://github.com/xenia-project/xenia",
+      "upstream_revision": "95a5c3ee250f80c3b9d139658649d9ffb6db3eec",
+      "verdict": "Retain independent default-off publication-only guard sharing with ordered Claims and existing fault/protection/planning/eager uploads. Use Xenia validity/GPU-authority invariants as references. Gate wider invalidation on fault-cost/coverage and GPU texture conversion on measured detile/staging cost; do not disable readbacks wholesale.",
+      "limits": [
+        "Reference-only: no external runtime code imported or executed; no build, game launch, preset or save changes.",
+        "No new CPU benchmark, measured gameplay FPS, memory saving, visual report or PCIe traffic/saturation measurement.",
+        "Pinned xenia-project master D3D12 paths only; this does not establish every Canary/fork/backend behavior.",
+        "The 2021 article is historical. Current pinned source confirms two opt-in readback categories, not universally correct automatic lazy readback.",
+        "Other machines/games and Xenia fault-granularity comments do not establish gains on the Ryzen 7600 / 7800 XT.",
+        "GPU texture conversion is an architecture reference; backend conversion shaders were not inspected and Series X|S layout/coverage and local phase cost remain unproven.",
+        "Sparse guest backing and sparse host mip textures are distinct; existing optional local sparse mips are not a new Xenia import.",
+        "A 512 MiB Xbox 360 physical mirror cannot be copied as an always-resident multi-GiB guest mirror on our 16 GiB VRAM budget."
+      ]
+    },
+    {
+      "id": "lobomfz-xmem-reference-review-20261130",
+      "updated_ist": "2026-11-30T14:40:54.909740+05:30",
+      "kind": "pinned_fork_readme_then_memory_source_review",
+      "review_base": "5470174e31f8a57216bc0de560e65d4c59d8e973",
+      "report": "docs/lobomfz-xmem-review.md",
+      "result": "E:\\GTA6-VIctory-Data\\reviews\\lobomfz-xmem-20261130\\result.json",
+      "upstream": "https://github.com/lobomfz/VIctory-xmem",
+      "upstream_revision": "cd811c1b5ce8ddc9854230e293e9d9d2df73b44c",
+      "verdict": "Keep Windows Main/Quality. Retain the existing publication-only measured target. Consider an isolated small-texture-readback pool first among portable imports, then bounded shared scratch; native byte-validate packed-format direct copy separately. Full shared backing needs a separate Linux/RADV trial or independently supported native backend.",
+      "limits": [
+        "Reference-only: no runtime code imported, no external script/hook/binary executed, no build/game launch/preset/save change.",
+        "README reports about44FPS1080p on5950X/RX9070XT/Arch/Wine11.22/32GB,RT off; remote single-machine observation,not our7800XTWindows1440pQuality result.",
+        "Inspected head changes RT/address coverage and run.sh defaults RT on; older RT-off report does not establish head/default-preset FPS.",
+        "Custom RADV alias ABI and Linux DMA-BUF/mmap are central; native Windows D3D12 cannot use the same driver patch directly.",
+        "CPU texture detile/hash/staging and water texture readbacks remain. Placed buffer no-copy path is not proof of zero copies everywhere.",
+        "Outside-UM GPU writes warn that results do not reach title memory; complete direct coverage matters. No such failure reproduced locally.",
+        "RAM/VRAM policy and deferred cache writeback require hardware/budget/coherence validation; same backing does not eliminate PCIe latency/bandwidth.",
+        "Readback/scratch/direct-format-copy candidates have no local CPU benchmark,memory-saving,FPS or new visual evidence.",
+        "Targeted source/setup inspection is not a complete malware or dependency audit. Optional external FSR4 binary and unpinned Python packages were not downloaded or executed."
+      ]
+    },
+    {
+      "id": "foxhound-performance-attribution-20261130",
+      "updated_ist": "2026-11-30T21:39:36.132797+05:30",
+      "upstream_revision": "7281175102a5c5347380e3fb550962dfe6b73986",
+      "local_revision": "72949020a91cf3b940d874f2e1a623ad92364ea5",
+      "evidence": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-performance-compare-20261130\\result.json",
+      "status": "reference-only"
     }
   ],
   "device_capabilities": {
@@ -3602,5 +5768,159 @@
       "GPU-uploadcapabilitypassedlocallybutpriorboundedtesthadzeroactualGPUbytesduebudgetguard;no gaininferred.",
       "Remoteauthortrackerchecks/whiteframereportsandotherGPUmetricsarenotlocalvalidation. Scopedsourceinspectionisnotwholereposecurityaudit."
     ]
+  },
+  "latest_sdk_review": {
+    "id": "gdkx-local-docs-reference-review-20261130",
+    "updated_ist": "2026-11-30T13:53:37.699433+05:30",
+    "kind": "local_sdk_contract_review",
+    "review_base": "39062897ed0b98805a2fcfed58fa2f04fbfcb0b2",
+    "report": "docs/gdkx-local-reading.md",
+    "result": "E:\\GTA6-VIctory-Data\\reviews\\gdkx-local-docs-20261130\\result.json",
+    "upstream": null,
+    "upstream_local_path": "D:\\JDdownloader\\Xbox-DEV-2026-10-Microsoft-GDKX-10.0.26100.9661\\Files",
+    "upstream_revision": "2026.10 Microsoft GDKX 10.0.26100.9661 (user-provided folder label,not publisher-authenticated)",
+    "upstream_snapshot_sha256": "936efc221cd41844ab78f6723843b3053349f79346e0643c1aa828ce2473ef70",
+    "verdict": "Independent default-off publication-only shared-GUARDS with existing ordered Claims; retain legacy fault/protection/planning and eager GPU uploads. Validate alias/remap/address reuse, overlapping holders and progress before one short normal-speed gameplay comparison. Do not rerun the old coupled P6 experiment.",
+    "limits": [
+      "Reference-only local documentation review plus a misleading source-comment correction; no runtime behavior, preset, save or executable changes.",
+      "No new CPU benchmark, memory counter/saving, visual result or measured gameplay FPS. No build/gameplay rerun needed for these edits.",
+      "Twenty CRC/hash-verified local snapshots; eighteen targeted section reviews and two cached follow-up references. Not the full SDK.",
+      "User-provided package label is not publisher authentication. Exact game SDK/GameOS version remains unknown.",
+      "Partial build-systems ZIP and all installers/binaries/scripts were left unexecuted. No SDK installation.",
+      "Documented query and 2 MiB guest mapping gaps do not establish title exposure, a current visual cause or FPS causality.",
+      "Console allocation/cache hints do not prove CPU read absence, immutable bytes, GPU ownership or safe readback omission."
+    ]
+  },
+  "latest_xenia_review": {
+    "id": "xenia-memory-reference-review-20261130",
+    "updated_ist": "2026-11-30T14:22:46.800864+05:30",
+    "kind": "pinned_external_emulator_source_review",
+    "review_base": "d0add3891297423224cb53d57d40b85d3e64c053",
+    "report": "docs/xenia-memory-reference.md",
+    "result": "E:\\GTA6-VIctory-Data\\reviews\\xenia-memory-reference-20261130\\result.json",
+    "upstream": "https://github.com/xenia-project/xenia",
+    "upstream_revision": "95a5c3ee250f80c3b9d139658649d9ffb6db3eec",
+    "verdict": "Retain independent default-off publication-only guard sharing with ordered Claims and existing fault/protection/planning/eager uploads. Use Xenia validity/GPU-authority invariants as references. Gate wider invalidation on fault-cost/coverage and GPU texture conversion on measured detile/staging cost; do not disable readbacks wholesale.",
+    "limits": [
+      "Reference-only: no external runtime code imported or executed; no build, game launch, preset or save changes.",
+      "No new CPU benchmark, measured gameplay FPS, memory saving, visual report or PCIe traffic/saturation measurement.",
+      "Pinned xenia-project master D3D12 paths only; this does not establish every Canary/fork/backend behavior.",
+      "The 2021 article is historical. Current pinned source confirms two opt-in readback categories, not universally correct automatic lazy readback.",
+      "Other machines/games and Xenia fault-granularity comments do not establish gains on the Ryzen 7600 / 7800 XT.",
+      "GPU texture conversion is an architecture reference; backend conversion shaders were not inspected and Series X|S layout/coverage and local phase cost remain unproven.",
+      "Sparse guest backing and sparse host mip textures are distinct; existing optional local sparse mips are not a new Xenia import.",
+      "A 512 MiB Xbox 360 physical mirror cannot be copied as an always-resident multi-GiB guest mirror on our 16 GiB VRAM budget."
+    ]
+  },
+  "latest_lobomfz_xmem_review": {
+    "id": "lobomfz-xmem-reference-review-20261130",
+    "updated_ist": "2026-11-30T14:40:54.909740+05:30",
+    "kind": "pinned_fork_readme_then_memory_source_review",
+    "review_base": "5470174e31f8a57216bc0de560e65d4c59d8e973",
+    "report": "docs/lobomfz-xmem-review.md",
+    "result": "E:\\GTA6-VIctory-Data\\reviews\\lobomfz-xmem-20261130\\result.json",
+    "upstream": "https://github.com/lobomfz/VIctory-xmem",
+    "upstream_revision": "cd811c1b5ce8ddc9854230e293e9d9d2df73b44c",
+    "verdict": "Keep Windows Main/Quality. Retain the existing publication-only measured target. Consider an isolated small-texture-readback pool first among portable imports, then bounded shared scratch; native byte-validate packed-format direct copy separately. Full shared backing needs a separate Linux/RADV trial or independently supported native backend.",
+    "limits": [
+      "Reference-only: no runtime code imported, no external script/hook/binary executed, no build/game launch/preset/save change.",
+      "README reports about44FPS1080p on5950X/RX9070XT/Arch/Wine11.22/32GB,RT off; remote single-machine observation,not our7800XTWindows1440pQuality result.",
+      "Inspected head changes RT/address coverage and run.sh defaults RT on; older RT-off report does not establish head/default-preset FPS.",
+      "Custom RADV alias ABI and Linux DMA-BUF/mmap are central; native Windows D3D12 cannot use the same driver patch directly.",
+      "CPU texture detile/hash/staging and water texture readbacks remain. Placed buffer no-copy path is not proof of zero copies everywhere.",
+      "Outside-UM GPU writes warn that results do not reach title memory; complete direct coverage matters. No such failure reproduced locally.",
+      "RAM/VRAM policy and deferred cache writeback require hardware/budget/coherence validation; same backing does not eliminate PCIe latency/bandwidth.",
+      "Readback/scratch/direct-format-copy candidates have no local CPU benchmark,memory-saving,FPS or new visual evidence.",
+      "Targeted source/setup inspection is not a complete malware or dependency audit. Optional external FSR4 binary and unpinned Python packages were not downloaded or executed."
+    ]
+  },
+  "diagnostic_campaigns": [
+    {
+      "id": "diagnosis-first-plan-20261130",
+      "status": "first_capture_analyzed_measurement_gaps_remain",
+      "report": "docs/diagnostic-campaign.md",
+      "result": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\result.json",
+      "updated_ist": "2026-11-30T16:11:36.395477+05:30",
+      "samples": [
+        "STREET-QUALITY-DISCOVERY-20261130",
+        "HOUSE-QUALITY-DISCOVERY-20261130",
+        "MEMORY-QUALITY-DISCOVERY-20261130",
+        "TRACE-COVERAGE-QUALITY-DISCOVERY-20261130"
+      ],
+      "capture_started": true,
+      "session_id": "diagnosis-first-20261130-101608",
+      "session": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608",
+      "next_step": "Validate a scheduling/queue decoder against the saved traces first. If missing provider coverage prevents reconstruction, validate a corrected bounded profile with a short tool test, then one short normal-Quality scene with audible cues and light-only observer comparison. Do not select an optimization from utilization or zero-filled GPU timings."
+    }
+  ],
+  "latest_foxhound_review": {
+    "upstream_revision": "7281175102a5c5347380e3fb550962dfe6b73986",
+    "evidence": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-20261130",
+    "report": "docs/foxhound-trial.md",
+    "status": "Isolated UI/foliage and WB0 visual fixes have short user passes. Helper-default control sounds smoother with visuals correct. No matched FPS or full stability proof.",
+    "graphics_source_revision": "9fedc3feb6b9c0d84d2721f4a49f77dd0e090c27",
+    "graphics_evidence": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-amd-graphics-20261130\\result.json",
+    "section_port_revision": "72949020a91cf3b940d874f2e1a623ad92364ea5",
+    "section_port_evidence": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-sections-20261130\\result.json",
+    "visual_comparison": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-visual-compare-20261130\\result.json",
+    "visual_comparison_report": "docs/foxhound-visual-comparison.md",
+    "comparison_quality_revision": "c793e15fcac49e71cf6931051e470888f248642d",
+    "latest_visual_writeback_result": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-visual-writeback-20261130\\visual-check-result.json",
+    "latest_audio_control": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-visual-audio-20261130\\result.json",
+    "performance_review": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-performance-compare-20261130\\result.json",
+    "performance_report": "docs/foxhound-performance-comparison.md"
+  },
+  "active_foxhound_port": {
+    "branch": "codex/port-foxhound-performance-20261130",
+    "quality_base": "c793e15fcac49e71cf6931051e470888f248642d",
+    "source_checkpoint": "f7df9556",
+    "status": "Conservative_Quality_short_visual_pass_user_reported_gain",
+    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json",
+    "preservation": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\preservation.json",
+    "report": "docs/quality-foxhound-stack.md",
+    "new_executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-stack-bc948f9bc804-20261130-230012\\victory.exe",
+    "checks": {
+      "release_check": "passed",
+      "diagnostics_check": "passed",
+      "targeted_checks": 98,
+      "native_ordering_cases": 2,
+      "native_card_copies_per_case": 48,
+      "published_submissions_verified": 24,
+      "clippy_warnings_denied": "passed",
+      "powershell_helpers": "parse passed",
+      "build": "passed",
+      "loader_check": "Ported passed,zero missing imports on7800XT",
+      "gameplay": "Short user visualpass;audio not newlyreported",
+      "fps_gain": "user_estimated_about2FPS;no_matched_AB"
+    },
+    "performance": "No new gameplay result; original Quality and repaired Foxhound exes, profiles and saves are preserved.",
+    "source_revision": "bc948f9bc8040f97d8a2eac4662688af18b948ce",
+    "executable_sha256": "491CF49D03E4CED78A3AF9A2560196485077E5DC7C2F55949E776C40A81BF96A",
+    "latest_launch": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\latest-Conservative-launch.json",
+    "save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261130-231704-541-QualityFoxhound-Conservative\\data",
+    "preset_adaptation": "Keep original texture scheduler: Ported uses existing16ms-per-pass/no-catchup/nonwaiting options. The unsupported shared8ms frame cap and the fork larger graphics scheduler remain reference-only; no dead flag retained.",
+    "latest_texture_control": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json",
+    "quality_checkpoint": {
+      "branch": "codex/checkpoint-quality-foxhound-conservative-20261130",
+      "revision": "448a3bb8b4162846798c751205bae1e465598ac7"
+    }
+  },
+  "active_fsr_balanced": {
+    "status": "Closed normally for separate 1080p trial; no matched FPS or full visual verdict.",
+    "branch": "codex/quality-foxhound-balanced-1440p-20261130",
+    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\result.json",
+    "quality_preserved": true,
+    "source_revision": "eabb7548a38555bf7ae975089bc81a4a5c9bd37f",
+    "executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-balanced-1440p-eabb7548a385-20261130-233823\\victory.exe",
+    "launch": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\latest-Balanced-launch.json"
+  },
+  "active_fsr_1080p": {
+    "status": "1080p_Quality_built_import_checked_and_running;player_result_pending",
+    "branch": "codex/quality-foxhound-fsr1080p-20261201",
+    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\result.json",
+    "both_1440p_builds_preserved": true,
+    "source_revision": "d22002438dabe23128005ea58db30efeeb6a817f",
+    "executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-fsr1080p-d22002438dab-20261201-000702\\victory.exe",
+    "launch": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\latest-Quality1080p-launch.json"
   }
 }
