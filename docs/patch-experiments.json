@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-01T09:31:32.154814+05:30",
+  "updated": "2026-12-01T09:39:17.498059+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -2163,16 +2163,19 @@
       "upstream_revision": "7281175102a5c5347380e3fb550962dfe6b73986",
       "our_branch": "main",
       "our_revision": "a3477b33cdb79fb4223e9c6a12fb854959e3fe94",
-      "our_revision_role": "Runtime merge; later helper/promotion records preserve the same crates/apps trees.",
+      "our_revision_role": "Runtime merge; Main release built from568865f4 with identical candidate crates/apps trees. Later records do not change runtime.",
       "mechanism": "Promote the reviewed performance stack and FSR display support; Main default is Conservative1440pQuality with normal writeback and texture waiting/catchup.",
-      "what_worked": "Runtime merge exactly matches the candidate; old Main history retained; all35oldsampleIDs/47oldexperimentIDs present in newer records. Five executable identities verified; legacy27-file andthree30-file save backups verified. Fresh30-file Main copy prepared.",
-      "what_did_not_work_or_remains": "Five documentation conflicts resolved with newer complete records and preserved Main history. Main build/import/helper validation pending; no new gameplay test or controlled FPS attribution. Aggressive textures excluded from defaults.",
+      "what_worked": "Main runtime exactly matches candidate; history and old evidence IDs preserved. Five executable identities and all original save sets verified; fresh30-file Main copy verified. Main release, Main/Confirmed imports, helper parse/plans and exact settings comparisons passed. Confirmed originals untouched.",
+      "what_did_not_work_or_remains": "Five documentation conflicts resolved with newer complete records; old Main preserved. Validation initially compared equivalent Windows path strings before normalizing separators; corrected with resolved paths, no runtime change. No new gameplay run or matched FPS attribution; optional Balanced/1080p limits retained.",
       "pc_adaptation": "7600/7800XT16/32: preserve working memory/scheduling policies, non-diagnostic release and warmed D cache. Main has isolated current saves; Confirmed retains original executable/profile/data. Tools and evidence remain on E.",
-      "next_improvement": "Build pinned Main release, verify launcher/profile invariants and imports; preserve user-reported gain limits.",
+      "next_improvement": "Normal Main play; calibrate profiler before selecting further optimizations.",
       "evidence": "E:\\GTA6-VIctory-Data\\reviews\\main-foxhound-merge-20261201\\result.json",
       "preservation": "E:\\GTA6-VIctory-Data\\reviews\\main-foxhound-merge-20261201\\preservation.json",
       "rollback_branch": "codex/backup-main-before-foxhound-merge-20261201",
-      "rollback_revision": "c4620b48b75e4e5f288837a6896534c956f68b11"
+      "rollback_revision": "c4620b48b75e4e5f288837a6896534c956f68b11",
+      "main_build_revision": "568865f485c690c1c1cfe0f27b8c6ef748907e71",
+      "executable": "D:\\GTA6-VIctory-Builds\\main-568865f485c6-20261201-093244\\victory.exe",
+      "executable_sha256": "B0AA985DA5BCE7A31C505EBA01F40F0BD5A7134FFE89C88414261075C578F146"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-12-01T09:31:32.154814+05:30",
+  "updated_ist": "2026-12-01T09:39:17.498059+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -46,7 +46,8 @@
     "graphics-foxhound-port": "GRAPHICS-QUALITY-FOXHOUND-FLASHING-20261130",
     "graphics-foxhound-texture-control": "USER-QUALITY-FOXHOUND-CONSERVATIVE-PASS-20261130",
     "startup-fsr-balanced": "STARTUP-QUALITY-FOXHOUND-BALANCED-1440P-20261130",
-    "startup-fsr1080p": "STARTUP-QUALITY-FOXHOUND-FSR1080P-20261201"
+    "startup-fsr1080p": "STARTUP-QUALITY-FOXHOUND-FSR1080P-20261201",
+    "main-offline-import": "MAIN-FOXHOUND-MERGE-IMPORT-20261201"
   },
   "normal_baseline_by_scene": {
     "stationary-street": "STREET-CTRL-1440",
@@ -4590,6 +4591,23 @@
       "observation": "Bundle has plausible concurrency/mapping/allocation mechanisms and user-estimated2FPS visual-preserving gain. Source defaults8Thinworkers; new candidates are measured worker-budget tuning and gated A4 physical alias sharing.",
       "visual": "No new visual test; earlier Conservative user pass retained.",
       "limit": "No per-feature FPS, exclusive bottleneck, PCIe saturation or new memory savings proven. This review applies no optimization."
+    },
+    {
+      "id": "MAIN-FOXHOUND-MERGE-IMPORT-20261201",
+      "scene": "offline import/launcher promotion; no game execution",
+      "run": "main-foxhound-merge-20261201",
+      "quality": "source_equivalence_build_import_and_backup_correctness_not_gameplay_FPS",
+      "source": "E:\\GTA6-VIctory-Data\\reviews\\main-foxhound-merge-20261201\\result.json",
+      "build": {
+        "branch": "main",
+        "revision": "568865f485c690c1c1cfe0f27b8c6ef748907e71",
+        "exe_sha256": "B0AA985DA5BCE7A31C505EBA01F40F0BD5A7134FFE89C88414261075C578F146",
+        "preset": "release, Conservative1440pQuality, 4KHUD, RT/FGoff"
+      },
+      "method": "Candidate source-tree equivalence, fresh pinned release, Main/Confirmed import checks, exact profile comparisons and original/new save hashes. Reused98+2native+5display changed-path evidence.",
+      "observation": "Both imports exit0; Main selected1706x960 ->1440p/4KHUD on7800XT. Original Confirmed settings/executable/data unchanged. Latest30-file Main copy verified.",
+      "visual": "Prior Conservative shortuser visualpass reused; no new gameplay run.",
+      "limit": "Prior short user visual pass and estimatedabout2FPSgain,not paired per-feature attribution. No fresh gameplay benchmark for this promotion."
     }
   ],
   "decisions": [
@@ -4965,6 +4983,14 @@
       "samples": [
         "OFFLINE-QUALITY-FOXHOUND-STACK-20261130",
         "USER-QUALITY-FOXHOUND-CONSERVATIVE-PASS-20261130"
+      ]
+    },
+    {
+      "patch_id": "main-foxhound-merge-20261201",
+      "verdict": "Main adoption complete at user request with Conservative policy and separate verified saves. Both Main/Confirmed imports pass; preserve reported-gain and optional-preset evidence limits.",
+      "source": "E:\\GTA6-VIctory-Data\\reviews\\main-foxhound-merge-20261201\\result.json",
+      "samples": [
+        "MAIN-FOXHOUND-MERGE-IMPORT-20261201"
       ]
     }
   ],
@@ -5933,10 +5959,13 @@
     "launch": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\latest-Quality1080p-launch.json"
   },
   "main_promotion": {
-    "status": "merged; build/import pending",
+    "status": "merged_built_import_checked_ready",
     "merge_commit": "a3477b33cdb79fb4223e9c6a12fb854959e3fe94",
     "preset": "Conservative1440pQuality",
     "evidence": "E:\\GTA6-VIctory-Data\\reviews\\main-foxhound-merge-20261201\\result.json",
-    "preservation": "E:\\GTA6-VIctory-Data\\reviews\\main-foxhound-merge-20261201\\preservation.json"
+    "preservation": "E:\\GTA6-VIctory-Data\\reviews\\main-foxhound-merge-20261201\\preservation.json",
+    "build_revision": "568865f485c690c1c1cfe0f27b8c6ef748907e71",
+    "executable": "D:\\GTA6-VIctory-Builds\\main-568865f485c6-20261201-093244\\victory.exe",
+    "sample": "MAIN-FOXHOUND-MERGE-IMPORT-20261201"
   }
 }

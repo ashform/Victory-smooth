@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-01T09:29:28.289435+05:30",
+  "updated": "2026-12-01T09:39:17.498059+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -16,28 +16,42 @@
   "merge": {
     "commit": "a3477b33cdb79fb4223e9c6a12fb854959e3fe94",
     "patch": "Reviewed scheduling/mapping/allocator/upload stack plus FSR display profiles.",
-    "status": "Merged at user request; promoting the working Conservative 1440p Quality preset. Main build/import validation pending.",
+    "status": "Merged at user request; release and Main/Confirmed imports passed. Main defaults to working Conservative1440pQuality.",
     "code_default": "Main launcher uses Conservative 1440p Quality. Aggressive Ported texture settings are excluded from Main defaults. Balanced/1080p remain optional.",
     "rollback_branch": "codex/backup-main-before-foxhound-merge-20261201",
     "rollback_commit": "c4620b48b75e4e5f288837a6896534c956f68b11",
-    "preservation": "E:\\GTA6-VIctory-Data\\reviews\\main-foxhound-merge-20261201\\preservation.json"
+    "preservation": "E:\\GTA6-VIctory-Data\\reviews\\main-foxhound-merge-20261201\\preservation.json",
+    "build_revision": "568865f485c690c1c1cfe0f27b8c6ef748907e71",
+    "executable": "D:\\GTA6-VIctory-Builds\\main-568865f485c6-20261201-093244\\victory.exe",
+    "evidence": "E:\\GTA6-VIctory-Data\\reviews\\main-foxhound-merge-20261201\\result.json"
   },
   "builds": {
     "main": {
-      "executable": "E:/GTA6-VIctory-Data/build/descriptor-batch/diag/victory.exe",
-      "executable_sha256": "9CCEED71D11C89064069658E3916B6DEEBCE40C94840D0B6B3EE70F40CCA8029",
-      "source_revision": "9ff015f77dbe2be07443794e23a4cf6fbd9c3330",
-      "runtime_tree": "33d85449c1a40b0212fb03e8c1a93ac1d02ef905",
-      "apps_tree": "78909b229d4e12a72be07d32d1978e91335a06fd",
-      "coverage": "464 renderer tests in each mode, AMD/WARP real GPU reads, unaligned raw twins, Clippy, imports, and one three-minute stationary street A/B. No new graphics problems reported; no long driving/interior test of this patch.",
+      "branch": "main",
+      "source_path": "D:\\GTA6-xbox",
+      "source_revision": "568865f485c690c1c1cfe0f27b8c6ef748907e71",
+      "runtime_tree": "2b58fc41abc1880879530fe4eabbf1860314ecf9",
+      "apps_tree": "0bd24c015ebb791995834f91c3b9c1edcfd32d30",
+      "executable": "D:\\GTA6-VIctory-Builds\\main-568865f485c6-20261201-093244\\victory.exe",
+      "executable_sha256": "B0AA985DA5BCE7A31C505EBA01F40F0BD5A7134FFE89C88414261075C578F146",
+      "built_at": "2026-12-01T09:32:44.5646589+05:30",
+      "loader_check_passed": true,
+      "gameplay_tested": false,
+      "profile": "release",
+      "diagnostics": false,
+      "lto": false,
+      "codegen_units": 16,
+      "loader_codegen_units": 20,
       "runtime_profile": "E:\\GTA6-VIctory-Data\\main\\foxhound-20261201\\profile.json",
       "data_dir": "E:\\GTA6-VIctory-Data\\main\\foxhound-20261201\\data",
       "local_runtime": "E:\\GTA6-VIctory-Data\\main\\foxhound-20261201\\runtime",
       "runtime_temp": "D:/GTA6-VIctory-Temp/main-quality-runtime",
-      "local_appdata": "E:\\GTA6-VIctory-Data\\main\\foxhound-20261201\\local-appdata",
       "provider_verification": "E:\\GTA6-VIctory-Data\\main\\foxhound-20261201\\provider-verification.json",
       "config_path": "E:\\GTA6-VIctory-Data\\main\\foxhound-20261201\\config.toml",
-      "requires_fsr_quality": true
+      "local_appdata": "E:\\GTA6-VIctory-Data\\main\\foxhound-20261201\\local-appdata",
+      "requires_fsr_quality": true,
+      "symbols_preserved": true,
+      "coverage": "Runtime tree identical to validated port:98 focused checks and2 native D3D12 ordering cases; application display support has5 actual-image checks. Prior Conservative user visual pass and estimatedabout2FPSgain; no matched per-feature attribution. Fresh Main release/import passed; no new gameplay run."
     },
     "confirmed": {
       "executable": "E:/GTA6-VIctory-Data/build/ui-1440p/diag/victory.exe",
@@ -51,11 +65,11 @@
     "runtime_commit": "34874805ba4e28d3af54d53ee6158d6f8b4e13df",
     "source_rollback": "08648095c24354a42943afe045f338ab97322647",
     "fps": "Typically around 9-12 FPS outdoors in these tests, with dips depending on scene; most recent paired control: street 11.86, house 11.18, outside recovery 11.75 FPS. These are observations, not a guarantee.",
-    "reason": "Confirmed retains the broadest repeated route/shop comparison coverage. User selected originalMain as development/play base for reported city consistency. No new paired city result supersedes earlier samples."
+    "reason": "Confirmed retains the broadest earlier route/shop comparisons. Main now contains the user-adopted performance stack after a shorter Conservative visual pass; no paired city benchmark supersedes earlier samples."
   },
   "issues": [
-    "Low FPS remains the biggest problem. CPU recording/preparation, buffer snapshots/readback and GPU work overlap; no exclusive bottleneck is proven by 100% GPU utilization.",
-    "Earlier Foxhound drive had persistent green cars, soft roads and black buildings. User reports affected objects corrected after only WC writeback suppression was disabled;20-second counters confirm bypass0. Short pass, not universal correctness.",
+    "Low FPS remains in demanding scenes. Main includes the user-adopted performance stack, but no exclusive CPU/GPU bottleneck or per-feature saving is proven; profiler calibration remains pending.",
+    "Aggressive Ported texture settings caused flashing; Conservative restoration has a short user visual pass. Older cutscene/interior artifacts may remain; dropped-draw/backlog counters alone do not identify visible corruption.",
     "Foxhound audio crackling/gaps/repeats: short helper-default restart now reported smoother with visuals correct. Priority change verified; underruns, sole cause and long-session stability unproved. Separate from older phone voice issue.",
     "Older intermittent cutscene/interior shader artifacts and some foliage flicker may remain. Tree raw-view repair improved appearance; 1440p HUD sizing/overlap is fixed. Correct-looking current shops do not establish every scene is fixed.",
     "RT trial has confirmed allocation retention: AS backing grew640to2624MiB over10.6min; noAS entry eviction/backing-release path found. LaterFPS around5 is not a matched causal test. KeepRT opt-in; working no-RT candidate and Main preserved.",
@@ -64,27 +78,15 @@
     "E: has about 29 GiB free after old compiler-cache cleanup. Keep using the warmed D: build cache and existing E: tools; older E: target helpers regenerate deleted intermediates."
   ],
   "promising": [
-    "Foxhound performance attribution: split sender and metadata-only copied page views are concrete active leads; several parallel/relay/GPUfill differences are existing code enabled by its preset. Allocator+diagnostics and omitted rendering work confound speed attribution. No measured per-feature FPS gain or new optimization. docs/foxhound-performance-comparison.md.",
-    "Foxhound WB0 restored normal writeback and affected objects now look correct. Separate removal of helper-priority1 gives smoother audio in short user check. Same7294902 binary; both presets preserved. No new FPS gain or universal stability claim. docs/foxhound-visual-fix.md.",
-    "Diagnosis first: docs/diagnostic-campaign.md. Fresh labelled Quality baseline plus bounded correlated traces and observer-overhead controls; solutions deferred. Existing logging reused where valid; new common recorder/tool setup and capture pending.",
-    "VIctory-xmem@cd811c1: real Linux/RADV shared BO backing removes admitted buffer copies; not a native Windows drop-in. Portable candidates: small texture-readback recycling, bounded shared scratch, narrow packed-format direct copy. Remote44FPS not local proof. docs/lobomfz-xmem-review.md.",
-    "Xenia source reference: bounded validity/GPU-authority and fault-amortization invariants; existing local shadows/watch already overlap. GPU texture conversion is a cost/layout-gated future candidate. Two pinned D3D12 readback options default off; do not copy that as universal coherence. docs/xenia-memory-reference.md.",
-    "GDKX local contracts saved in docs/gdkx-local-reading.md. Next measured gate remains publication-only guard sharing; original intent/alias/lifetime metadata and deferred GPU work constrain the tiered manager. Query and guest 2 MiB gaps need actual title-use evidence. No runtime gain from documentation.",
-    "Reddit primary-source review: adapt remaining guarded-view batch/publication work using PR 3585 as reference. Existing pool batching, relay and VRAM shadows already cover part of the proposals. Latest PR 3615 fixes older races but needs locally eligible hot private pages. Mesh linking and sparse mips remain separate bounded leads.",
-    "Native WB probe:park the selective-vector lead for the sampled buffer route.4.753GiB supported-WB bytes all had matching alignment;0%large-mismatch coverage. Next focus existing refresh/watch synchronization/publication evidence.",
-    "OriginalMain remains the base. Fullscreen1440pQuality works; FGactivity confirmed but userrejectedartifacts/worsemotion. Normal-speed snapshotfusiongave no usefulgain and remainsunmerged. NativeRTstillneedsretentionfixes.",
-    "Active architecture evidence: docs/base-architecture-roadmap.md. A1 initial class has zero compute coverage; A2 initial index has no single-use CPU win. Both remain unmerged. The new confirmed Main balcony capture supports investigating preparation/result handoff; no FPS gain claimed.",
-    "A1 initial coverage gate: zero candidates among 2,734 cached compute shaders; all 48 direct-root-UAV programs use spilled parameters. Retain the read-only tool. Broader write classes remain future work; docs/write-footprint-census.md.",
-    "A2 first per-recording index stays unmerged/off: nine focused checks and Clippy pass; single-use CPU cost gate not met. Consider submission-local direct refresh consumers after critical-path evidence; preserve original loops when disabled.",
-    "Completed normal-speed final-refresh/snapshot fusion: active89.43MiB/frame but11.45vs11.47FPS/87.4vs87.3ms. Park scheduling-onlyprototype; target provablyavoidablework/bytes on a measuredcriticalpath. Preserveglobalbarriers/coherencefallback. No memory-saving or FPSgain claim.",
-    "A3 memory/lifetimes: census uniquely allocated bytes and holders; split eligible finished payload from allocator grace, preserving recording/CPU/descriptor/merge leases. Conditional bounded upload stages; no ReBAR guard relaxation.",
-    "A4 longer term: physical generation + content-version ownership for compatible GPU projections, bounded metadata and eager publication first. Raw/internal/kernel CPU-reader coverage required before lazy readback."
+    "Main now includes the reviewed scheduling/mapping/allocator/upload stack and FSR display support. Keep Conservative1440pQuality, normal writeback and original texture policy; user reported good visuals and about2FPS gain without paired attribution.",
+    "Next engineering gate remains profiler calibration against controlled CPU/GPU work, then one crowded-view recording-worker comparison if appropriate. No new optimization added during this merge.",
+    "A4 compatible physical-buffer sharing remains gated on current duplicate projection coverage/cost and correctness. Preserve eager CPU visibility, alias/remap/fence obligations and all required readbacks."
   ],
   "branches": [
     {
       "branch": "main",
-      "commit": "e659d7aec69be1dd05f4aeee558de7475b8060de",
-      "status": "Current source base: tree/HUD fixes plus merged descriptor batching. Main launcher enables batching; current already-open game can remain on Confirmed until normal exit."
+      "commit": "568865f485c690c1c1cfe0f27b8c6ef748907e71",
+      "status": "Merged performance stack and FSR display support. Main launcher uses non-diagnostic release and Conservative1440pQuality; original Confirmed retained."
     },
     {
       "branch": "codex/backup-main-before-descriptor-merge-20261128",
@@ -269,24 +271,24 @@
   ],
   "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261201-092506-362213-BeforeMainFoxhoundMerge\\Quality1080p\\data",
   "recent_experiment": {
-    "id": "quality-foxhound-fsr1080p-20261201",
-    "name": "Separate 1080p FSR Quality trial on the working memory stack",
-    "branch": "codex/quality-foxhound-fsr1080p-20261201",
-    "source_revision": "d22002438dabe23128005ea58db30efeeb6a817f",
-    "executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-fsr1080p-d22002438dab-20261201-000702\\victory.exe",
-    "executable_sha256": "5811DF6C62F3585BB369490D407B7A48924E94411BA8942FAD5981B5D8EF6EDA",
-    "status": "1080p FSR Quality built, import checked and launched in separate data. Both 1440p presets remain preserved; player HUD/visual/FPS report pending.",
-    "settings": "Series X, 1080p FSR Quality (expected 1280x720 scene), 4K HUD, fullscreen, Conservative texture policy and working memory/scheduling; RT/FG off.",
-    "comparison_limit": "Not measured. Startup selects Quality mode 1, expected 1280x720 -> 1920x1080 and 4K interface. Fullscreen window may fill the native monitor resolution; this is the game output target.",
-    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\result.json",
+    "id": "main-foxhound-merge-20261201",
+    "name": "Main promotion: working performance stack and Conservative Quality",
+    "branch": "main",
+    "source_revision": "568865f485c690c1c1cfe0f27b8c6ef748907e71",
+    "executable": "D:\\GTA6-VIctory-Builds\\main-568865f485c6-20261201-093244\\victory.exe",
+    "executable_sha256": "B0AA985DA5BCE7A31C505EBA01F40F0BD5A7134FFE89C88414261075C578F146",
+    "status": "Merged, release built and Main/Confirmed import checked. Main desktop launcher ready; original fallback files preserved.",
+    "settings": "Main: Series X, fullscreen 1440p FSR Quality (expected 1706x960 scene), separate 4K HUD, original texture waiting/catch-up; new scheduling/mapping/allocator/upload stack. RT/FG off. Balanced and1080p launchers remain optional; Confirmed retains its legacy preset.",
+    "comparison_limit": "Prior short user visual pass and estimatedabout2FPSgain,not paired per-feature attribution. No fresh gameplay benchmark for this promotion.",
+    "evidence": "E:\\GTA6-VIctory-Data\\reviews\\main-foxhound-merge-20261201\\result.json",
     "report": "docs/quality-foxhound-stack.md",
-    "launch_script": "E:/GTA6-VIctory-Data/launchers/Play-Quality-Foxhound-1080p.ps1",
-    "build_script": "E:/GTA6-VIctory-Data/launchers/Build-Quality-Foxhound-1080p.ps1",
+    "launch_script": "E:/GTA6-VIctory-Data/launchers/Play-Local.ps1",
+    "build_script": "E:/GTA6-VIctory-Data/launchers/Build-Local.ps1",
     "recovery_branch": "codex/checkpoint-quality-foxhound-conservative-20261130",
     "recovery_revision": "448a3bb8b4162846798c751205bae1e465598ac7",
     "recovery_executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-stack-bc948f9bc804-20261130-230012\\victory.exe",
     "recovery_launcher": "E:/GTA6-VIctory-Data/launchers/Play-Quality-Foxhound-Stack.ps1",
-    "next_step": "One familiar-area check for HUD, texture appearance and approximate FPS; no repeat route or optimization patch without a new finding."
+    "next_step": "Use Main for normal play. Profiler calibration is the next task before any worker-budget or physical-sharing optimization."
   },
   "bottleneck_record": {
     "source": "docs/bottleneck-samples.json",
@@ -408,25 +410,26 @@
     "save_count_note": "Latest 30 closed Balanced files backed up and hash-verified into separate 1080p data. Both 1440p data folders and executables untouched.",
     "latest_fsr_trial": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\result.json",
     "not_running_observed_at": "2026-12-01T09:15:43.852034+05:30",
-    "exit_reason": "Not supplied; do not infer normal close or crash."
+    "exit_reason": "Not supplied; do not infer normal close or crash.",
+    "next_default_launcher": "E:/GTA6-VIctory-Data/launchers/Play-Local.ps1 -Build Main"
   },
   "best_current_candidate": {
-    "name": "Original Main, chosen development base",
-    "status": "User-selected base for consistent play and separate graphics-feature work; no new FPS gain claimed.",
+    "name": "Main - merged performance stack with Conservative 1440p Quality",
+    "status": "User-adopted development base. Short prior user visual pass and estimated2FPS improvement; no new paired benchmark.",
     "desktop_launcher": "Play VIctory Main.cmd",
     "branch": "main",
-    "runtime_commit": "9ff015f77dbe2be07443794e23a4cf6fbd9c3330",
-    "recovery_branch": "codex/backup-main-before-graphics-features-20261129",
-    "recovery_commit": "819fdf297df37992a2c5318be6c1bf2974772e4f",
-    "executable": "E:/GTA6-VIctory-Data/build/descriptor-batch/diag/victory.exe",
-    "executable_sha256": "9CCEED71D11C89064069658E3916B6DEEBCE40C94840D0B6B3EE70F40CCA8029",
-    "profile": "E:/GTA6-VIctory-Data/experiments/resolution-1440p/profile.json",
+    "runtime_commit": "568865f485c690c1c1cfe0f27b8c6ef748907e71",
+    "recovery_branch": "codex/backup-main-before-foxhound-merge-20261201",
+    "recovery_commit": "c4620b48b75e4e5f288837a6896534c956f68b11",
+    "executable": "D:\\GTA6-VIctory-Builds\\main-568865f485c6-20261201-093244\\victory.exe",
+    "executable_sha256": "B0AA985DA5BCE7A31C505EBA01F40F0BD5A7134FFE89C88414261075C578F146",
+    "profile": "E:\\GTA6-VIctory-Data\\main\\foxhound-20261201\\profile.json",
     "source_worktree": "D:/GTA6-xbox",
     "build_script": "E:/GTA6-VIctory-Data/launchers/Build-Local.ps1",
     "launch_script": "E:/GTA6-VIctory-Data/launchers/Play-Local.ps1",
-    "observation": "Original build stays10+FPS consistently including city; foreign build loses consistency in city even beforeRT/FSR. Exact source/exe of those user observations not independently recaptured.",
-    "limit": "Preference/consistency report, not a new paired city benchmark. Confirmed retains broadest repeated test coverage; foreign candidates retained separately.",
-    "evidence": "E:\\GTA6-VIctory-Data\\experiments\\main-fsr-quality-20261129\\review.json"
+    "observation": "Conservative texture restoration retained user-reported good visuals and about2FPS gain from the core port. Main source now includes that stack; Balanced/1080p remain optional.",
+    "limit": "Confirmed retains broadest earlier route/shop coverage. This fresh Main build has import checks, not a new gameplay benchmark.",
+    "evidence": "E:\\GTA6-VIctory-Data\\reviews\\main-foxhound-merge-20261201\\result.json"
   },
   "graphics_feature_plan": "docs/graphics-feature-port-plan.md",
   "team_review": {
@@ -605,7 +608,7 @@
     "branch": "codex/port-foxhound-performance-20261130",
     "quality_base": "c793e15fcac49e71cf6931051e470888f248642d",
     "source_checkpoint": "f7df9556",
-    "status": "Conservative_Quality_short_visual_pass_user_reported_gain",
+    "status": "merged_into_Main_with_Conservative_policy",
     "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json",
     "preservation": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\preservation.json",
     "report": "docs/quality-foxhound-stack.md",
@@ -634,7 +637,9 @@
     "quality_checkpoint": {
       "branch": "codex/checkpoint-quality-foxhound-conservative-20261130",
       "revision": "448a3bb8b4162846798c751205bae1e465598ac7"
-    }
+    },
+    "main_merge_commit": "a3477b33cdb79fb4223e9c6a12fb854959e3fe94",
+    "main_build_revision": "568865f485c690c1c1cfe0f27b8c6ef748907e71"
   },
   "latest_quality_port_visual_pass": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\user-pass-review.json",
   "working_quality_port": {
@@ -686,12 +691,82 @@
     }
   ],
   "main_promotion": {
-    "status": "build pending",
+    "status": "merged, release built and both launchers import checked",
     "runtime_root": "E:\\GTA6-VIctory-Data\\main\\foxhound-20261201",
     "source_merge": "a3477b33cdb79fb4223e9c6a12fb854959e3fe94",
     "merged_candidate": "c67cfbc3e0b8ba5c32233644eee55d316417aa8f",
     "source_runtime_matches_candidate": true,
     "evidence": "E:\\GTA6-VIctory-Data\\reviews\\main-foxhound-merge-20261201\\result.json",
-    "preservation": "E:\\GTA6-VIctory-Data\\reviews\\main-foxhound-merge-20261201\\preservation.json"
-  }
+    "preservation": "E:\\GTA6-VIctory-Data\\reviews\\main-foxhound-merge-20261201\\preservation.json",
+    "build_revision": "568865f485c690c1c1cfe0f27b8c6ef748907e71",
+    "executable": "D:\\GTA6-VIctory-Builds\\main-568865f485c6-20261201-093244\\victory.exe",
+    "sha256": "B0AA985DA5BCE7A31C505EBA01F40F0BD5A7134FFE89C88414261075C578F146",
+    "validation": "E:\\GTA6-VIctory-Data\\reviews\\main-foxhound-merge-20261201\\launcher-validation.json",
+    "gameplay_limit": "Prior short user visual pass and estimatedabout2FPSgain,not paired per-feature attribution. No fresh gameplay benchmark for this promotion."
+  },
+  "candidate_history": [
+    {
+      "name": "Original Main, chosen development base",
+      "status": "User-selected base for consistent play and separate graphics-feature work; no new FPS gain claimed.",
+      "desktop_launcher": "Play VIctory Main.cmd",
+      "branch": "main",
+      "runtime_commit": "9ff015f77dbe2be07443794e23a4cf6fbd9c3330",
+      "recovery_branch": "codex/backup-main-before-graphics-features-20261129",
+      "recovery_commit": "819fdf297df37992a2c5318be6c1bf2974772e4f",
+      "executable": "E:/GTA6-VIctory-Data/build/descriptor-batch/diag/victory.exe",
+      "executable_sha256": "9CCEED71D11C89064069658E3916B6DEEBCE40C94840D0B6B3EE70F40CCA8029",
+      "profile": "E:/GTA6-VIctory-Data/experiments/resolution-1440p/profile.json",
+      "source_worktree": "D:/GTA6-xbox",
+      "build_script": "E:/GTA6-VIctory-Data/launchers/Build-Local.ps1",
+      "launch_script": "E:/GTA6-VIctory-Data/launchers/Play-Local.ps1",
+      "observation": "Original build stays10+FPS consistently including city; foreign build loses consistency in city even beforeRT/FSR. Exact source/exe of those user observations not independently recaptured.",
+      "limit": "Preference/consistency report, not a new paired city benchmark. Confirmed retains broadest repeated test coverage; foreign candidates retained separately.",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\main-fsr-quality-20261129\\review.json"
+    }
+  ],
+  "promising_history": [
+    {
+      "recorded_at": "2026-12-01T09:39:17.498059+05:30",
+      "context": "Before Main performance-stack promotion",
+      "items": [
+        "Foxhound performance attribution: split sender and metadata-only copied page views are concrete active leads; several parallel/relay/GPUfill differences are existing code enabled by its preset. Allocator+diagnostics and omitted rendering work confound speed attribution. No measured per-feature FPS gain or new optimization. docs/foxhound-performance-comparison.md.",
+        "Foxhound WB0 restored normal writeback and affected objects now look correct. Separate removal of helper-priority1 gives smoother audio in short user check. Same7294902 binary; both presets preserved. No new FPS gain or universal stability claim. docs/foxhound-visual-fix.md.",
+        "Diagnosis first: docs/diagnostic-campaign.md. Fresh labelled Quality baseline plus bounded correlated traces and observer-overhead controls; solutions deferred. Existing logging reused where valid; new common recorder/tool setup and capture pending.",
+        "VIctory-xmem@cd811c1: real Linux/RADV shared BO backing removes admitted buffer copies; not a native Windows drop-in. Portable candidates: small texture-readback recycling, bounded shared scratch, narrow packed-format direct copy. Remote44FPS not local proof. docs/lobomfz-xmem-review.md.",
+        "Xenia source reference: bounded validity/GPU-authority and fault-amortization invariants; existing local shadows/watch already overlap. GPU texture conversion is a cost/layout-gated future candidate. Two pinned D3D12 readback options default off; do not copy that as universal coherence. docs/xenia-memory-reference.md.",
+        "GDKX local contracts saved in docs/gdkx-local-reading.md. Next measured gate remains publication-only guard sharing; original intent/alias/lifetime metadata and deferred GPU work constrain the tiered manager. Query and guest 2 MiB gaps need actual title-use evidence. No runtime gain from documentation.",
+        "Reddit primary-source review: adapt remaining guarded-view batch/publication work using PR 3585 as reference. Existing pool batching, relay and VRAM shadows already cover part of the proposals. Latest PR 3615 fixes older races but needs locally eligible hot private pages. Mesh linking and sparse mips remain separate bounded leads.",
+        "Native WB probe:park the selective-vector lead for the sampled buffer route.4.753GiB supported-WB bytes all had matching alignment;0%large-mismatch coverage. Next focus existing refresh/watch synchronization/publication evidence.",
+        "OriginalMain remains the base. Fullscreen1440pQuality works; FGactivity confirmed but userrejectedartifacts/worsemotion. Normal-speed snapshotfusiongave no usefulgain and remainsunmerged. NativeRTstillneedsretentionfixes.",
+        "Active architecture evidence: docs/base-architecture-roadmap.md. A1 initial class has zero compute coverage; A2 initial index has no single-use CPU win. Both remain unmerged. The new confirmed Main balcony capture supports investigating preparation/result handoff; no FPS gain claimed.",
+        "A1 initial coverage gate: zero candidates among 2,734 cached compute shaders; all 48 direct-root-UAV programs use spilled parameters. Retain the read-only tool. Broader write classes remain future work; docs/write-footprint-census.md.",
+        "A2 first per-recording index stays unmerged/off: nine focused checks and Clippy pass; single-use CPU cost gate not met. Consider submission-local direct refresh consumers after critical-path evidence; preserve original loops when disabled.",
+        "Completed normal-speed final-refresh/snapshot fusion: active89.43MiB/frame but11.45vs11.47FPS/87.4vs87.3ms. Park scheduling-onlyprototype; target provablyavoidablework/bytes on a measuredcriticalpath. Preserveglobalbarriers/coherencefallback. No memory-saving or FPSgain claim.",
+        "A3 memory/lifetimes: census uniquely allocated bytes and holders; split eligible finished payload from allocator grace, preserving recording/CPU/descriptor/merge leases. Conditional bounded upload stages; no ReBAR guard relaxation.",
+        "A4 longer term: physical generation + content-version ownership for compatible GPU projections, bounded metadata and eager publication first. Raw/internal/kernel CPU-reader coverage required before lazy readback."
+      ]
+    }
+  ],
+  "experiment_history": [
+    {
+      "id": "quality-foxhound-fsr1080p-20261201",
+      "name": "Separate 1080p FSR Quality trial on the working memory stack",
+      "branch": "codex/quality-foxhound-fsr1080p-20261201",
+      "source_revision": "d22002438dabe23128005ea58db30efeeb6a817f",
+      "executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-fsr1080p-d22002438dab-20261201-000702\\victory.exe",
+      "executable_sha256": "5811DF6C62F3585BB369490D407B7A48924E94411BA8942FAD5981B5D8EF6EDA",
+      "status": "1080p FSR Quality built, import checked and launched in separate data. Both 1440p presets remain preserved; player HUD/visual/FPS report pending.",
+      "settings": "Series X, 1080p FSR Quality (expected 1280x720 scene), 4K HUD, fullscreen, Conservative texture policy and working memory/scheduling; RT/FG off.",
+      "comparison_limit": "Not measured. Startup selects Quality mode 1, expected 1280x720 -> 1920x1080 and 4K interface. Fullscreen window may fill the native monitor resolution; this is the game output target.",
+      "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\result.json",
+      "report": "docs/quality-foxhound-stack.md",
+      "launch_script": "E:/GTA6-VIctory-Data/launchers/Play-Quality-Foxhound-1080p.ps1",
+      "build_script": "E:/GTA6-VIctory-Data/launchers/Build-Quality-Foxhound-1080p.ps1",
+      "recovery_branch": "codex/checkpoint-quality-foxhound-conservative-20261130",
+      "recovery_revision": "448a3bb8b4162846798c751205bae1e465598ac7",
+      "recovery_executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-stack-bc948f9bc804-20261130-230012\\victory.exe",
+      "recovery_launcher": "E:/GTA6-VIctory-Data/launchers/Play-Quality-Foxhound-Stack.ps1",
+      "next_step": "One familiar-area check for HUD, texture appearance and approximate FPS; no repeat route or optimization patch without a new finding."
+    }
+  ]
 }
