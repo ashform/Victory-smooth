@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-01T13:33:31.888950+05:30",
+  "updated": "2026-12-01T13:35:24.372197+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -324,7 +324,8 @@
     "recovery_branch": "main",
     "recovery_executable": "D:\\GTA6-VIctory-Builds\\main-568865f485c6-20261201-093244\\victory.exe",
     "next_step": "Labelled short light-only8/6comparison. Keep Main8 unchanged; no new heavy WPR capture needed.",
-    "result": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\result.json"
+    "result": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\result.json",
+    "analysis_revision": "21ed2cc88526ce826fc9bea784631f1bec70996e"
   },
   "bottleneck_record": {
     "source": "docs/bottleneck-samples.json",
@@ -617,7 +618,8 @@
       "aggregate_gpu_busy_is_scene_only": false
     },
     "latest_gameplay_result": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\result.json",
-    "cpu_only_decoder_equivalence": "CPU CSV byte-identical to calibrated decoder; large GPU packet data not materialized."
+    "cpu_only_decoder_equivalence": "CPU CSV byte-identical to calibrated decoder; large GPU packet data not materialized.",
+    "analysis_revision": "21ed2cc88526ce826fc9bea784631f1bec70996e"
   },
   "latest_foreign_candidate": {
     "branch": "codex/foxhound-sections-20261130",
@@ -952,7 +954,8 @@
     "fixed_scene_hold_confirmed": false,
     "closed_preservation": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\closed-preservation.json",
     "game_left_closed": true,
-    "next": "Labelled short light-only same-view8/6comparison; no FPS expectation established."
+    "next": "Labelled short light-only same-view8/6comparison; no FPS expectation established.",
+    "analysis_revision": "21ed2cc88526ce826fc9bea784631f1bec70996e"
   },
   "diagnostic_session_history": [
     {

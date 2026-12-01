@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-12-01T13:33:31.888950+05:30",
+  "updated_ist": "2026-12-01T13:35:24.372197+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -4791,7 +4791,8 @@
         "raw_lost_buffers": 0
       },
       "observation": "Actual scheduling pressure and runnable recording-worker delays observed; CPU-only decoder matches calibrated CPU CSV exactly.",
-      "limit": "Parallel ready/CPU totals are not frame savings. Intrusive scheduling trace, unknown exact scene/hold, no matched 8/6 comparison, no exclusive CPU/GPU bottleneck. Aggregate GPU busy includes keep-awake work."
+      "limit": "Parallel ready/CPU totals are not frame savings. Intrusive scheduling trace, unknown exact scene/hold, no matched 8/6 comparison, no exclusive CPU/GPU bottleneck. Aggregate GPU busy includes keep-awake work.",
+      "analysis_revision": "21ed2cc88526ce826fc9bea784631f1bec70996e"
     },
     {
       "id": "MAIN-KEEP-AWAKE-METRIC-CONFOUND-20261201",
@@ -4802,7 +4803,8 @@
       "source_revision": "568865f485c690c1c1cfe0f27b8c6ef748907e71",
       "source_file": "crates/victory-gpu/src/host/awake.rs",
       "observation": "CARD_AWAKE=1 continuously dispatches compute clock-keeper work on another queue while submissions continue. Live GPUBusy near complete frame time includes that helper.",
-      "limit": "Cannot equate aggregate busy/100% utilization with scene saturation; no proof helper reduces FPS. GPU packet reconstruction still unsupported."
+      "limit": "Cannot equate aggregate busy/100% utilization with scene saturation; no proof helper reduces FPS. GPU packet reconstruction still unsupported.",
+      "analysis_revision": "21ed2cc88526ce826fc9bea784631f1bec70996e"
     },
     {
       "id": "MAIN-INTERMITTENT-FLASHING-20261201",
@@ -4811,7 +4813,8 @@
       "quality": "user_report_intermittent_not_fix_proof",
       "source": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\result.json",
       "observation": "Initially broken shaders flashing like before; later user closed normally and reported not seeing it on second play.",
-      "limit": "No visual correction applied, exact timed location/hold unconfirmed, no claim resolved."
+      "limit": "No visual correction applied, exact timed location/hold unconfirmed, no claim resolved.",
+      "analysis_revision": "21ed2cc88526ce826fc9bea784631f1bec70996e"
     }
   ],
   "decisions": [

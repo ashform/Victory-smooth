@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-01T13:33:31.888950+05:30",
+  "updated": "2026-12-01T13:35:24.372197+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -2224,7 +2224,8 @@
       "evidence": "E:/GTA6-VIctory-Data/experiments/profiler-calibration-20261201",
       "result": "E:/GTA6-VIctory-Data/experiments/profiler-calibration-20261201/result.json",
       "report": "docs/profiler-calibration.md",
-      "gameplay_followup": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\result.json"
+      "gameplay_followup": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\result.json",
+      "analysis_revision": "21ed2cc88526ce826fc9bea784631f1bec70996e"
     },
     {
       "id": "worker-budget-20261201",
@@ -2249,7 +2250,7 @@
         "MAIN-INTERMITTENT-FLASHING-20261201"
       ],
       "candidate_status": "prepared_only_not_launched",
-      "analysis_revision_pending_commit": true
+      "analysis_revision": "21ed2cc88526ce826fc9bea784631f1bec70996e"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"
