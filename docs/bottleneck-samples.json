@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-12-01T11:22:31.404981+05:30",
+  "updated_ist": "2026-12-01T12:52:40.223905+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -49,7 +49,9 @@
     "startup-fsr1080p": "STARTUP-QUALITY-FOXHOUND-FSR1080P-20261201",
     "main-offline-import": "MAIN-FOXHOUND-MERGE-IMPORT-20261201",
     "offline-fsr-menu": "OFFLINE-F3-FSR-MENU-20261201",
-    "in-game-fsr-menu": "UI-F3-FSR-MENU-CORRECTED-20261201"
+    "in-game-fsr-menu": "UI-F3-FSR-MENU-CORRECTED-20261201",
+    "synthetic-calibration": "SYNTH-PROFILER-METRICS-20261201",
+    "worker-control-startup": "MAIN-WORKER8-STARTUP-20261201"
   },
   "normal_baseline_by_scene": {
     "stationary-street": "STREET-CTRL-1440",
@@ -94,7 +96,9 @@
         "REVIEW-FOXHOUND-PERFORMANCE-20261130",
         "OFFLINE-QUALITY-FOXHOUND-STACK-20261130",
         "STARTUP-QUALITY-FOXHOUND-STACK-20261130",
-        "REVIEW-POST-PORT-NEXT-STEPS-20261201"
+        "REVIEW-POST-PORT-NEXT-STEPS-20261201",
+        "SYNTH-PROFILER-METRICS-20261201",
+        "SYNTH-PROFILER-REPLAY-GAP-20261201"
       ],
       "fork_match": "Submission preparation, refresh planning, command recording, descriptor copies/locks. Avoid more tiny lookup changes without a larger measured mechanism.",
       "local_architecture_proposals": [
@@ -112,7 +116,7 @@
       "latest_team_review": "E:\\GTA6-VIctory-Data\\reviews\\team-copy-architecture-20261129\\result.json",
       "latest_copy_cost": "E:\\GTA6-VIctory-Data\\experiments\\copy-cost-20261129\\result.json",
       "copy_cost_status": "Balcony scopedcopy10.150ms workerelapsed/frame; watch25.672ms is stronger refinement lead. No exclusive bottleneck/avoidability proof.",
-      "next_local_gate": "Validate a scheduling/queue decoder against the saved traces first. If missing provider coverage prevents reconstruction, validate a corrected bounded profile with a short tool test, then one short normal-Quality scene with audible cues and light-only observer comparison. Do not select an optimization from utilization or zero-filled GPU timings.",
+      "next_local_gate": "Use validated actual CPU scheduler intervals and paired live frame/GPUBusy at one normal Quality view, with observer bracketing. Saved GPU packet reconstruction remains unsupported; zero is not idle. No optimization before game evidence.",
       "latest_watch_cost": "E:\\GTA6-VIctory-Data\\experiments\\watch-cost-20261129\\result.json",
       "watch_cost_status": "Reject missing before-write kernel batching for this workload. Dominant scoped flush work is guarded-view refresh/synchronization; no exclusive frame bottleneck or recoverable time established.",
       "legacy_guard_P6_evidence": "E:\\GTA6-VIctory-Data\\experiments\\guard-locks\\evaluation.json",
@@ -139,7 +143,8 @@
       "latest_foxhound_visual_comparison": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-visual-compare-20261130\\result.json",
       "latest_foxhound_performance_review": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-performance-compare-20261130\\result.json",
       "latest_foxhound_port": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json",
-      "latest_post_port_review": "E:\\GTA6-VIctory-Data\\reviews\\post-port-next-steps-20261201\\result.json"
+      "latest_post_port_review": "E:\\GTA6-VIctory-Data\\reviews\\post-port-next-steps-20261201\\result.json",
+      "latest_profiler_calibration": "E:/GTA6-VIctory-Data/experiments/profiler-calibration-20261201/result.json"
     },
     {
       "id": "readback-snapshot",
@@ -166,7 +171,9 @@
         "REVIEW-FOXHOUND-VISUAL-CORRECTNESS-20261130",
         "VISUAL-FOXHOUND-WRITEBACK-RESTORED-20261130",
         "REVIEW-FOXHOUND-PERFORMANCE-20261130",
-        "REVIEW-POST-PORT-NEXT-STEPS-20261201"
+        "REVIEW-POST-PORT-NEXT-STEPS-20261201",
+        "SYNTH-PROFILER-METRICS-20261201",
+        "SYNTH-PROFILER-REPLAY-GAP-20261201"
       ],
       "fork_match": "host landing, Shadow merges/snapshots, lazy CPU materialization, copy queues. Cover every alias/internal reader/fault/remap and queue lifetime; preserve eager fallback.",
       "local_architecture_proposals": [
@@ -221,7 +228,9 @@
       "latest_foxhound_writeback_result": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-visual-writeback-20261130\\visual-check-result.json",
       "foxhound_writeback_verdict": "Short user affected-object pass after WB suppression disabled; counters confirm bypass0. No matched FPS/whole-scene proof.",
       "latest_foxhound_performance_review": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-performance-compare-20261130\\result.json",
-      "latest_post_port_review": "E:\\GTA6-VIctory-Data\\reviews\\post-port-next-steps-20261201\\result.json"
+      "latest_post_port_review": "E:\\GTA6-VIctory-Data\\reviews\\post-port-next-steps-20261201\\result.json",
+      "latest_profiler_calibration": "E:/GTA6-VIctory-Data/experiments/profiler-calibration-20261201/result.json",
+      "next_local_gate": "Use validated actual CPU scheduler intervals and paired live frame/GPUBusy at one normal Quality view, with observer bracketing. Saved GPU packet reconstruction remains unsupported; zero is not idle. No optimization before game evidence."
     },
     {
       "id": "memory-retention-streaming",
@@ -4684,6 +4693,47 @@
       "observation": "F3 panel, arrow navigation and Enter save functional. Current session remains Quality; saved mode distinct and persistent.",
       "visual": "User-confirmed short UI/scene pass.",
       "limit": "Specific white-screen cause is unproved; first-run cache warming and restart order confound attribution.; Actual restart into saved Performance was not performed; next-launch settings and existing mode-specific image checks pass.; No FPS or optimization improvement claim. Menu feature remains on its own branch."
+    },
+    {
+      "id": "SYNTH-PROFILER-METRICS-20261201",
+      "scene": "synthetic CPU sleep/CPU work/GPU work",
+      "run": "profiler-calibration-20261201",
+      "quality": "controlled_measurement_validation_not_game_FPS",
+      "source": "E:/GTA6-VIctory-Data/experiments/profiler-calibration-20261201/result.json",
+      "build": {
+        "branch": "codex/profiler-calibration-20261201",
+        "revision": "pending tooling commit",
+        "preset": "IndependentD3D12probe; no game launched by calibration"
+      },
+      "window": "Three12s workloads plus targeted12s rejected-hypothesis retries.",
+      "method": "Independent QPC/GPU queries/GetThreadTimes,livePresentMon2.6,TraceProcessor1.12CPU scheduling,rawETLheaders.",
+      "observation": "ActualCPU sleep0.588 vs busy25.354ms/frame; liveGPUbusy8.590 vs bracket8.274ms/frame; rawframe interval median error0.0001ms/max0.0256ms.",
+      "limit": "Simple probe validates metric contrasts,not multi-queue game causality. CPUBusy/GPUTime include waits; observer overhead not established."
+    },
+    {
+      "id": "SYNTH-PROFILER-REPLAY-GAP-20261201",
+      "scene": "synthetic GPU context/present reconstruction",
+      "run": "profiler-calibration-20261201",
+      "quality": "decoder_gap_and_contrary_raw_coverage",
+      "source": "E:/GTA6-VIctory-Data/experiments/profiler-calibration-20261201/result.json",
+      "method": "Global/PID-filtered packet counts; native raw ETL provider/PID reader; full-DXGI-keyword,WPR-only,bootstrap retries.",
+      "observation": "Zero target DMA packets despite raw1500DXGI/33198DxgKrnl target events;727present starts/stops. CPU-only offline present decode works; fullGPU reconstruction does not.",
+      "limit": "Cause unresolved. Treat saved GPU queue fields as unavailable; do not equate0withGPUidle."
+    },
+    {
+      "id": "MAIN-WORKER8-STARTUP-20261201",
+      "scene": "startup/unlabelled; no measured gameplay yet",
+      "run": "worker-budget-20261201",
+      "quality": "preserved_exe_profile_save_and_launch_identity",
+      "source": "E:/GTA6-VIctory-Data/experiments/worker-budget-20261201/runtime-8/latest-launch.json",
+      "build": {
+        "branch": "main",
+        "revision": "568865f485c690c1c1cfe0f27b8c6ef748907e71",
+        "exe_sha256": "B0AA985DA5BCE7A31C505EBA01F40F0BD5A7134FFE89C88414261075C578F146",
+        "preset": "Quality1440p,default8workers,originaltexturepolicy,RT/FGoff"
+      },
+      "observation": "Main started normally with isolated31-file latest-save copy. Recorder elevation canceled; no capture.",
+      "limit": "No measured gameplay FPS or contention evidence;6workers not tested."
     }
   ],
   "decisions": [
@@ -5085,6 +5135,15 @@
         "STARTUP-F3-WHITE-20261201",
         "STARTUP-F3-OFF-CONTROL-20261201",
         "UI-F3-FSR-MENU-CORRECTED-20261201"
+      ]
+    },
+    {
+      "patch_id": "profiler-calibration-20261201",
+      "verdict": "AcceptCPU/live-frame/GPU-busy measurement subset only; reject saved GPU-packet conclusions. Preserve all failed hypotheses and prior contradictory evidence. No optimization.",
+      "source": "E:/GTA6-VIctory-Data/experiments/profiler-calibration-20261201/result.json",
+      "samples": [
+        "SYNTH-PROFILER-METRICS-20261201",
+        "SYNTH-PROFILER-REPLAY-GAP-20261201"
       ]
     }
   ],

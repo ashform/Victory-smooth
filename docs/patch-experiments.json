@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-01T11:22:31.404981+05:30",
+  "updated": "2026-12-01T12:52:40.223905+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -2206,6 +2206,40 @@
       "build": "E:/GTA6-VIctory-Data/experiments/f3-fsr-menu-20261201/build.json",
       "launch": "E:/GTA6-VIctory-Data/experiments/f3-fsr-menu-20261201/runtime/20261201-111803-967-LatestBuild-Launch.json",
       "result": "E:/GTA6-VIctory-Data/experiments/f3-fsr-menu-20261201/result.json"
+    },
+    {
+      "id": "profiler-calibration-20261201",
+      "origin": "local_profiler_repair_and_synthetic_proof",
+      "upstream": "https://github.com/GameTechDev/PresentMon",
+      "upstream_revision": "e13fce6acdb55a808fd8318175a56863e532d95f",
+      "upstream_version": "2.6.0",
+      "decoder_package": "Microsoft.Windows.EventTracing.Processing.All1.12.10",
+      "our_branch": "codex/profiler-calibration-20261201",
+      "our_revision": "pending tooling commit",
+      "status": "experimental",
+      "what_worked": "Actual scheduler CPU time separates sleep from25ms CPU-work phase. Live frame clock and GPU-busy contrast match independent probe; native raw reader confirms target events despite legacy zero-packet output. File-mode CPU capture covers full workload. Opt-in recorder GPU/filemode/light/bounded settings; original executables unchanged.",
+      "what_failed_or_remains": "Saved target GPU packet reconstruction remains0; offline full GPU frame reconstruction emits no target rows although raw events exist. Full DXGI mask, WPR-only and trace-before-process hypotheses do not restore it. No observer overhead estimate from sequential throughput. No exclusive game bottleneck orFPS gain.",
+      "pc_adaptation": "7600/7800XT16/32: one serial native test, bounded64MiB trace buffers and disk guards, E tools/evidence, existing D cache retained. No driver/OS tuning. Use live GPUBusy plus actual CPU scheduling, exclude unsupported packet fields. Light mode avoids repeated broad PDH discovery. Game remains non-elevated.",
+      "next_improvement": "Short same-scene Main baseline before deciding whether fewer workers or publication work is supported. Extend saved GPU replay separately; never infer idle from missing data.",
+      "evidence": "E:/GTA6-VIctory-Data/experiments/profiler-calibration-20261201",
+      "result": "E:/GTA6-VIctory-Data/experiments/profiler-calibration-20261201/result.json",
+      "report": "docs/profiler-calibration.md"
+    },
+    {
+      "id": "worker-budget-20261201",
+      "origin": "local_hypothesis_existing_default_worker_contention",
+      "upstream": null,
+      "upstream_revision": null,
+      "our_branch": "codex/profiler-calibration-20261201",
+      "our_revision": "pending tooling commit",
+      "status": "experimental",
+      "what_worked": "Unchanged Main executable B0AA verified; latest31-file trial save seed/backups hash-verified; explicit8matches existing default. Quality and original texture policy retained.",
+      "what_failed_or_remains": "Recorder UAC canceled; no gameplay sample and no6-worker test. No FPS result.",
+      "pc_adaptation": "7600 six cores/12threads share scheduling among game,8recordingworkers,driver,audio and other pools. Changing worker count is conditional,not an assumed improvement.7800XT16/32 unchanged.",
+      "next_improvement": "Retry recorder only with user approval; one fixed scene and calibrated live CPU/GPU metrics.",
+      "evidence": "E:/GTA6-VIctory-Data/experiments/worker-budget-20261201",
+      "preservation": "E:/GTA6-VIctory-Data/experiments/worker-budget-20261201/preservation.json",
+      "launch": "E:/GTA6-VIctory-Data/experiments/worker-budget-20261201/runtime-8/latest-launch.json"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"

@@ -44,7 +44,8 @@ class DecodeTrace
                             a.ReadyingThread == null ? "" : a.ReadyingThread.Id.ToString() }));
                     }
                 }
-                var packets = gpu.DmaPackets.Where(p => p.SubmittingProcess != null && p.SubmittingProcess.Id == pid).ToList();
+                var allPackets = gpu.DmaPackets.ToList();
+                var packets = allPackets.Where(p => p.SubmittingProcess != null && p.SubmittingProcess.Id == pid).ToList();
                 using (var writer = new StreamWriter(Path.Combine(args[2], "gpu-packets.csv")))
                 {
                     writer.WriteLine("SoftwareSubmitRaw,HardwareSubmitRaw,ExecutionStartRaw,ExecutionEndRaw,Clock,SoftwareQueueMs,HardwareQueueMs,ExecutionMs,Adapter,Node,Engine,Type,SubmittingTID");
@@ -68,9 +69,12 @@ class DecodeTrace
                     trace_file = Path.GetFullPath(args[0]), pid, decoder_version = typeof(TraceProcessor).Assembly.GetName().Version.ToString(),
                     total_context_switches = cpu.ContextSwitches.Count, total_ready_events = cpu.ReadyThreadEvents.Count,
                     target_thread_activities = selected.Count, target_dma_packets = packets.Count,
+                    total_dma_packets = allPackets.Count,
+                    dma_process_groups = allPackets.GroupBy(p => p.SubmittingProcess == null ? -1 : p.SubmittingProcess.Id)
+                        .Select(g => new { pid = g.Key, count = g.Count() }).OrderByDescending(g => g.count).Take(16).ToArray(),
                     threads,
                     validation = "Decoder output only; synthetic calibration, clock matching, boundary/loss checks and critical-path attribution required before bottleneck claims.",
-                    limitations = new [] { "Thread waits overlap; do not sum them as frame savings.", "DMA packet durations overlap and are not automatically useful shader time.", "Waits before the trace boundary may extend outside it; CSV retains raw timestamps for clipping.", "Zero or missing GPU data is not proof of an idle GPU." }
+                    limitations = new [] { "Thread waits overlap; do not sum them as frame savings.", "DMA packet durations overlap and are not automatically useful shader time.", "Waits before the trace boundary may extend outside it; CSV retains raw timestamps for clipping.", "Zero or missing GPU data is not proof of an idle GPU. total_dma_packets distinguishes a decoder/capture gap from PID attribution failure." }
                 };
                 var json = new JavaScriptSerializer { MaxJsonLength = 32 * 1024 * 1024 }.Serialize(report);
                 File.WriteAllText(Path.Combine(args[2], "summary.json"), json);
