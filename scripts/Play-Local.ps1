@@ -34,12 +34,30 @@ $settings = [ordered]@{}
 foreach ($p in $profile.settings.PSObject.Properties) { $settings[$p.Name] = [string]$p.Value }
 foreach ($flag in @('VICTORY_AB','VICTORY_DESCRIPTOR_BATCH','VICTORY_REFRESH_SETUP','VICTORY_REFRESH_COALESCE','VICTORY_ALLOCATOR_TRIM','VICTORY_REFRESH_SUMMARY','VICTORY_REFRESH_SUMMARY_TRACE')) { $settings.Remove($flag) }
 if ($Build -ne 'Confirmed') { $settings['VICTORY_DESCRIPTOR_BATCH'] = '1' }
+$fsrMenu = $null
+if ($selected.supports_fsr_menu -and $settings.VICTORY_FSR_MENU -ne '0') {
+    $output = $settings.VICTORY_FSR_OUTPUT
+    $preference = Join-Path $profile.data_dir ("victory-fsr-$output.txt")
+    $fsrMenu = [ordered]@{enabled=$true; preference=$preference; preference_sha256=$null; applied=$false}
+    if (Test-Path -LiteralPath $preference -PathType Leaf) {
+        $preferenceBytes = (Get-Item -LiteralPath $preference).Length
+        if ($preferenceBytes -le 128) { $fsrMenu.preference_sha256 = (Get-FileHash -LiteralPath $preference -Algorithm SHA256).Hash }
+        $pattern = '\Av1\s+' + [regex]::Escape($output) + '\s+(quality|balanced|performance)\s*\z'
+        if ($preferenceBytes -le 128 -and [IO.File]::ReadAllText($preference) -cmatch $pattern -and ($output -ne '1920x1080' -or $Matches[1] -eq 'quality')) {
+            $settings['VICTORY_FSR_4K'] = $Matches[1]
+            $settings['VICTORY_RENDER_SCALE'] = switch ($Matches[1]) { 'quality' {'0.6666667'} 'balanced' {'0.58823526'} 'performance' {'0.5'} }
+            $fsrMenu.applied = $true
+        } else { Write-Warning 'Ignoring an invalid FSR menu preference; keeping the launch preset.' }
+    }
+    $fsrMenu.active_mode = $settings.VICTORY_FSR_4K
+}
 $manifest = [ordered]@{
     preset=$Build; mode=$Mode; executable=$selected.executable; executable_sha256=$selected.executable_sha256
     source_revision=$selected.source_revision; settings=$settings; console=$profile.console
     game_executable=$profile.game_executable; data_dir=$profile.data_dir; cache_dir=$profile.cache_dir
     runtime_root=$runtimeRoot; runtime_temp=$runtimeTemp; backup_root=$state.save_backups
     runtime_profile=$profilePath; runtime_profile_sha256=(Get-FileHash -LiteralPath $profilePath -Algorithm SHA256).Hash
+    fsr_menu=$fsrMenu
 }
 if ($Mode -eq 'Plan') { $manifest | ConvertTo-Json -Depth 8; return }
 if ((Get-FileHash -LiteralPath $selected.executable -Algorithm SHA256).Hash -ne $selected.executable_sha256) { throw 'The executable changed; rebuild or restore its recorded copy.' }
@@ -47,6 +65,7 @@ if ($Mode -eq 'Launch' -and @(Get-Process victory -ErrorAction SilentlyContinue)
 if ([IO.Path]::GetFullPath($profile.data_dir) -ne [IO.Path]::GetFullPath($expectedSaves)) { throw 'The save directory differs from the recorded project saves.' }
 if ($settings.VICTORY_OUTPUT -ne '2560x1440' -or $settings.VICTORY_LIST_RAW_TWINS -ne '1' -or $settings.VICTORY_UI_PLANE -ne '1') { throw 'The recorded 1440p graphics settings have changed. Update the guide/profile before launching.' }
 if ($selected.requires_fsr_quality -and ($settings.VICTORY_FSR_4K -ne 'quality' -or $settings.VICTORY_FSR_OUTPUT -ne '2560x1440' -or $settings.VICTORY_FRAMEGEN -ne '0' -or $settings.VICTORY_NATIVE_RT -ne '0' -or $settings.VICTORY_TEXTURE_NO_WAIT -ne '0')) { throw 'Main requires the working 1440p FSR Quality and original texture policy.' }
+if ($selected.supports_fsr_menu -and ($settings.VICTORY_FSR_4K -notin @('quality','balanced','performance') -or $settings.VICTORY_FSR_OUTPUT -ne '2560x1440' -or $settings.VICTORY_FRAMEGEN -ne '0' -or $settings.VICTORY_NATIVE_RT -ne '0' -or $settings.VICTORY_TEXTURE_NO_WAIT -ne '0')) { throw 'The FSR menu preset requires a supported 1440p mode, RT/FG off and the original texture policy.' }
 if ($selected.provider_verification) {
     foreach ($file in (Get-Content -LiteralPath $selected.provider_verification -Raw | ConvertFrom-Json).files) {
         if ((Get-FileHash -LiteralPath $file.file -Algorithm SHA256).Hash.ToLowerInvariant() -ne $file.sha256.ToLowerInvariant()) { throw 'The preserved FSR provider identity changed.' }

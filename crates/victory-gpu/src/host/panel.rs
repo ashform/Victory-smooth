@@ -1,5 +1,6 @@
 //! Diagnostics: the run's numbers on the picture (`VICTORY_PANEL=1`; off by
-//! default; F3 shows and hides it while our window has the focus): a sleek
+//! default; F4 shows and hides it when the F3 FSR menu is enabled, otherwise
+//! F3 keeps its legacy diagnostics binding): a sleek
 //! dark HUD in the upper left corner with large coloured FPS, live frame-time
 //! graph, GPU/VRAM/RAM stats and per-core CPU bars, so that a screenshot
 //! carries them. Made again twice a second from the counters of the frame-rate
@@ -13,7 +14,7 @@ use std::time::{Duration, Instant};
 
 use windows::Win32::Graphics::Direct3D12::*;
 use windows::Win32::Graphics::Dxgi::Common::*;
-use windows_sys::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, VK_F3};
+use windows_sys::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, VK_F3, VK_F4};
 use windows_sys::Win32::UI::WindowsAndMessaging::{GetForegroundWindow, GetWindowThreadProcessId};
 
 use super::{Host, HostList, transition};
@@ -64,11 +65,16 @@ fn shown() -> &'static AtomicBool {
     SHOWN.get_or_init(|| AtomicBool::new(asked()))
 }
 
-/// F3 was pressed since the last call, with one of our windows in front.
+/// The diagnostics hotkey was pressed, with one of our windows in front.
 fn pressed() -> bool {
     static DOWN: AtomicBool = AtomicBool::new(false);
     // SAFETY: a plain query.
-    let down = unsafe { GetAsyncKeyState(i32::from(VK_F3)) } < 0;
+    let key = if crate::settings::enabled() {
+        VK_F4
+    } else {
+        VK_F3
+    };
+    let down = unsafe { GetAsyncKeyState(i32::from(key)) } < 0;
     if DOWN.swap(down, Ordering::Relaxed) || !down {
         return false;
     }
@@ -123,6 +129,7 @@ const fn glyph(c: u8) -> [u8; 7] {
         b'-' => [0, 0, 0, 0b11111, 0, 0, 0],
         b'|' => [0b00100, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100],
         b'%' => [0b11001, 0b11010, 0b00010, 0b00100, 0b01000, 0b01011, 0b10011],
+        b'>' => [0b10000, 0b01000, 0b00100, 0b00010, 0b00100, 0b01000, 0b10000],
         b':' => [0, 0b00100, 0b00100, 0, 0b00100, 0b00100, 0],
         b' ' => [0; 7],
         _ => [0b11111, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b11111],
@@ -142,7 +149,9 @@ fn scale(height: u32) -> u32 {
 /// Bytes per pixel for a supported swap-chain format.
 fn bpp(format: DXGI_FORMAT) -> Option<usize> {
     match format {
-        DXGI_FORMAT_R8G8B8A8_UNORM | DXGI_FORMAT_B8G8R8A8_UNORM | DXGI_FORMAT_R10G10B10A2_UNORM => Some(4),
+        DXGI_FORMAT_R8G8B8A8_UNORM | DXGI_FORMAT_B8G8R8A8_UNORM | DXGI_FORMAT_R10G10B10A2_UNORM => {
+            Some(4)
+        }
         DXGI_FORMAT_R16G16B16A16_FLOAT => Some(8),
         _ => None,
     }
@@ -380,7 +389,10 @@ impl CpuMeter {
                 return None;
             }
             let p = GetProcAddress(ntdll, c"NtQuerySystemInformation".as_ptr().cast())?;
-            Some(std::mem::transmute::<unsafe extern "system" fn() -> isize, NtQuery>(p))
+            Some(std::mem::transmute::<
+                unsafe extern "system" fn() -> isize,
+                NtQuery,
+            >(p))
         });
         let Some(query) = query else { return };
         let n = std::thread::available_parallelism().map_or(8, |n| n.get()).min(64);
@@ -606,9 +618,9 @@ fn paint_hud(s: &Snapshot) -> Canvas {
 
     // VRAM
     c.text(14, 196, 2, LABEL, "VRAM");
-    let near_budget = s.vram_local.is_some_and(|(used, budget)| {
-        budget != 0 && used as f64 / budget as f64 >= 0.92
-    });
+    let near_budget = s
+        .vram_local
+        .is_some_and(|(used, budget)| budget != 0 && used as f64 / budget as f64 >= 0.92);
     let [local, capacity] = video_memory_lines(s.vram_local, s.vram_dedicated, s.vram_shared);
     c.text_sep(val_x, 196, 2, if near_budget { ORANGE } else { WHITE }, &local);
     c.text_sep(val_x, 216, 2, WHITE, &capacity);
@@ -731,6 +743,7 @@ pub(super) struct Panel {
     changed: bool,
     buffers: Option<Buffers>,
     failed: bool,
+    settings: Option<MenuPicture>,
 }
 
 impl Panel {
@@ -750,12 +763,14 @@ impl Panel {
             changed: false,
             buffers: None,
             failed: false,
+            settings: None,
         }
     }
 
     /// A frame was presented; `line`: the counters go back to 0 right behind
     /// this call. (Not shown it asks for the key's state and no more.)
     pub(super) fn frame(&mut self, line: bool) {
+        crate::settings::poll();
         if pressed() {
             shown().fetch_xor(true, Ordering::Relaxed);
         }
@@ -861,6 +876,31 @@ impl Panel {
         host: &Host,
         list: &HostList,
         back: &ID3D12Resource,
+        bounds: (u32, u32),
+        format: DXGI_FORMAT,
+    ) {
+        self.draw_hud(host, list, back, bounds, format);
+        crate::settings::poll();
+        let Some(view) = victory_core::fsr_menu::snapshot() else {
+            self.settings = None;
+            return;
+        };
+        let scale = menu_scale(bounds);
+        if self.settings.as_ref().is_none_or(|picture| {
+            picture.revision != view.revision || picture.format != format || picture.scale != scale
+        }) {
+            self.settings = MenuPicture::new(host, format, scale, &view);
+        }
+        if let Some(picture) = &self.settings {
+            picture.draw(list, back, bounds);
+        }
+    }
+
+    fn draw_hud(
+        &mut self,
+        host: &Host,
+        list: &HostList,
+        back: &ID3D12Resource,
         (width, height): (u32, u32),
         format: DXGI_FORMAT,
     ) {
@@ -883,7 +923,9 @@ impl Panel {
             self.failed = self.buffers.is_none();
             self.changed = true;
         }
-        let Some(buffers) = &mut self.buffers else { return };
+        let Some(buffers) = &mut self.buffers else {
+            return;
+        };
         if std::mem::take(&mut self.changed) {
             buffers.write(snap);
         }
@@ -942,6 +984,165 @@ impl Panel {
     }
 }
 
+const MENU_W: u32 = 480;
+const MENU_H: u32 = 282;
+
+fn menu_scale((width, height): (u32, u32)) -> u32 {
+    if width >= MENU_W * 2 + 32 && height >= MENU_H * 2 + 32 {
+        2
+    } else {
+        1
+    }
+}
+
+fn paint_menu(view: &victory_core::fsr_menu::Snapshot) -> Canvas {
+    use victory_core::fsr_menu::{Mode, Status};
+    let mut canvas = Canvas::new(MENU_W, MENU_H, BG);
+    canvas.border(0, 0, MENU_W, MENU_H, LABEL);
+    canvas.rect(1, 1, MENU_W - 2, 39, GRAPH_BG);
+    canvas.text(18, 12, 3, WHITE, "VICTORY / FSR");
+    canvas.text(
+        18,
+        49,
+        2,
+        MUTED,
+        &format!("OUTPUT {}X{}", view.output[0], view.output[1]),
+    );
+    canvas.text(
+        18,
+        77,
+        2,
+        GREEN,
+        &format!("ACTIVE   {}", view.current.name()),
+    );
+    canvas.rect(18, 104, MENU_W - 36, 1, BORDER);
+    canvas.text(18, 114, 1, MUTED, "SELECT MODE FOR NEXT LAUNCH");
+    for (index, mode) in Mode::ALL.into_iter().enumerate() {
+        let y = 132 + index as u32 * 30;
+        let supported = mode.supported(view.output);
+        let selected = mode == view.selected;
+        if selected {
+            canvas.rect(12, y, MENU_W - 24, 26, BAR_BG);
+            canvas.text(20, y + 6, 2, LABEL, ">");
+        }
+        canvas.text(
+            44,
+            y + 6,
+            2,
+            if !supported {
+                SEP
+            } else if selected {
+                WHITE
+            } else {
+                MUTED
+            },
+            mode.name(),
+        );
+        if !supported {
+            canvas.text(245, y + 9, 1, MUTED, "UNAVAILABLE AT 1080P");
+        }
+    }
+    let (status, color) = match view.status {
+        Status::SaveFailed => ("SAVE FAILED - TRY AGAIN", RED),
+        Status::Saved if view.saved != view.current => ("SAVED - RESTART TO APPLY", GREEN),
+        Status::Saved => ("SAVED - ALREADY ACTIVE", GREEN),
+        Status::Ready if view.selected != view.saved => ("UNSAVED - ENTER TO SAVE", YELLOW),
+        Status::Ready if view.saved != view.current => ("SAVED - RESTART TO APPLY", GREEN),
+        Status::Ready => ("CHANGES REQUIRE A RESTART", MUTED),
+    };
+    canvas.text(18, 228, 2, color, status);
+    canvas.text(18, 255, 1, MUTED, "UP/DOWN OR LEFT/RIGHT: SELECT");
+    canvas.text(18, 268, 1, MUTED, "ENTER: SAVE   F3/ESC: CLOSE");
+    canvas
+}
+
+/// Immutable upload data, rebuilt only for a changed selection or format.
+/// Each recording list keeps its own reference until GPU completion/reset;
+/// rapid navigation never overwrites memory an earlier frame is reading.
+struct MenuPicture {
+    buffer: ID3D12Resource,
+    format: DXGI_FORMAT,
+    scale: u32,
+    pitch: u32,
+    revision: u64,
+}
+
+impl MenuPicture {
+    fn new(
+        host: &Host,
+        format: DXGI_FORMAT,
+        scale: u32,
+        view: &victory_core::fsr_menu::Snapshot,
+    ) -> Option<Self> {
+        let pitch = (MENU_W * scale * bpp(format)? as u32).next_multiple_of(256);
+        let picture = paint_menu(view).pack(scale, format, pitch as usize);
+        let (buffer, mapped) = host.upload_buffer(picture.len() as u64)?;
+        // SAFETY: a newly allocated mapped upload of exactly picture.len()
+        // bytes. It is never modified after this write and unmap.
+        unsafe {
+            std::ptr::copy_nonoverlapping(picture.as_ptr(), mapped, picture.len());
+            buffer.Unmap(0, None);
+        }
+        Some(Self {
+            buffer,
+            format,
+            scale,
+            pitch,
+            revision: view.revision,
+        })
+    }
+
+    fn draw(&self, list: &HostList, back: &ID3D12Resource, (width, height): (u32, u32)) {
+        #[cfg(feature = "diagnostics")]
+        let _ours = crate::replay::record::unrecorded();
+        let (w, h) = (MENU_W * self.scale, MENU_H * self.scale);
+        list.keep(&self.buffer);
+        // SAFETY: immutable live upload in GENERIC_READ and an open present
+        // list with back in COPY_DEST. Both the source box and destination fit.
+        unsafe {
+            let from = D3D12_TEXTURE_COPY_LOCATION {
+                pResource: std::mem::transmute_copy(&self.buffer),
+                Type: D3D12_TEXTURE_COPY_TYPE_PLACED_FOOTPRINT,
+                Anonymous: D3D12_TEXTURE_COPY_LOCATION_0 {
+                    PlacedFootprint: D3D12_PLACED_SUBRESOURCE_FOOTPRINT {
+                        Offset: 0,
+                        Footprint: D3D12_SUBRESOURCE_FOOTPRINT {
+                            Format: self.format,
+                            Width: w,
+                            Height: h,
+                            Depth: 1,
+                            RowPitch: self.pitch,
+                        },
+                    },
+                },
+            };
+            let to = D3D12_TEXTURE_COPY_LOCATION {
+                pResource: std::mem::transmute_copy(back),
+                Type: D3D12_TEXTURE_COPY_TYPE_SUBRESOURCE_INDEX,
+                Anonymous: D3D12_TEXTURE_COPY_LOCATION_0 {
+                    SubresourceIndex: 0,
+                },
+            };
+            let part = D3D12_BOX {
+                left: 0,
+                top: 0,
+                front: 0,
+                right: w.min(width),
+                bottom: h.min(height),
+                back: 1,
+            };
+            list.list.CopyTextureRegion(
+                &to,
+                width.saturating_sub(w) / 2,
+                height.saturating_sub(h) / 2,
+                0,
+                &from,
+                Some(&part),
+            );
+        }
+    }
+}
+
 /// How busy a core was between two reads of its (idle, kernel + user)
 /// counters, in percent. A core's counters can step back between two
 /// reads (seen on a Ryzen 7 7700): that reads as idle rather than making
@@ -958,6 +1159,54 @@ fn busy_pct((pi, pt): (i64, i64), (ni, nt): (i64, i64)) -> f32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn settings_canvas_fits_supported_presentations_and_packs_all_formats() {
+        use victory_core::fsr_menu::{Mode, Snapshot, Status};
+        for bounds in [(1920, 1080), (2560, 1440), (3840, 2160), (800, 600)] {
+            let scale = menu_scale(bounds);
+            assert!(MENU_W * scale <= bounds.0 && MENU_H * scale <= bounds.1);
+            for (current, selected, saved, status) in [
+                (Mode::Quality, Mode::Quality, Mode::Quality, Status::Ready),
+                (
+                    Mode::Quality,
+                    Mode::Performance,
+                    Mode::Performance,
+                    Status::Saved,
+                ),
+                (
+                    Mode::Balanced,
+                    Mode::Quality,
+                    Mode::Balanced,
+                    Status::SaveFailed,
+                ),
+            ] {
+                let view = Snapshot {
+                    output: [bounds.0, bounds.1],
+                    current,
+                    selected,
+                    saved,
+                    status,
+                    revision: 1,
+                };
+                let canvas = paint_menu(&view);
+                for format in [
+                    DXGI_FORMAT_R8G8B8A8_UNORM,
+                    DXGI_FORMAT_B8G8R8A8_UNORM,
+                    DXGI_FORMAT_R10G10B10A2_UNORM,
+                    DXGI_FORMAT_R16G16B16A16_FLOAT,
+                ] {
+                    let bytes = bpp(format).unwrap();
+                    let pitch = (MENU_W as usize * scale as usize * bytes).next_multiple_of(256);
+                    let packed = canvas.pack(scale, format, pitch);
+                    assert_eq!(packed.len(), pitch * MENU_H as usize * scale as usize);
+                    let mut border = vec![0; bytes];
+                    encode(format, LABEL, &mut border);
+                    assert_eq!(&packed[..bytes], &border);
+                }
+            }
+        }
+    }
 
     /// Every character the HUD uses has its own picture, and no two look alike.
     #[test]

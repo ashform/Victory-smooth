@@ -1406,6 +1406,7 @@ mod host {
 
     impl Source for Host {
         fn pad(&mut self, slot: usize) -> Option<PadState> {
+            victory_gpu::settings::poll();
             if self.empty_until[slot].is_some_and(|until| Instant::now() < until) {
                 return None;
             }
@@ -1416,6 +1417,9 @@ mod host {
                 return None;
             }
             self.empty_until[slot] = None;
+            if victory_gpu::settings::captures_input() {
+                return Some(PadState::default());
+            }
             #[allow(unused_mut)]
             let mut pad = convert(&state.Gamepad);
             // The scripted keys (`VICTORY_KEYS`) also press the first
@@ -1434,6 +1438,10 @@ mod host {
         }
 
         fn keys(&mut self) -> Vec<KeyState> {
+            victory_gpu::settings::poll();
+            if victory_gpu::settings::captures_input() {
+                return Vec::new();
+            }
             #[cfg(feature = "diagnostics")]
             let mut down = scripted();
             #[cfg(not(feature = "diagnostics"))]
@@ -1449,6 +1457,7 @@ mod host {
                 down.extend(held);
             }
             down.into_iter()
+                .filter(|&vk| vk != 0x72 || !victory_gpu::settings::enabled())
                 .map(|vk| KeyState {
                     // SAFETY: plain query.
                     scan_code: unsafe { MapVirtualKeyW(u32::from(vk), MAPVK_VK_TO_VSC_EX) },
@@ -1470,6 +1479,11 @@ mod host {
         }
 
         fn mouse_pad(&mut self, active: bool) -> PadState {
+            victory_gpu::settings::poll();
+            if victory_gpu::settings::captures_input() {
+                self.disarm_mouse(foreground_window(), "FSR menu");
+                return PadState::default();
+            }
             if !gta_kbm() || !active {
                 self.disarm_mouse(foreground_window(), "stand-in inactive");
                 return PadState::default();

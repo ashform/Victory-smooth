@@ -11,7 +11,7 @@ $launchers = $state.launcher_folder
 New-Item -ItemType Directory -Force -Path $launchers | Out-Null
 # Preserve runnable helpers outside the checkout, so source rollback cannot
 # remove the confirmed launcher or the build/guide instructions.
-foreach ($name in @('Play-Local.ps1','Build-Local.ps1','Update-Project-Guide.ps1','Start-Quality-Diagnostics.ps1','Record-Gameplay.ps1','Mark-Gameplay.ps1','Analyze-Gameplay.py','Play-Foxhound-Trial.ps1','Play-Foxhound-Graphics.ps1','Play-Foxhound-Sections.ps1','Play-Foxhound-Visuals.ps1','Play-Foxhound-Visual-Audio.ps1','Build-Quality-Foxhound-Stack.ps1','Play-Quality-Foxhound-Stack.ps1','Build-Quality-Foxhound-Balanced.ps1','Play-Quality-Foxhound-Balanced.ps1','Build-Quality-Foxhound-1080p.ps1','Play-Quality-Foxhound-1080p.ps1')) {
+foreach ($name in @('Play-Local.ps1','Build-Local.ps1','Update-Project-Guide.ps1','Start-Quality-Diagnostics.ps1','Record-Gameplay.ps1','Mark-Gameplay.ps1','Analyze-Gameplay.py','Play-Foxhound-Trial.ps1','Play-Foxhound-Graphics.ps1','Play-Foxhound-Sections.ps1','Play-Foxhound-Visuals.ps1','Play-Foxhound-Visual-Audio.ps1','Build-Quality-Foxhound-Stack.ps1','Play-Quality-Foxhound-Stack.ps1','Build-Quality-Foxhound-Balanced.ps1','Play-Quality-Foxhound-Balanced.ps1','Build-Quality-Foxhound-1080p.ps1','Play-Quality-Foxhound-1080p.ps1','Build-Fsr-Menu.ps1','Play-Fsr-Menu.ps1')) {
     $from = Join-Path $PSScriptRoot $name
     $to = Join-Path $launchers $name
     if ([IO.Path]::GetFullPath($from) -ne [IO.Path]::GetFullPath($to)) { Copy-Item -LiteralPath $from -Destination $to }
@@ -107,6 +107,17 @@ Line "Private repository: $($state.private_repo)"
 Line "Current main commit: $main"
 Line "Checkout inspected for this update: $RepoPath ($current)"
 Line ('Checkout HEAD: ' + (Git-Text @('rev-parse','HEAD')))
+if ($state.PSObject.Properties.Name -contains 'fsr_menu') {
+    Heading 'F3 IN-GAME FSR MENU'
+    Line $state.fsr_menu.status
+    Line 'F3 opens/closes. Arrow keys select Quality, Balanced or Performance. Enter saves; Esc closes without saving an unconfirmed selection.'
+    Line 'Saved settings apply after a normal game exit and relaunch. The running mode is labelled ACTIVE. RT and frame generation are not part of this menu.'
+    Line ('Branch: ' + $state.fsr_menu.branch)
+    Line ('Start: powershell -ExecutionPolicy Bypass -File "' + $state.fsr_menu.launch_script + '"')
+    Line ('Build: powershell -ExecutionPolicy Bypass -File "' + $state.fsr_menu.build_script + '"')
+    Line ('Preferences: ' + $state.fsr_menu.preference)
+    Line ('Rollback: close normally and use Main; source checkpoint ' + $state.fsr_menu.recovery_revision)
+}
 if ($state.PSObject.Properties.Name -contains 'recent_experiment') {
     Heading 'LATEST EXPERIMENT'
     Line $state.recent_experiment.name

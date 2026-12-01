@@ -73,6 +73,50 @@ pub(super) struct FsrProfile {
 }
 
 impl FsrProfile {
+    /// Resource sizes and the title's FSR context are prepared at startup.
+    /// Menu choices therefore apply to the next launch, using its own data dir.
+    pub(super) fn with_menu(mut self, data: &std::path::Path) -> Self {
+        use victory_core::fsr_menu;
+        if std::env::var("VICTORY_FSR_MENU").as_deref() == Ok("0") {
+            return self;
+        }
+        let path = fsr_menu::preference_path(data, self.output);
+        match fsr_menu::read_preference(&path, self.output) {
+            Ok(Some(mode)) => {
+                // The menu and this profile accept the same three SDK modes.
+                if let Some(preset) = FsrPreset::from_name(mode.name()) {
+                    self.preset = preset;
+                }
+            }
+            Ok(None) => {}
+            Err(error) => eprintln!(
+                "VIctory: ignoring FSR preference {}: {error}",
+                path.display()
+            ),
+        }
+        // SAFETY: startup only, before any title thread or GPU initialization.
+        unsafe {
+            std::env::set_var("VICTORY_FSR_4K", self.preset.name());
+            std::env::set_var(
+                "VICTORY_RENDER_SCALE",
+                self.preset.render_scale().to_string(),
+            );
+        }
+        let mode = match self.preset {
+            FsrPreset::Quality => fsr_menu::Mode::Quality,
+            FsrPreset::Balanced => fsr_menu::Mode::Balanced,
+            FsrPreset::Performance => fsr_menu::Mode::Performance,
+        };
+        fsr_menu::configure(path.clone(), self.output, mode);
+        println!(
+            "FSR menu       F3, active {}, output {}, preferences {}",
+            mode.name(),
+            self.output_mode(),
+            path.display()
+        );
+        self
+    }
+
     fn from_output(preset: FsrPreset, output: Option<&str>) -> Result<Self> {
         let output = match output.unwrap_or("3840x2160") {
             "3840x2160" => [3840, 2160],

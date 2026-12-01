@@ -260,6 +260,7 @@ fn hook(hwnd: HWND) {
         wm::SetPropW(hwnd, TITLE_PROC, title as *mut c_void);
         wm::SetWindowLongPtrW(hwnd, wm::GWLP_WNDPROC, window_proc as *const () as isize);
     }
+    victory_gpu::settings::use_window_messages();
 }
 
 extern "system" fn window_proc(
@@ -282,6 +283,38 @@ extern "system" fn window_proc(
     // menu. The mouse still opens it from the title bar.
     if message == wm::WM_SYSCOMMAND && wparam & 0xFFF0 == wm::SC_KEYMENU as usize {
         return 0;
+    }
+    // GameInput also checks capture before publishing keyboard/pad/mouse
+    // readings. Consume the corresponding window messages for titles that
+    // listen to both paths. A system close (above) remains available.
+    if (wm::WM_KEYFIRST..=wm::WM_KEYLAST).contains(&message) {
+        if message == wm::WM_SYSKEYDOWN && wparam == 0x73 && lparam & (1 << 29) != 0 {
+            // SAFETY: retain the normal Alt+F4 system-close action.
+            return unsafe { wm::DefWindowProcW(hwnd, message, wparam, lparam) };
+        }
+        let captured = victory_gpu::settings::captures_input();
+        match message {
+            wm::WM_KEYDOWN | wm::WM_SYSKEYDOWN => victory_gpu::settings::key_message(wparam, true, lparam & (1 << 30) != 0),
+            wm::WM_KEYUP | wm::WM_SYSKEYUP => victory_gpu::settings::key_message(wparam, false, false),
+            _ => victory_gpu::settings::poll(),
+        }
+        if captured || victory_gpu::settings::captures_input()
+            || (victory_gpu::settings::enabled() && wparam == 0x72)
+        {
+            return 0;
+        }
+    }
+    if victory_gpu::settings::captures_input() {
+        if (wm::WM_MOUSEFIRST..=wm::WM_MOUSELAST).contains(&message) || message == wm::WM_INPUT {
+            // SAFETY: allow Windows to clean up raw input without forwarding
+            // the menu's input to the title.
+            return unsafe { wm::DefWindowProcW(hwnd, message, wparam, lparam) };
+        }
+        if message == wm::WM_SETCURSOR && (lparam as u32 & 0xFFFF) == wm::HTCLIENT {
+            // SAFETY: the standard cursor is shared and this is the UI thread.
+            unsafe { wm::SetCursor(wm::LoadCursorW(std::ptr::null_mut(), wm::IDC_ARROW)) };
+            return 1;
+        }
     }
     // Auto-hide the Windows cursor inside the game window's client area while
     // GTA mouse-look lock (`~` / `F2`) is active, and restore it immediately

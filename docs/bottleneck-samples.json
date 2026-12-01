@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-12-01T09:39:17.498059+05:30",
+  "updated_ist": "2026-12-01T11:02:17.235357+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
     "ram_gib": 32
   },
   "purpose": "Compact evidence to choose fork/PR changes and avoid repeating inconclusive work. Measured cost is not proof of an exclusive FPS bottleneck.",
-  "normal_profile": "Series X, 2560x1440, render scale 1, corrected 3840x2160 HUD, 2 MiB sections/4 MiB windows, light DRED. Main enables descriptor batching.",
+  "normal_profile": "Main: Series X, fullscreen2560x1440 FSRQuality (expected1706x960 scene), corrected3840x2160 HUD, original texture waits,2MiB sections/4MiB windows,light DRED,descriptor batching. Historical native samples retain their own settings.",
   "interpretation": [
     "Compare matching scenes, quality, exact executable and flags; scene labels do not lock weather/population.",
     "FPS from mean interval ms differs from rounded title-FPS averages; neither is a frame-time percentile.",
@@ -47,7 +47,8 @@
     "graphics-foxhound-texture-control": "USER-QUALITY-FOXHOUND-CONSERVATIVE-PASS-20261130",
     "startup-fsr-balanced": "STARTUP-QUALITY-FOXHOUND-BALANCED-1440P-20261130",
     "startup-fsr1080p": "STARTUP-QUALITY-FOXHOUND-FSR1080P-20261201",
-    "main-offline-import": "MAIN-FOXHOUND-MERGE-IMPORT-20261201"
+    "main-offline-import": "MAIN-FOXHOUND-MERGE-IMPORT-20261201",
+    "offline-fsr-menu": "OFFLINE-F3-FSR-MENU-20261201"
   },
   "normal_baseline_by_scene": {
     "stationary-street": "STREET-CTRL-1440",
@@ -411,6 +412,15 @@
       "fork_match": "Audio refill/decode scheduling, worker priority contention and buffer deadlines; separate from missing phone DSP/routing. Preserve visuals; no FPS claim.",
       "latest_local_experiment": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-visual-audio-20261130\\result.json",
       "next_gate": "Keep current short-pass preset. If recurrence, capture bounded buffer-deadline/refill evidence before a decoder change; no repeated broad benchmarking."
+    },
+    {
+      "id": "graphics-menu",
+      "priority": "requested feature",
+      "status": "F3 FSR settings implemented on isolated branch; offline checks passed, in-game UI check pending.",
+      "samples": [
+        "OFFLINE-F3-FSR-MENU-20261201"
+      ],
+      "fork_match": "Local metralhas panel interaction reference. Does not address a demonstrated CPU/GPU bottleneck."
     }
   ],
   "runs": [
@@ -4608,6 +4618,23 @@
       "observation": "Both imports exit0; Main selected1706x960 ->1440p/4KHUD on7800XT. Original Confirmed settings/executable/data unchanged. Latest30-file Main copy verified.",
       "visual": "Prior Conservative shortuser visualpass reused; no new gameplay run.",
       "limit": "Prior short user visual pass and estimatedabout2FPSgain,not paired per-feature attribution. No fresh gameplay benchmark for this promotion."
+    },
+    {
+      "id": "OFFLINE-F3-FSR-MENU-20261201",
+      "scene": "offline settings/input/FSR resource correctness",
+      "run": "f3-fsr-menu-20261201",
+      "quality": "synthetic_correctness_not_gameplay_FPS",
+      "source": "E:/GTA6-VIctory-Data/experiments/f3-fsr-menu-20261201",
+      "build": {
+        "branch": "codex/f3-fsr-menu-20261201",
+        "base_revision": "36d592350703d36897e27a863bcb2142470607a6",
+        "revision": "pending source commit",
+        "preset": "release target, Main conservative1440pQuality,RT/FGoff"
+      },
+      "method": "3 preference/capture tests;6 panel/layout/pixel-format tests;5 existing actual-image FSR checks;launcher-plan fixtures;hash-verified original and isolated saves.",
+      "observation": "Checks passed; preferences remain per-output and atomic, active mode remains distinct from selected/saved mode, unsupported1080p modes disabled.",
+      "visual": "Not yet observed in game.",
+      "limit": "Settings feature only. No FPS claim; release/import/in-game verification pending."
     }
   ],
   "decisions": [
@@ -4991,6 +5018,14 @@
       "source": "E:\\GTA6-VIctory-Data\\reviews\\main-foxhound-merge-20261201\\result.json",
       "samples": [
         "MAIN-FOXHOUND-MERGE-IMPORT-20261201"
+      ]
+    },
+    {
+      "patch_id": "f3-fsr-menu-20261201",
+      "verdict": "Experimental requested UI. Keep Main and all optimization/bottleneck verdicts unchanged.",
+      "source": "E:/GTA6-VIctory-Data/experiments/f3-fsr-menu-20261201",
+      "samples": [
+        "OFFLINE-F3-FSR-MENU-20261201"
       ]
     }
   ],

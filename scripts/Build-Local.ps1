@@ -1,4 +1,4 @@
-param([string]$SourcePath = 'D:/GTA6-xbox', [switch]$Plan, [ValidateSet('Release','Diagnostics')][string]$Profile = 'Release')
+param([string]$SourcePath = 'D:/GTA6-xbox', [switch]$Plan, [ValidateSet('Release','Diagnostics')][string]$Profile = 'Release', [string]$RuntimeManifest)
 $ErrorActionPreference = 'Stop'
 $SourcePath = (Resolve-Path -LiteralPath $SourcePath).Path
 if (-not (Test-Path -LiteralPath (Join-Path $SourcePath 'Cargo.toml'))) { throw 'Choose an existing VIctory source checkout.' }
@@ -34,6 +34,7 @@ $statePath = Join-Path $PSScriptRoot 'project-state.json'
 if (-not (Test-Path -LiteralPath $statePath)) { $statePath = Join-Path $SourcePath 'docs/project-state.json' }
 $buildState = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
 $runtime = if ($branch -eq 'main' -and $buildState.builds.main.runtime_profile) { $buildState.builds.main } else { $buildState }
+if ($RuntimeManifest) { $runtime = Get-Content -LiteralPath $RuntimeManifest -Raw | ConvertFrom-Json }
 $runtimeProfile = if ($runtime.runtime_profile) { $runtime.runtime_profile } else { $buildState.runtime_profile }
 $runtimeSettings = Get-Content -LiteralPath $runtimeProfile -Raw | ConvertFrom-Json
 if ($Plan) { [ordered]@{source=$SourcePath; branch=$branch; commit=$revision; target=$target; temp=$temp; cargo_arguments=$arguments; requires_game_closed=$true; tools='E:/GTA6-VIctory-Tools'; snapshots='D:/GTA6-VIctory-Builds'} | ConvertTo-Json -Depth 6; return }
@@ -82,6 +83,7 @@ Copy-Item -LiteralPath (Join-Path $target ($cargoProfile + '/victory.exe')) -Des
 $pdb = Join-Path $target ($cargoProfile + '/victory.pdb')
 if (Test-Path -LiteralPath $pdb) { Copy-Item -LiteralPath $pdb -Destination (Join-Path $snapshot 'victory.pdb') }
 $record = [ordered]@{branch=$branch; source_path=$SourcePath; source_revision=$revision; runtime_tree=(& git -C $SourcePath rev-parse HEAD:crates).Trim(); apps_tree=(& git -C $SourcePath rev-parse HEAD:apps).Trim(); executable=$exe; executable_sha256=(Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash; built_at=(Get-Date).ToString('o'); loader_check_passed=$false; gameplay_tested=$false; profile=$cargoProfile; diagnostics=($Profile -eq 'Diagnostics'); lto=$false; codegen_units=16; loader_codegen_units=$loaderUnits; runtime_profile=$runtimeProfile; data_dir=$runtimeSettings.data_dir; local_runtime=$runtime.local_runtime; runtime_temp=$runtime.runtime_temp; provider_verification=$runtime.provider_verification; config_path=$runtime.config_path; local_appdata=$runtime.local_appdata; requires_fsr_quality=[bool]$runtime.requires_fsr_quality; symbols_preserved=(Test-Path -LiteralPath (Join-Path $snapshot 'victory.pdb'))}
+$record.supports_fsr_menu = [bool]$runtime.supports_fsr_menu
 $record | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $snapshot 'build.json') -Encoding UTF8
 $latest = 'D:/GTA6-VIctory-Builds/latest-build.json'
 $play = Join-Path $PSScriptRoot 'Play-Local.ps1'

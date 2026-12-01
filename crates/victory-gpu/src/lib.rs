@@ -81,6 +81,7 @@ pub mod replay;
 #[cfg(windows)]
 mod residency;
 pub mod resource;
+pub mod settings;
 pub mod root;
 #[cfg(windows)]
 mod safecopy;
