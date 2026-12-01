@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-12-01T11:16:04.102588+05:30",
+  "updated_ist": "2026-12-01T11:22:31.404981+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -48,7 +48,8 @@
     "startup-fsr-balanced": "STARTUP-QUALITY-FOXHOUND-BALANCED-1440P-20261130",
     "startup-fsr1080p": "STARTUP-QUALITY-FOXHOUND-FSR1080P-20261201",
     "main-offline-import": "MAIN-FOXHOUND-MERGE-IMPORT-20261201",
-    "offline-fsr-menu": "OFFLINE-F3-FSR-MENU-20261201"
+    "offline-fsr-menu": "OFFLINE-F3-FSR-MENU-20261201",
+    "in-game-fsr-menu": "UI-F3-FSR-MENU-CORRECTED-20261201"
   },
   "normal_baseline_by_scene": {
     "stationary-street": "STREET-CTRL-1440",
@@ -416,11 +417,12 @@
     {
       "id": "graphics-menu",
       "priority": "requested feature",
-      "status": "F3 FSR settings implemented on isolated branch; offline checks passed, in-game UI check pending.",
+      "status": "Corrected isolated UI feature passed short scene/menu/navigation/save check. Initial white-screen/control samples retained; exact cause unproved. No FPS claim.",
       "samples": [
         "OFFLINE-F3-FSR-MENU-20261201",
         "STARTUP-F3-WHITE-20261201",
-        "STARTUP-F3-OFF-CONTROL-20261201"
+        "STARTUP-F3-OFF-CONTROL-20261201",
+        "UI-F3-FSR-MENU-CORRECTED-20261201"
       ],
       "fork_match": "Local metralhas panel interaction reference. Does not address a demonstrated CPU/GPU bottleneck."
     }
@@ -4630,20 +4632,20 @@
       "build": {
         "branch": "codex/f3-fsr-menu-20261201",
         "base_revision": "36d592350703d36897e27a863bcb2142470607a6",
-        "revision": "pending source commit",
+        "revision": "8aa25bd261b3eb26a8f4d97c14f5ef82f6061934",
         "preset": "release target, Main conservative1440pQuality,RT/FGoff"
       },
       "method": "3 preference/capture tests;6 panel/layout/pixel-format tests;5 existing actual-image FSR checks;launcher-plan fixtures;hash-verified original and isolated saves.",
       "observation": "Checks passed; preferences remain per-output and atomic, active mode remains distinct from selected/saved mode, unsupported1080p modes disabled.",
       "visual": "Not yet observed in game.",
-      "limit": "Settings feature only. No FPS claim; release/import/in-game verification pending."
+      "limit": "Initial offline checks only; subsequent white-screen regression and corrected UI pass are separate samples. No FPS claim."
     },
     {
       "id": "STARTUP-F3-WHITE-20261201",
       "scene": "startup / familiar scene not labelled",
       "run": "f3-fsr-menu-20261201",
       "quality": "user_visual_report_and_targeted_runtime_logs_not_FPS_comparison",
-      "source": "E:/GTA6-VIctory-Data/experiments/f3-fsr-menu-20261201/runtime/latest-launch.json",
+      "source": "E:/GTA6-VIctory-Data/experiments/f3-fsr-menu-20261201/runtime/20261201-110402-930-LatestBuild-Launch.json",
       "build": {
         "revision": "8aa25bd261b3eb26a8f4d97c14f5ef82f6061934",
         "exe_sha256": "6768D76B5314313AB1E0E6E8C55F43501D56B30D333F6E041FDCA6FF088C76E5",
@@ -4657,7 +4659,7 @@
       "scene": "startup / familiar scene not labelled",
       "run": "f3-fsr-menu-20261201",
       "quality": "user_visual_report_and_targeted_runtime_logs_not_FPS_comparison",
-      "source": "E:/GTA6-VIctory-Data/experiments/f3-fsr-menu-20261201/runtime-menu-off/latest-launch.json",
+      "source": "E:/GTA6-VIctory-Data/experiments/f3-fsr-menu-20261201/runtime-menu-off/20261201-110823-328-LatestBuild-Launch.json",
       "build": {
         "revision": "8aa25bd261b3eb26a8f4d97c14f5ef82f6061934",
         "exe_sha256": "6768D76B5314313AB1E0E6E8C55F43501D56B30D333F6E041FDCA6FF088C76E5",
@@ -4665,6 +4667,23 @@
       },
       "observation": "User reports game scene appeared in same executable with VICTORY_FSR_MENU=0 after a normal restart.",
       "limit": "First-run cache warming/order not controlled. Menu-disabled success is not proof of a specific white-screen cause or FPS benefit."
+    },
+    {
+      "id": "UI-F3-FSR-MENU-CORRECTED-20261201",
+      "scene": "familiar game scene, location unspecified; F3 overlay",
+      "run": "f3-fsr-menu-20261201",
+      "quality": "short_user_visual_and_setting_persistence_check_not_FPS",
+      "source": "E:/GTA6-VIctory-Data/experiments/f3-fsr-menu-20261201/result.json",
+      "build": {
+        "branch": "codex/f3-fsr-menu-20261201",
+        "revision": "d0bb01755c3d290c4cf200c712ac7f2143cb20fc",
+        "exe_sha256": "D4B241D0037D481CC57E26DAAD7283B16B2AB16EB2612A8A5D37DE3AC23E6706",
+        "preset": "release,1440pFSRQuality,4KHUD,RT/FGoff; original texture policy; isolated saves"
+      },
+      "method": "User reports scene/menu correct and saved successfully. Native logs show open/close and saved modes; actual preference says Performance. Next-launch plan selects Performance/0.5. Nonblocking concurrency test and pinned release/import passed.",
+      "observation": "F3 panel, arrow navigation and Enter save functional. Current session remains Quality; saved mode distinct and persistent.",
+      "visual": "User-confirmed short UI/scene pass.",
+      "limit": "Specific white-screen cause is unproved; first-run cache warming and restart order confound attribution.; Actual restart into saved Performance was not performed; next-launch settings and existing mode-specific image checks pass.; No FPS or optimization improvement claim. Menu feature remains on its own branch."
     }
   ],
   "decisions": [
@@ -5056,6 +5075,16 @@
       "source": "E:/GTA6-VIctory-Data/experiments/f3-fsr-menu-20261201",
       "samples": [
         "OFFLINE-F3-FSR-MENU-20261201"
+      ]
+    },
+    {
+      "patch_id": "f3-fsr-menu-20261201",
+      "verdict": "Keep as functional isolated feature with dedicated launcher and preserved Main. No performance verdict or live-switch claim.",
+      "source": "E:/GTA6-VIctory-Data/experiments/f3-fsr-menu-20261201/result.json",
+      "samples": [
+        "STARTUP-F3-WHITE-20261201",
+        "STARTUP-F3-OFF-CONTROL-20261201",
+        "UI-F3-FSR-MENU-CORRECTED-20261201"
       ]
     }
   ],

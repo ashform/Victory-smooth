@@ -1,6 +1,7 @@
 # F3 FSR menu
 
-This branch adds an in-game panel for the existing FSR modes. Start it with
+This branch adds an in-game panel for the existing FSR modes. Double-click
+**Play VIctory FSR Menu.cmd** on the Desktop, or start it with
 `E:/GTA6-VIctory-Data/launchers/Play-Fsr-Menu.ps1` after closing any running
 game normally. Main's existing executable and launch preset are preserved.
 
@@ -44,6 +45,20 @@ This implementation extends our existing bitmap panel and changes the binding
 to the requested F3. It uses immutable menu uploads retained by each command
 list until GPU completion; the reference's timed upload-ring reuse is not
 imported. Hidden menus perform no canvas construction or GPU copies.
+
+The corrected release at `d0bb01755c3d290c4cf200c712ac7f2143cb20fc` passed a
+short user check: scene and panel looked correct, arrows selected modes, and
+Enter saved successfully. Runtime logs and the preference file confirm the
+saved mode; the launcher plan confirms it applies next time. Four controller,
+preference and nonblocking-lock tests passed; six unchanged canvas checks and
+five actual-image FSR checks cover the existing rendering/profile logic.
+
+The first release stayed white. A menu-disabled restart loaded, and the
+corrected enabled release then loaded. Input now polls held keys independently
+of title window messages, and both menu input/state reads skip a busy lock.
+The exact white-screen cause is unproved because cache warming/restart order
+also changed. Both dated launches and the initial executable are retained.
+There has been no long gameplay test or measured FPS comparison for this UI.
 
 This is a settings feature, with no FPS improvement claim. Test/build and
 in-game evidence are maintained in the experiment ledger and desktop guide.

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-01T11:16:04.102588+05:30",
+  "updated": "2026-12-01T11:22:31.404981+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -58,6 +58,34 @@
       "executable_sha256": "E1BFA15AF99392FFA5315FADD543117019CBC4E5FBDACEA3EC81145683695B20",
       "source_revision": "34874805ba4e28d3af54d53ee6158d6f8b4e13df",
       "coverage": "Broadest recent local play evidence: driving, Jason house, jewellery/gun shops, multiple stationary comparisons and recovery samples. User reports 10-12+ FPS driving after section fix. Exact scene/load changes FPS."
+    },
+    "fsr_menu": {
+      "branch": "codex/f3-fsr-menu-20261201",
+      "source_path": "D:\\GTA6-xbox",
+      "source_revision": "d0bb01755c3d290c4cf200c712ac7f2143cb20fc",
+      "runtime_tree": "3d46d45723a7eeb938a162b376fb1612a0f94a3d",
+      "apps_tree": "67c7f12d78bdd25465c3f42582cc859cc96de3fa",
+      "executable": "D:\\GTA6-VIctory-Builds\\codex-f3-fsr-menu-20261201-d0bb01755c3d-20261201-111708\\victory.exe",
+      "executable_sha256": "D4B241D0037D481CC57E26DAAD7283B16B2AB16EB2612A8A5D37DE3AC23E6706",
+      "built_at": "2026-12-01T11:17:08.5078721+05:30",
+      "loader_check_passed": true,
+      "gameplay_tested": true,
+      "profile": "release",
+      "diagnostics": false,
+      "lto": false,
+      "codegen_units": 16,
+      "loader_codegen_units": 20,
+      "runtime_profile": "E:\\GTA6-VIctory-Data\\experiments\\f3-fsr-menu-20261201\\profile.json",
+      "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\f3-fsr-menu-20261201\\data",
+      "local_runtime": "E:\\GTA6-VIctory-Data\\experiments\\f3-fsr-menu-20261201\\runtime",
+      "runtime_temp": "D:/GTA6-VIctory-Temp/f3-fsr-menu-runtime",
+      "provider_verification": "E:\\GTA6-VIctory-Data\\experiments\\f3-fsr-menu-20261201\\provider-verification.json",
+      "config_path": "E:\\GTA6-VIctory-Data\\experiments\\f3-fsr-menu-20261201\\config.toml",
+      "local_appdata": "E:\\GTA6-VIctory-Data\\experiments\\f3-fsr-menu-20261201\\local-appdata",
+      "requires_fsr_quality": false,
+      "symbols_preserved": true,
+      "supports_fsr_menu": true,
+      "coverage": "Short user UI pass: scene, readable F3 panel, arrow navigation and Enter save correct. Release/import and focused checks passed. No new gameplay FPS claim; saved Performance restart and longer play untested."
     }
   },
   "best_tested": {
@@ -256,6 +284,11 @@
       "branch": "codex/port-foxhound-performance-20261130",
       "commit": "bc948f9bc8040f97d8a2eac4662688af18b948ce",
       "status": "Isolated combined port;98 targeted+2 native GPU cases,Clippy,release/import passed;runningplayergatepending. Unmerged;noFPSgainclaim."
+    },
+    {
+      "branch": "codex/f3-fsr-menu-20261201",
+      "commit": "d0bb01755c3d290c4cf200c712ac7f2143cb20fc",
+      "status": "F3 FSR-mode menu, separate executable/profile/saves. Short UI pass and save verified; initial white-screen evidence retained. No FPS claim; Main untouched."
     }
   ],
   "evidence": "E:/GTA6-VIctory-Data/experiments",
@@ -274,11 +307,11 @@
     "id": "f3-fsr-menu-20261201",
     "name": "F3 in-game FSR mode menu",
     "branch": "codex/f3-fsr-menu-20261201",
-    "source_revision": "pending source commit",
-    "executable": "pending release build",
-    "status": "Initial white-screen regression recorded; same-executable menu-off retry loads. Nonblocking/polling correction passed offline checks; rebuilding for UI verification.",
+    "source_revision": "d0bb01755c3d290c4cf200c712ac7f2143cb20fc",
+    "executable": "D:\\GTA6-VIctory-Builds\\codex-f3-fsr-menu-20261201-d0bb01755c3d-20261201-111708\\victory.exe",
+    "status": "Ready on isolated branch: corrected run loaded; F3 menu/navigation/save verified. Main and original saves preserved. Saved Performance applies next launch; current run remains Quality.",
     "settings": "Series X, Main conservative1440pQuality default, separate4KHUD, RT/FGoff, isolated saves; Enter saves mode for next normal launch.",
-    "comparison_limit": "Settings feature only. No FPS improvement claim or new optimization patch.",
+    "comparison_limit": "Short user UI pass: scene, readable F3 panel, arrow navigation and Enter save correct. Release/import and focused checks passed. No new gameplay FPS claim; saved Performance restart and longer play untested.",
     "evidence": "E:/GTA6-VIctory-Data/experiments/f3-fsr-menu-20261201",
     "report": "docs/f3-fsr-menu.md",
     "launch_script": "E:/GTA6-VIctory-Data/launchers/Play-Fsr-Menu.ps1",
@@ -286,8 +319,9 @@
     "recovery_branch": "codex/backup-main-before-f3-menu-20261201",
     "recovery_revision": "36d592350703d36897e27a863bcb2142470607a6",
     "recovery_executable": "D:\\GTA6-VIctory-Builds\\main-568865f485c6-20261201-093244\\victory.exe",
-    "recovery_launcher": "E:/GTA6-VIctory-Data/launchers/Play-Local.ps1 -Build Main",
-    "next_step": "Pinned release and short F3 UI/persistence verification."
+    "recovery_launcher": "E:/GTA6-VIctory-Data/launchers/Play-Local.ps1",
+    "next_step": "Normal play or a normal restart to apply the selected FSR mode. No extra timed route required.",
+    "executable_sha256": "D4B241D0037D481CC57E26DAAD7283B16B2AB16EB2612A8A5D37DE3AC23E6706"
   },
   "bottleneck_record": {
     "source": "docs/bottleneck-samples.json",
@@ -394,23 +428,16 @@
     "result": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\result.json"
   },
   "current_play_session": {
-    "preset": "QualityFoxhoundFSR1080p",
-    "pid": 24256,
-    "running": false,
-    "source_revision": "d22002438dabe23128005ea58db30efeeb6a817f",
-    "executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-fsr1080p-d22002438dab-20261201-000702\\victory.exe",
-    "executable_sha256": "5811DF6C62F3585BB369490D407B7A48924E94411BA8942FAD5981B5D8EF6EDA",
-    "profile": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\profiles\\Quality1080p.json",
-    "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\data",
-    "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\latest-Quality1080p-launch.json",
-    "resume_launcher": "E:/GTA6-VIctory-Data/launchers/Play-Quality-Foxhound-1080p.ps1",
-    "recording_status": "Spoken cue delivered; one familiar-area HUD/visual/FPS check requested. No intrusive recorder or comparison cycling.",
-    "save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261201-000731-485-QualityFoxhound1080p-Quality1080p\\data",
-    "save_count_note": "Latest 30 closed Balanced files backed up and hash-verified into separate 1080p data. Both 1440p data folders and executables untouched.",
-    "latest_fsr_trial": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\result.json",
-    "not_running_observed_at": "2026-12-01T09:15:43.852034+05:30",
-    "exit_reason": "Not supplied; do not infer normal close or crash.",
-    "next_default_launcher": "E:/GTA6-VIctory-Data/launchers/Play-Local.ps1 -Build Main"
+    "id": "f3-fsr-menu-20261201",
+    "branch": "codex/f3-fsr-menu-20261201",
+    "source_revision": "d0bb01755c3d290c4cf200c712ac7f2143cb20fc",
+    "executable": "D:\\GTA6-VIctory-Builds\\codex-f3-fsr-menu-20261201-d0bb01755c3d-20261201-111708\\victory.exe",
+    "executable_sha256": "D4B241D0037D481CC57E26DAAD7283B16B2AB16EB2612A8A5D37DE3AC23E6706",
+    "launch": "E:/GTA6-VIctory-Data/experiments/f3-fsr-menu-20261201/runtime/20261201-111803-967-LatestBuild-Launch.json",
+    "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\f3-fsr-menu-20261201\\data",
+    "current_fsr": "quality",
+    "saved_next_fsr": "performance",
+    "description": "User-confirmed scene/F3/save pass; isolated saves. No live FSR mode switch."
   },
   "best_current_candidate": {
     "name": "Main - merged performance stack with Conservative 1440p Quality",
@@ -790,8 +817,8 @@
   ],
   "fsr_menu": {
     "branch": "codex/f3-fsr-menu-20261201",
-    "source_revision": "pending source commit",
-    "status": "Initial white-screen regression recorded; same-executable menu-off retry loads. Nonblocking/polling correction passed offline checks; rebuilding for UI verification.",
+    "source_revision": "d0bb01755c3d290c4cf200c712ac7f2143cb20fc",
+    "status": "Ready on isolated branch: corrected run loaded; F3 menu/navigation/save verified. Main and original saves preserved. Saved Performance applies next launch; current run remains Quality.",
     "launch_script": "E:/GTA6-VIctory-Data/launchers/Play-Fsr-Menu.ps1",
     "build_script": "E:/GTA6-VIctory-Data/launchers/Build-Fsr-Menu.ps1",
     "preference": "E:/GTA6-VIctory-Data/experiments/f3-fsr-menu-20261201/data/victory-fsr-2560x1440.txt",
@@ -800,6 +827,34 @@
     "evidence": "E:/GTA6-VIctory-Data/experiments/f3-fsr-menu-20261201",
     "recovery_revision": "36d592350703d36897e27a863bcb2142470607a6",
     "recovery_branch": "codex/backup-main-before-f3-menu-20261201",
-    "recovery_executable": "D:\\GTA6-VIctory-Builds\\main-568865f485c6-20261201-093244\\victory.exe"
-  }
+    "recovery_executable": "D:\\GTA6-VIctory-Builds\\main-568865f485c6-20261201-093244\\victory.exe",
+    "executable": "D:\\GTA6-VIctory-Builds\\codex-f3-fsr-menu-20261201-d0bb01755c3d-20261201-111708\\victory.exe",
+    "executable_sha256": "D4B241D0037D481CC57E26DAAD7283B16B2AB16EB2612A8A5D37DE3AC23E6706",
+    "coverage": "Short user UI pass: scene, readable F3 panel, arrow navigation and Enter save correct. Release/import and focused checks passed. No new gameplay FPS claim; saved Performance restart and longer play untested.",
+    "desktop_launcher": "C:/Users/ashu/Desktop/Play VIctory FSR Menu.cmd",
+    "result": "E:/GTA6-VIctory-Data/experiments/f3-fsr-menu-20261201/result.json",
+    "current_mode": "quality",
+    "saved_next_mode": "performance"
+  },
+  "play_session_history": [
+    {
+      "preset": "QualityFoxhoundFSR1080p",
+      "pid": 24256,
+      "running": false,
+      "source_revision": "d22002438dabe23128005ea58db30efeeb6a817f",
+      "executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-fsr1080p-d22002438dab-20261201-000702\\victory.exe",
+      "executable_sha256": "5811DF6C62F3585BB369490D407B7A48924E94411BA8942FAD5981B5D8EF6EDA",
+      "profile": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\profiles\\Quality1080p.json",
+      "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\data",
+      "launch_manifest": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\latest-Quality1080p-launch.json",
+      "resume_launcher": "E:/GTA6-VIctory-Data/launchers/Play-Quality-Foxhound-1080p.ps1",
+      "recording_status": "Spoken cue delivered; one familiar-area HUD/visual/FPS check requested. No intrusive recorder or comparison cycling.",
+      "save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261201-000731-485-QualityFoxhound1080p-Quality1080p\\data",
+      "save_count_note": "Latest 30 closed Balanced files backed up and hash-verified into separate 1080p data. Both 1440p data folders and executables untouched.",
+      "latest_fsr_trial": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\result.json",
+      "not_running_observed_at": "2026-12-01T09:15:43.852034+05:30",
+      "exit_reason": "Not supplied; do not infer normal close or crash.",
+      "next_default_launcher": "E:/GTA6-VIctory-Data/launchers/Play-Local.ps1 -Build Main"
+    }
+  ]
 }

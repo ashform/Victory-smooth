@@ -331,6 +331,10 @@ if (($state.PSObject.Properties.Name -contains 'best_current_candidate') -and
 if (Test-Path -LiteralPath (Join-Path $launchers 'Play-Main-FSR.ps1')) {
     $commands += @{Name='Play VIctory Main FSR Quality.cmd'; Script='Play-Main-FSR.ps1'; Args=''; Pause=$false}
 }
+if (($state.PSObject.Properties.Name -contains 'fsr_menu') -and (Test-Path -LiteralPath (Join-Path $launchers 'Play-Fsr-Menu.ps1'))) {
+    $commands += @{Name='Play VIctory FSR Menu.cmd'; Script='Play-Fsr-Menu.ps1'; Args=''; Pause=$false}
+    $commands += @{Name='Build VIctory FSR Menu.cmd'; Script='Build-Fsr-Menu.ps1'; Args=''; Pause=$true}
+}
 if (Test-Path -LiteralPath (Join-Path $launchers 'Play-Main-FSR-1440p.ps1')) {
     $commands += @{Name='Play VIctory Main FSR 1440p.cmd'; Script='Play-Main-FSR-1440p.ps1'; Args=''; Pause=$false}
 }

@@ -34,10 +34,14 @@ $statePath = Join-Path $PSScriptRoot 'project-state.json'
 if (-not (Test-Path -LiteralPath $statePath)) { $statePath = Join-Path $SourcePath 'docs/project-state.json' }
 $buildState = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
 $runtime = if ($branch -eq 'main' -and $buildState.builds.main.runtime_profile) { $buildState.builds.main } else { $buildState }
+if ($branch -ne 'main') {
+    $branchRuntime = $buildState.builds.PSObject.Properties | ForEach-Object Value | Where-Object { $_.branch -eq $branch -and $_.runtime_profile } | Select-Object -First 1
+    if ($branchRuntime) { $runtime = $branchRuntime }
+}
 if ($RuntimeManifest) { $runtime = Get-Content -LiteralPath $RuntimeManifest -Raw | ConvertFrom-Json }
 $runtimeProfile = if ($runtime.runtime_profile) { $runtime.runtime_profile } else { $buildState.runtime_profile }
 $runtimeSettings = Get-Content -LiteralPath $runtimeProfile -Raw | ConvertFrom-Json
-if ($Plan) { [ordered]@{source=$SourcePath; branch=$branch; commit=$revision; target=$target; temp=$temp; cargo_arguments=$arguments; requires_game_closed=$true; tools='E:/GTA6-VIctory-Tools'; snapshots='D:/GTA6-VIctory-Builds'} | ConvertTo-Json -Depth 6; return }
+if ($Plan) { [ordered]@{source=$SourcePath; branch=$branch; commit=$revision; target=$target; temp=$temp; cargo_arguments=$arguments; runtime_profile=$runtimeProfile; data_dir=$runtimeSettings.data_dir; requires_game_closed=$true; tools='E:/GTA6-VIctory-Tools'; snapshots='D:/GTA6-VIctory-Builds'} | ConvertTo-Json -Depth 6; return }
 if (@(Get-Process victory -ErrorAction SilentlyContinue).Count) { throw 'Save and close the game normally before compiling; this PC needs the RAM.' }
 if (@(& git -C $SourcePath status --porcelain --untracked-files=no).Count) { throw 'Commit or stash tracked source edits before building, so the executable has an exact rollback commit.' }
 New-Item -ItemType Directory -Force -Path (Split-Path -Parent $rootsFile) | Out-Null
