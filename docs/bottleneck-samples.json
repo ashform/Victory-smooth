@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-12-01T12:52:40.223905+05:30",
+  "updated_ist": "2026-12-01T12:55:49.024725+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -4702,7 +4702,7 @@
       "source": "E:/GTA6-VIctory-Data/experiments/profiler-calibration-20261201/result.json",
       "build": {
         "branch": "codex/profiler-calibration-20261201",
-        "revision": "pending tooling commit",
+        "revision": "e37ef73b2d0a8d92c44b5385bf529954cbd4ae3d",
         "preset": "IndependentD3D12probe; no game launched by calibration"
       },
       "window": "Three12s workloads plus targeted12s rejected-hypothesis retries.",

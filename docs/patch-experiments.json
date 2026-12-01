@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-01T12:52:40.223905+05:30",
+  "updated": "2026-12-01T12:55:49.024725+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -2215,7 +2215,7 @@
       "upstream_version": "2.6.0",
       "decoder_package": "Microsoft.Windows.EventTracing.Processing.All1.12.10",
       "our_branch": "codex/profiler-calibration-20261201",
-      "our_revision": "pending tooling commit",
+      "our_revision": "e37ef73b2d0a8d92c44b5385bf529954cbd4ae3d",
       "status": "experimental",
       "what_worked": "Actual scheduler CPU time separates sleep from25ms CPU-work phase. Live frame clock and GPU-busy contrast match independent probe; native raw reader confirms target events despite legacy zero-packet output. File-mode CPU capture covers full workload. Opt-in recorder GPU/filemode/light/bounded settings; original executables unchanged.",
       "what_failed_or_remains": "Saved target GPU packet reconstruction remains0; offline full GPU frame reconstruction emits no target rows although raw events exist. Full DXGI mask, WPR-only and trace-before-process hypotheses do not restore it. No observer overhead estimate from sequential throughput. No exclusive game bottleneck orFPS gain.",
@@ -2231,7 +2231,7 @@
       "upstream": null,
       "upstream_revision": null,
       "our_branch": "codex/profiler-calibration-20261201",
-      "our_revision": "pending tooling commit",
+      "our_revision": "e37ef73b2d0a8d92c44b5385bf529954cbd4ae3d",
       "status": "experimental",
       "what_worked": "Unchanged Main executable B0AA verified; latest31-file trial save seed/backups hash-verified; explicit8matches existing default. Quality and original texture policy retained.",
       "what_failed_or_remains": "Recorder UAC canceled; no gameplay sample and no6-worker test. No FPS result.",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-01T12:52:40.223905+05:30",
+  "updated": "2026-12-01T12:55:49.024725+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -292,7 +292,7 @@
     },
     {
       "branch": "codex/profiler-calibration-20261201",
-      "commit": "pending tooling commit",
+      "commit": "e37ef73b2d0a8d92c44b5385bf529954cbd4ae3d",
       "status": "Tooling only. CPU/live GPU metric calibration partial pass; saved GPU replay unresolved. Main exe unchanged; worker6 untested."
     }
   ],
@@ -600,7 +600,7 @@
     "evidence": "E:/GTA6-VIctory-Data/experiments/profiler-calibration-20261201",
     "finding": "ETW CPU-on sleep0.588 vs busy25.354ms/frame; GPU-busy8.590 vs native bracket8.274ms/frame; frame median discrepancy0.0001ms. Raw ETL target events exist, but saved target GPU packet/frame reconstruction fails.",
     "next_step": "One unchanged Main Quality/default8-worker scene with paired live GPU/CPU measurements and observer bracketing; consider6 only after supporting evidence.",
-    "source_revision": "pending tooling commit",
+    "source_revision": "e37ef73b2d0a8d92c44b5385bf529954cbd4ae3d",
     "report": "docs/profiler-calibration.md",
     "capabilities": {
       "scheduled_cpu_execution": true,
