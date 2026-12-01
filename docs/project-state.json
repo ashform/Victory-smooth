@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-01T11:02:17.235357+05:30",
+  "updated": "2026-12-01T11:16:04.102588+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -276,7 +276,7 @@
     "branch": "codex/f3-fsr-menu-20261201",
     "source_revision": "pending source commit",
     "executable": "pending release build",
-    "status": "Isolated implementation; offline checks passed, release and in-game UI verification pending. Main executable/preset/saves unchanged.",
+    "status": "Initial white-screen regression recorded; same-executable menu-off retry loads. Nonblocking/polling correction passed offline checks; rebuilding for UI verification.",
     "settings": "Series X, Main conservative1440pQuality default, separate4KHUD, RT/FGoff, isolated saves; Enter saves mode for next normal launch.",
     "comparison_limit": "Settings feature only. No FPS improvement claim or new optimization patch.",
     "evidence": "E:/GTA6-VIctory-Data/experiments/f3-fsr-menu-20261201",
@@ -791,7 +791,7 @@
   "fsr_menu": {
     "branch": "codex/f3-fsr-menu-20261201",
     "source_revision": "pending source commit",
-    "status": "Isolated implementation; offline checks passed, release and in-game UI verification pending. Main executable/preset/saves unchanged.",
+    "status": "Initial white-screen regression recorded; same-executable menu-off retry loads. Nonblocking/polling correction passed offline checks; rebuilding for UI verification.",
     "launch_script": "E:/GTA6-VIctory-Data/launchers/Play-Fsr-Menu.ps1",
     "build_script": "E:/GTA6-VIctory-Data/launchers/Build-Fsr-Menu.ps1",
     "preference": "E:/GTA6-VIctory-Data/experiments/f3-fsr-menu-20261201/data/victory-fsr-2560x1440.txt",

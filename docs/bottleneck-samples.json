@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-12-01T11:02:17.235357+05:30",
+  "updated_ist": "2026-12-01T11:16:04.102588+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -418,7 +418,9 @@
       "priority": "requested feature",
       "status": "F3 FSR settings implemented on isolated branch; offline checks passed, in-game UI check pending.",
       "samples": [
-        "OFFLINE-F3-FSR-MENU-20261201"
+        "OFFLINE-F3-FSR-MENU-20261201",
+        "STARTUP-F3-WHITE-20261201",
+        "STARTUP-F3-OFF-CONTROL-20261201"
       ],
       "fork_match": "Local metralhas panel interaction reference. Does not address a demonstrated CPU/GPU bottleneck."
     }
@@ -4635,6 +4637,34 @@
       "observation": "Checks passed; preferences remain per-output and atomic, active mode remains distinct from selected/saved mode, unsupported1080p modes disabled.",
       "visual": "Not yet observed in game.",
       "limit": "Settings feature only. No FPS claim; release/import/in-game verification pending."
+    },
+    {
+      "id": "STARTUP-F3-WHITE-20261201",
+      "scene": "startup / familiar scene not labelled",
+      "run": "f3-fsr-menu-20261201",
+      "quality": "user_visual_report_and_targeted_runtime_logs_not_FPS_comparison",
+      "source": "E:/GTA6-VIctory-Data/experiments/f3-fsr-menu-20261201/runtime/latest-launch.json",
+      "build": {
+        "revision": "8aa25bd261b3eb26a8f4d97c14f5ef82f6061934",
+        "exe_sha256": "6768D76B5314313AB1E0E6E8C55F43501D56B30D333F6E041FDCA6FF088C76E5",
+        "preset": "Conservative1440pQuality with isolated saves; menu on"
+      },
+      "observation": "User reports completely white window and no visible F3 menu, despite later scene draw activity. No device/panic error found in targeted logs.",
+      "limit": "First-run cache warming/order not controlled. Menu-disabled success is not proof of a specific white-screen cause or FPS benefit."
+    },
+    {
+      "id": "STARTUP-F3-OFF-CONTROL-20261201",
+      "scene": "startup / familiar scene not labelled",
+      "run": "f3-fsr-menu-20261201",
+      "quality": "user_visual_report_and_targeted_runtime_logs_not_FPS_comparison",
+      "source": "E:/GTA6-VIctory-Data/experiments/f3-fsr-menu-20261201/runtime-menu-off/latest-launch.json",
+      "build": {
+        "revision": "8aa25bd261b3eb26a8f4d97c14f5ef82f6061934",
+        "exe_sha256": "6768D76B5314313AB1E0E6E8C55F43501D56B30D333F6E041FDCA6FF088C76E5",
+        "preset": "Conservative1440pQuality with isolated saves; menu off"
+      },
+      "observation": "User reports game scene appeared in same executable with VICTORY_FSR_MENU=0 after a normal restart.",
+      "limit": "First-run cache warming/order not controlled. Menu-disabled success is not proof of a specific white-screen cause or FPS benefit."
     }
   ],
   "decisions": [

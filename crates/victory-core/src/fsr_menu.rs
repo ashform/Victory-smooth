@@ -175,6 +175,10 @@ impl Menu {
             self.view.revision += 1;
             // Keep the closing key out of the title until it is released.
             self.captured = true;
+            eprintln!(
+                "VIctory: FSR menu {}",
+                if self.open { "opened" } else { "closed" }
+            );
         } else if self.open {
             if pressed & (PREVIOUS | NEXT) != 0 {
                 let index = Mode::ALL
@@ -242,7 +246,12 @@ pub fn update_keys(focused: bool, down: u8) {
     {
         return;
     }
-    let mut menu = menu.lock().unwrap_or_else(|error| error.into_inner());
+    // A title thread may be temporarily suspended by the memory bridge.
+    // Presentation/input publication must not wait for a lock it holds.
+    // A held key is sampled again on the next poll.
+    let Ok(mut menu) = menu.try_lock() else {
+        return;
+    };
     menu.keys(focused, down);
     OPEN.store(menu.open, Ordering::Release);
     CAPTURED.store(menu.captured, Ordering::Release);
@@ -253,16 +262,37 @@ pub fn snapshot() -> Option<Snapshot> {
     if !OPEN.load(Ordering::Acquire) {
         return None;
     }
-    let menu = MENU
-        .get()?
-        .lock()
-        .unwrap_or_else(|error| error.into_inner());
+    let menu = MENU.get()?.try_lock().ok()?;
     menu.open.then(|| menu.view.clone())
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn render_and_input_skip_a_lock_held_by_another_thread() {
+        let dir = tempfile::tempdir().unwrap();
+        configure(
+            preference_path(dir.path(), [2560, 1440]),
+            [2560, 1440],
+            Mode::Quality,
+        );
+        OPEN.store(true, Ordering::Release);
+        CAPTURED.store(true, Ordering::Release);
+        let held = MENU.get().unwrap().lock().unwrap();
+        let (sender, receiver) = std::sync::mpsc::channel();
+        let worker = std::thread::spawn(move || {
+            update_keys(true, F3);
+            sender.send(snapshot()).unwrap();
+        });
+        let response = receiver.recv_timeout(std::time::Duration::from_millis(500));
+        drop(held);
+        worker.join().unwrap();
+        assert_eq!(response.unwrap(), None);
+        OPEN.store(false, Ordering::Release);
+        CAPTURED.store(false, Ordering::Release);
+    }
 
     #[test]
     fn preferences_replace_and_validate_output_without_changing_game_data() {

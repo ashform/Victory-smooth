@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-01T11:02:17.235357+05:30",
+  "updated": "2026-12-01T11:16:04.102588+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -2189,15 +2189,18 @@
       "upstream_revision_limitation": "Local reference snapshot has no authentic available Git revision/remote; interaction reference only. Existing Main panel is extended, no whole reference HUD or timed buffer ring imported.",
       "our_branch": "codex/f3-fsr-menu-20261201",
       "our_base_revision": "36d592350703d36897e27a863bcb2142470607a6",
-      "our_revision": "pending source commit",
+      "our_revision": "8aa25bd261b3eb26a8f4d97c14f5ef82f6061934 (initial; corrected revision pending)",
       "status": "experimental",
-      "what_worked": "3 preference/input tests,6 presentation tests and5 actual-image FSR checks passed. Isolated30-file save copy verified. Launcher fixtures apply supported modes and preserve original Main plan.",
-      "what_failed_or_remains": "Release/import and in-game F3/save/relaunch verification pending. Live FSR switching is not implemented; changing title resource sizes currently requires restart. No FPS gain claimed.",
-      "pc_adaptation": "Ryzen7600/7800XT16GiB/32GiB: no new graphics effects/workers; menu is hidden by default and reuses our bitmap format encoder. Immutable uploads are rebuilt only on menu changes, held through command-list GPU lifetime. Window messages catch brief taps at low FPS. RT/FG remain off; original texture policy retained; E tools/evidence, warmed D compiler cache.",
+      "what_worked": "Initial pinned release/import passed;4 updated preference/input/concurrency checks pass;6 canvas checks and5 actual-image FSR checks retained unchanged. User reports menu-disabled same-executable retry reaches game scene.",
+      "what_failed_or_remains": "First menu-enabled run stayed white and user could not see F3. Menu-disabled restart loaded; cold/warm order confounds causality. Initial event-based input and blocking menu locks replaced with async held-key polling and try_lock; corrected gameplay verification pending. Live switching unimplemented; no FPS claim.",
+      "pc_adaptation": "7600/7800XT16/32: held-key polling works without a title window-message pump. Menu/input state and drawing never wait on its mutex; a locked owner can be suspended by the memory bridge. Immutable changed-only uploads retained by command-list lifetime. RT/FGoff, original texture policy, E tools/evidence and warmed D cache.",
       "next_improvement": "Short in-game UI check then verify one saved mode on a normal restart. Future live changes require proven FSR context/resource recreation; no speculative memory/performance changes.",
       "evidence": "E:/GTA6-VIctory-Data/experiments/f3-fsr-menu-20261201",
       "preservation": "E:/GTA6-VIctory-Data/experiments/f3-fsr-menu-20261201/preservation.json",
-      "report": "docs/f3-fsr-menu.md"
+      "report": "docs/f3-fsr-menu.md",
+      "initial_build": "E:/GTA6-VIctory-Data/experiments/f3-fsr-menu-20261201/build.json",
+      "white_screen_launch": "E:/GTA6-VIctory-Data/experiments/f3-fsr-menu-20261201/runtime/latest-launch.json",
+      "menu_off_control": "E:/GTA6-VIctory-Data/experiments/f3-fsr-menu-20261201/runtime-menu-off/latest-launch.json"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"

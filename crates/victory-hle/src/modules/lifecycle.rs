@@ -260,7 +260,6 @@ fn hook(hwnd: HWND) {
         wm::SetPropW(hwnd, TITLE_PROC, title as *mut c_void);
         wm::SetWindowLongPtrW(hwnd, wm::GWLP_WNDPROC, window_proc as *const () as isize);
     }
-    victory_gpu::settings::use_window_messages();
 }
 
 extern "system" fn window_proc(
@@ -293,11 +292,7 @@ extern "system" fn window_proc(
             return unsafe { wm::DefWindowProcW(hwnd, message, wparam, lparam) };
         }
         let captured = victory_gpu::settings::captures_input();
-        match message {
-            wm::WM_KEYDOWN | wm::WM_SYSKEYDOWN => victory_gpu::settings::key_message(wparam, true, lparam & (1 << 30) != 0),
-            wm::WM_KEYUP | wm::WM_SYSKEYUP => victory_gpu::settings::key_message(wparam, false, false),
-            _ => victory_gpu::settings::poll(),
-        }
+        victory_gpu::settings::poll();
         if captured || victory_gpu::settings::captures_input()
             || (victory_gpu::settings::enabled() && wparam == 0x72)
         {
