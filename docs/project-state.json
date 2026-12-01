@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-01T12:55:49.024725+05:30",
+  "updated": "2026-12-01T13:33:31.888950+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -96,7 +96,7 @@
     "reason": "Confirmed retains the broadest earlier route/shop comparisons. Main now contains the user-adopted performance stack after a shorter Conservative visual pass; no paired city benchmark supersedes earlier samples."
   },
   "issues": [
-    "Low FPS remains in demanding scenes. Main includes the user-adopted performance stack, but no exclusive CPU/GPU bottleneck or per-feature saving is proven; profiler calibration remains pending.",
+    "Low FPS remains. Actual CPU scheduling now confirms runnable-worker delays under tracing; sole frame bottleneck and six-worker benefit unproven. GPU clock keeper makes aggregate100%busy misleading for scene saturation.",
     "Aggressive Ported texture settings caused flashing; Conservative restoration has a short user visual pass. Older cutscene/interior artifacts may remain; dropped-draw/backlog counters alone do not identify visible corruption.",
     "Foxhound audio crackling/gaps/repeats: short helper-default restart now reported smoother with visuals correct. Priority change verified; underruns, sole cause and long-session stability unproved. Separate from older phone voice issue.",
     "Older intermittent cutscene/interior shader artifacts and some foliage flicker may remain. Tree raw-view repair improved appearance; 1440p HUD sizing/overlap is fixed. Correct-looking current shops do not establish every scene is fixed.",
@@ -107,7 +107,7 @@
   ],
   "promising": [
     "Main now includes the reviewed scheduling/mapping/allocator/upload stack and FSR display support. Keep Conservative1440pQuality, normal writeback and original texture policy; user reported good visuals and about2FPS gain without paired attribution.",
-    "Next engineering gate remains profiler calibration against controlled CPU/GPU work, then one crowded-view recording-worker comparison if appropriate. No new optimization added during this merge.",
+    "Measured CPU scheduling pressure now justifies short labelled8-versus6recording-worker test. Candidate6 is prepared/isolated and unlaunched; Main remains8. No FPS promise or new optimization merge.",
     "A4 compatible physical-buffer sharing remains gated on current duplicate projection coverage/cost and correctness. Preserve eager CPU visibility, alias/remap/fence obligations and all required readbacks."
   ],
   "branches": [
@@ -307,7 +307,7 @@
     "E:\\GTA6-VIctory-Data\\reviews\\foxhound-visual-compare-20261130",
     "E:\\GTA6-VIctory-Data\\reviews\\foxhound-performance-compare-20261130"
   ],
-  "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261201-092506-362213-BeforeMainFoxhoundMerge\\Quality1080p\\data",
+  "last_save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261201-132916-WorkerBudgetClosed\\main-before-carryover\\data",
   "recent_experiment": {
     "id": "worker-budget-20261201",
     "name": "Calibrated measurements: Main Quality default8-worker baseline",
@@ -316,21 +316,22 @@
     "executable": "D:\\GTA6-VIctory-Builds\\main-568865f485c6-20261201-093244\\victory.exe",
     "executable_sha256": "B0AA985DA5BCE7A31C505EBA01F40F0BD5A7134FFE89C88414261075C578F146",
     "settings": "Unchanged Main Quality/texture policy, explicit existing default8workers, RT/FGoff; isolated latest saves. No optimization.",
-    "status": "Game launched normally. Recorder elevation was canceled; no gameplay trace started. Awaiting user choice to retry.",
-    "comparison_limit": "No gameplay CPU/GPU bottleneck or8-versus6FPS claim yet. Saved GPU packet reconstruction unsupported; use only calibrated live metrics and real CPU scheduler intervals.",
+    "status": "Recorder retry completed and CPU data decoded. Scheduling pressure observed; aggregate GPU busy includes clock keeper. Six-worker preset prepared only; game closed normally and latest saves carried back to Main.",
+    "comparison_limit": "Exact scene/hold unconfirmed; no matched FPS baseline, exclusive frame bottleneck, GPU scene saturation or six-worker gain. Initial flashing absent on second play by user report.",
     "evidence": "E:/GTA6-VIctory-Data/experiments/worker-budget-20261201",
     "report": "docs/profiler-calibration.md",
     "recovery_revision": "36d592350703d36897e27a863bcb2142470607a6",
     "recovery_branch": "main",
     "recovery_executable": "D:\\GTA6-VIctory-Builds\\main-568865f485c6-20261201-093244\\victory.exe",
-    "next_step": "Approve only the recorder prompt if retrying; hold one repeatable street view. Main source/executable/preset preserved."
+    "next_step": "Labelled short light-only8/6comparison. Keep Main8 unchanged; no new heavy WPR capture needed.",
+    "result": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\result.json"
   },
   "bottleneck_record": {
     "source": "docs/bottleneck-samples.json",
     "desktop_guide_name": "VIctory Bottleneck Samples.txt",
     "normal_performance_only": "Use normal_baseline_by_scene; latest_by_scene can point to intrusive diagnostics.",
     "maintenance": "Read relevant target/sample IDs before fork/PR review; append new evidence and refresh the guide.",
-    "latest_review": "docs/diagnostic-campaign.md"
+    "latest_review": "docs/profiler-calibration.md"
   },
   "latest_fork_review": {
     "report": "docs/foxhound-visual-comparison.md",
@@ -422,12 +423,12 @@
     "current_direction": "Diagnosis first at user request; implementation proposals deferred until supported problem evidence."
   },
   "active_diagnostic_session": {
-    "id": "diagnosis-first-20261130-101608",
-    "status": "captured_analyzed_with_measurement_gaps",
+    "id": "worker-budget-20261201",
+    "status": "captured_analyzed_game_closed",
     "running": false,
-    "capture": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608",
-    "restoration": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\quality-restoration.json",
-    "result": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\result.json"
+    "capture": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\capture-8",
+    "result": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\result.json",
+    "restoration": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\closed-preservation.json"
   },
   "current_play_session": {
     "id": "worker-budget-default8-20261201",
@@ -439,7 +440,11 @@
     "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\data-8",
     "current_fsr": "quality",
     "workers": 8,
-    "description": "Unchanged Main baseline, separate saves; recording not started because Windows elevation was canceled."
+    "description": "Unchanged Main8 diagnostic finished; user closed normally. Latest trial progress backed up/verified and carried to Main; six-worker copy prepared separately.",
+    "status": "closed_normally_by_user",
+    "closed_preservation": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\closed-preservation.json",
+    "latest_progress_carried_to": "E:\\GTA6-VIctory-Data\\main\\foxhound-20261201\\data",
+    "game_running": false
   },
   "best_current_candidate": {
     "name": "Main - merged performance stack with Conservative 1440p Quality",
@@ -592,14 +597,14 @@
   "testing_notifications": "Beep and spoken cue plus chat whenever player action/testing stage changes are requested; user cannot see chat in-game.",
   "profiler_repair": {
     "branch": "codex/profiler-calibration-20261201",
-    "status": "Partial calibration accepted: actual CPU execution/common-QPC frame intervals/live GPU-busy contrast pass. Saved GPU packet reconstruction remains unsupported; never treat zero as idle.",
+    "status": "Actual CPU execution/common-QPC frame calibration accepted. Gameplay scheduling captured; aggregate GPU busy includes Main clock keeper and cannot isolate scene saturation. Saved GPU packet attribution unsupported.",
     "tools": "E:/GTA6-VIctory-Tools/diagnostics/profiler-fix-20261130",
     "source": "scripts/profiling/Decode-Trace.cs",
     "decoder_package": "Microsoft.Windows.EventTracing.Processing.All1.12.10",
     "source_reference": "PresentMonv2.6.0@e13fce6acdb55a808fd8318175a56863e532d95f",
     "evidence": "E:/GTA6-VIctory-Data/experiments/profiler-calibration-20261201",
-    "finding": "ETW CPU-on sleep0.588 vs busy25.354ms/frame; GPU-busy8.590 vs native bracket8.274ms/frame; frame median discrepancy0.0001ms. Raw ETL target events exist, but saved target GPU packet/frame reconstruction fails.",
-    "next_step": "One unchanged Main Quality/default8-worker scene with paired live GPU/CPU measurements and observer bracketing; consider6 only after supporting evidence.",
+    "finding": "Ten-second gameplay window:8.94logicalCPUs running;8listworkers23.82CPU-sec and20.26runnable-thread-sec, overlapping not frame savings. MainCARD_AWAKE compute activity confoundsGPUbusy; noexclusiveFPSlimiter.",
+    "next_step": "One labelled light-only8/6worker comparison; isolate scene GPU queues before using aggregateGPUbusy for bottleneck attribution.",
     "source_revision": "e37ef73b2d0a8d92c44b5385bf529954cbd4ae3d",
     "report": "docs/profiler-calibration.md",
     "capabilities": {
@@ -608,8 +613,11 @@
       "live_gpu_busy_synthetic_contrast": true,
       "saved_gpu_packet_attribution": false,
       "exclusive_game_bottleneck": false,
-      "observer_overhead_established": false
-    }
+      "observer_overhead_established": false,
+      "aggregate_gpu_busy_is_scene_only": false
+    },
+    "latest_gameplay_result": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\result.json",
+    "cpu_only_decoder_equivalence": "CPU CSV byte-identical to calibrated decoder; large GPU packet data not materialized."
   },
   "latest_foreign_candidate": {
     "branch": "codex/foxhound-sections-20261130",
@@ -924,7 +932,7 @@
     }
   ],
   "worker_budget": {
-    "status": "baseline_launch_only_recorder_UAC_canceled",
+    "status": "default8_cpu_capture_analyzed_six_prepared_not_launched",
     "evidence": "E:/GTA6-VIctory-Data/experiments/worker-budget-20261201",
     "launch": "E:/GTA6-VIctory-Data/experiments/worker-budget-20261201/runtime-8/latest-launch.json",
     "preservation": "E:/GTA6-VIctory-Data/experiments/worker-budget-20261201/preservation.json",
@@ -934,6 +942,26 @@
     "game_source_revision": "568865f485c690c1c1cfe0f27b8c6ef748907e71",
     "game_executable_sha256": "B0AA985DA5BCE7A31C505EBA01F40F0BD5A7134FFE89C88414261075C578F146",
     "data_dir": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\data-8",
-    "runtime_profile": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\profile-8.json"
-  }
+    "runtime_profile": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\profile-8.json",
+    "result": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\result.json",
+    "candidate_launched": false,
+    "candidate_profile": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\profile-6.json",
+    "candidate_preflight": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\six-worker-preflight.json",
+    "candidate_launcher": "E:/GTA6-VIctory-Data/launchers/Play-Worker-Budget.ps1",
+    "capture": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\capture-8",
+    "fixed_scene_hold_confirmed": false,
+    "closed_preservation": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\closed-preservation.json",
+    "game_left_closed": true,
+    "next": "Labelled short light-only same-view8/6comparison; no FPS expectation established."
+  },
+  "diagnostic_session_history": [
+    {
+      "id": "diagnosis-first-20261130-101608",
+      "status": "captured_analyzed_with_measurement_gaps",
+      "running": false,
+      "capture": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608",
+      "restoration": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\quality-restoration.json",
+      "result": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\result.json"
+    }
+  ]
 }

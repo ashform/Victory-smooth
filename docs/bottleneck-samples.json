@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_ist": "2026-12-01T12:55:49.024725+05:30",
+  "updated_ist": "2026-12-01T13:33:31.888950+05:30",
   "machine": {
     "cpu": "Ryzen 5 7600 (6C/12T)",
     "gpu": "RX 7800 XT 16 GiB",
@@ -51,7 +51,9 @@
     "offline-fsr-menu": "OFFLINE-F3-FSR-MENU-20261201",
     "in-game-fsr-menu": "UI-F3-FSR-MENU-CORRECTED-20261201",
     "synthetic-calibration": "SYNTH-PROFILER-METRICS-20261201",
-    "worker-control-startup": "MAIN-WORKER8-STARTUP-20261201"
+    "worker-control-startup": "MAIN-WORKER8-STARTUP-20261201",
+    "gameplay-location-unconfirmed-diagnostic": "MAIN-WORKER8-CPU-SCHED-20261201",
+    "source-gpu-helper-metric": "MAIN-KEEP-AWAKE-METRIC-CONFOUND-20261201"
   },
   "normal_baseline_by_scene": {
     "stationary-street": "STREET-CTRL-1440",
@@ -70,7 +72,7 @@
     {
       "id": "cpu-prepare-record",
       "priority": "high",
-      "status": "Confirmed coarse balcony attribution: final-refresh and snapshot preparation overlap queue gaps; no exclusive bottleneck or recoverable saving established.",
+      "status": "Calibrated actual gameplay CPU scheduling confirms runnable-worker delays under tracing. Main clock keeper confounds aggregate GPU busy; exclusive frame limiter and worker-count gain remain unproven.",
       "samples": [
         "STREET-CTRL-1440",
         "STREET-DESCRIPTOR-AB",
@@ -98,7 +100,9 @@
         "STARTUP-QUALITY-FOXHOUND-STACK-20261130",
         "REVIEW-POST-PORT-NEXT-STEPS-20261201",
         "SYNTH-PROFILER-METRICS-20261201",
-        "SYNTH-PROFILER-REPLAY-GAP-20261201"
+        "SYNTH-PROFILER-REPLAY-GAP-20261201",
+        "MAIN-WORKER8-CPU-SCHED-20261201",
+        "MAIN-KEEP-AWAKE-METRIC-CONFOUND-20261201"
       ],
       "fork_match": "Submission preparation, refresh planning, command recording, descriptor copies/locks. Avoid more tiny lookup changes without a larger measured mechanism.",
       "local_architecture_proposals": [
@@ -116,7 +120,7 @@
       "latest_team_review": "E:\\GTA6-VIctory-Data\\reviews\\team-copy-architecture-20261129\\result.json",
       "latest_copy_cost": "E:\\GTA6-VIctory-Data\\experiments\\copy-cost-20261129\\result.json",
       "copy_cost_status": "Balcony scopedcopy10.150ms workerelapsed/frame; watch25.672ms is stronger refinement lead. No exclusive bottleneck/avoidability proof.",
-      "next_local_gate": "Use validated actual CPU scheduler intervals and paired live frame/GPUBusy at one normal Quality view, with observer bracketing. Saved GPU packet reconstruction remains unsupported; zero is not idle. No optimization before game evidence.",
+      "next_local_gate": "One labelled repeatable-view light-only 8-versus6 worker comparison. Six is prepared but unlaunched; no repeat intrusive WPR required. Keep Main8 until whole-frame benefit is measured.",
       "latest_watch_cost": "E:\\GTA6-VIctory-Data\\experiments\\watch-cost-20261129\\result.json",
       "watch_cost_status": "Reject missing before-write kernel batching for this workload. Dominant scoped flush work is guarded-view refresh/synchronization; no exclusive frame bottleneck or recoverable time established.",
       "legacy_guard_P6_evidence": "E:\\GTA6-VIctory-Data\\experiments\\guard-locks\\evaluation.json",
@@ -139,12 +143,13 @@
       "deferred_optimization_candidate": "Independent default-off publication-only shared-GUARDS with existing ordered Claims; retain legacy fault/protection/planning and eager GPU uploads. Validate alias/remap/address reuse, overlapping holders and progress before one short normal-speed gameplay comparison. Do not rerun the old coupled P6 experiment.",
       "next_diagnostic_plan": "E:\\GTA6-VIctory-Data\\reviews\\diagnosis-first-plan-20261130\\result.json",
       "latest_discovery_capture": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\result.json",
-      "profiler_repair": "Microsoftdecoder1.12.10now parsesCPUactivities;rawQPCsuffix2.784s and0GPUpackets expose retainedcoverage gaps. Syntheticcalibration/correctedcapture stillrequired. No FPSbottleneck verdict.",
+      "profiler_repair": "CPU-only CSV exactly matches calibrated decoder; full ten-second gameplay window covered, raw reader lost0. Aggregate GPU busy includes clock keeper; saved packet attribution unavailable.",
       "latest_foxhound_visual_comparison": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-visual-compare-20261130\\result.json",
       "latest_foxhound_performance_review": "E:\\GTA6-VIctory-Data\\reviews\\foxhound-performance-compare-20261130\\result.json",
       "latest_foxhound_port": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json",
       "latest_post_port_review": "E:\\GTA6-VIctory-Data\\reviews\\post-port-next-steps-20261201\\result.json",
-      "latest_profiler_calibration": "E:/GTA6-VIctory-Data/experiments/profiler-calibration-20261201/result.json"
+      "latest_profiler_calibration": "E:/GTA6-VIctory-Data/experiments/profiler-calibration-20261201/result.json",
+      "latest_main_scheduler_capture": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\result.json"
     },
     {
       "id": "readback-snapshot",
@@ -330,7 +335,8 @@
         "STARTUP-QUALITY-FOXHOUND-TEXTURE-CONTROL-20261130",
         "USER-QUALITY-FOXHOUND-CONSERVATIVE-PASS-20261130",
         "STARTUP-QUALITY-FOXHOUND-BALANCED-1440P-20261130",
-        "STARTUP-QUALITY-FOXHOUND-FSR1080P-20261201"
+        "STARTUP-QUALITY-FOXHOUND-FSR1080P-20261201",
+        "MAIN-INTERMITTENT-FLASHING-20261201"
       ],
       "fork_match": "Raw-view alignment, listed heap views, mip spans/layout, texture refresh. Match a reproducible artifact before porting; correct shops do not prove all scenes fixed.",
       "latest_quality_fullscreen_sample": "STREET-QUALITY-FULLSCREEN-20261129",
@@ -357,7 +363,8 @@
       "next_port_control": "RetainworkingConservativeQuality;Balanced trial separate.",
       "latest_port_texture_control": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\texture-policy-control\\result.json",
       "latest_balanced_trial": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-balanced-1440p-20261130\\result.json",
-      "latest_fsr1080p_trial": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\result.json"
+      "latest_fsr1080p_trial": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\result.json",
+      "latest_intermittent_report": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\result.json"
     },
     {
       "id": "rt-builder-missing",
@@ -385,13 +392,17 @@
         "TRACE-COVERAGE-QUALITY-DISCOVERY-20261130",
         "STREET-QUALITY-DISCOVERY-20261130",
         "OFFLINE-QUALITY-FOXHOUND-STACK-20261130",
-        "STARTUP-QUALITY-FOXHOUND-STACK-20261130"
+        "STARTUP-QUALITY-FOXHOUND-STACK-20261130",
+        "MAIN-WORKER8-CPU-SCHED-20261201",
+        "MAIN-KEEP-AWAKE-METRIC-CONFOUND-20261201"
       ],
       "fork_match": "Asynchronous aggregate timing or diagnostic gating; cannot claim an FPS fix from disabling a deliberately intrusive profiler.",
       "next_diagnostic_plan": "E:\\GTA6-VIctory-Data\\reviews\\diagnosis-first-plan-20261130\\result.json",
       "latest_discovery_capture": "E:\\GTA6-VIctory-Data\\experiments\\diagnosis-first-20261130\\20261130-101608\\result.json",
       "profiler_repair": "Microsoftdecoder1.12.10now parsesCPUactivities;rawQPCsuffix2.784s and0GPUpackets expose retainedcoverage gaps. Syntheticcalibration/correctedcapture stillrequired. No FPSbottleneck verdict.",
-      "latest_foxhound_port": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json"
+      "latest_foxhound_port": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-stack-20261130\\result.json",
+      "latest_main_trace": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\result.json",
+      "latest_limit": "One-GiB trace and stop/merge observer window retained/excluded. Scene not confirmed, so pre/trace/post differences do not quantify overhead. Near-100% GPU busy also includes clock keeper."
     },
     {
       "id": "phone-voice",
@@ -988,6 +999,17 @@
       "output": "Native2560x1440 with4KUI; RT/FSR/FG off",
       "context": "Only helper-priority1 removed relative to WB-restored visual run. WB0 retained; same executable/cache, latest closed saves copied separately. Short user audio/visual pass.",
       "source": "E:\\GTA6-VIctory-Data\\experiments\\foxhound-visual-audio-20261130\\result.json"
+    },
+    {
+      "id": "main-worker8-20261201-131107",
+      "branch": "main",
+      "runtime_commit": "568865f485c690c1c1cfe0f27b8c6ef748907e71",
+      "build": "D:\\GTA6-VIctory-Builds\\main-568865f485c6-20261201-093244\\victory.exe",
+      "exe_sha256": "B0AA985DA5BCE7A31C505EBA01F40F0BD5A7134FFE89C88414261075C578F146",
+      "console": "series-x",
+      "output": "1440p FSR Quality; RT/FG off",
+      "context": "Unchanged Main, default eight workers; intermittent flashing report, location and hold unconfirmed; 90-second route with 12-second intrusive CPU burst.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\result.json"
     }
   ],
   "samples": [
@@ -4734,6 +4756,62 @@
       },
       "observation": "Main started normally with isolated31-file latest-save copy. Recorder elevation canceled; no capture.",
       "limit": "No measured gameplay FPS or contention evidence;6workers not tested."
+    },
+    {
+      "id": "MAIN-WORKER8-CPU-SCHED-20261201",
+      "scene": "affected-view-location-unconfirmed",
+      "run": "main-worker8-20261201-131107",
+      "quality": "calibrated_actual_CPU_intrusive_not_matched_fixed_view",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\result.json",
+      "raw_source": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\capture-8",
+      "build": {
+        "branch": "main",
+        "revision": "568865f485c690c1c1cfe0f27b8c6ef748907e71",
+        "exe_sha256": "B0AA985DA5BCE7A31C505EBA01F40F0BD5A7134FFE89C88414261075C578F146",
+        "preset": "Quality1440p,8workers,originaltexturepolicy,RT/FGoff"
+      },
+      "window": {
+        "qpc": [
+          152727260793,
+          152827260793
+        ],
+        "frequency": 10000000,
+        "seconds": 10,
+        "frames": 138
+      },
+      "metrics": {
+        "frame_ms": 72.01446014492754,
+        "fps": 13.886100069173908,
+        "average_logical_CPUs_running": 8.93727858000001,
+        "list_worker_running_CPU_seconds": 23.821659900000007,
+        "list_worker_ready_thread_seconds": 20.255659200000046,
+        "submit_running_seconds": 6.6225891,
+        "submit_ready_seconds": 0.7557609,
+        "raw_lost_events": 0,
+        "raw_lost_buffers": 0
+      },
+      "observation": "Actual scheduling pressure and runnable recording-worker delays observed; CPU-only decoder matches calibrated CPU CSV exactly.",
+      "limit": "Parallel ready/CPU totals are not frame savings. Intrusive scheduling trace, unknown exact scene/hold, no matched 8/6 comparison, no exclusive CPU/GPU bottleneck. Aggregate GPU busy includes keep-awake work."
+    },
+    {
+      "id": "MAIN-KEEP-AWAKE-METRIC-CONFOUND-20261201",
+      "scene": "source-review-and-same-run-live-metrics",
+      "run": "main-worker8-20261201-131107",
+      "quality": "source_verified_metric_attribution_limit",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\result.json",
+      "source_revision": "568865f485c690c1c1cfe0f27b8c6ef748907e71",
+      "source_file": "crates/victory-gpu/src/host/awake.rs",
+      "observation": "CARD_AWAKE=1 continuously dispatches compute clock-keeper work on another queue while submissions continue. Live GPUBusy near complete frame time includes that helper.",
+      "limit": "Cannot equate aggregate busy/100% utilization with scene saturation; no proof helper reduces FPS. GPU packet reconstruction still unsupported."
+    },
+    {
+      "id": "MAIN-INTERMITTENT-FLASHING-20261201",
+      "scene": "unconfirmed affected location",
+      "run": "main-worker8-20261201-131107",
+      "quality": "user_report_intermittent_not_fix_proof",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\result.json",
+      "observation": "Initially broken shaders flashing like before; later user closed normally and reported not seeing it on second play.",
+      "limit": "No visual correction applied, exact timed location/hold unconfirmed, no claim resolved."
     }
   ],
   "decisions": [
@@ -5144,6 +5222,16 @@
       "samples": [
         "SYNTH-PROFILER-METRICS-20261201",
         "SYNTH-PROFILER-REPLAY-GAP-20261201"
+      ]
+    },
+    {
+      "patch_id": "worker-budget-20261201",
+      "verdict": "CPU ready delays justify worker-budget comparison; do not adopt six yet. Keep Main unchanged. GPU busy cannot isolate scene saturation with clock keeper on.",
+      "source": "E:\\GTA6-VIctory-Data\\experiments\\worker-budget-20261201\\result.json",
+      "samples": [
+        "MAIN-WORKER8-CPU-SCHED-20261201",
+        "MAIN-KEEP-AWAKE-METRIC-CONFOUND-20261201",
+        "MAIN-INTERMITTENT-FLASHING-20261201"
       ]
     }
   ],

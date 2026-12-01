@@ -16,7 +16,8 @@ class DecodeTrace
     static decimal? Ms(TraceDuration? value) { return value.HasValue && value.Value.HasValue && !value.Value.IsPartial ? value.Value.TotalMilliseconds : (decimal?)null; }
     static int Main(string[] args)
     {
-        if (args.Length != 4) { Console.Error.WriteLine("trace.etl PID output-directory toolkit-directory"); return 2; }
+        bool cpuOnly = args.Length == 5 && args[4] == "--cpu-only";
+        if (args.Length != 4 && !cpuOnly) { Console.Error.WriteLine("trace.etl PID output-directory toolkit-directory [--cpu-only]"); return 2; }
         try
         {
             int pid = int.Parse(args[1], CultureInfo.InvariantCulture);
@@ -25,10 +26,11 @@ class DecodeTrace
             using (var trace = TraceProcessor.Create(args[0], settings))
             {
                 var pendingCpu = trace.UseCpuSchedulingData();
-                var pendingGpu = trace.UseDirectXData();
+                // Large gameplay traces need only the calibrated scheduler data.
+                // Avoid materializing unsupported GPU packet reconstruction in that mode.
+                var pendingGpu = cpuOnly ? null : trace.UseDirectXData();
                 trace.Process();
                 var cpu = pendingCpu.Result;
-                var gpu = pendingGpu.Result;
                 var selected = cpu.ThreadActivity.Where(a => a.Process != null && a.Process.Id == pid).ToList();
                 using (var writer = new StreamWriter(Path.Combine(args[2], "cpu-activity.csv")))
                 {
@@ -44,6 +46,23 @@ class DecodeTrace
                             a.ReadyingThread == null ? "" : a.ReadyingThread.Id.ToString() }));
                     }
                 }
+                if (cpuOnly)
+                {
+                    var cpuReport = new {
+                        trace_file = Path.GetFullPath(args[0]), pid,
+                        decoder_version = typeof(TraceProcessor).Assembly.GetName().Version.ToString(),
+                        mode = "cpu-only", total_context_switches = cpu.ContextSwitches.Count,
+                        total_ready_events = cpu.ReadyThreadEvents.Count,
+                        target_thread_activities = selected.Count,
+                        gpu_packet_attribution = "unavailable; not requested",
+                        validation = "Clip raw-QPC activity and preceding waits to the selected capture window. CPU time across threads overlaps; it is not frame savings."
+                    };
+                    var cpuJson = new JavaScriptSerializer().Serialize(cpuReport);
+                    File.WriteAllText(Path.Combine(args[2], "summary.json"), cpuJson);
+                    Console.WriteLine(cpuJson);
+                    return 0;
+                }
+                var gpu = pendingGpu.Result;
                 var allPackets = gpu.DmaPackets.ToList();
                 var packets = allPackets.Where(p => p.SubmittingProcess != null && p.SubmittingProcess.Id == pid).ToList();
                 using (var writer = new StreamWriter(Path.Combine(args[2], "gpu-packets.csv")))
