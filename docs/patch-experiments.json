@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-01T00:08:46.436359+05:30",
+  "updated": "2026-12-01T09:15:43.852034+05:30",
   "machine": {
     "cpu": "AMD Ryzen 5 7600",
     "cpu_cores": 6,
@@ -2134,6 +2134,21 @@
       "evidence": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\result.json",
       "executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-fsr1080p-d22002438dab-20261201-000702\\victory.exe",
       "executable_sha256": "5811DF6C62F3585BB369490D407B7A48924E94411BA8942FAD5981B5D8EF6EDA"
+    },
+    {
+      "id": "post-port-next-steps-20261201",
+      "status": "reference-only",
+      "upstream": "https://github.com/readmet3xt-lab/foxhound",
+      "upstream_revision": "7281175102a5c5347380e3fb550962dfe6b73986",
+      "our_branch": "codex/quality-foxhound-fsr1080p-20261201",
+      "our_revision": "7f674eadbc5b1caaca2ab0f4daf3a29e89dcd952",
+      "our_revision_role": "Exact reviewed checkout; no runtime changes in this review.",
+      "mechanism": "Explain bundled scheduling/mapping/allocator mechanisms; propose a calibrated6-versus8recording-worker check and gated compatible physical-buffer sharing.",
+      "what_worked": "Existing Conservative short visual pass/user-estimated2FPS gain and native checks reused. Source confirms recording default8 and multiple copy/landing/descriptor pools. Bounded1080p tail preserves preparation/copy leads.",
+      "what_did_not_work_or_remains": "Individual gain contributions and exclusive current bottleneck unproven; Quality closing tail excluded. Prior fusion87.4->87.3ms and refresh-summary no-gain retained. No new test/preset applied.",
+      "pc_adaptation": "Ryzen7600 homogeneous6cores/12threads;16GiB7800XT;32GiBRAM. More software workers or retained copies are not automatically faster. Preserve Conservative textures and original executables/data.",
+      "next_improvement": "Calibrate existing profiler, then one small worker-budget comparison; only pursue physical sharing if coverage/cost justify it.",
+      "evidence": "E:\\GTA6-VIctory-Data\\reviews\\post-port-next-steps-20261201\\result.json"
     }
   ],
   "bottleneck_record": "docs/bottleneck-samples.json"

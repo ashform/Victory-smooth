@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-01T00:08:46.436359+05:30",
+  "updated": "2026-12-01T09:15:43.852034+05:30",
   "repo_path": "D:/GTA6-xbox",
   "private_repo": "https://github.com/Ashu-14-oct/VIctory-7800XT",
   "desktop_guide_name": "VIctory Project Guide.txt",
@@ -386,7 +386,7 @@
   "current_play_session": {
     "preset": "QualityFoxhoundFSR1080p",
     "pid": 24256,
-    "running": true,
+    "running": false,
     "source_revision": "d22002438dabe23128005ea58db30efeeb6a817f",
     "executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-fsr1080p-d22002438dab-20261201-000702\\victory.exe",
     "executable_sha256": "5811DF6C62F3585BB369490D407B7A48924E94411BA8942FAD5981B5D8EF6EDA",
@@ -397,7 +397,9 @@
     "recording_status": "Spoken cue delivered; one familiar-area HUD/visual/FPS check requested. No intrusive recorder or comparison cycling.",
     "save_backup": "D:\\GTA6-VIctory-Backups\\saves\\20261201-000731-485-QualityFoxhound1080p-Quality1080p\\data",
     "save_count_note": "Latest 30 closed Balanced files backed up and hash-verified into separate 1080p data. Both 1440p data folders and executables untouched.",
-    "latest_fsr_trial": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\result.json"
+    "latest_fsr_trial": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\result.json",
+    "not_running_observed_at": "2026-12-01T09:15:43.852034+05:30",
+    "exit_reason": "Not supplied; do not infer normal close or crash."
   },
   "best_current_candidate": {
     "name": "Original Main, chosen development base",
@@ -656,5 +658,12 @@
     "source_revision": "d22002438dabe23128005ea58db30efeeb6a817f",
     "executable": "D:\\GTA6-VIctory-Builds\\quality-foxhound-fsr1080p-d22002438dab-20261201-000702\\victory.exe",
     "launch": "E:\\GTA6-VIctory-Data\\experiments\\quality-foxhound-fsr1080p-20261201\\latest-Quality1080p-launch.json"
+  },
+  "latest_post_port_review": {
+    "status": "reference-only; no runtime changes",
+    "evidence": "E:\\GTA6-VIctory-Data\\reviews\\post-port-next-steps-20261201\\result.json",
+    "report": "docs/base-architecture-roadmap.md",
+    "next": "Calibrate profiler; test8versus6recordingworkers at one crowded view; gate A4 physical alias sharing on measured coverage/cost.",
+    "gain_scope": "User-estimated about2FPS; no per-feature attribution."
   }
 }
